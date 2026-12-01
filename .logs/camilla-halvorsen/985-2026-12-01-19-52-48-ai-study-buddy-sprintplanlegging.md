@@ -4,13 +4,14 @@
 
 ### Oppgave
 
-Gjennomføre `/bmad-sprint-planning`: vurdere om godkjent planverk kan implementeres og opprette sprintstatus.
+Gjennomføre `/bmad-sprint-planning`: vurdere om godkjent planverk kan implementeres og opprette sprintstatus. Etter fullføring ba Camilla om kontroll, commit og push av sprintplanleggingsfilene med commit-meldingen `Sprint Planning`, samt bekreftet push og Git-status.
 
 ### Plan
 
 - Følge lokal sprint-planning-skill og resolverens workflowtilpasninger, med tidligere brukerpreferanse om norsk samtale og engelske prosjektdokumenter.
 - Kontrollere final PRD/addendum, DESIGN/EXPERIENCE, arkitektur og kanoniske epics/historier mot krav, eierskap, rekkefølge og eksisterende utførelsesforutsetninger.
 - Generere sprintstatus med installert verktøy, validere filen og kontrollere samsvar med ny dry-run; oppdatere eksisterende oppfølging uten duplikater.
+- Ved Git-oppfølgingen: kontrollere alle endringer og lokale commits mot oppdatert origin/main, committe bare sprintartefaktene, pushe og kontrollere synkronisering. Oppdatere og dele denne loggen separat.
 
 ### Resultat
 
@@ -22,7 +23,9 @@ Gjennomføre `/bmad-sprint-planning`: vurdere om godkjent planverk kan implement
 - Validering gir valid true uten problemer. Ny dry-run gir in_sync true, 30 bevarte oppføringer, ingen nye, ingen statusendringer, ingen orphans og ingen ulovlige verdier. Statuskommandoen anbefaler bmad-build for `1-1-run-the-local-app-without-private-credentials`.
 - Eksisterende kombinerte implementeringspunkt i issues.md er oppdatert fra ventende til gjennomført sprintplanlegging og lenker til nye artefakter/denne loggen. Resten av implementeringsoppfølgingen står åpen; ingen nye duplikatpunkter.
 - Workflowtilpasninger har ingen prepend-/append-steg, persistent facts eller on_complete-handlinger. PRD/UX/arkitektur/epics er uendret. Ingen utviklingshistoriefil, appkode, bygg/server, app-/modelltest, PDF-prosessering, provider-/token-/kostnadskall, kjøp eller publisering er utført.
-- Bare denne loggen og issues.md committes lokalt etter prosjektregelen; ingen push. Readiness-vurdering og sprintstatus er lagret i arbeidskopien.
+- Ved planleggingsslutt ble bare denne loggen og issues.md committet lokalt; readiness-vurdering og sprintstatus ble da liggende i arbeidskopien.
+- **Git-oppfølging 2026-12-01 kl. 20:01:** `git fetch origin` bekreftet ingen nye fjerncommits. De to eksisterende lokale commitene var hjelpeloggen 883c546 og sprintloggen/issues-oppdateringen f76d905; ingen uvedkommende produktendringer ble funnet. De to utrac­kede filene var sprint-status.yaml og implementation-readiness.md. Sprintstatus validerte igjen uten problemer. To Markdown-linjeskift med avsluttende mellomrom ble erstattet med tomme linjer; `git diff --cached --check` bestod deretter.
+- Begge sprintartefaktene er committet som **845aeba — Sprint Planning** (to filer, 116 nye linjer). `git push origin main` lyktes mot `https://github.com/IBE160-2026/G89-halvorsen.git`, fra f0832b0 til 845aeba. Kontroll etter push viste ren arbeidskopi og identisk HEAD/origin/main på 845aeba51c164379d074d4fff694b864ff63930d. Denne loggoppfølgingen committes og pushes separat før sluttkontrollen; issues.md har ingen nye eller løste prosjektpunkter fra Git-operasjonen.
 
 ### Åpne punkter
 
