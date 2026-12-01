@@ -1,6 +1,6 @@
 # AI Study Buddy — historie 1.1
 
-## 2026-12-01 kl. 20:33 — Camilla Halvorsen
+## 2026-12-01 kl. 20:47 — Camilla Halvorsen
 
 ### Oppgave
 
@@ -40,6 +40,14 @@ Starte `/bmad-build` for historie 1.1, lokal nøkkelfri oppstart av AI Study Bud
 - Sprintstatus setter bare Epic 1 og historie 1.1 til **in-progress**, med kommentar om manglende evidens; kontroll bekrefter identiske nøkler og at 1.2 og alle senere historier er uendret. Ingen neste historie startet.
 - BMAD står ved steg 3s akseptanseport: instruksen krever at «every acceptance criterion is satisfied» før neste steg. På grunn av manglende native evidens er formelt steg 4-review ikke startet; review-/triage-logg er derfor ikke fylt som gjennomført. Faktiske kode-/testresultater er likevel kontrollert og lagret.
 - Produktkode og artefakter er staged, men ikke produktcommittet. Bare denne loggen og issues.md committes lokalt etter sesjonslogg-regelen. Ingen push eller Git-fjernoperasjon er utført i implementeringsdelen.
+
+**Klargjøring for Camillas manuelle kontroll:**
+
+- Camilla ba om adresse og fremgangsmåte for manuell Home-kontroll på macOS i desktop-/mobilstørrelse, en ærlig Windows-verifikasjonsplan og fortsatt in-progress uten start på 1.2.
+- Ingen server lyttet først på 8000/5173. Native demo er startet fra prosjektroten med uv og eksisterende bygg på `http://127.0.0.1:8000/`, i verktøysesjon 30638. Faktisk Home-respons er HTTP 200 HTML og `/api/health` er HTTP 200 med bare `{"status":"ok"}`. Serveren blir bevisst stående for brukerens gjennomgang; dette er ikke en etterlatt testprosess. Den kan stoppes med Ctrl+C i den kjørende sesjonen.
+- README har nå en ventende manuell macOS-sjekkliste for desktop, 390/320px, tastatur/fokus, faktisk 200% nettleserzoom og VoiceOver; viewportemulering er ikke fysisk mobilbevis. Ingen av disse manuelle kontrollene er påstått gjennomført av Camilla.
+- README har en separat Windows-plan merket ikke utført: faktisk Windows-maskin/VM, samme kilde/låser og testet revisjon/diff/arkivhash, nøyaktige forutsetninger, PowerShell-oppstart/health/Home, stopp/omstart, utviklingsproxy/HMR og tester. Miljø/utdata/skjermbilder/feil skal lagres før noe merkes bestått; WSL/macOS gir ikke Windows-bevis.
+- `git diff --check` bestod. Appkode er uendret; kun instruksjoner er lagt til. Spesifikasjon og sprintstatus er kontrollert: historie 1.1 fortsatt in-progress, 1.2 fortsatt backlog. README-endringen er ikke produktcommittet; bare oppdatert sesjonslogg/issues.md committes lokalt.
 
 ### Åpne punkter
 
