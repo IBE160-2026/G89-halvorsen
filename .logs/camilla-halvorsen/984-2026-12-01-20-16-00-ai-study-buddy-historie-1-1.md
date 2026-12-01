@@ -1,6 +1,6 @@
 # AI Study Buddy — historie 1.1
 
-## 2026-12-01 kl. 21:12 — Camilla Halvorsen
+## 2026-12-01 kl. 21:23 — Camilla Halvorsen
 
 ### Oppgave
 
@@ -70,6 +70,12 @@ Starte `/bmad-build` for historie 1.1, lokal nøkkelfri oppstart av AI Study Bud
 - README og mutable spesifikasjonsnotater beskriver siste énkolonneoppsett, som overstyrer tidligere to-kolonnevalg. Sprintstatus er fortsatt in-progress for 1.1, backlog for 1.2; bare last_updated er oppdatert.
 - Preview 90042 stoppet med Ctrl+C uten traceback og returkode 0 før testene. Ny preview **1714** står på http://127.0.0.1:8000/. Siste Home-bygg er kontrollert byte-for-byte mot HTTP-responsen, og health er OK. Serveren står bevisst tilgjengelig for Camillas manuelle vurdering.
 - Ingen senere historie/funksjon, provider-kall, publisering eller push. Kun sesjonslogg/issues.md committes lokalt.
+
+**Camillas visuelle godkjenning:**
+
+- Camilla svarte «Dette ser bra ut nå» etter siste Home-justering. Home-utseendet er registrert som visuelt godkjent i README og spesifikasjonens evidensnotat.
+- Godkjenningen er ikke utvidet til påstand om at bestemte viewport-/zoom-/skjermleser-/Windows-kontroller er manuelt utført. 1.1 er kontrollert fortsatt in-progress og 1.2 backlog. Ingen appkode eller servertilstand er endret, ingen nye tester er nødvendig for denne dokumentasjonsoppdateringen; git diff --check består.
+- Eksisterende implementeringsoppfølging i issues.md er oppdatert med designgodkjenningen; øvrige gjennomføringskrav står åpne. Kun logg/issues committes lokalt.
 
 ### Åpne punkter
 
