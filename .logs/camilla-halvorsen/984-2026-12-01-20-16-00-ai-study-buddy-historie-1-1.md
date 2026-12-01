@@ -1,6 +1,6 @@
 # AI Study Buddy — historie 1.1
 
-## 2026-12-01 kl. 20:47 — Camilla Halvorsen
+## 2026-12-01 kl. 21:01 — Camilla Halvorsen
 
 ### Oppgave
 
@@ -48,6 +48,18 @@ Starte `/bmad-build` for historie 1.1, lokal nøkkelfri oppstart av AI Study Bud
 - README har nå en ventende manuell macOS-sjekkliste for desktop, 390/320px, tastatur/fokus, faktisk 200% nettleserzoom og VoiceOver; viewportemulering er ikke fysisk mobilbevis. Ingen av disse manuelle kontrollene er påstått gjennomført av Camilla.
 - README har en separat Windows-plan merket ikke utført: faktisk Windows-maskin/VM, samme kilde/låser og testet revisjon/diff/arkivhash, nøyaktige forutsetninger, PowerShell-oppstart/health/Home, stopp/omstart, utviklingsproxy/HMR og tester. Miljø/utdata/skjermbilder/feil skal lagres før noe merkes bestått; WSL/macOS gir ikke Windows-bevis.
 - `git diff --check` bestod. Appkode er uendret; kun instruksjoner er lagt til. Spesifikasjon og sprintstatus er kontrollert: historie 1.1 fortsatt in-progress, 1.2 fortsatt backlog. README-endringen er ikke produktcommittet; bare oppdatert sesjonslogg/issues.md committes lokalt.
+
+**Home-design korrigert etter Camillas konkrete gjennomgang:**
+
+- Camilla ba om nøyaktig «Make studying easier», beholdt godkjent uttrykk/illustrasjoner/farger/type, bedre horisontal/vertikal sentrering og kontroll på desktop/390/320px. Dette er en autorisert rettelse innen 1.1; ingen nye funksjoner eller historie 1.2 er startet.
+- Lest final DESIGN.md/EXPERIENCE.md, inspisert original referanse-PNG og CSS/DOM i selected-shell.html. Impeccable layout-skill ble brukt; context/detect-launcher kunne ikke kjøre fordi engine 0.1.24 mangler og standardcache ikke er skrivbar. Dokumentert fallback ble fulgt: eksisterende kontrakter, separat skrivebeskyttet layoutvurdering fra agent, kildegjennomgang og faktiske nettleserbilder. Ingen design-detektorbestått er påstått, og ingen Impeccable-engine ble installert.
+- App.tsx/App.css har rett overskrift og #171a19 med 56/48/35px-skala, uendret Avenir/Segoe/system-familie, opprinnelig trefarget logo/gullsky og valgt grå flate. PDF-brett/fire tekstlinjer, Summary-punkter, stablede Flashcards, Quiz-ringer/check og hjørneformer er hentet tilbake fra valgt referanse. Ingen eksterne scripts/preview-CSP eller funksjonssnarveier er kopiert.
+- Sentrert 760px hovedkort mellom symmetriske sidekolonner; hele innholdsgruppen deler ledig høyde med automatiske marger, uten fast høyde/klipping på små skjermer. Eksisterende shell-tekst er beholdt. Informasjon og lokal helsestatus er gruppert i to kolonner på større skjermer og én på små; den unødvendige nestede notatflaten er fjernet. Mobilmenyen har fire like kolonner/44px-mål; den observerte Flashcards-linjebrytingen ved 320px ble rettet med kompakt referansetypografi.
+- Lint/TypeScript/produksjonsbygg bestod. Alle **6 Chromium-tester** består: riktig h1, Home-ruter, tilgjengelighet/axe, tastatur/fokus, sentrering, menymål, ingen horisontal overflow ved 1440/1280/900/640/390/320px, faktisk HMR/proxy og helsefeil/gjenoppretting. Ny målrettet test bekrefter vertikal sentrering når 1440×1200 har ledig høyde, samt godkjente farge-/typeverdier. Endelige 1280/390/320-bilder ble visuelt inspisert; tidligere 1440×1000-bilde viser samme komposisjon med mer ledig høyde. Bilder er i ignorert frontend/test-results; ekstra geometri/bilder i /private/tmp/ibe160-home-layout.
+- Ved Ctrl+C før nettlesertestene dukket en CancelledError/KeyboardInterrupt-traceback opp. En liten rettelse i backend/app/main.py fanger avbruddet etter Uvicorns opprydding; eksisterende prosesstest er utvidet med faktisk POSIX SIGINT, krav om returkode 0/ingen traceback og portgjenbruk. **34 backendtester**, kontraktkontroll og full native smoke består etter rettelsen. Ingen Windows-SIGINT/Windows-PASS er påstått.
+- README og spesifikasjonens mutable implementerings-/evidensnotater er oppdatert; godkjent frozen-blokk er uendret. Sprintstatus forblir in-progress og 1.2 backlog. Windows/manuell zoom/skjermleser og Camillas aksept står fortsatt åpne. `git diff --check` bestod.
+- Tidligere lokal preview 30638 ble stoppet for testene. Oppdatert preview er startet i sesjon **90042** på http://127.0.0.1:8000/ for Camillas videre gjennomgang. Home-responsen er kontrollert byte-for-byte mot siste frontendbygg; API-health er OK. Serveren står bevisst tilgjengelig for brukeren. Ingen provider-/kostnadskall eller nye avhengigheter er introdusert.
+- Bare denne loggen/issues.md committes lokalt; produktendringene og tidligere staging beholdes, ingen push utføres.
 
 ### Åpne punkter
 
