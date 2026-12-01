@@ -1,6 +1,6 @@
 # AI Study Buddy — historie 1.1
 
-## 2026-12-01 kl. 21:01 — Camilla Halvorsen
+## 2026-12-01 kl. 21:12 — Camilla Halvorsen
 
 ### Oppgave
 
@@ -60,6 +60,16 @@ Starte `/bmad-build` for historie 1.1, lokal nøkkelfri oppstart av AI Study Bud
 - README og spesifikasjonens mutable implementerings-/evidensnotater er oppdatert; godkjent frozen-blokk er uendret. Sprintstatus forblir in-progress og 1.2 backlog. Windows/manuell zoom/skjermleser og Camillas aksept står fortsatt åpne. `git diff --check` bestod.
 - Tidligere lokal preview 30638 ble stoppet for testene. Oppdatert preview er startet i sesjon **90042** på http://127.0.0.1:8000/ for Camillas videre gjennomgang. Home-responsen er kontrollert byte-for-byte mot siste frontendbygg; API-health er OK. Serveren står bevisst tilgjengelig for brukeren. Ingen provider-/kostnadskall eller nye avhengigheter er introdusert.
 - Bare denne loggen/issues.md committes lokalt; produktendringene og tidligere staging beholdes, ingen push utføres.
+
+**Siste Home-justering — én sentrert kolonne på alle bredder:**
+
+- Camilla ba uttrykkelig om No document needed today og Local app status under hverandre, sentrert tekst/overskrifter og Check connection nederst i midten, med jevn luft. H1/kunst/pasteller/type skal beholdes og 1.1 fortsatt være in-progress uten senere funksjoner.
+- Endret bare målrettet layout i App.css: én kolonne også på desktop, 32px mellom gruppene, lesemål begrenset til 58ch, all tekst i hvit boks sentrert, horisontal skillelinje over helsestatus og sentrert knapp med maksimal bredde 100%. Eksisterende 16px mobilguttere, 24px mobilkort, responsive tekststørrelser og firefeltsmeny med 44px-mål er beholdt. Ingen App.tsx-/backend-/avhengighetsendring i denne oppfølgingen.
+- Utvidet eksisterende nettlesertest med rekkefølge, senterposisjon for begge grupper/knapp, faktisk text-align og bunnplassering på 1440/1280/900/640/390/320px. Helsefeil sjekkes også uten horisontal overflow ved 390/320px. **Alle 6 Chromium-tester**, lint, TypeScript/produksjonsbygg og git diff --check består.
+- Visuelt inspisert de nye 1440/390/320-bildene: hvit boks har sentrerte grupper under hverandre, riktig h1 og eksisterende illustrasjoner/pasteller; mobilmeny og innhold holder seg innen skjermen. Naturlig vertikal rulling er beholdt. Dette er nettleservisning på macOS, ikke fysisk telefon-/Windows-/skjermleserbevis.
+- README og mutable spesifikasjonsnotater beskriver siste énkolonneoppsett, som overstyrer tidligere to-kolonnevalg. Sprintstatus er fortsatt in-progress for 1.1, backlog for 1.2; bare last_updated er oppdatert.
+- Preview 90042 stoppet med Ctrl+C uten traceback og returkode 0 før testene. Ny preview **1714** står på http://127.0.0.1:8000/. Siste Home-bygg er kontrollert byte-for-byte mot HTTP-responsen, og health er OK. Serveren står bevisst tilgjengelig for Camillas manuelle vurdering.
+- Ingen senere historie/funksjon, provider-kall, publisering eller push. Kun sesjonslogg/issues.md committes lokalt.
 
 ### Åpne punkter
 
