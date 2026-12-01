@@ -7,3 +7,263 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 ## Medlemmer
 
 - Camilla Therese Halvorsen
+
+## AI Study Buddy — local starting screen
+
+This increment provides the English **saved-content demo shell** and a local health
+check. Summary, Flashcards, Quiz, uploads, settings and study sessions are forthcoming.
+There is no PDF processing, AI generation, provider integration or persisted study
+content. No API key, paid account, cost file, database or other service is needed.
+An unrelated key in your host environment cannot enable a live mode.
+
+### Prerequisites and canonical baseline
+
+Run every command below from this repository root (`G89-halvorsen`), not its parent.
+Use a native terminal: macOS zsh or Windows PowerShell. Install these public tools
+before the first setup:
+
+| Tool | Exact baseline | Canonical record |
+| --- | --- | --- |
+| Node.js | 26.8.2 | `.node-version`, `frontend/package.json` engines |
+| npm | 11.19.1 | `frontend/package.json` packageManager/engines |
+| Python | CPython 3.14.7 | `.python-version`, `pyproject.toml` |
+| uv | 0.12.15 | `pyproject.toml` required-version |
+
+Check `node --version`, `npm --version`, `uv --version`, and
+`uv python find 3.14.7`. If Python is missing, `uv python install 3.14.7` installs
+it. macOS's system Python 3.9.6 is **not** this app's interpreter. Obtain Node
+from [Node.js](https://nodejs.org/en/download) and uv from its
+[official installation guide](https://docs.astral.sh/uv/getting-started/installation/).
+The exact npm version can be installed with `npm install --global npm@11.19.1`.
+Do not substitute unrelated latest versions or regenerate locks to solve setup errors.
+
+Baseline verified on 1 December 2026 before application consumers were added:
+[Node 26 is LTS](https://nodejs.org/en/about/previous-releases),
+[Python 3.14 is supported](https://devguide.python.org/versions/), and
+[Vite's Node requirement](https://vite.dev/guide/) includes Node 26.
+Starter provenance: the official
+[`create-vite@9.4.0`](https://www.npmjs.com/package/create-vite/v/9.4.0)
+`react-ts` template, scaffolded with:
+
+```text
+npm exec --yes --package=create-vite@9.4.0 -- create-vite frontend --template react-ts --no-interactive
+```
+
+This is provenance, not a setup command; do not scaffold over the existing frontend.
+Its coordinated baseline is React/React DOM 19.3.1, TypeScript 7.0.2,
+Vite 8.4.0, React plugin 6.3.0 and Oxlint 1.94.0. Backend runtime pins are
+[FastAPI 0.165.0](https://pypi.org/project/fastapi/0.165.0/) and
+[Uvicorn 0.55.0](https://pypi.org/project/uvicorn/0.55.0/), both supporting Python
+3.14. Test-only tooling is pytest 9.2.0, HTTPX2 2.17.0, Playwright 1.65.1 and
+axe-core/Playwright 4.14.1. `uv.lock` and `frontend/package-lock.json` are the
+canonical resolved dependency records; direct versions are exact pins. npm is
+the only frontend package manager. Optional npm install-script notices for
+`fsevents` do not require enabling scripts for this baseline; Vite HMR was verified
+with the default install policy.
+
+First installation may download public runtimes, dependencies and test browsers.
+The initial setup is not promised to work offline. Once installed and built, the
+demonstration requires only the single Python process and local browser assets;
+it makes no provider, token, billing or budget requests.
+
+### Locked setup and native demonstration
+
+The commands are identical in macOS zsh and Windows PowerShell:
+
+```text
+uv sync --locked
+npm --prefix frontend ci
+npm --prefix frontend run build
+uv run --locked python -m backend.app.main
+```
+
+Open **http://127.0.0.1:8000** (or `/home`). One FastAPI process serves the built
+frontend, assets and `GET /api/health`, which returns only `{"status":"ok"}`.
+Node is needed for setup/build/development; it is not a demo runtime service.
+Only `/`, `/home` and named built `/assets/` files are served. Missing assets,
+unknown UI/API routes and repository/private paths return JSON errors, never a
+Home fallback or repository files. API documentation routes are disabled.
+
+Press **Ctrl+C** in the server terminal to shut down. Repeat the final command to
+restart; no hidden service or persisted session is needed. The server listens on
+IPv4 loopback only and starts no reload supervisor or extra API worker.
+
+### Development in two terminals
+
+From the repository root, terminal 1 (macOS or PowerShell):
+
+```text
+uv run --locked python -m backend.app.main --dev
+```
+
+Terminal 2:
+
+```text
+npm --prefix frontend run dev
+```
+
+Open **http://127.0.0.1:5173**. Vite binds only `127.0.0.1:5173`, refuses an
+occupied port, and proxies relative `/api` requests to `http://127.0.0.1:8000`.
+The backend accepts the explicit Vite origin in development; no broad CORS rule
+is installed. Keep these hosts/ports together. The backend starts without a
+frontend build in this mode; opening its own `/` without a build returns a local
+build instruction. The browser app imports no `.env` files or host environment
+values, and uses no external assets/fonts.
+
+Vite applies frontend HMR. After editing Python, use **Ctrl+C** and rerun terminal
+1 manually, including on Windows. Never add `--reload` or `--workers` to this
+baseline. Stop **both terminals** with Ctrl+C before restarting or switching to
+the demonstration command.
+
+### Checks
+
+Run from the repository root on either platform after locked setup and build:
+
+```text
+uv run --locked pytest backend/tests
+uv run --locked python scripts/check_contracts.py
+npm --prefix frontend run lint
+npm --prefix frontend run build
+uv run --locked python scripts/smoke_bootstrap.py
+npm --prefix frontend exec -- playwright install chromium
+npm --prefix frontend run test:e2e
+```
+
+The browser command owns temporary API/Vite processes on 8000 and 5173; stop
+manual servers first. Tests exercise real serving/proxy/HMR, key-free and synthetic
+key boundaries, contract rejection/recovery, private/traversal routes, safe JSON
+errors, no outbound API connections or cost changes, occupied ports, shutdown and
+same-port restart. Browser tests check keyboard order/focus, 320px reflow, enlarged
+text, reduced motion and axe accessibility. HMR tests temporarily change and then
+restore one heading in `frontend/src/App.tsx`; run them in an otherwise idle checkout.
+Screenshots/traces are written under ignored `frontend/test-results/`.
+
+To repeat a synthetic-key **build** check in macOS zsh:
+
+```sh
+OPENAI_API_KEY=synthetic-unrelated-provider-key-bootstrap-only VITE_SYNTHETIC_KEY=synthetic-unrelated-provider-key-bootstrap-only npm --prefix frontend run build
+uv run --locked python scripts/smoke_bootstrap.py
+```
+
+PowerShell equivalent (cleans up the two synthetic variables afterwards):
+
+```powershell
+$env:OPENAI_API_KEY = 'synthetic-unrelated-provider-key-bootstrap-only'
+$env:VITE_SYNTHETIC_KEY = 'synthetic-unrelated-provider-key-bootstrap-only'
+try {
+    npm --prefix frontend run build
+    uv run --locked python scripts/smoke_bootstrap.py
+} finally {
+    Remove-Item Env:OPENAI_API_KEY -ErrorAction SilentlyContinue
+    Remove-Item Env:VITE_SYNTHETIC_KEY -ErrorAction SilentlyContinue
+}
+```
+
+Use a fresh terminal for this synthetic exercise; do not overwrite real credential
+variables. The application itself never reads provider credentials. Private `.env`
+configuration, PDFs, extracted study material, `.local/` runtime data and cost
+sidecars are ignored by Git and are outside the server's narrow build routes.
+Keep private files out of frontend source; the built browser bundle is public.
+
+### Local troubleshooting
+
+- **Command not found / wrong version:** install the exact prerequisite above and
+  open a new terminal. Use `uv` rather than the macOS system `python3`. npm's strict
+  engine check explains a mismatched Node/npm baseline.
+- **Locked install fails:** check internet access for public package downloads,
+  the recorded runtime versions and that the terminal is at the repository root.
+  Run `uv sync --locked` / `npm --prefix frontend ci` again. Do not add provider keys.
+- **Frontend build missing:** run `npm --prefix frontend run build`, then restart
+  the demonstration. `--dev` intentionally needs no build for API development.
+- **Port unavailable:** stop the previous local process with Ctrl+C. For a demo
+  only, choose another port with `uv run --locked python -m backend.app.main --port 8001`
+  and open its matching loopback URL. Development keeps 8000/5173 for the proxy.
+- **Local API unavailable:** inspect the backend terminal, verify the command and
+  local URL, and use **Check connection**. Provider setup or retry cannot fix a
+  stopped local backend. Diagnostics do not dump environment variables.
+
+### Manual Home review on macOS — pending
+
+After starting the native demo, open `http://127.0.0.1:8000/` in a local browser.
+Keep the server terminal running; Ctrl+C stops it. This review remains pending
+until a person performs it and records the observed results.
+
+1. At 100% zoom, inspect a desktop window around 1280–1440 pixels wide. Check
+   the original logo, grey Home canvas, typography, white card and saved-demo label.
+   Home must be active; Summary/Flashcards/Quiz must remain unavailable. The
+   screen must explain that uploads and study functions are forthcoming.
+2. Use Chrome's responsive device toolbar, or equivalent browser tools, at
+   390px and 320px CSS viewport widths, still at 100% zoom. Check wrapping
+   navigation, readable text, visible controls and no horizontal page scrolling.
+   Viewport emulation checks layout size; it is not evidence from a physical phone.
+3. Reload and use Tab/Shift+Tab: Skip to main content, Home and Check connection
+   should have a natural order and visible focus; disabled learning controls
+   should not activate. Check that the local status reports a running API.
+4. Return to a desktop window and test actual browser zoom at 200%. Inspect
+   readability, reflow and all active controls. Separately check labels, reading
+   order and live health announcements with VoiceOver. Automated axe and enlarged
+   text checks do not establish these manual results.
+5. Record date, browser/version, viewport/zoom, observations and any screenshots
+   or defects. Visual approval alone does not establish Windows or full story acceptance.
+
+### Windows verification plan — not yet executed
+
+Use a real Windows installation on a machine or Windows VM, with the exact
+prerequisites above. WSL/Linux and macOS runs do not establish Windows evidence.
+Use this implementation's source and both lock files, recording the tested
+revision (and any uncommitted differences or a source archive hash). The current
+implementation must be transferred before testing; a checkout of an older shared
+revision is not this increment. Do not copy `.venv`, `node_modules`, private
+configuration, PDFs or `.local` data between hosts.
+
+1. In PowerShell at the project root, record Windows edition/build/architecture,
+   `node --version`, `npm --version`, `uv --version` and
+   `uv run --locked python --version`. Run the locked setup/build/demo commands
+   above without provider credentials or a cost file.
+2. In another PowerShell terminal, run
+   `(Invoke-WebRequest http://127.0.0.1:8000/api/health).Content` and verify
+   `{"status":"ok"}`. Open Home in a Windows browser and check desktop/320px,
+   navigation, keyboard/focus and actual zoom; record browser version and results.
+3. Stop the server with Ctrl+C, confirm health is no longer reachable, restart
+   with the same command/port and check health/Home again. Confirm there is no
+   surviving app-owned process after shutdown.
+4. Stop the demo, then follow the two-terminal development instructions with
+   manual backend restart and Vite HMR. Verify the local proxy. Stop both manual
+   processes before running the documented backend, contract, lint/build, process
+   smoke and Chromium checks.
+5. Save exact commands, outputs, screenshots and any failures. Until execution,
+   report **unverified**; after a failure, report that failure and its environment;
+   mark only successfully executed checks as passed. Windows VM evidence applies
+   to its recorded Windows/CPU combination. Do not change story 1.1 to done while
+   required evidence or review remains outstanding, and do not start story 1.2 automatically.
+
+### Observed native evidence and acceptance limits
+
+| Native target | Observed environment | Result |
+| --- | --- | --- |
+| macOS | 26.6.2 (25G83), Apple arm64; Node 26.8.2, npm 11.19.1, CPython 3.14.7, uv 0.12.15; Playwright Chromium 159.0.8154.6 | PASS: locked installs, lint, TypeScript/build (also with synthetic keys), 34 backend tests, contract check, process/lifecycle smoke and 6 Chromium tests. Desktop, 390px and 320px screenshots visually inspected. |
+| Windows | No native Windows host available in this implementation session | **Unverified / blocked.** PowerShell commands and native lifecycle/browser checks must be executed on Windows. |
+
+Home was refined against final DESIGN.md/EXPERIENCE.md and the selected shell on
+1 December: **Make studying easier**, approved 56/48/35px heading scale, original
+layered illustration details/colours, symmetric center column and vertical centering
+when space permits. Six Chromium tests pass, with layout/axe/focus checks at
+1440/1280/900/640/390/320px; the complete composition is also tested for vertical
+balance at 1440×1200. Small screens use natural vertical scrolling. The white preview card uses one
+centered column on every viewport: No document needed today, then Local app status,
+then the centered Check connection button. Fresh browser checks verify this order,
+text/button centering and no horizontal overflow, including health-error text at
+390/320px. The heading, artwork, palette and type remain unchanged. The macOS
+process smoke additionally verifies Ctrl+C/SIGINT exits without a cancellation
+traceback and the same port can be reused. These checks do not establish Windows,
+physical-phone or manual screen-reader evidence.
+
+Camilla approved the revised Home appearance on 1 December 2026 (“Dette ser bra
+ut nå”). This records visual design acceptance; it does not establish completion
+of the outstanding platform or manual accessibility checks.
+
+Platform verification is limited to the stated automated native checks. Manual
+browser zoom and VoiceOver/NVDA checks remain unverified. Story 1.1 is **not accepted
+as verified on both native targets** until the required Windows evidence and
+remaining manual accessibility checks are recorded. This shell does not establish
+acceptance of saved study content, source checking or later study features.

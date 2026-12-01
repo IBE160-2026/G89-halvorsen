@@ -65,3 +65,16 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Private documents, extracted study material and runtime state (never frontend assets)
+*.pdf
+/private/
+/study-data/
+/extracted-data/
+/local-data/
+*.cost.json
+*.cost.json.*
+*.budget.json
+*.budget.json.*
+/.local/
+/scratch/
