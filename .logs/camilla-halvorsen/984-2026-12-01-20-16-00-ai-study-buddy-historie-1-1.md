@@ -1,6 +1,6 @@
 # AI Study Buddy — historie 1.1
 
-## 2026-12-01 kl. 21:23 — Camilla Halvorsen
+## 2026-12-01 kl. 21:28 — Camilla Halvorsen
 
 ### Oppgave
 
@@ -76,6 +76,16 @@ Starte `/bmad-build` for historie 1.1, lokal nøkkelfri oppstart av AI Study Bud
 - Camilla svarte «Dette ser bra ut nå» etter siste Home-justering. Home-utseendet er registrert som visuelt godkjent i README og spesifikasjonens evidensnotat.
 - Godkjenningen er ikke utvidet til påstand om at bestemte viewport-/zoom-/skjermleser-/Windows-kontroller er manuelt utført. 1.1 er kontrollert fortsatt in-progress og 1.2 backlog. Ingen appkode eller servertilstand er endret, ingen nye tester er nødvendig for denne dokumentasjonsoppdateringen; git diff --check består.
 - Eksisterende implementeringsoppfølging i issues.md er oppdatert med designgodkjenningen; øvrige gjennomføringskrav står åpne. Kun logg/issues committes lokalt.
+
+**Lokal arbeidscommit etter brukerens instruks:**
+
+- Camilla ba om gjennomgang og lokal commit av bare relevante 1.1-filer, med meldingen `Implementer Story 1.1 – lokal oppstart og Home-design`; ingen push, fortsatt in-progress og ingen 1.2.
+- Gjennomgått både staged og ustagede endringer. De åtte filene med nyere ustagede endringer er tatt med i sine nyeste versjoner. Eksplisitt godkjent filliste består av 35 filer: frontend/backend, tester/scripts, runtime-/pakkefiler/låser, ignoreringsregler, README/attribusjon og relevante kontekst-/spesifikasjons-/sprintartefakter. Ingen uvedkommende endringer eller utrac­kede filer ble funnet.
+- Filnavn/filtyper, kjente nøkkelmønstre og nøkkeltilordninger er kontrollert uten funn av faktiske hemmeligheter; bevisst syntetiske testverdier beholdes. Kanoniske låser bruker offentlige npm/PyPI-registre. Kontroll mot Git-ignore bekrefter ekskludering av .env, private PDF-er, lokal kostnadsmappe/sidecars, bygg, node_modules, testbilder og Python-cache. Slike midlertidige/sensitive filer inngår ikke i commiten.
+- Staging er kontrollert byte-for-byte mot gjeldende arbeidsfiler for alle 35 valgte filer. `git diff --cached --check` bestod. Ingen appkode ble endret i commit-økten; tidligere dokumenterte 34 backendtester/seks Chromium-tester og øvrige verifikasjoner ble ikke unødvendig kjørt om igjen.
+- Arbeidscommit **ae7599908699f8bec73eb0bdcb842bb8cd9a9ef7** er opprettet med nøyaktig ønsket melding: **Implementer Story 1.1 – lokal oppstart og Home-design**. Git-show bekrefter nøyaktig 35 relevante filer og 3581 nye/tre fjernede linjer. Arbeidskopien var ren umiddelbart etter arbeidscommiten.
+- Spesifikasjon/sprintstatus er fortsatt in-progress for 1.1 og backlog for 1.2. Ingen Git-fjernoperasjon/push eller neste historie er utført. Eksisterende produktoppfølging i issues.md er uendret; Git-committing er ikke et nytt produktpunkt.
+- Denne resultatoppdateringen committes separat som bare loggfil etter AGENTS.md/sesjonslogg-regelen; sluttsvaret skiller arbeidscommit fra loggcommit og rapporterer kontrollert sluttstatus.
 
 ### Åpne punkter
 
