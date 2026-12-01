@@ -61,3 +61,31 @@ Gjennomføre `/bmad-create-epics-and-stories` fra ferdig PRD/UX/arkitektur. Bruk
 ### Åpne punkter
 
 - Review/godkjenning av historie 2.3, senere epic 2–4-/story-gjennomgang/godkjenning og endelig story-nivådekning for alle 42 FR-er/støttekategoriene gjenstår. Før 1.2 kan implementeres må Camilla selv velge og uttrykkelig godkjenne den endelige demo-PDF-en; videreført i eksisterende arkitektur-/implementeringspunkt i issues.md. Eksisterende demo-/materialtillatelser, kontrakt-, plattform-, sikkerhets- og evalueringsoppfølging består. Ingen implementering eller livebruk er autorisert av historiegodkjenningen.
+
+
+## 2026-12-01 kl. 11:35 — Camilla Halvorsen
+
+### Oppgave
+
+Brukeren godkjente historie 2.3 med alle seks akseptansekriterier og foreslått omfang, med resultat/review/restart av samme Quiz i tråd med godkjent UX/PRD, og ba om neste brukerhistorie. Fortsette den eksisterende story-planleggingen uten implementering eller valg av demo-PDF.
+
+### Plan
+
+- Lese prosjektinstruksjoner, aktivt steg 3, eksisterende story-/workflowstatus, relevante PRD-/UX-krav og tidligere logg/åpne punkter.
+- Føre 2.3 inn med uendrede godkjente kriterier, kontrollere samlet Epic 2-dekning og følge brukerens uttrykkelige videreføring til Epic 3.
+- Utforme første lille Flashcards-historie med testbare kriterier, bevare personlig PDF-forutsetning og kontrollere kildeordlyd/dekning/status/lenker.
+
+### Resultat
+
+- Historie 2.3 er ført inn kanonisk i [epics.md](../../_bmad-output/planning-artifacts/epics.md) med de seks akseptanseblokkene uendret. Reviewfila er approved-for-planning, datert 2026-12-01 og peker til kanonisk historie. Tidligere godkjenningsdatoer/akseptansekriterier er beholdt; godkjenning betyr ingen implementert/testet resultatflyt.
+- Epic 2-planleggingen er kontrollert samlet med tre godkjente historier (6/7/6 kriterieblokker). Eget sluttkart dekker nøyaktig de 12 primære FR-ene 8/9/10/13/19/24/25/26/27/28/29/37, inkludert riktig variant, streng struktur-før-item-kildeaksept, eksplisitt Confirm/låste svar, faktisk score, kilde-/navigasjonsbevaring og ny praksisrunde over samme sett. NFR-1–5, valgt Quiz/source UX, 9/10/alle-ved-mindre-sett og menneskelig kildestøtte er videreført.
+- Brukerens «Fortsett til neste brukerhistorie» etter godkjenning av siste Epic 2-historie autoriserer neste historie i godkjent rekkefølge etter dekningskontrollen; dette er dokumentert som overgang til 3.1 uten redundant tillatelsesspørsmål. `completedEpicDesigns: [1, 2]`, `currentEpic: 3`, `currentStory: "3.1"`, ni godkjente historier og proposed-awaiting-user-review for gjeldende utkast. Steg 3 er fortsatt aktivt; steg 4 er ikke lastet.
+- Opprettet [story-3-1.md](../../_bmad-output/planning-artifacts/epics-drafts/story-3-1.md): «Prepare reviewed saved flashcards with source-backed answers». Seks Given/When/Then-blokker dekker to tillatte nb/en-kortsett fra den senere personlig godkjente demo-PDF-en, normalt ti sentrale/varierte kort med front/svar og svarsidetilknyttede originalkilder, felles strenge kandidat-/aksepterte kontrakter, hel strukturavvisning før hel-kort-kildefiltrering, språkstyrt lokal verifikasjon uavhengig av sammendragsnivå og manuell original-PDF-korrekthet/kildestøtterubrikk. Ugyldig én referanse utelater hele kortet; gyldig delsett får reelt antall/beskjed; null brukbare er feil. Kildetreff i erklært utelatt/ikke-kildeberettiget tekst er fortsatt ugyldig.
+- 3.1 avhenger bare av godkjente 1.2/1.5/2.1 og utvider eksisterende kilde-/settpipeline med kortspesifikke typer; ingen fremtidig kort-UI trengs for lokal verifikasjon. Ingen nye svarmodi/mestringsdata/score/progresshistorikk. Selve front/back/source-only-on-back/navigasjons-/gjenopptaks-/restart-UI utformes i neste historie. Full lagret nøkkelfri demo forblir Epic 3, mens ekte PDF-/modell-/provider-/kostnadsevaluering forblir Epic 4.
+- Personlig valg/uttrykkelig godkjenning av slutt-PDF før 1.2-implementering består. Ingen tilfeldig fil, T1–T3/prototype eller syntetisk testfixture er godkjent sluttmateriale. Native oppstart beholdes, Docker er valgfritt. Ingen PDF er valgt, kort produsert, kode/kontrakter implementert, app-/modell-/plattformtest utført, pakker installert, bygg/server startet, providerkall foretatt eller noe publisert.
+- Dokumentkontroll består: alle 42 FR-er/fem NFR-er er ordrette mot gjeldende PRD og har uendret epic-kart; alle ni godkjente historier har identiske akseptanseblokker mot sine reviewkopier; Epic 2-sluttkartet har nøyaktig 12 primære FR-er; 3.1 har seks komplette kriterier/bare godkjente forgjengere; metadata/datoer/lenker/PDF-forutsetning er konsistente. `git diff --check` består. Ingen historie 3.2 eller Epic 3-sluttstatus er forskuttert.
+- Eksisterende arkitektur-/implementeringspunkt i issues.md er oppdatert til godkjent 2.3, fullført Epic 2-planlegging og review av 3.1. Ingen nye duplikatpunkter; bare logg/issue-filer committes lokalt, ingen push.
+
+### Åpne punkter
+
+- Review/godkjenning av 3.1, videre Epic 3–4-storyplanlegging/godkjenning og full endelig story-nivådekning for alle 42 FR-er/UX/NFR/AR/SR/EV gjenstår, videreført i eksisterende punkt i issues.md. Camilla må senere velge/godkjenne endelig demo-PDF før 1.2-implementering; eksisterende material-/demo-/kontrakt-/plattform-/sikkerhets-/evalueringsoppfølging består.
