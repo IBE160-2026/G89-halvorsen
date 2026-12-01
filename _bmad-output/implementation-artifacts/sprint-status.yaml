@@ -1,0 +1,70 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 12-01-2026 19:51
+last_updated: 12-01-2026 19:51
+project: G89-halvorsen
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+development_status:
+  epic-1: backlog
+  1-1-run-the-local-app-without-private-credentials: backlog
+  1-2-prepare-permitted-source-checked-saved-summaries-for-the-dem: backlog
+  1-3-keep-a-demo-study-session-isolated-temporary-and-safe-to-end: backlog
+  1-4-choose-fixed-demo-settings-and-read-the-matching-saved-summa: backlog
+  1-5-inspect-original-supporting-passages-without-losing-my-readi: backlog
+  1-6-run-the-same-key-free-summary-demonstration-with-optional-do: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-prepare-reviewed-saved-quiz-sets-with-strict-structure-and-s: backlog
+  2-2-answer-saved-quiz-questions-with-explicit-confirmation-and-s: backlog
+  2-3-see-my-quiz-result-review-answers-and-restart-the-same-quest: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-prepare-reviewed-saved-flashcards-with-source-backed-answers: backlog
+  3-2-practise-recall-with-front-back-cards-and-resume-the-same-se: backlog
+  3-3-run-the-complete-key-free-study-demo-from-readme-with-verifi: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-extract-pdf-text-in-a-supervised-bounded-and-cancellable-chi: backlog
+  4-2-register-and-receive-a-bounded-pdf-upload-with-cancellable-p: backlog
+  4-3-accept-reliable-retained-pdf-text-and-explain-known-omission: backlog
+  4-4-preserve-project-spending-and-pending-reservations-across-re: backlog
+  4-5-prepare-complete-study-requests-and-block-unverified-externa: backlog
+  4-6-create-source-checked-study-material-with-one-bounded-ai-req: backlog
+  4-7-start-from-my-pdf-and-continue-through-the-same-temporary-st: backlog
+  4-8-pilot-live-study-evaluation-and-freeze-the-original-source-r: backlog
+  4-9-evaluate-every-live-study-case-against-the-frozen-quality-an: backlog
+  4-10-prepare-a-traceable-examiner-handoff-with-verified-delivery: backlog
+  epic-4-retrospective: optional
