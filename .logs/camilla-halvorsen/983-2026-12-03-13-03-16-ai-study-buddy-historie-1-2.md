@@ -1,6 +1,6 @@
 # AI Study Buddy — historie 1.2
 
-## 2026-12-03 kl. 19:19 — Camilla Halvorsen
+## 2026-12-03 kl. 19:27 — Camilla Halvorsen
 
 ### Oppgave
 
@@ -114,7 +114,14 @@ Starte historie 1.2 etter Camillas uttrykkelige instruks, med prosjektets bmad-b
 - Formålet fra spesifikasjonens Intent gjengis ordrett, med presisering av at beslutningsavsnittene er historikk: både konkret PDF og utviklingsspesifikasjonen er allerede godkjent. Gjennomgangen skiller mellom lagrede assets og fremtidig app-leseflyt, og mellom lokalisering og faktisk påstandsstøtte. Siste dokumenterte 130 tester/kontrakt/lint/bygg/66 referanser videreføres som tidligere utførte resultater; ingen ny apptest er kjørt bare for orienteringen.
 - Walkthrough er ved steg 2, med neste inngang «neste» til Detail Pass (høyrisikopunkter), deretter Testing. Steg 2 ber uttrykkelig brukeren lese/kikke gjennom før neste; ingen brukergodkjenning av selve reviewet er utledet av slash-kommandoen. Ingen app-/asset-/spec-/sprintendring, ny feature, API-/modell-/kostnadskall, push eller publisering. 1.2 review, 1.1 in-progress og 1.3 backlog er uendret. Bare sesjonslogg/eksisterende issue oppdateres lokalt.
 
+#### bmad-walkthrough — Detail Pass etter «Next»
+
+- Brukerens «Next» autoriserer videreføring til steg 3 i pågående walkthrough, ikke sluttgodkjenning, push eller neste historie. Lest hele step-03-detail-pass.md, kontrollert ren arbeidskopi og beholdt samme scope/baseline/commit. Ingen ny aktivering/resolver nødvendig.
+- Gjennomgått relevante diffdeler, Spec Change Log, individuelle reviewdommer og eksisterende testdekning. Fremleggelsen samler fem risikosensitive vurderingssteder: låst PDF-/snapshotidentitet (`scripts/verify_demo_data.py:56`), faktisk fag-/oversettelsesstøtte (`demo/review/quality.md:12`), helkandidatvalidering og app-eide kildedata (`backend/app/summary_validation.py:109`), Unicode/originaltekstgrenser (`backend/app/summary_validation.py:20`) og kontraktdrift mellom backend/frontend (`scripts/check_contracts.py:16`). Ingen alvorlighetsgrader eller numerisk rangering; formålet er menneskelig vurdering av konsekvensene hvis disse prinsippene svekkes.
+- Instruerende beslutninger fra historikk/review: selvstendige modellforklaringer finnes i den godkjente demoutgavens native tekst; usikre historiske casefragmenter er avgrenset før dekningsfrys; PDF og snapshot har egne låste identiteter; fremtidige lesefunksjoner må bruke felles akseptanse før publisering. Tidligere rettede feil presenteres ikke som nye uløste funn. Ingen ny feil, kode-/asset-/sprintendring eller ny testkjøring er påstått.
+- Steg 3 er lagt frem samlet. Neste inngang er «utforsk [område]» for målrettet korrekthetsgjennomgang eller «neste» for Testing/observerbar lokal oppførsel. 1.2 review, 1.1 in-progress og 1.3 backlog er uendret; ingen KI-/provider-/kostnadskall, push eller publisering. Bare logg/eksisterende reviewpunkt oppdateres lokalt.
+
 ### Åpne punkter
 
-- Story 1.2 er levert til review; bmad-walkthrough er ved steg 2. Brukerens gjennomgang, eventuelt «neste» til høyrisikopunkter/teststeg, og eventuell sluttaksept gjenstår før sprintoppføringen lukkes. PDF-valg og utviklingsspesifikasjon er allerede godkjent og skal ikke etterspørres på nytt. Se eksisterende PDF-/demo-punkt i issues.md.
+- Story 1.2 er levert til review; bmad-walkthrough er ved steg 3 (Detail Pass). Brukerens gjennomgang, eventuell målrettet fordypning eller «neste» til Testing, og eventuell sluttaksept gjenstår før sprintoppføringen lukkes. PDF-valg og utviklingsspesifikasjon er allerede godkjent og skal ikke etterspørres på nytt. Se eksisterende PDF-/demo-punkt i issues.md.
 - 1.1s dokumenterte Windows-/manuelle kontroller og senere særskilt API-/kostnadsautorisasjon står uendret i eksisterende prosjektoppfølging. Story 1.3 er ikke startet.
