@@ -1,0 +1,318 @@
+{
+  "language": "nb",
+  "detail": "detailed",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "content": [
+        {
+          "text": "Strategisk ledelse",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": [
+        {
+          "text": "Planlegging og fremvoksende strategi",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": [
+        {
+          "text": "Plan- og kontrollperspektivet legger vekt på analyse, forhåndsvalgte posisjoner og planlagte handlinger. Emergensperspektivet beskriver hvordan strategien utvikles gjennom erfaringer, samspill og nye veivalg. Skillet gjelder både hvordan strategien blir til og hvordan den følges opp; perspektivene kan utfylle hverandre.",
+          "emphasis": "plain"
+        }
+      ],
+      "references": [
+        {
+          "physicalPage": 4,
+          "excerpt": "Plan- og kontrollperspektivet legger vekt på analyse, forhåndsvalgte posisjoner og planlagte\nhandlinger. Emergensperspektivet retter oppmerksomheten mot hvordan strategien utvikles\ngjennom erfaringer, samspill og nye veivalg. Forskjellen gjelder dermed både hvordan en\nstrategi blir til, og hvordan den følges opp. Perspektivene kan utfylle hverandre."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": [
+        {
+          "text": "Design og vekstvalg",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": [
+        {
+          "text": "Designskolen kobler interne kvalifikasjoner til eksterne muligheter for å posisjonere virksomheten. Produkt–markedsmatrisen tydeliggjør fire vekstvalg. Markedspenetrering bruker eksisterende produkter i eksisterende markeder, for eksempel økt salg til dagens kunder. Produktutvikling tilbyr nye produkter til eksisterende markeder. Markedsutvikling tar eksisterende produkter til nye markeder, eksempelvis en ny kundegruppe. Diversifisering kombinerer nye produkter og nye markeder, slik at både tilbud og marked krever ny kunnskap.",
+          "emphasis": "plain"
+        }
+      ],
+      "references": [
+        {
+          "physicalPage": 5,
+          "excerpt": "Strategiutvikling handler om å lage en match mellom bedriftens interne kvalifikasjoner og\neksterne muligheter på en slik måte at det posisjonerer bedriften i sine omgivelser."
+        },
+        {
+          "physicalPage": 5,
+          "excerpt": "Produkt-markedsmatrisen skiller mellom eksisterende og nye produkter og mellom\neksisterende og nye markeder. Kombinasjonene gir fire vekstalternativer, ofte knyttet til Ansoff\n(1957).\n- Markedspenetrering: Virksomheten selger eksisterende produkter i markedene den allerede\nbetjener, for eksempel ved å vinne flere kunder eller øke salget til dagens kunder.\n- Produktutvikling: Nye produkter tilbys i eksisterende markeder. Virksomheten bygger videre\npå kjennskapen til kundene, men utvikler et nytt tilbud.\n- Markedsutvikling: Eksisterende produkter tilbys i nye markeder, for eksempel i et nytt\ngeografisk område eller til en ny kundegruppe.\n- Diversifisering: Virksomheten går inn i nye markeder med nye produkter. Både tilbudet og\nmarkedet krever ny kunnskap."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": [
+        {
+          "text": "Konkurranse og posisjonering",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": [
+        {
+          "text": "Femkreftermodellen undersøker konkurransepress og muligheter for lønnsomhet: rivalisering mellom etablerte virksomheter, trussel fra nye aktører, substitutter, leverandørmakt og kundemakt vurderes samlet. Etableringshindre påvirker trusselen fra nye aktører, mens substitutter kan begrense betalingsviljen. Analysen følges av et tydelig strategivalg. Kostnadslederskap søker lavere kostnader i et bredt marked. Differensiering tilbyr noe særpreget som kundene verdsetter, og merverdien må forsvare merkostnadene eller en høyere pris. Fokus avgrenser virksomheten til et smalt segment, med enten kostnads- eller differensieringsfordeler.",
+          "emphasis": "plain"
+        }
+      ],
+      "references": [
+        {
+          "physicalPage": 10,
+          "excerpt": "Porters femkreftermodell brukes til å undersøke konkurransepresset og muligheten for\nlønnsomhet i en bransje. Fem forhold må vurderes samlet:\n- Rivalisering: Konkurranse mellom etablerte bedrifter kan presse priser og øke kostnadene\nved å beholde kunder.\n- Nye aktører: Mulige inntrengere kan øke kapasiteten og konkurransen. Etableringshindre\npåvirker hvor sterk trusselen er.\n- Substitutter: Andre produkter eller tjenester kan dekke det samme behovet og begrense hva\nkundene vil betale.\n- Leverandørmakt: Leverandører med en sterk forhandlingsposisjon kan kreve høyere priser\neller gunstigere vilkår."
+        },
+        {
+          "physicalPage": 11,
+          "excerpt": "- Kundemakt: Kunder med sterke alternativer kan presse prisene ned eller kreve bedre\nkvalitet og service."
+        },
+        {
+          "physicalPage": 11,
+          "excerpt": "De generiske strategiene kombinerer typen konkurransefortrinn med hvor bredt marked\nvirksomheten retter seg mot (Porter, 1980).\n- Kostnadslederskap: Målet er å ha lavere kostnader enn konkurrentene i et bredt marked.\nLave kostnader gir rom for konkurransedyktige priser eller bedre marginer.\n- Differensiering: Et særpreget tilbud som kundene verdsetter, skal gi en fordel i et bredt\nmarked. Merverdien må kunne forsvare merkostnadene eller en høyere pris.\n- Fokus- eller nisjestrategi: Virksomheten avgrenser seg til en smal kundegruppe eller et\nsegment. Innenfor nisjen kan den satse på enten lave kostnader eller differensiering."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": [
+        {
+          "text": "Ressurser og endringsevne",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": [
+        {
+          "text": "VRIN beskriver ressursenes potensial gjennom verdi, sjeldenhet, vanskelig imiterbarhet og ikke-substituerbarhet. Ikke-substituerbarhet betyr at andre tilgjengelige ressurser ikke gir samme strategiske resultat. VRIO vurderer organisering som det fjerde forholdet, ikke som et annet ord for substitusjon: ansvar, arbeidsprosesser, styringssystemer og insentiver må støtte bruk og verdihenting. Dynamiske kapabiliteter legger til behovet for kontinuerlig reorganisering og endring eller kombinasjon av kompetanser når omgivelsene skifter.",
+          "emphasis": "plain"
+        }
+      ],
+      "references": [
+        {
+          "physicalPage": 15,
+          "excerpt": "VRIN sammenfatter fire ressurskriterier: verdi, sjeldenhet, vanskelig imiterbarhet og mangel på\nlikeverdige substitutter (Barney, 1991). Kriteriene sier noe om potensialet for varige\nkonkurransefortrinn.\n- V - verdifull: Ressursen bidrar til å utnytte muligheter eller håndtere trusler.\n- R - sjelden: Få konkurrerende virksomheter har en tilsvarende ressurs.\n- I - vanskelig å imitere: Konkurrentene møter betydelige kostnader eller barrierer når de\nforsøker å kopiere ressursen.\n- N - ikke-substituerbar: Andre tilgjengelige ressurser gir ikke det samme strategiske\nresultatet.\nVRIO vurderer verdi, sjeldenhet og imiterbarhet, men har organisering som den fjerde\nvurderingen. N i VRIN skal derfor ikke blandes sammen med O i VRIO. Substitusjon er fortsatt\nrelevant: Barney (1995) drøfter både kopiering og substitusjon som imitasjonsmåter (se også\nBright og Cortes, 2019).\n- O - organisert for å utnytte ressursen: Ansvar, arbeidsprosesser, styringssystemer og\ninsentiver må gjøre det mulig å bruke ressursen og hente ut verdien. Det er ikke nok å eie\nnoe verdifullt; virksomheten må også kunne omsette ressursen til resultater."
+        },
+        {
+          "physicalPage": 17,
+          "excerpt": "Dynamisk kapabilitetsteori er enig i hovedpremisset i ressursbasert teori - at det er ressursene\ntil bedriften som er kilde til varige konkurransefortrinn. Men dynamisk kapabilitetsteori hevder\nat det ikke er nok at ressursene er verdifulle, sjeldne, vanskelig å kopiere og vanskelig å finne\nsubstitutter til.\n- Bedriften må i tillegg kunne reorganisere ressursene kontinuerlig. Denne evnen kalles\ndynamiske kapabiliteter.\nTeece, Pisano og Shuen (1997) knytter dynamiske kapabiliteter til evnen til å endre og\nkombinere kompetanser når omgivelsene skifter."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": [
+        {
+          "text": "Forretningsmodeller og innovasjon",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": [
+        {
+          "text": "Forretningsmodellen forklarer hvordan virksomheten skaper og leverer kundeverdi og selv fanger verdi gjennom inntekter. Lønnsomhet krever at inntektene dekker kostnadene og gir rom for overskudd. Aktiviteter, ressurser, kunder og betalingsmåter må henge sammen. Forretningsmodellinnovasjon innebærer tilsiktede, nye og vesentlige endringer i sentrale deler av modellen eller relasjonene mellom dem.",
+          "emphasis": "plain"
+        }
+      ],
+      "references": [
+        {
+          "physicalPage": 19,
+          "excerpt": "En forretningsmodell forklarer hvordan virksomheten skaper og leverer verdi til kundene, og\nhvordan den selv fanger en del av denne verdien gjennom inntekter. For at modellen skal være\nlønnsom, må inntektene dekke kostnadene og gi rom for overskudd. Aktiviteter, ressurser,\nkunder og betalingsmåter må derfor henge sammen (Teece, 2010; Osterwalder og Pigneur,\n2010)."
+        },
+        {
+          "physicalPage": 21,
+          "excerpt": "- Foss og Saebi (2016 på nett; 2017 i tidsskrift) behandler forretningsmodellinnovasjon som\ntilsiktede, nye og vesentlige endringer i modellens sentrale deler eller i sammenhengene\nmellom dem."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": [
+        {
+          "text": "Visjoner, styringsmål og strekkmål",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": [
+        {
+          "text": "Mål kan gi en visjon og ønsket retning, brukes til styring og resultatkontroll eller angi søkeområder. I MBO brytes overordnede mål ned i dialog med mellomledelse, grupper og enkeltpersoner; delmålene må samlet støtte hovedmålet. SMART betyr spesifikke, målbare, oppnåelige, relevante og tidsfestede mål. Måling kan likevel nedprioritere viktig arbeid som er vanskelig å kvantifisere, og systemet kan bli tungt ved raske endringer. Strekkmål kan oppmuntre til læring, eksperimentering og utholdenhet, men også skape forvirring, frykt og lettvinte løsninger. De innebærer risiko og krever tillit og åpenhet.",
+          "emphasis": "plain"
+        }
+      ],
+      "references": [
+        {
+          "physicalPage": 7,
+          "excerpt": "Tre typer mål\n1. Overordnede mål, visjoner (og oppdrag).\n2. Mål som styringsverktøy, rettesnor og resultatkontroll.\n3. Mål som søkeområder.\n1) Mål som visjon\nEn visjon beskriver en ønsket retning for virksomhetens framtid."
+        },
+        {
+          "physicalPage": 8,
+          "excerpt": "MBO-prosessen\n- Begynner i toppen, klargjør overordnede mål.\n- Definerer delmål i dialog med mellomledelsen.\n- Deler opp delmålene i mål for smågrupper og enkeltindivider.\n- På hvert nivå deltar de ansatte i å sette sine egne mål.\nFør prosessen avsluttes, summeres delmålene opp - summen av delmål må føre til realisering\nav overordnet mål. Hvis summen ikke går opp, går man en ny runde med justeringer og\ninnstramminger. Deretter en ny oppsummering, inntil resultatet er tilfredsstillende.\n- Endelig vedtatte mål og delmål fungerer som marsjordre med tilbakemeldinger underveis.\nSMART\nMBO fungerer best med SMART-mål.\n- Spesifikke, målbare, oppnåelige (achievable), relevante, tidsfestede."
+        },
+        {
+          "physicalPage": 9,
+          "excerpt": "Kritikk\nViktige gjøremål som ikke er lette å spesifisere, kvantifisere og måle, kan lett bli nedprioritert.\n- Eksempler på oppgaver som er vanskelig å presisere/kvantifisere:\n- Kunnskapsintensivt arbeid; teamarbeid; omsorg for andre; skape god stemning;\nkreativitet.\n- Omstendelig og dyrt system å administrere i situasjoner med raske endringer og stor\nkompleksitet."
+        },
+        {
+          "physicalPage": 9,
+          "excerpt": "Fordeler og ulemper med strekk-mål\nFordeler:\n- Åpner for annerledes tenkning og lærevillighet, entusiasme og optimisme (sense of\nurgency).\n- Gir øvelse i utholdenhet og gjennomføringsvilje til å eksperimentere og prøve og feile.\nUlemper:\n- Kan bidra til hyperaktivitet, forvirring, lettvinte løsninger.\n- Det kan oppstå frykt, hjelpeløshet, motstand mot forandring, folk kan gå i bås."
+        },
+        {
+          "physicalPage": 10,
+          "excerpt": "- Strekkmål innebærer risiko. Suksesshistorier fra virksomheter med særlige forutsetninger\nbør ikke uten videre generaliseres.\n- Avgjørende med tillit til ledelsen og en åpen kultur."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": [
+        {
+          "text": "Verdikjede og lage–kjøpe-valg",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": [
+        {
+          "text": "Verdikjeden beskriver aktivitetene i én virksomhet, mens verdisystemet omfatter koblingene mellom flere virksomheters verdikjeder fra leverandør til kunde. Primæraktiviteter omfatter logistikk, drift, salg/markedsføring og service; innkjøp, teknologi, personalarbeid og infrastruktur støtter dem. Både aktivitetene og koblingene påvirker verdi og kostnader. Ved lage–kjøpe-valg må intern produksjon og administrasjon sammenlignes med leverandørpris samt søk, forhandling og oppfølging. Relevant totalkostnad og kvalitet teller, ikke bare tilbudsprisen.",
+          "emphasis": "plain"
+        }
+      ],
+      "references": [
+        {
+          "physicalPage": 11,
+          "excerpt": "En verdikjede beskriver aktivitetene i én virksomhet og hvordan de bidrar til kundeverdi,\nkostnader og marginer. Et verdisystem omfatter sammenhengene mellom flere virksomheters\nverdikjeder, fra leverandører via produsenter og distribusjon til kunden (Porter, 1985).\nPrimæraktivitetene følger leveransen: inngående logistikk, produksjon eller annen drift,\nutgående logistikk, salg og markedsføring, samt service. Støtteaktivitetene gjør dette mulig:\ninnkjøp, teknologiutvikling, personalarbeid og virksomhetens infrastruktur, som ledelse,\nplanlegging og økonomistyring.\nVerdien avhenger både av enkeltaktivitetene og av hvordan de er koblet sammen.\nVerdisystemet påvirker kostnader, differensieringsmuligheter og verdi for kunden.\nSluttbrukeren vurderer den samlede verdien og prisen.\nLage selv eller kjøpe fra andre?\nKostnadsavveining:\n- For en gitt kvalitet kan en sette ut oppgaver hvor andre har lavere produksjonskostnader\nhvis ikke dette medfører for store transaksjonskostnader.\nVed intern produksjon inngår egne produksjons- og administrasjonskostnader. Ved eksternt\nkjøp må leverandørprisen ses sammen med kostnader til å finne leverandør, forhandle og følge\nopp avtalen. Beslutningen må derfor bygge på relevante totalkostnader og kvalitet, ikke bare\ntilbudsprisen."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": [
+        {
+          "text": "Portefølje og næringsmiljø",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": [
+        {
+          "text": "BCG-matrisen bruker markedsvekst og relativ markedsandel målt mot den største konkurrenten. Stjerner har høy vekst og høy andel; spørsmålstegn har høy vekst og lav andel; melkekuer har lav vekst og høy andel; hunder har lav vekst og lav andel. Stjerner trenger ofte investeringer, spørsmålstegn krever et satsingsvalg, melkekuer kan frigjøre penger, og hunder må vurderes kritisk. Diamantmodellen forklarer næringsmiljøet med fire samvirkende hovedfaktorer: faktorforhold, etterspørselsforhold, relaterte og støttende næringer samt strategi, organisering og rivalisering. Myndigheter og tilfeldigheter påvirker betingelsene, men erstatter ikke hovedfaktorene.",
+          "emphasis": "plain"
+        }
+      ],
+      "references": [
+        {
+          "physicalPage": 12,
+          "excerpt": "BCG-matrisen sammenholder markedsvekst med relativ markedsandel, det vil si\nvirksomhetens posisjon målt mot den største konkurrenten. Høy eller lav verdi på hver akse gir\nfire kategorier:\n- Stjerner har høy relativ markedsandel i markeder med høy vekst. De kan ha gode utsikter,\nmen trenger ofte investeringer.\n- Spørsmålstegn har lav relativ markedsandel i markeder med høy vekst. De krever et valg\nom videre satsing.\n- Melkekuer har høy relativ markedsandel i markeder med lav vekst. De kan frigjøre penger til\nandre deler av porteføljen.\n- Tapere eller hunder har lav relativ markedsandel og lav markedsvekst. Videre drift må\nvurderes kritisk."
+        },
+        {
+          "physicalPage": 12,
+          "excerpt": "Diamantmodellen beskriver hvordan et lokalt eller nasjonalt næringsmiljø kan gi grunnlag for\nkonkurransefortrinn. Fire hovedfaktorer virker sammen:\n- Faktorforhold: Tilgang til blant annet kompetanse, infrastruktur og andre innsatsfaktorer.\n- Etterspørselsforhold: Kravstore kunder kan drive forbedring og innovasjon.\n- Relaterte og støttende næringer: Leverandører og beslektede fagmiljøer kan bidra med\nkunnskap og gode løsninger."
+        },
+        {
+          "physicalPage": 13,
+          "excerpt": "- Strategi, organisering og rivalisering: Måten bedriftene ledes og konkurrerer på, kan\nstimulere produktivitet og fornyelse.\nFaktorene kan forsterke hverandre: sterk konkurranse kan øke kompetansen, som igjen\ntiltrekker kunder og leverandører. Myndigheter påvirker rammevilkårene, mens tilfeldige\nhendelser kan endre forutsetningene. De to siste er påvirkningsfaktorer, ikke erstatninger for\nde fire hovedfaktorene."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": [
+        {
+          "text": "Læring, kontroll og strategiperspektiver",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": [
+        {
+          "text": "Læringsskolen ser strategi som en utviklingsprosess i små skritt. Sensing fanger opp trusler og muligheter; seizing omsetter dem til løsninger og visjoner; reconfiguring/transforming omsetter løsninger til endring og handling. Defensiv kontroll søker tilstrekkelige svar på mulige situasjoner, men uventede hendelser setter grenser. Offensiv kontroll utvikler varianter som motparten ikke har svar på, også gjennom innovasjoner nedenfra. Mintzbergs fem perspektiver er plan (tiltenkt handling), ploy (villedende trekk), pattern (faktisk handlingsmønster), position (forholdet til omgivelsene) og perspective (innarbeidede måter å se verden på).",
+          "emphasis": "plain"
+        }
+      ],
+      "references": [
+        {
+          "physicalPage": 17,
+          "excerpt": "Ulike typer dynamiske kapabiliteter\n1. Sensing: Kapabiliteter for å fange opp trusler og muligheter.\n2. Seizing: Kapabiliteter for å omsette trusler og muligheter til løsninger og visjoner.\n3. Reconfiguring/Transforming: Kapabiliteter for å omsette løsninger og visjoner til endring og\nhandling.\nDynamisk kapabilitetsteori - En del av læringsskolen\nDynamisk kapabilitetsteori representerer en dreining fra ressurser til ressursendring og\ndermed læring som kilde til varige konkurransefortrinn.\nLæringsskolen i strategisk ledelse:\n- Strategiutvikling er en utviklingsprosess.\n- Verden er så komplisert at strategier ikke kan utvikles en gang for alle, men må utvikles i\nsmå skritt etter hvert som organisasjonen tilpasser seg og lærer.\n- Strategien blir til mens man går."
+        },
+        {
+          "physicalPage": 18,
+          "excerpt": "Defensiv kontroll\nFor å ha kontroll:\n- Tilstrekkelig variasjonsmengde: Ha tilstrekkelig antall varianter til å kunne svare på alt som\nkan skje.\n- Vinnende utfall: For hver variant må det finnes et svar som håndterer situasjonen, for\neksempel en korrekt modell, tilfredsstillende beredskap eller et gjennomarbeidet\nverstefallsscenario.\nW. Ross Ashby (1956, 1958) knyttes til loven om nødvendig variasjon (Law of Requisite\nVariety).\n- Slik kontroll er sjelden tilstrekkelig i praksis.\n- Det kan dukke opp ting vi ikke kunne være forberedt på.\n- Organisasjoner er ofte komplekse adaptive systemer.\nOffensiv kontroll\nAlternativet til defensiv kontroll kan være å - offensivt - få fram varianter som motparten ikke\nhar svar på.\n- Offensive varianter kan komme fra ledelsen i form av smarte strategiske trekk, men ofte\nkommer de fra lavere nivå i organisasjonen i form av innovasjoner.\nOffensiv eller defensiv kontroll?\nEllen Earle Chaffee (1985):\n- Strategisk ledelse er delvis planlagt og delvis ikke planlagt - emergerende.\n- Vi må antakelig ha en balanse av offensiv og defensiv kontroll.\nHenry Mintzbergs 5 Ps for Strategy\n1. Strategy as Plan: En plan uttrykker hvordan virksomheten har tenkt å handle i en situasjon.\n2. Strategy as Ploy: Når en bruker en synlig strategi for å villede og for å fremme en annen,\nhemmelig strategi.\n3. Strategy as Pattern: Mønsteret i hvordan en faktisk handler, som en ser i etterkant, for en\nstor del basert på emergerende strategi.\n4. Strategy as Position: Strategisk posisjonering i forhold til omgivelsene, planlagt eller\nikke-planlagt.\n5. Strategy as Perspective: Strategien ligger i tilvante måter å se verden på, gjennom kultur,\nideologi, verdensbilde, kollektiv intuisjon - uttrykker organisasjonens personlighet, identitet,\ndet som sitter i veggen."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": [
+        {
+          "text": "Service, lojalitet og tjenestefisering",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "content": [
+        {
+          "text": "God intern service kan styrke medarbeidertilfredshet og lojalitet, som kan bidra til bedre ekstern service. Dette kan styrke kundetilfredshet og kundelojalitet, gjenkjøp og stabile inntekter. Overskudd kan reinvesteres i arbeidsforhold, opplæring og verktøy, slik at en selvforsterkende sirkel blir mulig. Lønnsomhet er ikke garantert: kostnader og kundenes verdsetting av service betyr også noe. Tjenestefisering krever hos både leverandør og kunde et mer relasjonsorientert tankesett og en tjenestekultur, lengre tidshorisont og risikohåndtering samt nye kapabiliteter og prosesser for tjenesteleveranse.",
+          "emphasis": "plain"
+        }
+      ],
+      "references": [
+        {
+          "physicalPage": 20,
+          "excerpt": "God intern service og støtte kan gjøre ansatte mer tilfredse. Det kan styrke\nmedarbeiderlojaliteten og bidra til bedre service for kunden. Bedre ekstern service kan øke\nkundetilfredsheten, som kan styrke kundelojaliteten. Lojale kunder kan gi gjenkjøp og mer\nstabile inntekter, slik at vekst og overskudd blir mulig (Heskett mfl., 1994).\nEn del av overskuddet kan investeres i opplæring, verktøy og arbeidsforhold som forbedrer den\ninterne servicen. Da føres virkningen tilbake til starten av kjeden. Dette er en mulig\nselvforsterkende sirkel, ikke en garanti: lønnsomheten avhenger også av kostnader og av at\nbedre service faktisk verdsettes av kundene."
+        },
+        {
+          "physicalPage": 22,
+          "excerpt": "Servitization (tjenestefisering) krever endringer både hos leverandøren og\nkunden\nEndre tankesett og kultur:\n- Fra transaksjons- til relasjonsorientert.\n- Tjenestekultur.\n- Ny forståelse av hva kundeverdi og ytelse er.\nEndre tidshorisont:\n- Langsiktige kunde-leverandør kontrakter.\n- Håndtere langsiktig risiko.\n- Lønnsomhet i langsiktige relasjoner.\nEndre organisasjon:\n- Nye kapabiliteter og prosesser for tjenesteleveranse.\n- Fra produkt- til tjenesteutviklingskapabiliteter.\n- Ny kunnskap."
+        }
+      ]
+    }
+  ]
+}

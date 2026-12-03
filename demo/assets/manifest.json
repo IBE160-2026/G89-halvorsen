@@ -1,0 +1,29 @@
+{
+  "documentId": "strategisk-ledelse-v2",
+  "fileName": "Strategisk ledelse - demoutgave 2.pdf",
+  "pdfSha256": "5022ba76174adabef1b7dfceaa796f27ff78179231db12ec0e2e29faa0171084",
+  "pagesSha256": "4183f358829cf667d9a3598cec01c96fcffac43409b5b4bdd1b320e90586f9aa",
+  "pageCount": 26,
+  "variants": [
+    {
+      "language": "nb",
+      "detail": "brief",
+      "sha256": "b5a1dcd692e6e739f59f4eb5d765272147b1785d100ff95e6a49a49b4ebc2fd1"
+    },
+    {
+      "language": "nb",
+      "detail": "detailed",
+      "sha256": "4fb12d3b9964ef922c68d576e0d2d8910f4ad13b386865bddcfcd477aacf614b"
+    },
+    {
+      "language": "en",
+      "detail": "brief",
+      "sha256": "8e05fc89ccba54a2cbe86060381a54f737e1e349fa738cc258771629ffa38d64"
+    },
+    {
+      "language": "en",
+      "detail": "detailed",
+      "sha256": "ff895725ddfaff925eb6f5aef318800e2e0cc0ef22af6ab158977d423ebd9048"
+    }
+  ]
+}

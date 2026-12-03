@@ -1,0 +1,51 @@
+# Approved saved-demo source and evidence conditions
+
+Owner: Camilla Halvorsen. Exact-document approval: 2026-12-03, “Jeg godkjenner, fortsett.”
+See [the recorded decision and use conditions](../../_bmad-output/implementation-artifacts/demo-document-approval-2026-12-03.md).
+The separate implementation instruction authorizes this Story 1.2 preparation.
+
+`demo/assets/source.pdf` is a byte-for-byte copy of approved edition 2, 104,514 bytes,
+26 physical pages, SHA-256 `5022ba76174adabef1b7dfceaa796f27ff78179231db12ec0e2e29faa0171084`.
+Only this exact derivative and checked derivative page/summary assets are permitted for
+local checking, the predefined demo, associated repository deliverables, later demo
+packaging and examiner delivery under the approval conditions. A GitHub push/public
+upload, new content licence, provider processing and T1/T2/T3 originals are not authorized.
+Embedded review/pending wording describes the PDF's historical state; the approval record
+supersedes it without changing bytes. This is an owner use decision, not a legal opinion.
+
+Native original-language text on physical pages 2–22 is the study-source scope.
+All 26 slots are preserved in `pages.json`. Pages 1 and 23–26 are metadata, never sources.
+Headers/footers and the following fragments are ineligible, declared before coverage froze:
+
+- p2: historical origins and military-text attributions before the four concepts.
+- p3: Clausewitz and Sun Tzu historical attributions; the Thompson attribution.
+- p5: historical planning-paradigm dates.
+- p8: the Equinor historical example.
+- p9: dated/numeric examples and MBO investigation results; Southwest example.
+- p10: biographical/economic narrative about Porter before the five forces.
+- p13: the Honda historical/numeric case.
+- p14: the empirical planning-study claim requiring broader original-study review.
+- p16: named-company resource examples and incompletely identified theoretical roots.
+- p19: named-company/technology comparisons and the Ryanair case.
+- p20: Ryanair case and its illustrative cost/volume cycle; the final Ryanair example.
+- p22: the Michelin example and its asserted benefits.
+
+The machine-readable excluded excerpts are exact spans of the original native text.
+These restrictions avoid relying on unresolved historical/numeric cases or incomplete
+bibliographic identities. They do not silently erase or rewrite source text. Removed slide
+figures/tables/direct definition quotations are absent from the approved derivative; no
+full original-notes/slide/PDF graphical coverage is claimed. Textual model explanations
+already in the approved derivative may be used on their own terms.
+
+Camilla owns private evidence: original raw extracts, manuscripts, correspondence,
+renderings and working reviews stay under ignored `private/`, `output/` or local temporary
+storage. Access is local to the owner/authorized reviewer; no browser bundle, ordinary
+application log or public evidence dump includes them. Shared `demo/review/` holds only
+content-safe acceptance records. Recheck identity, permissions, exclusions, coverage and
+all claims whenever source bytes/scope change. The owner may request removal of derived
+assets/evidence; remove redundant disposable private review copies only after accepted
+assets and evidence are verified. Preserve original user documents and approval history.
+No private source copies were deleted by this implementation.
+
+Story 1.1's outstanding manual/macOS/Windows evidence remains outstanding. This slice
+implements no session, Summary UI, source panel, endpoint, parser, Quiz/cards or packaging.

@@ -1,0 +1,719 @@
+{
+  "$defs": {
+    "AcceptedList": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/AcceptedListItem"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "type": {
+          "const": "list",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "title": "AcceptedList",
+      "type": "object"
+    },
+    "AcceptedListItem": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "items": {
+            "$ref": "#/$defs/TextRun"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "title": "Content",
+          "type": "array"
+        },
+        "sourceIds": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9-]{0,79}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Sourceids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "content",
+        "sourceIds"
+      ],
+      "title": "AcceptedListItem",
+      "type": "object"
+    },
+    "AcceptedProse": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "items": {
+            "$ref": "#/$defs/TextRun"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "title": "Content",
+          "type": "array"
+        },
+        "sourceIds": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9-]{0,79}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Sourceids",
+          "type": "array"
+        },
+        "type": {
+          "const": "prose",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "content",
+        "sourceIds"
+      ],
+      "title": "AcceptedProse",
+      "type": "object"
+    },
+    "AcceptedSource": {
+      "additionalProperties": false,
+      "properties": {
+        "fileName": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Filename",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "match": {
+          "enum": [
+            "exact",
+            "normalized"
+          ],
+          "title": "Match",
+          "type": "string"
+        },
+        "originalLanguage": {
+          "enum": [
+            "nb",
+            "en"
+          ],
+          "title": "Originallanguage",
+          "type": "string"
+        },
+        "physicalPage": {
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Physicalpage",
+          "type": "integer"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/SourceSegment"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Segments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "fileName",
+        "physicalPage",
+        "originalLanguage",
+        "match",
+        "segments"
+      ],
+      "title": "AcceptedSource",
+      "type": "object"
+    },
+    "AcceptedSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "heading": "#/$defs/HeadingBlock",
+                "list": "#/$defs/AcceptedList",
+                "prose": "#/$defs/AcceptedProse"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/HeadingBlock"
+              },
+              {
+                "$ref": "#/$defs/AcceptedProse"
+              },
+              {
+                "$ref": "#/$defs/AcceptedList"
+              }
+            ]
+          },
+          "maxItems": 60,
+          "minItems": 1,
+          "title": "Blocks",
+          "type": "array"
+        },
+        "detail": {
+          "enum": [
+            "brief",
+            "detailed"
+          ],
+          "title": "Detail",
+          "type": "string"
+        },
+        "documentId": {
+          "pattern": "^[a-z][a-z0-9-]{0,79}$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "nb",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "notices": {
+          "items": {
+            "$ref": "#/$defs/SummaryNotice"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Notices",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/AcceptedSource"
+          },
+          "maxItems": 3200,
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "documentId",
+        "language",
+        "detail",
+        "blocks",
+        "sources",
+        "notices"
+      ],
+      "title": "AcceptedSummary",
+      "type": "object"
+    },
+    "CandidateList": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CandidateListItem"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "type": {
+          "const": "list",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "title": "CandidateList",
+      "type": "object"
+    },
+    "CandidateListItem": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "items": {
+            "$ref": "#/$defs/TextRun"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "title": "Content",
+          "type": "array"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/CandidateReference"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "content",
+        "references"
+      ],
+      "title": "CandidateListItem",
+      "type": "object"
+    },
+    "CandidateProse": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "items": {
+            "$ref": "#/$defs/TextRun"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "title": "Content",
+          "type": "array"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/CandidateReference"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "References",
+          "type": "array"
+        },
+        "type": {
+          "const": "prose",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "content",
+        "references"
+      ],
+      "title": "CandidateProse",
+      "type": "object"
+    },
+    "CandidateReference": {
+      "additionalProperties": false,
+      "properties": {
+        "excerpt": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "physicalPage": {
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Physicalpage",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "physicalPage",
+        "excerpt"
+      ],
+      "title": "CandidateReference",
+      "type": "object"
+    },
+    "DemoManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "documentId": {
+          "pattern": "^[a-z][a-z0-9-]{0,79}$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "fileName": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Filename",
+          "type": "string"
+        },
+        "pageCount": {
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Pagecount",
+          "type": "integer"
+        },
+        "pagesSha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Pagessha256",
+          "type": "string"
+        },
+        "pdfSha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Pdfsha256",
+          "type": "string"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/$defs/VariantRecord"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "documentId",
+        "fileName",
+        "pdfSha256",
+        "pagesSha256",
+        "pageCount",
+        "variants"
+      ],
+      "title": "DemoManifest",
+      "type": "object"
+    },
+    "HeadingBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "items": {
+            "$ref": "#/$defs/TextRun"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "title": "Content",
+          "type": "array"
+        },
+        "level": {
+          "enum": [
+            2,
+            3
+          ],
+          "title": "Level",
+          "type": "integer"
+        },
+        "type": {
+          "const": "heading",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "level",
+        "content"
+      ],
+      "title": "HeadingBlock",
+      "type": "object"
+    },
+    "HealthResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "ok",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "HealthResponse",
+      "type": "object"
+    },
+    "PageSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "documentId": {
+          "pattern": "^[a-z][a-z0-9-]{0,79}$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "originalLanguage": {
+          "enum": [
+            "nb",
+            "en"
+          ],
+          "title": "Originallanguage",
+          "type": "string"
+        },
+        "pages": {
+          "items": {
+            "$ref": "#/$defs/SnapshotPage"
+          },
+          "maxItems": 500,
+          "minItems": 1,
+          "title": "Pages",
+          "type": "array"
+        },
+        "pdfSha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Pdfsha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "documentId",
+        "pdfSha256",
+        "originalLanguage",
+        "pages"
+      ],
+      "title": "PageSnapshot",
+      "type": "object"
+    },
+    "SnapshotPage": {
+      "additionalProperties": false,
+      "properties": {
+        "excludedExcerpts": {
+          "items": {
+            "maxLength": 12000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Excludedexcerpts",
+          "type": "array"
+        },
+        "physicalPage": {
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Physicalpage",
+          "type": "integer"
+        },
+        "sourceEligible": {
+          "title": "Sourceeligible",
+          "type": "boolean"
+        },
+        "text": {
+          "maxLength": 30000,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "physicalPage",
+        "text",
+        "sourceEligible",
+        "excludedExcerpts"
+      ],
+      "title": "SnapshotPage",
+      "type": "object"
+    },
+    "SourceSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "highlighted": {
+          "title": "Highlighted",
+          "type": "boolean"
+        },
+        "text": {
+          "maxLength": 30000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "highlighted"
+      ],
+      "title": "SourceSegment",
+      "type": "object"
+    },
+    "SummaryCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "heading": "#/$defs/HeadingBlock",
+                "list": "#/$defs/CandidateList",
+                "prose": "#/$defs/CandidateProse"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/HeadingBlock"
+              },
+              {
+                "$ref": "#/$defs/CandidateProse"
+              },
+              {
+                "$ref": "#/$defs/CandidateList"
+              }
+            ]
+          },
+          "maxItems": 60,
+          "minItems": 1,
+          "title": "Blocks",
+          "type": "array"
+        },
+        "detail": {
+          "enum": [
+            "brief",
+            "detailed"
+          ],
+          "title": "Detail",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "nb",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "required": [
+        "language",
+        "detail",
+        "blocks"
+      ],
+      "title": "SummaryCandidate",
+      "type": "object"
+    },
+    "SummaryNotice": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "saved-material",
+            "location-not-factual-review",
+            "limited-source-scope",
+            "normalized-match"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "text"
+      ],
+      "title": "SummaryNotice",
+      "type": "object"
+    },
+    "TextRun": {
+      "additionalProperties": false,
+      "properties": {
+        "emphasis": {
+          "enum": [
+            "plain",
+            "strong",
+            "emphasis"
+          ],
+          "title": "Emphasis",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "emphasis"
+      ],
+      "title": "TextRun",
+      "type": "object"
+    },
+    "VariantRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "enum": [
+            "brief",
+            "detailed"
+          ],
+          "title": "Detail",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "nb",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "language",
+        "detail",
+        "sha256"
+      ],
+      "title": "VariantRecord",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "AcceptedSummary": {
+      "$ref": "#/$defs/AcceptedSummary"
+    },
+    "DemoManifest": {
+      "$ref": "#/$defs/DemoManifest"
+    },
+    "HealthResponse": {
+      "$ref": "#/$defs/HealthResponse"
+    },
+    "PageSnapshot": {
+      "$ref": "#/$defs/PageSnapshot"
+    },
+    "SummaryCandidate": {
+      "$ref": "#/$defs/SummaryCandidate"
+    }
+  },
+  "required": [
+    "HealthResponse",
+    "SummaryCandidate",
+    "PageSnapshot",
+    "DemoManifest",
+    "AcceptedSummary"
+  ],
+  "title": "Contracts",
+  "type": "object"
+}

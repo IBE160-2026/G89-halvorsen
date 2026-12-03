@@ -1,22 +1,28 @@
-"""Fail on drift between the sole wire contract and its TypeScript projection."""
+"""Fail on schema/type drift; regeneration requires an explicit contributor action."""
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from backend.app.contracts import HealthResponse
+from scripts.export_contracts import schema_text
 
 
 def expected_types() -> str:
-    schema = HealthResponse.model_json_schema()
-    assert schema["additionalProperties"] is False
-    assert schema["required"] == ["status"]
-    assert set(schema["properties"]) == {"status"}
-    assert schema["properties"]["status"]["const"] == "ok"
-    return "// Backend-owned contract: backend/app/contracts.py; checked by scripts/check_contracts.py.\nexport interface HealthResponse {\n  status: 'ok'\n}\n"
+    return subprocess.run(["node", str(ROOT / "frontend/scripts/generate-contracts.mjs"), "--stdout"],
+                          cwd=ROOT, check=True, capture_output=True, text=True).stdout
+
+
+def check_contracts() -> None:
+    if (ROOT / "frontend/src/api/schema.json").read_text(encoding="utf-8") != schema_text():
+        raise ValueError("Schema drift; run the documented contract generation commands.")
+    if (ROOT / "frontend/src/api/types.ts").read_text(encoding="utf-8") != expected_types():
+        raise ValueError("TypeScript drift; run the documented contract generation commands.")
 
 
 if __name__ == "__main__":
-    if (ROOT / "frontend/src/api/types.ts").read_text() != expected_types():
-        raise SystemExit("Health contract drift: update the backend contract and TypeScript projection together.")
-    print("Health contract agrees.")
+    try:
+        check_contracts()
+    except (ValueError, subprocess.CalledProcessError):
+        raise SystemExit("Contract drift or generator failure; regenerate from the backend contracts.") from None
+    print("Backend schema and generated TypeScript agree.")

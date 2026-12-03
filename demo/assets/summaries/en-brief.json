@@ -1,0 +1,131 @@
+{
+  "language": "en",
+  "detail": "brief",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "content": [
+        {
+          "text": "Strategic management",
+          "emphasis": "plain"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "content": [
+            {
+              "text": "Planning and emerging strategy: ",
+              "emphasis": "strong"
+            },
+            {
+              "text": "Strategy can rely on planned analysis, chosen positions and control, while also emerging through experience, interaction and new choices. Planning and emergence can complement each other.",
+              "emphasis": "plain"
+            }
+          ],
+          "references": [
+            {
+              "physicalPage": 4,
+              "excerpt": "Plan- og kontrollperspektivet legger vekt på analyse, forhåndsvalgte posisjoner og planlagte\nhandlinger. Emergensperspektivet retter oppmerksomheten mot hvordan strategien utvikles\ngjennom erfaringer, samspill og nye veivalg. Forskjellen gjelder dermed både hvordan en\nstrategi blir til, og hvordan den følges opp. Perspektivene kan utfylle hverandre."
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "Design and growth choices: ",
+              "emphasis": "strong"
+            },
+            {
+              "text": "The design school seeks a fit between internal capabilities and external opportunities. The product–market matrix distinguishes market penetration (existing products and markets), product development (new products, existing markets), market development (existing products, new markets) and diversification (new products and markets).",
+              "emphasis": "plain"
+            }
+          ],
+          "references": [
+            {
+              "physicalPage": 5,
+              "excerpt": "Strategiutvikling handler om å lage en match mellom bedriftens interne kvalifikasjoner og\neksterne muligheter på en slik måte at det posisjonerer bedriften i sine omgivelser."
+            },
+            {
+              "physicalPage": 5,
+              "excerpt": "Produkt-markedsmatrisen skiller mellom eksisterende og nye produkter og mellom\neksisterende og nye markeder. Kombinasjonene gir fire vekstalternativer, ofte knyttet til Ansoff\n(1957).\n- Markedspenetrering: Virksomheten selger eksisterende produkter i markedene den allerede\nbetjener, for eksempel ved å vinne flere kunder eller øke salget til dagens kunder.\n- Produktutvikling: Nye produkter tilbys i eksisterende markeder. Virksomheten bygger videre\npå kjennskapen til kundene, men utvikler et nytt tilbud.\n- Markedsutvikling: Eksisterende produkter tilbys i nye markeder, for eksempel i et nytt\ngeografisk område eller til en ny kundegruppe.\n- Diversifisering: Virksomheten går inn i nye markeder med nye produkter. Både tilbudet og\nmarkedet krever ny kunnskap."
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "Competition and positioning: ",
+              "emphasis": "strong"
+            },
+            {
+              "text": "Positioning starts with rivalry, new entrants, substitutes, supplier power and buyer power. A competitive strategy is then chosen: cost leadership or differentiation in a broad market, or a focus on a narrow segment through low costs or differentiation.",
+              "emphasis": "plain"
+            }
+          ],
+          "references": [
+            {
+              "physicalPage": 10,
+              "excerpt": "Porters femkreftermodell brukes til å undersøke konkurransepresset og muligheten for\nlønnsomhet i en bransje. Fem forhold må vurderes samlet:\n- Rivalisering: Konkurranse mellom etablerte bedrifter kan presse priser og øke kostnadene\nved å beholde kunder.\n- Nye aktører: Mulige inntrengere kan øke kapasiteten og konkurransen. Etableringshindre\npåvirker hvor sterk trusselen er.\n- Substitutter: Andre produkter eller tjenester kan dekke det samme behovet og begrense hva\nkundene vil betale.\n- Leverandørmakt: Leverandører med en sterk forhandlingsposisjon kan kreve høyere priser\neller gunstigere vilkår."
+            },
+            {
+              "physicalPage": 11,
+              "excerpt": "- Kundemakt: Kunder med sterke alternativer kan presse prisene ned eller kreve bedre\nkvalitet og service."
+            },
+            {
+              "physicalPage": 11,
+              "excerpt": "De generiske strategiene kombinerer typen konkurransefortrinn med hvor bredt marked\nvirksomheten retter seg mot (Porter, 1980).\n- Kostnadslederskap: Målet er å ha lavere kostnader enn konkurrentene i et bredt marked.\nLave kostnader gir rom for konkurransedyktige priser eller bedre marginer.\n- Differensiering: Et særpreget tilbud som kundene verdsetter, skal gi en fordel i et bredt\nmarked. Merverdien må kunne forsvare merkostnadene eller en høyere pris.\n- Fokus- eller nisjestrategi: Virksomheten avgrenser seg til en smal kundegruppe eller et\nsegment. Innenfor nisjen kan den satse på enten lave kostnader eller differensiering."
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "Resources and capacity for change: ",
+              "emphasis": "strong"
+            },
+            {
+              "text": "VRIN examines value, rarity, difficulty of imitation and the absence of equivalent substitutes. VRIO uses organization as its fourth consideration: the firm must be able to use the resource and capture its value. Dynamic capabilities concern changing and combining competences and reorganizing resources as conditions change.",
+              "emphasis": "plain"
+            }
+          ],
+          "references": [
+            {
+              "physicalPage": 15,
+              "excerpt": "VRIN sammenfatter fire ressurskriterier: verdi, sjeldenhet, vanskelig imiterbarhet og mangel på\nlikeverdige substitutter (Barney, 1991). Kriteriene sier noe om potensialet for varige\nkonkurransefortrinn.\n- V - verdifull: Ressursen bidrar til å utnytte muligheter eller håndtere trusler.\n- R - sjelden: Få konkurrerende virksomheter har en tilsvarende ressurs.\n- I - vanskelig å imitere: Konkurrentene møter betydelige kostnader eller barrierer når de\nforsøker å kopiere ressursen.\n- N - ikke-substituerbar: Andre tilgjengelige ressurser gir ikke det samme strategiske\nresultatet.\nVRIO vurderer verdi, sjeldenhet og imiterbarhet, men har organisering som den fjerde\nvurderingen. N i VRIN skal derfor ikke blandes sammen med O i VRIO. Substitusjon er fortsatt\nrelevant: Barney (1995) drøfter både kopiering og substitusjon som imitasjonsmåter (se også\nBright og Cortes, 2019).\n- O - organisert for å utnytte ressursen: Ansvar, arbeidsprosesser, styringssystemer og\ninsentiver må gjøre det mulig å bruke ressursen og hente ut verdien. Det er ikke nok å eie\nnoe verdifullt; virksomheten må også kunne omsette ressursen til resultater."
+            },
+            {
+              "physicalPage": 17,
+              "excerpt": "Dynamisk kapabilitetsteori er enig i hovedpremisset i ressursbasert teori - at det er ressursene\ntil bedriften som er kilde til varige konkurransefortrinn. Men dynamisk kapabilitetsteori hevder\nat det ikke er nok at ressursene er verdifulle, sjeldne, vanskelig å kopiere og vanskelig å finne\nsubstitutter til.\n- Bedriften må i tillegg kunne reorganisere ressursene kontinuerlig. Denne evnen kalles\ndynamiske kapabiliteter.\nTeece, Pisano og Shuen (1997) knytter dynamiske kapabiliteter til evnen til å endre og\nkombinere kompetanser når omgivelsene skifter."
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "Business models and innovation: ",
+              "emphasis": "strong"
+            },
+            {
+              "text": "A business model links creating and delivering customer value to how the firm earns revenue; profitability requires covering costs and leaving room for profit. Business model innovation involves intentional, novel and substantial changes to key components or the relationships between them.",
+              "emphasis": "plain"
+            }
+          ],
+          "references": [
+            {
+              "physicalPage": 19,
+              "excerpt": "En forretningsmodell forklarer hvordan virksomheten skaper og leverer verdi til kundene, og\nhvordan den selv fanger en del av denne verdien gjennom inntekter. For at modellen skal være\nlønnsom, må inntektene dekke kostnadene og gi rom for overskudd. Aktiviteter, ressurser,\nkunder og betalingsmåter må derfor henge sammen (Teece, 2010; Osterwalder og Pigneur,\n2010)."
+            },
+            {
+              "physicalPage": 21,
+              "excerpt": "- Foss og Saebi (2016 på nett; 2017 i tidsskrift) behandler forretningsmodellinnovasjon som\ntilsiktede, nye og vesentlige endringer i modellens sentrale deler eller i sammenhengene\nmellom dem."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

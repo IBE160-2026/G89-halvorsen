@@ -1,0 +1,181 @@
+"""Pure, whole-candidate acceptance. Location checks do not establish factual support.
+
+Later saved-content adapters must call accept_summary before publishing anything.
+No I/O, environment, logging, repair, fallback, or provider dependency belongs here.
+"""
+from unicodedata import combining, normalize
+
+from pydantic import ValidationError
+
+from backend.app.contracts import (
+    AcceptedSummary, CandidateList, CandidateProse, HeadingBlock, PageSnapshot,
+    SummaryCandidate, MAX_SOURCE_CONTEXT_CHARACTERS,
+)
+
+
+class SummaryRejected(ValueError):
+    """Safe rejection without study content, paths, or validator input dumps."""
+
+
+def normalized_spans(text: str) -> tuple[str, list[tuple[int, int]]]:
+    """NFC + collapsed whitespace with provenance back to original code points.
+
+    Canonical ordering retains provenance for reordered combining marks. Decomposing
+    before recomposition also handles Hangul and multiple-code-point compositions.
+    Offsets stay internal; wire records contain original text segments only.
+    """
+    ordered: list[tuple[str, int, int]] = []
+    pending: list[tuple[str, int, int]] = []
+    for i, char in enumerate(text):
+        for unit in normalize("NFD", char):
+            if combining(unit) == 0:
+                ordered.extend(sorted(pending, key=lambda x: combining(x[0])))
+                pending = []
+                ordered.append((unit, i, i + 1))
+            else:
+                pending.append((unit, i, i + 1))
+    ordered.extend(sorted(pending, key=lambda x: combining(x[0])))
+    # Compose the canonically ordered units while carrying each unit's provenance.
+    # A composed starter's NFD units need not be adjacent in canonical order:
+    # A + acute + cedilla becomes Á + cedilla, whose NFD order is A, cedilla,
+    # acute. Consuming NFD units by each NFC character's decomposition length
+    # would incorrectly give the cedilla the acute's original position.
+    composed: list[tuple[str, int, int]] = []
+    starter: int | None = None
+    previous_class = 0
+    for char, start, end in ordered:
+        current_class = combining(char)
+        if starter is not None and (previous_class == 0 or previous_class < current_class):
+            base, base_start, base_end = composed[starter]
+            pair = normalize("NFC", base + char)
+            if len(pair) == 1:
+                composed[starter] = (pair, min(base_start, start), max(base_end, end))
+                # A consumed mark does not block subsequent composition.
+                continue
+        if current_class == 0:
+            starter = len(composed)
+        composed.append((char, start, end))
+        previous_class = current_class
+    result: list[str] = []
+    spans: list[tuple[int, int]] = []
+    for char, start, end in composed:
+        if char.isspace():
+            if result and result[-1] == " ":
+                spans[-1] = (min(spans[-1][0], start), max(spans[-1][1], end))
+            else:
+                result.append(" ")
+                spans.append((start, end))
+        else:
+            result.append(char)
+            spans.append((start, end))
+    if result and result[-1] == " ":
+        result.pop()
+        spans.pop()
+    if result and result[0] == " ":
+        result.pop(0)
+        spans.pop(0)
+    return "".join(result), spans
+
+
+def _occurrences(text: str, excerpt: str):
+    start = 0
+    while (pos := text.find(excerpt, start)) >= 0:
+        yield pos, pos + len(excerpt)
+        start = pos + 1
+
+
+def _locate(page, excerpt: str):
+    excluded = [span for fragment in page.excluded_excerpts for span in _occurrences(page.text, fragment)]
+
+    def eligible(start, end):
+        return not any(start < right and end > left for left, right in excluded)
+
+    for start, end in _occurrences(page.text, excerpt):
+        if eligible(start, end):
+            return start, end, "exact"
+    original, spans = normalized_spans(page.text)
+    needle, _ = normalized_spans(excerpt)
+    if not needle:
+        raise SummaryRejected("Source rejected")
+    for start, end in _occurrences(original, needle):
+        left = min(s[0] for s in spans[start:end])
+        right = max(s[1] for s in spans[start:end])
+        # Never include an unrequested combining character through a partial NFC span.
+        if normalized_spans(page.text[left:right])[0] == needle and eligible(left, right):
+            return left, right, "normalized"
+    raise SummaryRejected("Source rejected")
+
+
+def accept_summary(candidate: object, snapshot: object, *, file_name: str,
+                   language: str, detail: str) -> AcceptedSummary:
+    """Validate all shape first, then all references; return one atomic accepted result."""
+    try:
+        value = SummaryCandidate.model_validate(
+            candidate.model_dump(warnings=False) if isinstance(candidate, SummaryCandidate) else candidate)
+        pages = PageSnapshot.model_validate(
+            snapshot.model_dump(warnings=False) if isinstance(snapshot, PageSnapshot) else snapshot)
+        if (value.language, value.detail) != (language, detail):
+            raise SummaryRejected("Settings rejected")
+        sources = []
+        source_ids = {}
+        context_characters = 0
+        normalized_match = False
+
+        def resolve(references):
+            nonlocal context_characters, normalized_match
+            ids = []
+            for reference in references:
+                if reference.physical_page > len(pages.pages):
+                    raise SummaryRejected("Source rejected")
+                page = pages.pages[reference.physical_page - 1]
+                if not page.source_eligible:
+                    raise SummaryRejected("Source rejected")
+                start, end, match = _locate(page, reference.excerpt)
+                normalized_match = normalized_match or match == "normalized"
+                key = (page.physical_page, start, end)
+                if key in source_ids:
+                    ids.append(source_ids[key])
+                    continue
+                context_characters += len(page.text)
+                if context_characters > MAX_SOURCE_CONTEXT_CHARACTERS:
+                    raise SummaryRejected("Source context limit exceeded")
+                source_id = f"source-{len(sources) + 1}"
+                segments = [
+                    {"text": text, "highlighted": highlight}
+                    for text, highlight in ((page.text[:start], False), (page.text[start:end], True),
+                                            (page.text[end:], False)) if text
+                ]
+                sources.append({"id": source_id, "fileName": file_name,
+                                "physicalPage": page.physical_page, "originalLanguage": pages.original_language,
+                                "match": match, "segments": segments})
+                source_ids[key] = source_id
+                ids.append(source_id)
+            return ids
+
+        blocks = []
+        for block in value.blocks:
+            if isinstance(block, HeadingBlock):
+                blocks.append(block.model_dump())
+            elif isinstance(block, CandidateProse):
+                blocks.append({"type": "prose", "content": [r.model_dump() for r in block.content],
+                               "sourceIds": resolve(block.references)})
+            elif isinstance(block, CandidateList):
+                blocks.append({"type": "list", "items": [
+                    {"content": [r.model_dump() for r in item.content], "sourceIds": resolve(item.references)}
+                    for item in block.items
+                ]})
+        notices = [
+            {"code": "saved-material", "text": "Prepared saved summary; no live generation or PDF extraction."},
+            {"code": "location-not-factual-review", "text": "Source matches locate passages; factual review is recorded separately."},
+        ]
+        if any(not p.source_eligible or p.excluded_excerpts for p in pages.pages):
+            notices.append({"code": "limited-source-scope", "text": "Only the declared eligible native text is used; full-PDF coverage is not claimed."})
+        if normalized_match:
+            notices.append({"code": "normalized-match", "text": "Some passages match after NFC and whitespace normalization; highlights retain original text."})
+        return AcceptedSummary.model_validate({
+            "id": f"summary-{language}-{detail}", "documentId": pages.document_id,
+            "language": value.language, "detail": value.detail,
+            "blocks": blocks, "sources": sources, "notices": notices,
+        })
+    except ValidationError:
+        raise SummaryRejected("Shape rejected") from None

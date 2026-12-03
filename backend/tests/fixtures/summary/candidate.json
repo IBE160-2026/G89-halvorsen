@@ -1,0 +1,8 @@
+{
+  "language": "en",
+  "detail": "brief",
+  "blocks": [
+    {"type": "heading", "level": 2, "content": [{"text": "Owned synthetic test", "emphasis": "plain"}]},
+    {"type": "prose", "content": [{"text": "A made-up fixture contains a blue cup.", "emphasis": "plain"}], "references": [{"physicalPage": 1, "excerpt": "The blue cup is here."}]}
+  ]
+}

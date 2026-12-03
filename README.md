@@ -12,7 +12,7 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 
 This increment provides the English **saved-content demo shell** and a local health
 check. Summary, Flashcards, Quiz, uploads, settings and study sessions are forthcoming.
-There is no PDF processing, AI generation, provider integration or persisted study
+There is no runtime PDF processing, AI generation, provider integration or persisted user study
 content. No API key, paid account, cost file, database or other service is needed.
 An unrelated key in your host environment cannot enable a live mode.
 
@@ -164,6 +164,54 @@ variables. The application itself never reads provider credentials. Private `.en
 configuration, PDFs, extracted study material, `.local/` runtime data and cost
 sidecars are ignored by Git and are outside the server's narrow build routes.
 Keep private files out of frontend source; the built browser bundle is public.
+
+### Saved Summary data — Story 1.2 foundation
+
+The shell remains the starting screen. Separately, `demo/assets/` now contains the
+exact approved 26-page PDF, an immutable native-text snapshot with explicit source
+eligibility/exclusions, a hash-bound manifest and exactly four saved candidates:
+`nb|en` × `brief|detailed`. These are preparation assets; this increment adds no
+session, Summary view, source panel, content endpoint or runtime PDF parser.
+The PDF is not included in frontend source or the browser build.
+
+Run the independent local verifier after locked setup:
+
+```text
+uv run --locked python scripts/verify_demo_data.py
+```
+
+It prints exactly four `valid`, `rejected` or `missing` statuses and returns nonzero
+if any variant fails. It checks the approved PDF identity, snapshot/variant hashes,
+strict complete shape/settings and every contributing physical-page excerpt through
+the same reusable pure validator later saved adapters must call. It never substitutes,
+repairs or generates content. `valid` means structure/source location; it does not
+prove factual correctness. Permissions, the source-first frozen coverage baseline,
+and every claim's separate original-PDF review are recorded in
+[`demo/review/`](demo/review/quality.md). Those records distinguish Camilla's PDF approval
+from the local editorial summary review. Re-review claims/coverage when assets change.
+
+Verification requires no server, provider key, network, paid account or cost file.
+Tests repeat it with network denied, no key and an unrelated synthetic key, and check
+unchanged cost/assets. A missing/rejected variant never falls back to another setting.
+The owned negative/Unicode/hostile fixtures under `backend/tests/fixtures/summary/`
+are tests only and cannot certify final demo factual correctness. Broad PDF/private
+evidence exclusions remain in place with one exact approved-file exception. The
+approval does not authorize public upload, GitHub push or external model processing.
+
+Backend contracts are canonical. JSON Schema and TypeScript are generated from them,
+using Pydantic 2.14.4 and pinned `json-schema-to-typescript` 16.0.0 with local references
+only. To intentionally update contracts, run these in order, then review the diff:
+
+```text
+uv run --locked python scripts/export_contracts.py
+npm --prefix frontend run generate:contracts
+uv run --locked python scripts/check_contracts.py
+```
+
+The check detects schema and generated-type drift without rewriting files. Later
+readers must render typed content and original source segments inertly, including
+literal markup/instructions. App-owned IDs, filename, choices and source records are
+created outside candidate text. Original source segments avoid cross-language offsets.
 
 ### Local troubleshooting
 

@@ -78,3 +78,9 @@ Thumbs.db
 *.budget.json.*
 /.local/
 /scratch/
+
+# Sole approved saved-demo PDF; retain the broad exclusion above for every other PDF.
+!/demo/assets/source.pdf
+# Private acceptance evidence (never shared deliverables or browser assets)
+/demo/private/
+/demo/review/private/
