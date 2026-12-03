@@ -98,3 +98,84 @@ Windows startup and manual accessibility are not newly claimed tested here. No H
 code changed, so browser layout checks were not repeated for this data/contract slice.
 Story 1.3 remains **backlog**; no session, reading/source UI, endpoint, runtime parser,
 Quiz/Flashcards or Docker implementation was started. No push or public upload occurred.
+
+## Walkthrough Testing — requested risk-focused rerun, 2026-12-03
+
+The owner explicitly requested relevant tests for the five Detail Pass areas. This pass
+therefore adds executed automation to the walkthrough's usual observation suggestions.
+No approved requirement, source asset, application code, dependency or sprint status changed.
+
+### Automated checks executed in this pass
+
+`uv run --locked --offline pytest backend/tests/test_demo_data.py
+backend/tests/test_summary_validation.py -q` completed with **96 passed, zero failures,
+errors or skips**. This is a new targeted run, distinct from the earlier 130-test full
+backend run recorded above. The same writable temporary uv cache was used. The generated
+contract check and TypeScript/production frontend build also passed again.
+
+| Identified risk area | New executed evidence and result |
+| --- | --- |
+| Approved document/page identity | Coordinated substitute-PDF and changed-snapshot rejection tests pass. Fresh reading of the approved original confirms exact copy identity and 26/26 page texts; all approved asset bytes still equal commit b22ff56. |
+| Factual support and translation | All 66 references are located on their true physical pages by independent PDF extraction. An intentionally false VRIO statement in a disposable candidate, with its digest updated and references unchanged, still receives valid. This is the expected limit of structural/location verification, not semantic acceptance. |
+| Whole-candidate acceptance and app ownership | Strict-shape, shape-before-source, invalid contributing source, hostile-literal, duplicate-field and warning-privacy tests pass. A separate disposable-copy CLI observation rejects all of nb-brief when one extra source is invalid, even with a matching candidate digest. |
+| Original-text/Unicode boundaries | Six parameterized Unicode/whitespace cases, reordered/interleaved composition, partial-composition rejection and other span tests pass. All 66 actual contributing references also reconstruct their original full page and highlight the requested original-language text with correct page/filename/settings. |
+| Backend/frontend contract agreement | Canonical schema/generated-type check and production TypeScript/Vite build pass. Two separate temporary-copy negative probes show schema drift and generated Status-type drift are rejected; the expected type text was captured from the actual pinned generator. |
+
+The 96-test run includes three dataset states (valid/missing/rejected), each exercised
+in fresh interpreters without a key and with an unrelated synthetic key. Network denial
+is installed before target import. Outputs/exit statuses match; stderr is empty and
+cost/assets/evidence remain unchanged. No cost directory is created. Only cached local
+tools were used; no provider/model/token/billing API or paid service was called.
+
+### Directly observed CLI outcomes
+
+All altered files below were disposable copies, removed after the probe.
+
+| Observation | Result |
+| --- | --- |
+| Unchanged approved dataset | Four valid statuses, exit 0. |
+| Delete nb-brief from disposable copy | nb-brief missing, other three valid, exit 1. |
+| Add one absent reference and update the disposable variant digest | nb-brief rejected, other three valid, exit 1. |
+| Replace VRIO explanation with an intentionally false owned test sentence; keep located references and update disposable digest | Four structurally valid statuses, exit 0; false statement rejected by editorial reasoning, not by the location checker. No production summary was changed. |
+
+An initial one-off type-drift probe stopped on a harness assertion: it assumed an inline
+`status: 'ok'` declaration, while the generated contract uses `status: Status` and the
+separate `Status = 'ok'` alias. The probe was corrected to mutate that actual alias and
+then passed. This was a test-harness assumption, not an application failure. The completed
+rerun includes both negative drift probes and all four CLI observations above.
+
+### Editorial assessment and human manual review
+
+Separately from these tests, Codex reread all 30 study-content units (5/10 in each language)
+against the 23 distinct contributing original passages, including terminology, modal
+strength, novelty, axes/categories and value capture. No new unsupported claim, meaning
+change or coverage discrepancy was found. Both Brief variants retain five core points;
+both Detailed variants retain those five plus five extras. The approved minimum remains
+five core plus at least three extras; it was not changed to require all ten.
+
+This is an editorial judgment by Codex. It is **not** recorded as independent human
+subject-expert review or Camilla's manual acceptance. Automated excerpt matches, source
+hashes, typed contracts and coverage counts cannot establish semantic truth or learning
+quality. The deliberately false disposable example demonstrates that distinction.
+
+Optional human observations:
+
+1. Run `uv run --locked python scripts/verify_demo_data.py` after the documented local
+   setup: expect exactly four valid lines and exit 0, without a running app or key.
+2. Compare the resource explanations in all four saved variants against physical page 15:
+   VRIN's N and VRIO's O should remain distinct in Bokmål and English.
+3. Compare the business-model/innovation explanations against physical pages 19 and 21,
+   and Detailed's service chain against page 20: value capture, novelty and conditional
+   causal language should remain present. These are suggested observations, not claimed
+   completed human actions or replacements for a full human review.
+
+### Actual defects and remaining limits
+
+No new application defect was found in these checks. No fix to production code or approved
+content was required. The harness correction above is recorded separately from app results.
+Human subject-matter acceptance remains unrecorded. Historical/bibliographic uncertainties
+and excluded fragments in the approved PDF remain disclosed; no full-PDF/graphic coverage
+or external scholarly validation is claimed. TypeScript types provide compile-time shape;
+later consumers still must use backend acceptance for runtime checks. Visual source-panel
+behavior is not implemented in this slice. Native Windows/manual accessibility evidence
+for Story 1.1 remains pending. Story 1.2 stays review and Story 1.3 stays backlog.
