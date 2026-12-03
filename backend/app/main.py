@@ -1,18 +1,68 @@
 """One loopback API process, serving only the built Home shell and its assets."""
 import argparse
+from contextlib import asynccontextmanager
 from pathlib import Path
 import re
 import socket
+from typing import Annotated
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Header, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException
 import uvicorn
 
-from backend.app.contracts import HealthResponse
+from backend.app.contracts import (
+    CreateSessionOutcome, CreateSessionRequest, EmptySessionRequest,
+    EndSessionOutcome, HealthResponse, HeartbeatOutcome, OpaqueHandle,
+    ReadSessionOutcome, SessionFailure, SummaryAttemptOutcome,
+)
+from backend.app.sessions import SessionStore
 
 BUILD = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 ASSET = re.compile(r"[A-Za-z0-9_-]+\.(?:js|css|svg)")
+MAX_STUDY_BODY_BYTES = 4096
+
+
+class StudyBodyLimit:
+    """Bound the complete study-control body before FastAPI attempts JSON parsing."""
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or not scope["path"].startswith("/api/study/"):
+            return await self.app(scope, receive, send)
+        lengths = [value for key, value in scope["headers"] if key.lower() == b"content-length"]
+        try:
+            if len(lengths) > 1 or (lengths and int(lengths[0]) < 0):
+                raise ValueError
+            too_large = bool(lengths and int(lengths[0]) > MAX_STUDY_BODY_BYTES)
+        except ValueError:
+            return await JSONResponse(SessionFailure(code="invalid-request").model_dump(), status_code=400)(scope, receive, send)
+        if too_large:
+            return await JSONResponse(SessionFailure(code="invalid-request").model_dump(), status_code=413)(scope, receive, send)
+        chunks, size = [], 0
+        while True:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            chunk = message.get("body", b"")
+            size += len(chunk)
+            if size > MAX_STUDY_BODY_BYTES:
+                return await JSONResponse(SessionFailure(code="invalid-request").model_dump(), status_code=413)(scope, receive, send)
+            chunks.append(chunk)
+            if not message.get("more_body", False):
+                break
+        body, delivered = b"".join(chunks), False
+
+        async def bounded_receive():
+            nonlocal delivered
+            if delivered:
+                return await receive()
+            delivered = True
+            return {"type": "http.request", "body": body, "more_body": False}
+
+        await self.app(scope, bounded_receive, send)
 
 
 def safe_file(root: Path, relative: str) -> Path | None:
@@ -23,8 +73,22 @@ def safe_file(root: Path, relative: str) -> Path | None:
     return resolved if resolved.is_relative_to(root.resolve()) and resolved.is_file() else None
 
 
-def create_app(build: Path = BUILD, *, development: bool = False, port: int = 8000) -> FastAPI:
-    api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False)
+def create_app(build: Path = BUILD, *, development: bool = False, port: int = 8000,
+               session_factory=SessionStore) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(app):
+        app.state.sessions = session_factory()
+        await app.state.sessions.start()
+        try:
+            yield
+        finally:
+            await app.state.sessions.shutdown()
+            del app.state.sessions
+
+    api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False,
+                  lifespan=lifespan)
+    # Registered before the common-header boundary so early rejections pass through it.
+    api.add_middleware(StudyBodyLimit)
 
     @api.middleware("http")
     async def local_boundary(request: Request, call_next):
@@ -32,12 +96,15 @@ def create_app(build: Path = BUILD, *, development: bool = False, port: int = 80
         origins = {f"http://127.0.0.1:{port}"}
         if development:
             origins.add("http://127.0.0.1:5173")
+        study = request.url.path.startswith("/api/study/")
         if request.headers.get("origin") not in (None, *origins):
-            return JSONResponse({"detail": "Forbidden"}, status_code=403)
-        try:
-            response = await call_next(request)
-        except Exception:
-            return JSONResponse({"detail": "Local request failed"}, status_code=500)
+            response = JSONResponse(SessionFailure(code="invalid-request").model_dump() if study else {"detail": "Forbidden"}, status_code=403)
+        else:
+            try:
+                response = await call_next(request)
+            except Exception:
+                response = JSONResponse(SessionFailure(code="unavailable").model_dump() if study else {"detail": "Local request failed"}, status_code=500)
+        response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["Content-Security-Policy"] = (
@@ -47,12 +114,41 @@ def create_app(build: Path = BUILD, *, development: bool = False, port: int = 80
         return response
 
     @api.exception_handler(HTTPException)
-    async def http_error(_request, error):
+    async def http_error(request, error):
+        if request.url.path.startswith("/api/study/"):
+            return JSONResponse(SessionFailure(code="invalid-request").model_dump(), status_code=error.status_code)
         return JSONResponse({"detail": "Not found" if error.status_code == 404 else "Request rejected"}, status_code=error.status_code)
+
+    @api.exception_handler(RequestValidationError)
+    async def validation_error(_request, _error):
+        # FastAPI's default includes raw input, headers and validator details.
+        return JSONResponse(SessionFailure(code="invalid-request").model_dump(), status_code=422)
 
     @api.get("/api/health", response_model=HealthResponse)
     def health() -> HealthResponse:
         return HealthResponse(status="ok")
+
+    Handle = Annotated[OpaqueHandle | None, Header(alias="X-Study-Session")]
+
+    @api.post("/api/study/sessions", response_model=CreateSessionOutcome)
+    async def create_session(body: CreateSessionRequest):
+        return await api.state.sessions.create(body)
+
+    @api.get("/api/study/session", response_model=ReadSessionOutcome)
+    async def read_session(handle: Handle = None):
+        return await api.state.sessions.read(handle)
+
+    @api.post("/api/study/heartbeat", response_model=HeartbeatOutcome)
+    async def heartbeat(body: EmptySessionRequest, handle: Handle = None):
+        return await api.state.sessions.heartbeat(handle)
+
+    @api.post("/api/study/end", response_model=EndSessionOutcome)
+    async def end_session(body: EmptySessionRequest, handle: Handle = None):
+        return await api.state.sessions.end(handle)
+
+    @api.post("/api/study/summary", response_model=SummaryAttemptOutcome)
+    async def summary(body: EmptySessionRequest, handle: Handle = None):
+        return await api.state.sessions.start_summary(handle)
 
     @api.get("/")
     @api.get("/home")

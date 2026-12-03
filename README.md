@@ -11,7 +11,8 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 ## AI Study Buddy — local starting screen
 
 This increment provides the English **saved-content demo shell** and a local health
-check. Summary, Flashcards, Quiz, uploads, settings and study sessions are forthcoming.
+check, plus an independently callable temporary saved-Summary session service.
+Summary, Flashcards, Quiz, uploads and session/settings browser controls are forthcoming.
 There is no runtime PDF processing, AI generation, provider integration or persisted user study
 content. No API key, paid account, cost file, database or other service is needed.
 An unrelated key in your host environment cannot enable a live mode.
@@ -125,6 +126,8 @@ uv run --locked python scripts/check_contracts.py
 npm --prefix frontend run lint
 npm --prefix frontend run build
 uv run --locked python scripts/smoke_bootstrap.py
+uv run --locked python scripts/verify_demo_data.py
+uv run --locked python scripts/smoke_sessions.py
 npm --prefix frontend exec -- playwright install chromium
 npm --prefix frontend run test:e2e
 ```
@@ -170,8 +173,9 @@ Keep private files out of frontend source; the built browser bundle is public.
 The shell remains the starting screen. Separately, `demo/assets/` now contains the
 exact approved 26-page PDF, an immutable native-text snapshot with explicit source
 eligibility/exclusions, a hash-bound manifest and exactly four saved candidates:
-`nb|en` × `brief|detailed`. These are preparation assets; this increment adds no
-session, Summary view, source panel, content endpoint or runtime PDF parser.
+`nb|en` × `brief|detailed`. Story 1.2 prepared these assets without a session,
+Summary view, source panel, content endpoint or runtime PDF parser. Story 1.3's
+independent service below now protects their temporary session use.
 The PDF is not included in frontend source or the browser build.
 
 Run the independent local verifier after locked setup:
@@ -212,6 +216,71 @@ The check detects schema and generated-type drift without rewriting files. Later
 readers must render typed content and original source segments inertly, including
 literal markup/instructions. App-owned IDs, filename, choices and source records are
 created outside candidate text. Original source segments avoid cross-language offsets.
+
+### Temporary saved-Summary session service — Story 1.3
+
+One FastAPI lifespan owns one lock-protected RAM store. It admits at most two
+workspaces, including tasks awaiting actual cleanup; it never evicts or queues a
+third admission. Each successful admission gets fresh random session and document
+instance identities, fixed choices and acknowledgement for that instance. A fresh
+request must supply every choice and `acknowledged: true` again. The only accepted
+document is the approved `strategisk-ledelse-v2`; filenames and candidate text
+cannot establish ownership. No browser session controller or confirmation UI is
+implemented yet.
+
+| Operation | Request | Typed outcome |
+| --- | --- | --- |
+| `POST /api/study/sessions` | `{"documentId":"strategisk-ledelse-v2","language":"en","detail":"brief","acknowledged":true}` | `created`, with caller-held `sessionHandle` and session view; or `rejected` |
+| `GET /api/study/session` | `X-Study-Session` header | `active`, with accepted Summary/source/notice bundle and current attempt; or `rejected` |
+| `POST /api/study/heartbeat` | Header and `{}` | `renewed` lease; or `rejected` |
+| `POST /api/study/summary` | Header and `{}` | `loading` with fresh `attemptId`; or `rejected` |
+| `POST /api/study/end` | Header and `{}` | Idempotent `ended` (including unknown/already ended handles) |
+
+Existing-session operations use the explicit `X-Study-Session` capability, never a
+cookie, shared browser identity, URL or client-supplied completion payload. There
+is no publication endpoint. The backend selects only the fixed saved variant,
+authenticates the exact bounded asset bytes and calls `accept_summary` before an
+atomic content/source/notice replacement. Invalid material marks that attempt
+rejected and preserves earlier accepted material. Older, duplicate, wrong-session,
+ended or expired work cannot publish; navigation is absent from relevance rules.
+A retry requires a new explicit Summary request. There is no automatic repair,
+fallback, repeat, PDF parsing or provider call.
+
+The lease expires **at** 30 minutes after the last server-accepted create/read/
+heartbeat/new-attempt contact. Expiry is checked before renewal and publication;
+server work never renews it. `lease.remainingMs` is a duration in milliseconds
+from the server's monotonic clock at response construction, not an epoch timestamp
+or client authority. `heartbeatIntervalMs` is always `60000`. There is no absolute
+lifetime cutoff. A 30-second maintenance sweep invalidates expired state; task
+completion also wakes cleanup. Owned saved tasks release immediately on cancellation
+in normal operation, within the five-second release target and 31-minute orphan
+deletion bound. A slot stays occupied until its tasks actually finish. Shutdown
+invalidates all sessions, cancels and joins tasks/sweep, and restores nothing on
+restart. Ending never deletes shared assets, device originals or cost state.
+
+The stateless typed client in `frontend/src/api/client.ts` has no storage, timer or
+controller. Later browser consumers must hold each tab's handle only in memory,
+send their own text-free heartbeat every 60 seconds, and validate an uncertain
+wake with a read before reusing content. On confirmed New session they must clear
+identity/content/progress **synchronously before awaiting** the end request, even
+if its response is delayed or unreachable. Cancelling confirmation sends nothing;
+blur alone does not end a session. Suspended browser JavaScript has no guaranteed
+erasure deadline.
+
+All outcomes have bounded canonical schemas. `rejected` uses only safe codes:
+`invalid-request`, `unavailable`, `capacity` or `saved-unavailable`. Malformed
+body/header validation returns a content-free 422 response; ordinary errors never
+echo study content, identities, credentials, validator input or private paths.
+Session responses are `Cache-Control: no-store`. Tests deny networking before app
+import, compare no-key/dummy-key behavior for accepted/source-rejected/shape-rejected
+loads, and verify protected asset/review/cost bytes remain unchanged. Owned clocks
+and delayed adapters cover expiry/cancellation without a real 30-minute wait;
+`scripts/smoke_sessions.py` checks the actual loopback processes and restart.
+
+Executed evidence and matrix coverage are recorded in
+[`story-1-3-verification-2026-12-03.md`](_bmad-output/implementation-artifacts/story-1-3-verification-2026-12-03.md).
+These technical checks do not establish future browser behavior, Story 1.1 Windows
+verification, Story 1.2's complete human factual review or final demo acceptance.
 
 ### Local troubleshooting
 

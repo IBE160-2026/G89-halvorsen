@@ -1,7 +1,7 @@
 """Pure backend-owned wire contracts. Text is inert data, never markup or authority."""
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, RootModel, StringConstraints, field_validator, model_validator
 from pydantic.alias_generators import to_camel
 
 Text = Annotated[str, StringConstraints(min_length=1, max_length=12000)]
@@ -16,7 +16,8 @@ MAX_SOURCE_CONTEXT_CHARACTERS = 240000
 
 class Contract(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, strict=True, alias_generator=to_camel,
-                              validate_by_alias=True, validate_by_name=False, serialize_by_alias=True)
+                              validate_by_alias=True, validate_by_name=False, serialize_by_alias=True,
+                              json_schema_serialization_defaults_required=True)
 
     @field_validator("*", mode="after")
     @classmethod
@@ -203,3 +204,99 @@ class AcceptedSummary(Contract):
         if sum(len(segment.text) for source in self.sources for segment in source.segments) > MAX_SOURCE_CONTEXT_CHARACTERS:
             raise ValueError("source context too long")
         return self
+
+
+# A handle is an explicit caller-held capability, never a cookie or URL parameter.
+OpaqueHandle = Annotated[str, StringConstraints(min_length=43, max_length=43, pattern=r"^[A-Za-z0-9_-]{43}$")]
+DemoDocument = Literal["strategisk-ledelse-v2"]
+
+
+class CreateSessionRequest(Contract):
+    document_id: DemoDocument
+    language: Language
+    detail: Detail
+    acknowledged: Literal[True]
+
+    @field_validator("acknowledged", mode="before")
+    @classmethod
+    def explicit_acknowledgement(cls, value):
+        if value is not True:
+            raise ValueError("Explicit acknowledgement required")
+        return value
+
+
+class EmptySessionRequest(Contract):
+    """Text-free control intent; no settings, timestamps or completion payload."""
+
+
+class Lease(Contract):
+    """Server-monotonic remaining duration at response construction, in milliseconds."""
+    remaining_ms: Annotated[int, Field(ge=0, le=1800000)]
+    heartbeat_interval_ms: Literal[60000] = 60000
+
+
+class AttemptState(Contract):
+    id: OpaqueHandle
+    status: Literal["loading", "accepted", "rejected"]
+
+
+class SessionView(Contract):
+    document_id: DemoDocument
+    document_instance_id: OpaqueHandle
+    language: Language
+    detail: Detail
+    acknowledged: Literal[True]
+    lease: Lease
+    attempt: AttemptState | None
+    summary: AcceptedSummary | None
+
+
+class SessionFailure(Contract):
+    status: Literal["rejected"] = "rejected"
+    code: Literal["invalid-request", "unavailable", "capacity", "saved-unavailable"]
+
+
+class SessionCreated(Contract):
+    status: Literal["created"] = "created"
+    session_handle: OpaqueHandle
+    session: SessionView
+
+
+class SessionActive(Contract):
+    status: Literal["active"] = "active"
+    session: SessionView
+
+
+class SessionRenewed(Contract):
+    status: Literal["renewed"] = "renewed"
+    lease: Lease
+
+
+class SessionEnded(Contract):
+    status: Literal["ended"] = "ended"
+
+
+class SummaryStarted(Contract):
+    status: Literal["loading"] = "loading"
+    attempt_id: OpaqueHandle
+    lease: Lease
+
+
+class CreateSessionOutcome(RootModel[Annotated[SessionCreated | SessionFailure, Field(discriminator="status")]]):
+    pass
+
+
+class ReadSessionOutcome(RootModel[Annotated[SessionActive | SessionFailure, Field(discriminator="status")]]):
+    pass
+
+
+class HeartbeatOutcome(RootModel[Annotated[SessionRenewed | SessionFailure, Field(discriminator="status")]]):
+    pass
+
+
+class EndSessionOutcome(RootModel[Annotated[SessionEnded | SessionFailure, Field(discriminator="status")]]):
+    pass
+
+
+class SummaryAttemptOutcome(RootModel[Annotated[SummaryStarted | SessionFailure, Field(discriminator="status")]]):
+    pass

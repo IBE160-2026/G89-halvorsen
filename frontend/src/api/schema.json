@@ -235,6 +235,33 @@
       "title": "AcceptedSummary",
       "type": "object"
     },
+    "AttemptState": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "loading",
+            "accepted",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ],
+      "title": "AttemptState",
+      "type": "object"
+    },
     "CandidateList": {
       "additionalProperties": false,
       "properties": {
@@ -347,6 +374,63 @@
       "title": "CandidateReference",
       "type": "object"
     },
+    "CreateSessionOutcome": {
+      "discriminator": {
+        "mapping": {
+          "created": "#/$defs/SessionCreated",
+          "rejected": "#/$defs/SessionFailure"
+        },
+        "propertyName": "status"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SessionCreated"
+        },
+        {
+          "$ref": "#/$defs/SessionFailure"
+        }
+      ],
+      "title": "CreateSessionOutcome"
+    },
+    "CreateSessionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "acknowledged": {
+          "const": true,
+          "title": "Acknowledged",
+          "type": "boolean"
+        },
+        "detail": {
+          "enum": [
+            "brief",
+            "detailed"
+          ],
+          "title": "Detail",
+          "type": "string"
+        },
+        "documentId": {
+          "const": "strategisk-ledelse-v2",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "nb",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "required": [
+        "documentId",
+        "language",
+        "detail",
+        "acknowledged"
+      ],
+      "title": "CreateSessionRequest",
+      "type": "object"
+    },
     "DemoManifest": {
       "additionalProperties": false,
       "properties": {
@@ -398,6 +482,31 @@
       "title": "DemoManifest",
       "type": "object"
     },
+    "EmptySessionRequest": {
+      "additionalProperties": false,
+      "description": "Text-free control intent; no settings, timestamps or completion payload.",
+      "properties": {},
+      "title": "EmptySessionRequest",
+      "type": "object"
+    },
+    "EndSessionOutcome": {
+      "discriminator": {
+        "mapping": {
+          "ended": "#/$defs/SessionEnded",
+          "rejected": "#/$defs/SessionFailure"
+        },
+        "propertyName": "status"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SessionEnded"
+        },
+        {
+          "$ref": "#/$defs/SessionFailure"
+        }
+      ],
+      "title": "EndSessionOutcome"
+    },
     "HeadingBlock": {
       "additionalProperties": false,
       "properties": {
@@ -447,6 +556,48 @@
       "title": "HealthResponse",
       "type": "object"
     },
+    "HeartbeatOutcome": {
+      "discriminator": {
+        "mapping": {
+          "rejected": "#/$defs/SessionFailure",
+          "renewed": "#/$defs/SessionRenewed"
+        },
+        "propertyName": "status"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SessionRenewed"
+        },
+        {
+          "$ref": "#/$defs/SessionFailure"
+        }
+      ],
+      "title": "HeartbeatOutcome"
+    },
+    "Lease": {
+      "additionalProperties": false,
+      "description": "Server-monotonic remaining duration at response construction, in milliseconds.",
+      "properties": {
+        "heartbeatIntervalMs": {
+          "const": 60000,
+          "default": 60000,
+          "title": "Heartbeatintervalms",
+          "type": "integer"
+        },
+        "remainingMs": {
+          "maximum": 1800000,
+          "minimum": 0,
+          "title": "Remainingms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "remainingMs",
+        "heartbeatIntervalMs"
+      ],
+      "title": "Lease",
+      "type": "object"
+    },
     "PageSnapshot": {
       "additionalProperties": false,
       "properties": {
@@ -485,6 +636,208 @@
         "pages"
       ],
       "title": "PageSnapshot",
+      "type": "object"
+    },
+    "ReadSessionOutcome": {
+      "discriminator": {
+        "mapping": {
+          "active": "#/$defs/SessionActive",
+          "rejected": "#/$defs/SessionFailure"
+        },
+        "propertyName": "status"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SessionActive"
+        },
+        {
+          "$ref": "#/$defs/SessionFailure"
+        }
+      ],
+      "title": "ReadSessionOutcome"
+    },
+    "SessionActive": {
+      "additionalProperties": false,
+      "properties": {
+        "session": {
+          "$ref": "#/$defs/SessionView"
+        },
+        "status": {
+          "const": "active",
+          "default": "active",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "session"
+      ],
+      "title": "SessionActive",
+      "type": "object"
+    },
+    "SessionCreated": {
+      "additionalProperties": false,
+      "properties": {
+        "session": {
+          "$ref": "#/$defs/SessionView"
+        },
+        "sessionHandle": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Sessionhandle",
+          "type": "string"
+        },
+        "status": {
+          "const": "created",
+          "default": "created",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "sessionHandle",
+        "session"
+      ],
+      "title": "SessionCreated",
+      "type": "object"
+    },
+    "SessionEnded": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "ended",
+          "default": "ended",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "SessionEnded",
+      "type": "object"
+    },
+    "SessionFailure": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid-request",
+            "unavailable",
+            "capacity",
+            "saved-unavailable"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "status": {
+          "const": "rejected",
+          "default": "rejected",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "code"
+      ],
+      "title": "SessionFailure",
+      "type": "object"
+    },
+    "SessionRenewed": {
+      "additionalProperties": false,
+      "properties": {
+        "lease": {
+          "$ref": "#/$defs/Lease"
+        },
+        "status": {
+          "const": "renewed",
+          "default": "renewed",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "lease"
+      ],
+      "title": "SessionRenewed",
+      "type": "object"
+    },
+    "SessionView": {
+      "additionalProperties": false,
+      "properties": {
+        "acknowledged": {
+          "const": true,
+          "title": "Acknowledged",
+          "type": "boolean"
+        },
+        "attempt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AttemptState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detail": {
+          "enum": [
+            "brief",
+            "detailed"
+          ],
+          "title": "Detail",
+          "type": "string"
+        },
+        "documentId": {
+          "const": "strategisk-ledelse-v2",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "documentInstanceId": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Documentinstanceid",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "nb",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "lease": {
+          "$ref": "#/$defs/Lease"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AcceptedSummary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "documentId",
+        "documentInstanceId",
+        "language",
+        "detail",
+        "acknowledged",
+        "lease",
+        "attempt",
+        "summary"
+      ],
+      "title": "SessionView",
       "type": "object"
     },
     "SnapshotPage": {
@@ -545,6 +898,24 @@
       ],
       "title": "SourceSegment",
       "type": "object"
+    },
+    "SummaryAttemptOutcome": {
+      "discriminator": {
+        "mapping": {
+          "loading": "#/$defs/SummaryStarted",
+          "rejected": "#/$defs/SessionFailure"
+        },
+        "propertyName": "status"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SummaryStarted"
+        },
+        {
+          "$ref": "#/$defs/SessionFailure"
+        }
+      ],
+      "title": "SummaryAttemptOutcome"
     },
     "SummaryCandidate": {
       "additionalProperties": false,
@@ -628,6 +999,34 @@
       "title": "SummaryNotice",
       "type": "object"
     },
+    "SummaryStarted": {
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Attemptid",
+          "type": "string"
+        },
+        "lease": {
+          "$ref": "#/$defs/Lease"
+        },
+        "status": {
+          "const": "loading",
+          "default": "loading",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "attemptId",
+        "lease"
+      ],
+      "title": "SummaryStarted",
+      "type": "object"
+    },
     "TextRun": {
       "additionalProperties": false,
       "properties": {
@@ -694,14 +1093,35 @@
     "AcceptedSummary": {
       "$ref": "#/$defs/AcceptedSummary"
     },
+    "CreateSessionOutcome": {
+      "$ref": "#/$defs/CreateSessionOutcome"
+    },
+    "CreateSessionRequest": {
+      "$ref": "#/$defs/CreateSessionRequest"
+    },
     "DemoManifest": {
       "$ref": "#/$defs/DemoManifest"
+    },
+    "EmptySessionRequest": {
+      "$ref": "#/$defs/EmptySessionRequest"
+    },
+    "EndSessionOutcome": {
+      "$ref": "#/$defs/EndSessionOutcome"
     },
     "HealthResponse": {
       "$ref": "#/$defs/HealthResponse"
     },
+    "HeartbeatOutcome": {
+      "$ref": "#/$defs/HeartbeatOutcome"
+    },
     "PageSnapshot": {
       "$ref": "#/$defs/PageSnapshot"
+    },
+    "ReadSessionOutcome": {
+      "$ref": "#/$defs/ReadSessionOutcome"
+    },
+    "SummaryAttemptOutcome": {
+      "$ref": "#/$defs/SummaryAttemptOutcome"
     },
     "SummaryCandidate": {
       "$ref": "#/$defs/SummaryCandidate"
@@ -712,7 +1132,14 @@
     "SummaryCandidate",
     "PageSnapshot",
     "DemoManifest",
-    "AcceptedSummary"
+    "AcceptedSummary",
+    "CreateSessionRequest",
+    "EmptySessionRequest",
+    "CreateSessionOutcome",
+    "ReadSessionOutcome",
+    "HeartbeatOutcome",
+    "EndSessionOutcome",
+    "SummaryAttemptOutcome"
   ],
   "title": "Contracts",
   "type": "object"

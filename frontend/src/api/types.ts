@@ -325,7 +325,25 @@ export type Physicalpage = number
 export type Segments = [SourceSegment] | [SourceSegment, SourceSegment] | [SourceSegment, SourceSegment, SourceSegment]
 export type Highlighted = boolean
 export type Text2 = string
-export type Documentid1 = string
+export type CreateSessionOutcome = SessionCreated | SessionFailure
+export type Acknowledged = true
+export type Id2 = string
+export type Status = 'loading' | 'accepted' | 'rejected'
+export type Detail1 = 'brief' | 'detailed'
+export type Documentid1 = 'strategisk-ledelse-v2'
+export type Documentinstanceid = string
+export type Language1 = 'nb' | 'en'
+export type Heartbeatintervalms = 60000
+export type Remainingms = number
+export type Sessionhandle = string
+export type Status1 = 'created'
+export type Code1 = 'invalid-request' | 'unavailable' | 'capacity' | 'saved-unavailable'
+export type Status2 = 'rejected'
+export type Acknowledged1 = true
+export type Detail2 = 'brief' | 'detailed'
+export type Documentid2 = 'strategisk-ledelse-v2'
+export type Language2 = 'nb' | 'en'
+export type Documentid3 = string
 export type Filename1 = string
 export type Pagecount = number
 export type Pagessha256 = string
@@ -335,11 +353,15 @@ export type Pdfsha256 = string
  * @maxItems 4
  */
 export type Variants = [VariantRecord, VariantRecord, VariantRecord, VariantRecord]
-export type Detail1 = 'brief' | 'detailed'
-export type Language1 = 'nb' | 'en'
+export type Detail3 = 'brief' | 'detailed'
+export type Language3 = 'nb' | 'en'
 export type Sha256 = string
-export type Status = 'ok'
-export type Documentid2 = string
+export type EndSessionOutcome = SessionEnded | SessionFailure
+export type Status3 = 'ended'
+export type Status4 = 'ok'
+export type HeartbeatOutcome = SessionRenewed | SessionFailure
+export type Status5 = 'renewed'
+export type Documentid4 = string
 export type Originallanguage1 = 'nb' | 'en'
 /**
  * @minItems 1
@@ -354,6 +376,11 @@ export type Physicalpage1 = number
 export type Sourceeligible = boolean
 export type Text3 = string
 export type Pdfsha2561 = string
+export type ReadSessionOutcome = SessionActive | SessionFailure
+export type Status6 = 'active'
+export type SummaryAttemptOutcome = SummaryStarted | SessionFailure
+export type Attemptid = string
+export type Status7 = 'loading'
 /**
  * @minItems 1
  * @maxItems 60
@@ -678,14 +705,21 @@ export type References1 =
       CandidateReference
     ]
 export type Type4 = 'list'
-export type Detail2 = 'brief' | 'detailed'
-export type Language2 = 'nb' | 'en'
+export type Detail4 = 'brief' | 'detailed'
+export type Language4 = 'nb' | 'en'
 
 export interface Contracts {
   AcceptedSummary: AcceptedSummary
+  CreateSessionOutcome: CreateSessionOutcome
+  CreateSessionRequest: CreateSessionRequest
   DemoManifest: DemoManifest
+  EmptySessionRequest: EmptySessionRequest
+  EndSessionOutcome: EndSessionOutcome
   HealthResponse: HealthResponse
+  HeartbeatOutcome: HeartbeatOutcome
   PageSnapshot: PageSnapshot
+  ReadSessionOutcome: ReadSessionOutcome
+  SummaryAttemptOutcome: SummaryAttemptOutcome
   SummaryCandidate: SummaryCandidate
 }
 export interface AcceptedSummary {
@@ -735,8 +769,44 @@ export interface SourceSegment {
   highlighted: Highlighted
   text: Text2
 }
-export interface DemoManifest {
+export interface SessionCreated {
+  session: SessionView
+  sessionHandle: Sessionhandle
+  status: Status1
+}
+export interface SessionView {
+  acknowledged: Acknowledged
+  attempt: AttemptState | null
+  detail: Detail1
   documentId: Documentid1
+  documentInstanceId: Documentinstanceid
+  language: Language1
+  lease: Lease
+  summary: AcceptedSummary | null
+}
+export interface AttemptState {
+  id: Id2
+  status: Status
+}
+/**
+ * Server-monotonic remaining duration at response construction, in milliseconds.
+ */
+export interface Lease {
+  heartbeatIntervalMs: Heartbeatintervalms
+  remainingMs: Remainingms
+}
+export interface SessionFailure {
+  code: Code1
+  status: Status2
+}
+export interface CreateSessionRequest {
+  acknowledged: Acknowledged1
+  detail: Detail2
+  documentId: Documentid2
+  language: Language2
+}
+export interface DemoManifest {
+  documentId: Documentid3
   fileName: Filename1
   pageCount: Pagecount
   pagesSha256: Pagessha256
@@ -744,15 +814,26 @@ export interface DemoManifest {
   variants: Variants
 }
 export interface VariantRecord {
-  detail: Detail1
-  language: Language1
+  detail: Detail3
+  language: Language3
   sha256: Sha256
 }
+/**
+ * Text-free control intent; no settings, timestamps or completion payload.
+ */
+export interface EmptySessionRequest {}
+export interface SessionEnded {
+  status: Status3
+}
 export interface HealthResponse {
-  status: Status
+  status: Status4
+}
+export interface SessionRenewed {
+  lease: Lease
+  status: Status5
 }
 export interface PageSnapshot {
-  documentId: Documentid2
+  documentId: Documentid4
   originalLanguage: Originallanguage1
   pages: Pages
   pdfSha256: Pdfsha2561
@@ -763,10 +844,19 @@ export interface SnapshotPage {
   sourceEligible: Sourceeligible
   text: Text3
 }
+export interface SessionActive {
+  session: SessionView
+  status: Status6
+}
+export interface SummaryStarted {
+  attemptId: Attemptid
+  lease: Lease
+  status: Status7
+}
 export interface SummaryCandidate {
   blocks: Blocks1
-  detail: Detail2
-  language: Language2
+  detail: Detail4
+  language: Language4
 }
 export interface CandidateProse {
   content: Content3

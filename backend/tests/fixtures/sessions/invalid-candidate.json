@@ -1,0 +1,8 @@
+{
+  "language": "en",
+  "detail": "brief",
+  "blocks": [
+    {"type": "heading", "level": 2, "content": [{"text": "Owned negative session fixture", "emphasis": "plain"}]},
+    {"type": "prose", "content": [{"text": "Synthetic claim, never real demo evidence.", "emphasis": "plain"}], "references": [{"physicalPage": 1, "excerpt": "Owned passage absent from the approved PDF."}]}
+  ]
+}

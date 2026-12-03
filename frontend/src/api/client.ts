@@ -1,4 +1,7 @@
-import type { HealthResponse } from './types'
+import type {
+  CreateSessionOutcome, CreateSessionRequest, EndSessionOutcome, HealthResponse,
+  HeartbeatOutcome, ReadSessionOutcome, SummaryAttemptOutcome,
+} from './types'
 
 export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
   const response = await fetch('/api/health', { signal, credentials: 'same-origin' })
@@ -9,4 +12,60 @@ export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
     Object.keys(value).length !== 1 || !('status' in value) || value.status !== 'ok'
   ) throw new Error('Unexpected local health response')
   return { status: value.status }
+}
+
+// Every tab owns its handle in memory. These operations keep no identity, content,
+// storage, timer or controller state and never retry. A future browser consumer
+// must send its own 60-second heartbeat and revalidate with readStudySession after
+// an uncertain wake before reusing content. On confirmed New session it must clear
+// its handle/content/progress synchronously BEFORE awaiting endStudySession.
+// Cancelling confirmation calls nothing; changing views does not end an attempt.
+type StudyOutcome = CreateSessionOutcome | ReadSessionOutcome | HeartbeatOutcome |
+  EndSessionOutcome | SummaryAttemptOutcome
+
+async function studyRequest<T extends StudyOutcome>(
+  path: string, method: 'GET' | 'POST', success: StudyOutcome['status'], handle?: string,
+  body?: CreateSessionRequest | Record<string, never>, signal?: AbortSignal,
+): Promise<T> {
+  const response = await fetch(`/api/study/${path}`, {
+    method, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal,
+    headers: {
+      ...(handle === undefined ? {} : { 'X-Study-Session': handle }),
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+    },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  })
+  const value: unknown = await response.json().catch(() => null)
+  if (typeof value !== 'object' || value === null || !('status' in value)) {
+    throw new Error('Local study request unavailable')
+  }
+  if (value.status === 'rejected') {
+    if (!('code' in value) || typeof value.code !== 'string' ||
+      !['invalid-request', 'unavailable', 'capacity', 'saved-unavailable'].includes(value.code)) {
+      throw new Error('Unexpected local study response')
+    }
+  } else if (!response.ok || value.status !== success) {
+    throw new Error('Unexpected local study response')
+  }
+  return value as T
+}
+
+export function createStudySession(body: CreateSessionRequest, signal?: AbortSignal): Promise<CreateSessionOutcome> {
+  return studyRequest('sessions', 'POST', 'created', undefined, body, signal)
+}
+
+export function readStudySession(handle: string, signal?: AbortSignal): Promise<ReadSessionOutcome> {
+  return studyRequest('session', 'GET', 'active', handle, undefined, signal)
+}
+
+export function heartbeatStudySession(handle: string, signal?: AbortSignal): Promise<HeartbeatOutcome> {
+  return studyRequest('heartbeat', 'POST', 'renewed', handle, {}, signal)
+}
+
+export function endStudySession(handle: string, signal?: AbortSignal): Promise<EndSessionOutcome> {
+  return studyRequest('end', 'POST', 'ended', handle, {}, signal)
+}
+
+export function startSavedSummary(handle: string, signal?: AbortSignal): Promise<SummaryAttemptOutcome> {
+  return studyRequest('summary', 'POST', 'loading', handle, {}, signal)
 }

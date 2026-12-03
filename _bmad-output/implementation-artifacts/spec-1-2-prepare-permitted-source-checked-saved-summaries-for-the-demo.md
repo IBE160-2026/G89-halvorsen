@@ -100,3 +100,5 @@ context:
 - `uv run --locked python scripts/verify_demo_data.py` — four statuses/nonzero failures; no-key/synthetic-key, denied network, unchanged costs. Separately review original/coverage/every claim.
 
 **Executed result (2026-12-03):** 130 backend tests pass; schema/type drift, frontend lint/build, four-variant CLI and all seven matrix rows pass. All 16 review findings were individually triaged; fixes verified, no deferred work. See [full acceptance/test evidence](story-1-2-verification-2026-12-03.md).
+
+**Owner-directed walkthrough closure (2026-12-03):** Existing automated results remain valid; no rerun. Full human factual review is unverified and sprint Story 1.2 stays review. This specification's done state records implementation completion, not overall human/content acceptance. Approved criteria and frozen intent are unchanged.

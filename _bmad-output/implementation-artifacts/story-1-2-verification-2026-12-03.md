@@ -1,6 +1,6 @@
 # Story 1.2 — local implementation and verification
 
-Date: 2026-12-03. Implementation complete; sprint status **review**.
+Date: 2026-12-03. Implementation complete; sprint status **review**. The owner has closed the walkthrough using existing evidence. Automated checks are passed; full human factual review remains **unverified**, so overall story acceptance is not marked complete.
 Baseline: `e7eb91651b82f775f64652f012d35f407c519033`.
 
 ## Source and content acceptance
@@ -24,7 +24,7 @@ Story 1.2 acceptance blocks:
 | --- | --- |
 | Approved document and uses | PASS — Camilla's exact-edition decision and local/demo/repository/package/examiner conditions recorded; originals/private evidence excluded. |
 | Physical-page preparation | PASS — fresh pypdf extraction equals 26/26 snapshot texts; independent pdfplumber extraction locates all 66 contributing references on their cited physical pages. |
-| Four reviewed variants | PASS — exactly nb/en × Brief/Detailed; both Brief variants cover C1–C5; both Detailed variants cover C1–C5 and D6–D10. |
+| Four reviewed variants | AUTOMATED PASS / FULL HUMAN FACTUAL REVIEW UNVERIFIED — exactly nb/en × Brief/Detailed; Codex editorial review and coverage are recorded; human acceptance is not inferred. |
 | Canonical contracts | PASS — bounded strict backend DTOs, camelCase JSON Schema and reproducible TypeScript generation; existing Health contract/serving preserved. |
 | Reusable acceptance | PASS — whole shape before sources, atomic rejection, exact-first then NFC/whitespace-only matching, original context/highlights, inert literal content, no repair/fallback. |
 | Independent verifier | PASS — four statuses and nonzero failure; no server/session/parser/key/provider/cost file required. |
@@ -179,3 +179,18 @@ or external scholarly validation is claimed. TypeScript types provide compile-ti
 later consumers still must use backend acceptance for runtime checks. Visual source-panel
 behavior is not implemented in this slice. Native Windows/manual accessibility evidence
 for Story 1.1 remains pending. Story 1.2 stays review and Story 1.3 stays backlog.
+
+## Walkthrough closure — owner direction, 2026-12-03
+
+The owner requested closure on the existing results and sequential continuation of
+Epic 1. This closes the walkthrough process; it is not evidence that a human has read
+and accepted every summary claim. The 96-test targeted run, earlier 130-test full run,
+contract/build checks, 26 page slots and 66 reference locations remain valid because
+application/asset bytes have not changed. They were not repeated for this closure.
+
+The human factual-support portion of acceptance remains explicitly unverified and
+Story 1.2 stays **review**. The implementation specification's done state describes
+completed implementation/review work, not full human factual acceptance. No requirement,
+threshold, source permission or later-story prerequisite was waived. Windows evidence
+for Story 1.1 remains unverified. Subsequent technical work must preserve these open
+items and cannot claim final factual/demo acceptance from automated source matches.

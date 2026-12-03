@@ -1,6 +1,6 @@
 # AI Study Buddy — historie 1.2
 
-## 2026-12-03 kl. 19:41 — Camilla Halvorsen
+## 2026-12-03 kl. 20:02 — Camilla Halvorsen
 
 ### Oppgave
 
@@ -134,7 +134,14 @@ Starte historie 1.2 etter Camillas uttrykkelige instruks, med prosjektets bmad-b
 - **Ingen nye appfeil funnet** i disse kontrollene. Begrensninger: automatisk valid er struktur/lokalisering, ikke semantisk vurdering; menneskelig faglig aksept er ikke registrert; kildedokumentets opplyste historiske/bibliografiske uklarheter og grafiske utelatelser består; faktisk kildepanel/browsermarkering og Windows-/manuell tilgjengelighet er ikke verifisert av denne dataslicen. Ingen endring av godkjent Detailed-minimum (fem kjerne + minst tre tillegg); eksisterende varianter dekker alle ti.
 - [Testrapportens nye Testing-seksjon](../../_bmad-output/implementation-artifacts/story-1-2-verification-2026-12-03.md#walkthrough-testing--requested-risk-focused-rerun-2026-12-03) dokumenterer utførte tester, direkte CLI-observasjoner, valgfri menneskelig lesesjekk og begrensninger. Rapportoppdateringen er lokalt committet i **`0d9431f`** (`docs: record Story 1.2 walkthrough testing`), kun rapportfilen. Ingen push/publisering. Testing-steget er gjennomført; neste workflowhandling venter på brukerens eventuelle samlede vurdering, ikke ny PDF-/specgodkjenning. 1.2 review, 1.1 in-progress og 1.3 backlog er uendret.
 
+#### Walkthrough avsluttet; videre Epic 1-arbeid autorisert
+
+- Camilla ba om å avslutte walkthrough på eksisterende gyldige resultater og fortsette Story 1.3–1.6 i rekkefølge, med selvstendig arbeid og stopp ved obligatoriske BMAD-godkjenninger/reelle blokkeringer/eksterne API-kall/kostnader. Dette er en uttrykkelig prosessavslutning og videreføring, ikke bevis på fullført menneskelig fagkontroll.
+- Wrapup-steget er lest og workflow.on_complete løst til tomt; walkthrough er avsluttet. Ingen tester eller faglig gjennomgang er gjentatt. Testrapportens samlede vurdering er presisert til automatiske kontroller bestått / full menneskelig fagkontroll uverifisert. Kriterier/terskler og frosset intent er uendret. Sprint 1.2 beholdes **review**, med presiserende kommentar; spec done betyr implementering ferdig, ikke all bruker-/fagaksept.
+- Windows-/manuelle bevis for 1.1 står fortsatt uverifisert/in-progress. Ny 1.3-build er startet på planstadiet, med selvstendig session-service som én leveranse; 1.4–1.6 følger sekvensielt etter sine nødvendige kontrollpunkter.
+- Brukerens nye krav om **én lokal commit per Story** går foran loggskillens standard om separat loggcommit: videre kode/test/dokumentasjon/logg samles i storycommiten ved fullføring. Ingen ny separat logg- eller statuscommit her, ingen omskriving av eksisterende historikk og ingen push.
+
 ### Åpne punkter
 
-- Story 1.2 er levert til review; bmad-walkthrough Testing er gjennomført med 96 nye målrettede beståtte tester og separate faglige vurderinger/begrensninger. Brukerens eventuelle samlede vurdering og sluttaksept gjenstår før sprintoppføringen lukkes. PDF-valg og utviklingsspesifikasjon er allerede godkjent og skal ikke etterspørres på nytt. Se eksisterende PDF-/demo-punkt i issues.md.
-- 1.1s dokumenterte Windows-/manuelle kontroller og senere særskilt API-/kostnadsautorisasjon står uendret i eksisterende prosjektoppfølging. Story 1.3 er ikke startet.
+- Walkthrough for 1.2 er avsluttet. Full menneskelig fagkontroll er fortsatt uverifisert; sprinten står review. PDF-valg og utviklingsspesifikasjon er allerede godkjent og skal ikke spørres om igjen. Automatiske kontroller er bestått, uten at de gjøres om til menneskelig fagaksept.
+- 1.1s Windows-/manuelle kontroller og senere særskilt API-/kostnadsautorisasjon står uendret. 1.3 er under planlegging og venter sin obligatoriske spesifikasjonsgodkjenning; se neste histories logg.
