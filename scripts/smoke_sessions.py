@@ -40,6 +40,29 @@ def material(port, handle):
     raise AssertionError("Saved attempt did not finish within five seconds")
 
 
+def verify_variants(port):
+    """Identical real-service assertions for native and packaged launch adapters."""
+    from backend.app.demo_assets import load_candidate, load_document
+    from backend.app.summary_validation import accept_summary
+    document = load_document()
+    for language in ("nb", "en"):
+        for detail in ("brief", "detailed"):
+            _, admitted = contact(port, "sessions", body={**REQUEST, "language": language, "detail": detail})
+            assert admitted["status"] == "created"
+            handle = admitted["sessionHandle"]
+            assert contact(port, "summary", handle=handle, body={})[1]["status"] == "loading"
+            actual = material(port, handle)["session"]["summary"]
+            expected = accept_summary(load_candidate(language, detail), document.snapshot,
+                                      file_name=document.manifest.file_name,
+                                      language=language, detail=detail).model_dump(by_alias=True)
+            assert actual == expected, "Accepted saved variant/source bundle differs"
+            assert all(any(s["highlighted"] for s in source["segments"]) for source in actual["sources"])
+            assert contact(port, "end", handle=handle, body={})[1] == {"status": "ended"}
+            assert contact(port, "session", handle=handle)[1]["code"] == "unavailable"
+    assert contact(port, "heartbeat", body={})[1]["code"] == "unavailable"
+    assert contact(port, "sessions", body={**REQUEST, "acknowledged": False})[0] == 422
+
+
 def main():
     before_cost = snapshot()
     protected = [ROOT / "demo/assets", ROOT / "demo/review"]
@@ -48,6 +71,7 @@ def main():
     prior_handle = None
     for key in (False, True):
         with running(port, key=key, interrupt=True):
+            verify_variants(port)
             if prior_handle:
                 assert contact(port, "session", handle=prior_handle)[1]["code"] == "unavailable"
             _, first = contact(port, "sessions", body=REQUEST)

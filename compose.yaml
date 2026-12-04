@@ -1,0 +1,23 @@
+# Build only through scripts/docker_demo.py: no workspace build context exists here.
+name: ai-study-buddy-demo
+services:
+  demo:
+    image: ai-study-buddy-demo:story-1.6
+    platform: linux/arm64
+    pull_policy: never
+    init: true
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    ports:
+      - "127.0.0.1:8000:8000"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 256m
+    stop_grace_period: 10s
+    networks: [local]
+networks:
+  local:
+    driver: bridge

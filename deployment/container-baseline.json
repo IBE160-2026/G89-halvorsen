@@ -1,0 +1,385 @@
+{
+  "verifiedOn": "2026-12-04",
+  "platform": "linux/arm64",
+  "host": {
+    "system": "macOS-26.6.2-arm64-arm-64bit",
+    "cpu": "arm64"
+  },
+  "engine": {
+    "context": "desktop-linux",
+    "endpoint": "unix:///Users/camillathalvorsen/.docker/run/docker.sock",
+    "server": "29.8.0",
+    "compose": "v5.5.1",
+    "buildx": "v0.37.0",
+    "buildkit": "v0.33.0",
+    "driver": "docker"
+  },
+  "tools": {
+    "node": "26.8.2",
+    "npm": "11.19.1",
+    "python": "3.14.7",
+    "uv": "0.12.15"
+  },
+  "images": {
+    "node": {
+      "reference": "docker.io/library/node:26.8.2-bookworm-slim",
+      "digest": "sha256:cd9f682fa2885cd1056e830424764158570061c59736a1da836bc3d73df095ae",
+      "linuxArm64Manifest": "sha256:44a4454ab04721cfcf435fd08c168494ef62a6806686b15bf87d3ab687535934",
+      "manifest": {
+        "manifests": [
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "amd64",
+              "org.opencontainers.image.base.digest": "sha256:5ae3c39ebd15e229dcedd5cee596b2497182493d41ff162e824ba13fc1b2b867",
+              "org.opencontainers.image.base.name": "debian:bookworm-slim",
+              "org.opencontainers.image.created": "2026-09-09T20:52:05Z",
+              "org.opencontainers.image.revision": "37430ab31ecfdfe9183f0e55256491359a5f5865",
+              "org.opencontainers.image.source": "https://github.com/nodejs/docker-node.git#37430ab31ecfdfe9183f0e55256491359a5f5865:26/bookworm-slim",
+              "org.opencontainers.image.url": "https://hub.docker.com/_/node",
+              "org.opencontainers.image.version": "26-bookworm-slim"
+            },
+            "digest": "sha256:6e685d638c472d81fdf86b944e3487f0d3b5e747d5099f936d4d2256cd1201d5",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "amd64",
+              "os": "linux"
+            },
+            "size": 1737
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "amd64",
+              "vnd.docker.reference.digest": "sha256:6e685d638c472d81fdf86b944e3487f0d3b5e747d5099f936d4d2256cd1201d5",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "digest": "sha256:c1dcf49eca04b1ca31f4e93ecd1509792ac322f50a1bdc6007efd55ca0db86ab",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            },
+            "size": 841
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "arm64v8",
+              "org.opencontainers.image.base.digest": "sha256:6bd27d44e6c32a66bbd72d7cb2b76a8ae3497ec2e5274a81abd1b37f6013fa1f",
+              "org.opencontainers.image.base.name": "debian:bookworm-slim",
+              "org.opencontainers.image.created": "2026-09-09T20:55:31Z",
+              "org.opencontainers.image.revision": "37430ab31ecfdfe9183f0e55256491359a5f5865",
+              "org.opencontainers.image.source": "https://github.com/nodejs/docker-node.git#37430ab31ecfdfe9183f0e55256491359a5f5865:26/bookworm-slim",
+              "org.opencontainers.image.url": "https://hub.docker.com/_/node",
+              "org.opencontainers.image.version": "26-bookworm-slim"
+            },
+            "digest": "sha256:44a4454ab04721cfcf435fd08c168494ef62a6806686b15bf87d3ab687535934",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "arm64",
+              "os": "linux",
+              "variant": "v8"
+            },
+            "size": 1739
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "arm64v8",
+              "vnd.docker.reference.digest": "sha256:44a4454ab04721cfcf435fd08c168494ef62a6806686b15bf87d3ab687535934",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "digest": "sha256:6f483f268bae8d0b49686af311f5251e9fecf2241a0d265c0410cf8efa2072f4",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            },
+            "size": 841
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "ppc64le",
+              "org.opencontainers.image.base.digest": "sha256:1a51c4ab0470eee849b8a2b565729259eb64159d80dd6481330a17853dcc969f",
+              "org.opencontainers.image.base.name": "debian:bookworm-slim",
+              "org.opencontainers.image.created": "2026-09-09T20:51:35Z",
+              "org.opencontainers.image.revision": "37430ab31ecfdfe9183f0e55256491359a5f5865",
+              "org.opencontainers.image.source": "https://github.com/nodejs/docker-node.git#37430ab31ecfdfe9183f0e55256491359a5f5865:26/bookworm-slim",
+              "org.opencontainers.image.url": "https://hub.docker.com/_/node",
+              "org.opencontainers.image.version": "26-bookworm-slim"
+            },
+            "digest": "sha256:f293c236052e8688dcfaa25ad3a7555ea4223464a3c2a13a14c12c58da523872",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "ppc64le",
+              "os": "linux"
+            },
+            "size": 1739
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "ppc64le",
+              "vnd.docker.reference.digest": "sha256:f293c236052e8688dcfaa25ad3a7555ea4223464a3c2a13a14c12c58da523872",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "digest": "sha256:c4daaa76b3f1079dd6bf885a57d327ffdfd0dda59499d3a959af1533ff53565a",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            },
+            "size": 841
+          }
+        ],
+        "mediaType": "application/vnd.oci.image.index.v1+json",
+        "schemaVersion": 2
+      }
+    },
+    "python": {
+      "reference": "docker.io/library/python:3.14.7-slim-bookworm",
+      "digest": "sha256:82bc3c539b8813ada9d68c63b40158fa002f7f33de9bf3312a3dfdc0620dff56",
+      "linuxArm64Manifest": "sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+      "manifest": {
+        "manifests": [
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "amd64",
+              "org.opencontainers.image.base.digest": "sha256:f3034a6ec3c1205360777c4aae76234998866ad18806ae62b63a3f84ccad782b",
+              "org.opencontainers.image.base.name": "debian:bookworm-slim",
+              "org.opencontainers.image.created": "2026-09-19T00:55:49Z",
+              "org.opencontainers.image.revision": "688a0b86bb44289df16a363e9f41d90514c1a5f9",
+              "org.opencontainers.image.source": "https://github.com/docker-library/python.git#688a0b86bb44289df16a363e9f41d90514c1a5f9:3.14/slim-bookworm",
+              "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+              "org.opencontainers.image.version": "3.14.7-slim-bookworm"
+            },
+            "digest": "sha256:998acd06f485adfd6890e3e15a4b542543e0cf22ff904310095da328a5e3e561",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "amd64",
+              "os": "linux"
+            },
+            "size": 1751
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "amd64",
+              "vnd.docker.reference.digest": "sha256:998acd06f485adfd6890e3e15a4b542543e0cf22ff904310095da328a5e3e561",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "digest": "sha256:136baa341c0766fe14ae00ff2c0105cc30138f5c9599b253c3838872cf4c491d",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            },
+            "size": 841
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "arm32v7",
+              "org.opencontainers.image.base.digest": "sha256:523460af6da3f308775ef6f50ce4fdaa5b71c8ca2b88d0ddbb44d7b17d497379",
+              "org.opencontainers.image.base.name": "debian:bookworm-slim",
+              "org.opencontainers.image.created": "2026-09-19T01:41:19Z",
+              "org.opencontainers.image.revision": "688a0b86bb44289df16a363e9f41d90514c1a5f9",
+              "org.opencontainers.image.source": "https://github.com/docker-library/python.git#688a0b86bb44289df16a363e9f41d90514c1a5f9:3.14/slim-bookworm",
+              "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+              "org.opencontainers.image.version": "3.14.7-slim-bookworm"
+            },
+            "digest": "sha256:787e5230876006001cc0d6e92e7de75da2c7d4fa21d90ad4dedcf7347cf2f60e",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "arm",
+              "os": "linux",
+              "variant": "v7"
+            },
+            "size": 1753
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "arm32v7",
+              "vnd.docker.reference.digest": "sha256:787e5230876006001cc0d6e92e7de75da2c7d4fa21d90ad4dedcf7347cf2f60e",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "digest": "sha256:2dbe98539ece7338b2f272cd0db090bf1ee3c41aa772edaad139934f7180821d",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            },
+            "size": 841
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "arm64v8",
+              "org.opencontainers.image.base.digest": "sha256:0c8bbb8e987a035fe1d9704eb2e571b7e9a836e1caa46345290674b45b69e417",
+              "org.opencontainers.image.base.name": "debian:bookworm-slim",
+              "org.opencontainers.image.created": "2026-09-19T00:59:01Z",
+              "org.opencontainers.image.revision": "688a0b86bb44289df16a363e9f41d90514c1a5f9",
+              "org.opencontainers.image.source": "https://github.com/docker-library/python.git#688a0b86bb44289df16a363e9f41d90514c1a5f9:3.14/slim-bookworm",
+              "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+              "org.opencontainers.image.version": "3.14.7-slim-bookworm"
+            },
+            "digest": "sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "arm64",
+              "os": "linux",
+              "variant": "v8"
+            },
+            "size": 1753
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "arm64v8",
+              "vnd.docker.reference.digest": "sha256:af1cafd27effb3b1c7c4ad8b459f118371b5d216d4659a3e68a7b5aae65b517f",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "digest": "sha256:aa53c26e92e3889a6a33c8d5f02e5fa3c8e6682081dde076d4ed47cd2e489b38",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            },
+            "size": 841
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "i386",
+              "org.opencontainers.image.base.digest": "sha256:605e8292d9d3e5288094fb9dffd68869a19771546cc11d7c3c777f9d7e0f705d",
+              "org.opencontainers.image.base.name": "debian:bookworm-slim",
+              "org.opencontainers.image.created": "2026-09-19T00:57:02Z",
+              "org.opencontainers.image.revision": "688a0b86bb44289df16a363e9f41d90514c1a5f9",
+              "org.opencontainers.image.source": "https://github.com/docker-library/python.git#688a0b86bb44289df16a363e9f41d90514c1a5f9:3.14/slim-bookworm",
+              "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+              "org.opencontainers.image.version": "3.14.7-slim-bookworm"
+            },
+            "digest": "sha256:a46b14433dcc4712c83930f4d8410e36a652c3bd7de36c07be2c269b7b85720f",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "386",
+              "os": "linux"
+            },
+            "size": 1750
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "i386",
+              "vnd.docker.reference.digest": "sha256:a46b14433dcc4712c83930f4d8410e36a652c3bd7de36c07be2c269b7b85720f",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "digest": "sha256:3cd99069a9b5c1d1aa9607219d9a1d7853b70c479c649a457b4be8d890abe73c",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            },
+            "size": 841
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "ppc64le",
+              "org.opencontainers.image.base.digest": "sha256:fed77b78795122da1e752c586260935d4254aaf96b7da8bfb9139d8b5bbba9ff",
+              "org.opencontainers.image.base.name": "debian:bookworm-slim",
+              "org.opencontainers.image.created": "2026-09-19T05:22:12Z",
+              "org.opencontainers.image.revision": "688a0b86bb44289df16a363e9f41d90514c1a5f9",
+              "org.opencontainers.image.source": "https://github.com/docker-library/python.git#688a0b86bb44289df16a363e9f41d90514c1a5f9:3.14/slim-bookworm",
+              "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+              "org.opencontainers.image.version": "3.14.7-slim-bookworm"
+            },
+            "digest": "sha256:1352fd6eef1e08ac9158ced511cc5994bdaa9956d195ece75ebf8ff01a593fd2",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "ppc64le",
+              "os": "linux"
+            },
+            "size": 1753
+          },
+          {
+            "annotations": {
+              "com.docker.official-images.bashbrew.arch": "ppc64le",
+              "vnd.docker.reference.digest": "sha256:1352fd6eef1e08ac9158ced511cc5994bdaa9956d195ece75ebf8ff01a593fd2",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "digest": "sha256:2bb74b2ba631d4e917e501dc98c764e500dc25468476f4608548ef23d5a45768",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            },
+            "size": 841
+          }
+        ],
+        "mediaType": "application/vnd.oci.image.index.v1+json",
+        "schemaVersion": 2
+      }
+    },
+    "uv": {
+      "reference": "ghcr.io/astral-sh/uv:0.12.15",
+      "digest": "sha256:62f8c047d0a0e9ece6b53fc63df902585a67a47a7f318ddec4a37db586edc8e3",
+      "linuxArm64Manifest": "sha256:0437fac418c701b4fbbfa3afce633fb439a97631bb74a912325682d2de59f082",
+      "manifest": {
+        "schemaVersion": 2,
+        "mediaType": "application/vnd.oci.image.index.v1+json",
+        "manifests": [
+          {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:68224c7eb575bc13e4723f8831331db68555125fac3939fdde78cdb6000667ad",
+            "size": 669,
+            "platform": {
+              "architecture": "amd64",
+              "os": "linux"
+            }
+          },
+          {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:6326e7d4e15bfda7ae6c496b95493ce0d33dfe6df8bcfcf3ed295a020130f0f0",
+            "size": 841,
+            "annotations": {
+              "vnd.docker.reference.digest": "sha256:68224c7eb575bc13e4723f8831331db68555125fac3939fdde78cdb6000667ad",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            }
+          },
+          {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:0437fac418c701b4fbbfa3afce633fb439a97631bb74a912325682d2de59f082",
+            "size": 669,
+            "platform": {
+              "architecture": "arm64",
+              "os": "linux"
+            }
+          },
+          {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:a6c294432c81094d79168ef7bea1ab1db132481dda9d274709846b5b00fc2b2a",
+            "size": 841,
+            "annotations": {
+              "vnd.docker.reference.digest": "sha256:0437fac418c701b4fbbfa3afce633fb439a97631bb74a912325682d2de59f082",
+              "vnd.docker.reference.type": "attestation-manifest"
+            },
+            "platform": {
+              "architecture": "unknown",
+              "os": "unknown"
+            }
+          }
+        ],
+        "annotations": {
+          "org.opencontainers.image.created": "2026-09-15T11:25:03.659Z",
+          "org.opencontainers.image.description": "An extremely fast Python package and project manager, written in Rust.",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.revision": "d35f1f2703b4a9cefbfa7fc21164e3ca4fcab933",
+          "org.opencontainers.image.source": "https://github.com/astral-sh/uv",
+          "org.opencontainers.image.title": "uv",
+          "org.opencontainers.image.url": "https://github.com/astral-sh/uv",
+          "org.opencontainers.image.version": "0.12.15"
+        }
+      }
+    }
+  },
+  "observedVersionCommands": {
+    "node --version": "v26.8.2",
+    "npm --version": "11.19.1",
+    "python --version": "Python 3.14.7",
+    "uv --version": "uv 0.12.15 (aarch64-unknown-linux-musl)"
+  }
+}

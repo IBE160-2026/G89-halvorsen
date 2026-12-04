@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
+// External built native/container servers are owned by the caller; never spawn Vite/API.
+const external = process.env.PLAYWRIGHT_EXTERNAL_SERVER === '1'
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: false,
@@ -7,7 +10,7 @@ export default defineConfig({
   reporter: 'list',
   use: { baseURL: 'http://127.0.0.1:8000', trace: 'retain-on-failure' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: [
+  webServer: external ? undefined : [
     {
       command: 'uv run --locked python -m backend.app.main --dev',
       cwd: '..',

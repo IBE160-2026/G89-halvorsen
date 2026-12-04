@@ -109,6 +109,7 @@ test('health failure and malformed contract are reported honestly and recover', 
 })
 
 test('real development proxy and Vite HMR use the single local API', async ({ page }) => {
+  test.skip(process.env.PLAYWRIGHT_EXTERNAL_SERVER === '1', 'Vite/HMR is development-only; external mode uses the unchanged built app')
   const requests: string[] = []
   page.on('request', request => requests.push(request.url()))
   await page.goto('http://127.0.0.1:5173/home')

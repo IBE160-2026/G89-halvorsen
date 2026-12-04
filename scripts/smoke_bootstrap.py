@@ -94,6 +94,24 @@ def running(port, *, key=False, dev=False, build=None, interrupt=False):
         assert stopped(port), "Local API port is still listening after shutdown"
 
 
+def verify_serving(port):
+    """Shared narrow-serving assertions for native/container adapters."""
+    status, payload, _ = fetch(port, "/api/health")
+    assert status == 200 and payload == b'{"status":"ok"}'
+    status, html, _ = fetch(port, "/home")
+    assert status == 200 and b"AI Study Buddy" in html
+    assert fetch(port, "/")[0] == 200
+    assets = re.findall(rb'(?:src|href)="(/assets/[^\"]+)"', html)
+    assert assets
+    for asset in assets:
+        status, content, headers = fetch(port, asset.decode())
+        assert status == 200 and KEY.encode() not in content
+        assert headers["content-type"] != "text/html; charset=utf-8"
+    for path in ("/api/missing", "/assets/missing.js", "/assets/%2e%2e%2f.env", "/.env", "/README.md", "/summary", "/.local/ai-study-buddy-costs/costs.json"):
+        status, content, _ = fetch(port, path)
+        assert status == 404 and json.loads(content) == {"detail": "Not found"}
+
+
 def main():
     if not (ROOT / "frontend/dist/index.html").is_file():
         raise SystemExit("Frontend build missing. Run npm --prefix frontend run build first.")
@@ -101,20 +119,7 @@ def main():
     port = available_port()
     for key in (False, True):
         with running(port, key=key, interrupt=not key):
-            status, payload, _ = fetch(port, "/api/health")
-            assert status == 200 and payload == b'{"status":"ok"}'
-            status, html, _ = fetch(port, "/home")
-            assert status == 200 and b"AI Study Buddy" in html
-            assert fetch(port, "/")[0] == 200
-            assets = re.findall(rb'(?:src|href)="(/assets/[^\"]+)"', html)
-            assert assets
-            for asset in assets:
-                status, content, headers = fetch(port, asset.decode())
-                assert status == 200 and KEY.encode() not in content
-                assert headers["content-type"] != "text/html; charset=utf-8"
-            for path in ("/api/missing", "/assets/missing.js", "/assets/%2e%2e%2f.env", "/.env", "/README.md", "/summary", "/.local/ai-study-buddy-costs/costs.json"):
-                status, content, _ = fetch(port, path)
-                assert status == 404 and json.loads(content) == {"detail": "Not found"}
+            verify_serving(port)
             # The second process must fail with a safe actionable occupied-port diagnostic.
             occupied = subprocess.run([sys.executable, "-m", "backend.app.main", "--port", str(port)], cwd=ROOT, capture_output=True, text=True, timeout=10)
             assert occupied.returncode == 1 and "Stop the process" in occupied.stdout

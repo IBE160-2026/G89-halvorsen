@@ -96,3 +96,52 @@ def test_origin_boundary_and_security_headers(build):
 def test_health_contract_projection_is_current():
     root = Path(__file__).resolve().parents[2]
     assert (root / "frontend/src/api/types.ts").read_text() == expected_types()
+
+
+@pytest.mark.parametrize("container", [False, True])
+def test_cli_native_and_explicit_container_binding_preserve_origins(build, monkeypatch, container):
+    import sys
+    import backend.app.main as entry
+    captured = {}
+    real_socket = entry.socket.socket
+
+    class Socket:
+        def setsockopt(self, *_):
+            pass
+
+        def bind(self, address):
+            captured["bind"] = address
+
+        def close(self):
+            captured["closed"] = True
+
+    class Server:
+        def __init__(self, config):
+            captured["config"] = config
+
+        def run(self, *, sockets):
+            assert len(sockets) == 1
+
+    monkeypatch.setattr(entry, "BUILD", build)
+    monkeypatch.setattr(entry.socket, "socket", Socket)
+    monkeypatch.setattr(entry.uvicorn, "Server", Server)
+    monkeypatch.setattr(sys, "argv", ["study-buddy"] + (["--container-bind"] if container else []))
+    assert entry.main() == 0
+    assert captured["bind"] == ("0.0.0.0" if container else "127.0.0.1", 8000)
+    assert captured["config"].workers == 1 and not captured["config"].access_log
+    assert captured["closed"]
+    monkeypatch.setattr(entry.socket, "socket", real_socket)
+    # Binding never broadens the browser Origin contract.
+    with TestClient(captured["config"].app) as client:
+        assert client.get("/api/health", headers={"Origin": "http://127.0.0.1:8000"}).status_code == 200
+        for origin in ("http://0.0.0.0:8000", "http://localhost:8000", "http://127.0.0.1:5173"):
+            assert client.get("/api/health", headers={"Origin": origin}).status_code == 403
+
+
+def test_container_binding_cannot_enable_dev(monkeypatch):
+    import sys
+    import backend.app.main as entry
+    monkeypatch.setattr(sys, "argv", ["study-buddy", "--container-bind", "--dev"])
+    with pytest.raises(SystemExit) as stopped:
+        entry.main()
+    assert stopped.value.code == 2

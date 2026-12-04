@@ -131,6 +131,147 @@ Press **Ctrl+C** in the server terminal to shut down. Repeat the final command t
 restart; no hidden service or persisted session is needed. The server listens on
 IPv4 loopback only and starts no reload supervisor or extra API worker.
 
+### Optional Docker demonstration — Story 1.6
+
+Native startup above remains independent of Docker. The optional image packages the
+same four approved Summary variants, original-source reader and temporary sessions.
+It adds no live processing, account/key setup, practice functions or persistent data.
+
+The observed container target is **Docker Desktop on macOS Apple arm64**, local
+`desktop-linux` Unix socket, building/running **linux/arm64**. Other Docker hosts,
+CPUs, Windows Docker and emulated targets remain unverified. Install/start Docker
+Desktop and retain the native Python/uv prerequisites for the stdlib build wrapper.
+Public base-image/dependency downloads may occur during first setup; this is not an
+offline first-install promise. Exact official image manifest digests, platform
+records and observed tool versions are in
+[`deployment/container-baseline.json`](deployment/container-baseline.json).
+
+From a clean checkout at the repository root:
+
+```text
+uv run --locked python scripts/docker_demo.py verify-context
+uv run --locked python scripts/docker_demo.py build
+uv run --locked python scripts/docker_demo.py up
+```
+
+Open **http://127.0.0.1:8000**. Stop/remove the optional service with:
+
+```text
+uv run --locked python scripts/docker_demo.py down
+```
+
+After `down`, repeat `up` for a fresh process/session. `up` waits for bounded
+health readiness, then reads each index/asset body once and checks its declared
+length, media type and exact built bytes against the running image. It needs no
+native `frontend/dist`. Only complete local delivery prints the URL; a truncated,
+missing or unexpected response returns a generic nonzero result with a stop
+instruction. Asset bodies are never retried. This startup preflight is separate
+from the full browser journey. `logs` shows the content-free local startup diagnostic. Stop a native server before `up`; both deliveries intentionally use
+host loopback port 8000. The wrapper uses a disposable credential/proxy-free Docker client configuration
+and minimal environment, retaining only the verified local context endpoint and
+installed Buildx/Compose plugins. It pins the owned Compose project explicitly.
+Host registry authentication, proxy configuration and secret variables are never
+forwarded; global Docker settings are unchanged. Owned cleanup checks the local
+endpoint without requiring Buildx. The wrapper refuses Docker/builder environment overrides,
+remote endpoints, alternate builders and an unavailable/unsupported local engine.
+No image push, registry publication or remote build is performed.
+
+`deployment/context-files.json` owns exact file paths and SHA-256 hashes. Every
+build first stages those reviewed bytes into a disposable directory, rejects
+missing/changed inputs and symlink paths, proves exact staged hashes/file set, and
+runs synthetic private-file/symlink exclusion checks. Only that directory reaches
+the local builder. `.dockerignore` independently defaults to deny, and the
+Dockerfile uses narrow copies. Do not use `docker build .` or a workspace-root build
+context. After intentional source changes, review the exact manifest paths and
+refresh affected SHA-256 records before rebuilding; never add private inputs or
+recursive directory/glob entries to the manifest.
+
+The pinned Node/npm stage builds the UI; the pinned Python/uv stage installs only
+locked production dependencies. The final image contains Python, the built UI,
+backend application and exactly seven approved asset files. Node, uv, parsers,
+provider SDKs, tests, planning/logs, private PDFs/extracts, `.env`, `.git`, caches and
+the entire `.local` cost directory/sidecars are excluded from application delivery.
+Base operating-system files and Python standard tooling remain in the official
+Python image.
+
+One process runs as fixed UID/GID `10001:10001`, under Docker init with exec-form
+startup, a read-only root, dropped capabilities, no new privileges and bounded
+16 MiB `/tmp` tmpfs. There are no host study/cost mounts or persistent volumes.
+Sessions and accepted working material stay in process memory; the app currently
+creates no scratch study copies. Ending/expiry invalidates the existing authority;
+stop/kill/restart/recreation restores no session. Shared approved demo assets and
+device originals are preserved. Cost files are never initialized, mounted or reset.
+Future separately authorized live operation must preserve a project cost-directory
+mount and a single live API owner; that later path is not implemented here.
+
+The container-only launcher denies new ordinary Python outbound socket/DNS
+operations before importing the app, permits buffered replies on connected TCP
+sockets and then calls the same server. This process-level
+boundary protects the trusted saved application; it is not an arbitrary-code or
+native-extension sandbox. The internal service bind is `0.0.0.0:8000`; the browser
+Origin allowlist remains exactly `http://127.0.0.1:8000`, and host publication is
+explicitly loopback-only. Never expose the demo on a public interface.
+
+Native/container comparison checks require the native installation and built UI
+on the host, because the suite launches both deliveries. From a clean checkout,
+prepare that comparison first (stop any manual demo):
+
+```text
+uv sync --locked
+npm --prefix frontend ci
+npm --prefix frontend run build
+uv run --locked python scripts/smoke_containers.py
+```
+
+The comparison fails early with setup instructions if the host build is missing,
+before any Docker action. Docker `build` and `up` themselves still require no host
+`frontend/dist`; the image builds and verifies its own UI.
+
+This builds/inspects local stage artifacts, checks the actual runtime filesystem,
+process/configuration/mounts/layers, compares all four accepted variants and sources
+through shared native/container assertions, tests no-key/dummy-key behavior and
+owned negative asset copies in tmpfs, and measures graceful/forced stop/restart and
+recreation. Temporary inspection images stay local. It never imports private inputs.
+
+For the same applicable browser suite against an already running **built** native
+or container server, macOS zsh:
+
+```sh
+PLAYWRIGHT_EXTERNAL_SERVER=1 npm --prefix frontend run test:e2e
+```
+
+PowerShell equivalent for an available native built server:
+
+```powershell
+$env:PLAYWRIGHT_EXTERNAL_SERVER = '1'
+try { npm --prefix frontend run test:e2e }
+finally { Remove-Item Env:PLAYWRIGHT_EXTERNAL_SERVER -ErrorAction SilentlyContinue }
+```
+
+This mode starts no Vite/API process and skips only the source-mutating Vite/HMR
+case. The default browser command below retains full development/proxy/HMR coverage.
+Browser tests include owned route/clock fixtures; they are distinct from actual
+container lifecycle and server lease evidence. Native Windows, manual accessibility,
+human source-support review and later parser/live-cost proofs remain unverified
+until executed. Exact observed delivery results and limitations are recorded in
+[`story-1-6-verification-2026-12-04.md`](_bmad-output/implementation-artifacts/story-1-6-verification-2026-12-04.md).
+
+A diagnosed large-response regression was fixed in the container-only guard:
+CPython 3.14 uses `sendmsg` to drain buffered TCP replies. The guard now permits
+that operation only without a destination on an already connected INET stream;
+new connects, DNS, sendto and addressed/datagram/unconnected sendmsg remain denied.
+Native and rebuilt-container JS bodies now agree completely (262,579 bytes and
+SHA-256), including Connection: close and range checks. Regression tests force
+real buffered delivery of 8 MiB; no compression, static-file chunk size, serving
+middleware, dependencies or Docker security settings were changed to hide it.
+The verification report preserves the initial failures and their confirmed cause.
+
+If Docker setup fails, start the local Desktop engine, unset Docker/builder overrides,
+check its linux/arm64 target and public download access, and ensure port 8000 is free.
+For a manifest mismatch, review changed approved source/lock bytes before updating
+hashes. Do not substitute tags/versions, transfer private context, switch to a remote
+builder or add provider credentials as a repair.
+
 ### Development in two terminals
 
 From the repository root, terminal 1 (macOS or PowerShell):

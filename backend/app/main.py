@@ -172,7 +172,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="AI Study Buddy: local key-free server")
     parser.add_argument("--dev", action="store_true", help="Allow the explicit Vite development origin; no frontend build required")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--container-bind", action="store_true",
+                        help="Container only: bind internally to 0.0.0.0; publish host loopback only")
     args = parser.parse_args()
+    if args.container_bind and args.dev:
+        parser.error("Container binding requires the built demonstration, without --dev.")
+    bind = "0.0.0.0" if args.container_bind else "127.0.0.1"
     if not 1024 <= args.port <= 65535:
         parser.error("Choose a local port between 1024 and 65535.")
     if not args.dev and safe_file(BUILD, "index.html") is None:
@@ -184,13 +189,13 @@ def main() -> int:
     else:
         server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     try:
-        server_socket.bind(("127.0.0.1", args.port))
+        server_socket.bind((bind, args.port))
     except OSError:
         server_socket.close()
         print(f"Cannot open local port {args.port}. Stop the process using it or choose --port with an unused port.")
         return 1
     try:
-        config = uvicorn.Config(create_app(BUILD, development=args.dev, port=args.port), host="127.0.0.1", port=args.port, workers=1, access_log=False, log_level="warning")
+        config = uvicorn.Config(create_app(BUILD, development=args.dev, port=args.port), host=bind, port=args.port, workers=1, access_log=False, log_level="warning")
         print(f"AI Study Buddy: http://127.0.0.1:{args.port} (Ctrl+C to stop)", flush=True)
         try:
             uvicorn.Server(config).run(sockets=[server_socket])
