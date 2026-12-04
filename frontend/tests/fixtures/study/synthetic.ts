@@ -17,3 +17,23 @@ export function session(overrides: Partial<SessionView> = {}): SessionView {
   return { documentId: 'strategisk-ledelse-v2', documentInstanceId: instance, acknowledged: true,
     language: 'en', detail: 'brief', lease: { ...lease }, attempt: null, summary: null, ...overrides }
 }
+
+// Ordered multi-page/Unicode/empty-context and long inert original text controls.
+// The normalized label describes backend acceptance; the UI must never rematch it.
+export function sourceSummary(): AcceptedSummary {
+  const content = summary()
+  content.sources = [
+    { id: 'unicode-source', fileName: 'Syntetisk e\u0301 - 原文.pdf', physicalPage: 2, originalLanguage: 'nb', match: 'normalized',
+      segments: [{ text: 'Før  \n', highlighted: false }, { text: 'Cafe\u0301\t og\nstrategi', highlighted: true }, { text: '\nEtter.  ', highlighted: false }] },
+    { id: 'empty-context', fileName: 'Synthetic English source.pdf', physicalPage: 7, originalLanguage: 'en', match: 'exact',
+      segments: [{ text: 'Only the original excerpt.', highlighted: true }] },
+    { id: 'long-hostile', fileName: `Synthetic ${hostile} ${'Long'.repeat(5)}.pdf`, physicalPage: 11, originalLanguage: 'nb', match: 'exact',
+      segments: [{ text: `${hostile}\n${'LongUnbrokenText'.repeat(600)}\n`, highlighted: false },
+        { text: 'Originalt sitat. 原文 e\u0301', highlighted: true }, { text: '\nSlutt.\n'.repeat(80), highlighted: false }] },
+  ]
+  content.blocks = [content.blocks[0],
+    { type: 'prose', content: [{ text: 'Synthetic explanation with three separate contributions.', emphasis: 'plain' }], sourceIds: ['unicode-source', 'empty-context', 'long-hostile'] },
+    { type: 'list', items: [{ content: [{ text: 'Synthetic list: only page seven belongs here.', emphasis: 'plain' }], sourceIds: ['empty-context'] }] }]
+  content.notices.push({ code: 'limited-source-scope', text: 'Synthetic known omissions remain available in Summary.' })
+  return content
+}

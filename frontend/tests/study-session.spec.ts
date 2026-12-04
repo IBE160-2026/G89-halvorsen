@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from '@playwright/test'
+import type { AcceptedSummary } from '../src/api/types'
 import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
 import { attempt, handle, hostile, lease, session, summary } from './fixtures/study/synthetic'
@@ -53,7 +54,10 @@ for (const language of ['nb', 'en']) for (const detail of ['brief', 'detailed'])
   test(`real approved ${language}/${detail} journey, focus, cancel and synchronous end`, async ({ page }, testInfo) => {
     const requests: string[] = []
     page.on('request', request => requests.push(request.url()))
+    const acceptedResponse = page.waitForResponse(async response => response.url().endsWith('/api/study/session') && !!(await response.json()).session?.summary)
     await start(page, language, detail)
+    const saved: AcceptedSummary = (await (await acceptedResponse).json()).session.summary
+    const explanations = saved.blocks.flatMap(block => block.type === 'prose' ? [block] : block.type === 'list' ? block.items : [])
     const card = page.locator('.summary-card')
     await expect(card).toHaveAttribute('lang', language)
     await expect(card.getByText(detail === 'brief' ? 'Brief' : 'Detailed', { exact: true })).toBeVisible()
@@ -62,7 +66,40 @@ for (const language of ['nb', 'en']) for (const detail of ['brief', 'detailed'])
     await expect(card.locator('.summary-notices')).toBeVisible()
     await expect(card.locator('.summary-notices')).toHaveAttribute('lang', 'en')
     for (const notice of await card.locator('.summary-notices p').all()) await expect(notice).toHaveAttribute('lang', language)
-    await expect(card.getByRole('button', { name: /source/i })).toHaveCount(0)
+    const sourceButtons = card.getByRole('button', { name: /^View source for explanation \d+$/ })
+    await expect(sourceButtons).toHaveCount(explanations.length)
+    // Inspect every explanation in all four real saved variants using only the
+    // payload already accepted by the session (no source endpoint).
+    const beforeSources = requests.length
+    for (const [index, trigger] of (await sourceButtons.all()).entries()) {
+      await expect(trigger).toHaveAccessibleName(`View source for explanation ${index + 1}`)
+      await expect(trigger).toHaveText('View source')
+      await expect(trigger).toHaveAttribute('lang', 'en')
+      const explanation = card.locator('.summary-explanation').nth(index)
+      await expect(explanation).toHaveAttribute('id', (await trigger.getAttribute('aria-describedby'))!)
+      await expect(explanation).toHaveAttribute('lang', language)
+      expect(await explanation.textContent()).toBe(explanations[index].content.map(run => run.text).join(''))
+      await trigger.click()
+      const panel = page.getByRole('dialog', { name: 'Source excerpts' })
+      await expect(panel).toBeVisible()
+      const sources = explanations[index].sourceIds.map(id => saved.sources.find(source => source.id === id)!)
+      await expect(panel.locator('.source-reference')).toHaveCount(sources.length)
+      for (const [sourceIndex, source] of sources.entries()) {
+        const passage = panel.locator('.source-reference').nth(sourceIndex)
+        expect((await passage.locator('.source-original-segment').allTextContents()).join('')).toBe(source.segments.map(segment => segment.text).join(''))
+        expect(await passage.locator('mark').allTextContents()).toEqual(source.segments.filter(segment => segment.highlighted).map(segment => segment.text))
+        await expect(passage.locator('.source-file')).toContainText(`Physical page ${source.physicalPage}`)
+        expect(await passage.locator('.source-file bdi').textContent()).toBe(source.fileName)
+        await expect(passage.locator('.source-file bdi')).toHaveAttribute('lang', source.originalLanguage)
+        await expect(passage.locator('blockquote')).toHaveAttribute('lang', source.originalLanguage)
+        await expect(passage.locator('.source-language')).toHaveText(`Original language: ${source.originalLanguage === 'nb' ? 'Norwegian Bokmål' : 'English'}`)
+      }
+      await expect(panel.locator('mark').first()).not.toBeEmpty()
+      await page.keyboard.press('Escape')
+      await expect(trigger).toBeFocused()
+    }
+    expect(requests.length).toBe(beforeSources)
+    await page.getByRole('button', { name: 'Summary', exact: true }).click()
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
     await page.evaluate(() => window.scrollTo(0, 450))
     const position = await page.evaluate(() => window.scrollY)
@@ -139,7 +176,7 @@ test('literal hostile text, controlled emphasis and long-text narrow/zoom reflow
   await expect(page.locator('.summary-reading')).toContainText(hostile)
   await expect(page.locator('.summary-reading strong')).toHaveText(' Strong text.')
   await expect(page.locator('.summary-reading em')).toHaveText(' Emphasized text.')
-  await expect(page.locator('.summary-reading li')).toHaveText(['Synthetic list item'])
+  await expect(page.locator('.summary-reading li')).toHaveText(['Synthetic list itemView source'])
   await expect(page.locator('.summary-notices p')).toHaveText(['Synthetic hostile boundary test. Not approved study material.'])
   await expect(page.locator('.summary-reading img, .summary-reading a, .summary-reading script')).toHaveCount(0)
   await page.emulateMedia({ reducedMotion: 'reduce' })

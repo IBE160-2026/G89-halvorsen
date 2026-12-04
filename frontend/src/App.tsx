@@ -6,6 +6,7 @@ import { useStudySession } from './study/useStudySession'
 import { Home } from './components/Home'
 import { Summary } from './components/Summary'
 import { StudyStatus } from './components/StudyStatus'
+import { SourcePanel } from './components/SourcePanel'
 import { NewSessionDialog } from './components/NewSessionDialog'
 
 function App() {
@@ -86,11 +87,13 @@ function App() {
           </div>
         </div>
         {state.active?.summary && !state.uncertain && <div hidden={!showSummary}>
-          <Summary summary={state.active.summary} onNewSession={openNewSession} />
+          <Summary summary={state.active.summary} onNewSession={openNewSession}
+            onSource={(explanation, trigger) => study.openSource(state.active!.summary!, explanation, trigger)} />
           {showSummary && <StudyStatus study={study} />}
         </div>}
       </main>
       <footer id="unavailable-features">Made for focused learning. Flashcards and Quiz are not available yet.</footer>
+      {showSummary && state.source && <SourcePanel inspection={state.source} onClose={study.closeSource} />}
       {confirmationValid && <NewSessionDialog onCancel={cancelNewSession} onConfirm={() => { study.end(); setConfirming(null) }} />}
     </div>
   )

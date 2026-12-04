@@ -13,7 +13,7 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 This increment provides the English **saved-content demo**: choose the approved
 `Strategisk ledelse - demoutgave 2.pdf`, Norwegian Bokmål or English, and Brief or
 Detailed Summary; acknowledge the selected document, then open its matching saved
-Summary. Flashcards, Quiz and source inspection follow in later stories.
+Summary and inspect its original supporting passages. Flashcards and Quiz follow in later stories.
 There is no runtime PDF processing, AI generation, provider integration or persisted user study
 content. No API key, paid account, cost file, database or other service is needed.
 An unrelated key in your host environment cannot enable a live mode.
@@ -32,6 +32,22 @@ Summary and reading position without another generation. **New session** on Home
 Summary opens one confirmation: Cancel/Escape preserves material and restores focus;
 **Start new session** immediately clears the tab before requesting local service
 cleanup. A fresh start requires fresh choices and acknowledgement even for the same PDF.
+
+Each supported Summary paragraph/list item has **View source**. It opens one white
+**Source excerpts** reader with each contributing passage separately labelled by
+filename, physical page counted from 1, and original language. Highlights and
+surrounding text come exactly from accepted backend segments, including when a
+match needed Unicode/whitespace normalization or has no surrounding context.
+The Summary language does not translate these original passages. A located excerpt
+is material for your review; location does not prove factual or semantic support,
+and Summary omission notices remain available.
+
+The desktop sidepanel scrolls independently and becomes a full-width reader on
+narrow screens. **Close** or Escape returns focus to the invoking source control
+and preserves Summary position/settings/material. Repeated inspection makes no
+source-content or generation request. Uncertain connection/wake or lease expiry
+withholds the reader; local validation can make Summary available again but never
+automatically reopens excerpts. Confirmed ending/restart discards old source pointers.
 
 Study state and the attached original source records exist only in React/process
 memory. Tabs own separate handles; reloading or closing restores nothing. Quiet reading
@@ -202,7 +218,8 @@ eligibility/exclusions, a hash-bound manifest and exactly four saved candidates:
 `nb|en` × `brief|detailed`. Story 1.2 prepared these assets without a session,
 Summary view, source panel, content endpoint or runtime PDF parser. Story 1.3's
 service below protects their temporary use; Story 1.4 now connects that service
-to Home/settings and the Summary reader. Source inspection remains a later story.
+to Home/settings and the Summary reader. Story 1.5 adds inspection of its accepted
+original supporting passages in the source panel.
 The PDF is not included in frontend source or the browser build.
 
 Run the independent local verifier after locked setup:
@@ -241,7 +258,7 @@ uv run --locked python scripts/check_contracts.py
 
 The check detects schema and generated-type drift without rewriting files. The
 Summary reader renders typed content inertly, including literal markup/instructions;
-the later source reader must preserve this treatment for original source segments.
+the source reader likewise renders original source segments inertly.
 App-owned IDs, filename, choices and source records are created outside candidate text. Original source segments avoid cross-language offsets.
 
 ### Temporary saved-Summary session service — Story 1.3
@@ -307,9 +324,13 @@ and delayed adapters cover expiry/cancellation without a real 30-minute wait;
 Executed evidence and matrix coverage are recorded in
 [`story-1-3-verification-2026-12-03.md`](_bmad-output/implementation-artifacts/story-1-3-verification-2026-12-03.md).
 Those service checks alone do not establish browser behavior. The current browser
-journey and its limits are recorded in
+settings/Summary journey and its limits are recorded in
 [`story-1-4-verification-2026-12-04.md`](_bmad-output/implementation-artifacts/story-1-4-verification-2026-12-04.md).
-Story 1.1 Windows verification, Story 1.2's complete human factual review and final
+Source inspection, its integrated checks and remaining manual accessibility limits
+are recorded in
+[`story-1-5-verification-2026-12-04.md`](_bmad-output/implementation-artifacts/story-1-5-verification-2026-12-04.md).
+Earlier review statuses and outstanding manual/platform/factual criteria remain for
+the combined Epic 1 review. Story 1.1 Windows verification, Story 1.2's complete human factual review and final
 demo acceptance remain outstanding.
 
 ### Local troubleshooting
@@ -392,7 +413,7 @@ configuration, PDFs or `.local` data between hosts.
 
 The following records the 1 December shell increment. It is preserved as historical
 evidence; the current settings/reader journey replaces its placeholder card and is
-verified separately in the Story 1.4 report linked above.
+verified separately in the Story 1.4 and Story 1.5 reports linked above.
 
 | Native target | Observed environment | Result |
 | --- | --- | --- |

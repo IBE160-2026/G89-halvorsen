@@ -1,18 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import { createStudySession, endStudySession, heartbeatStudySession, readStudySession, startSavedSummary } from '../api/client'
-import type { AcceptedSummary, CreateSessionRequest, Lease, SessionFailure, SessionView } from '../api/types'
+import type { AcceptedListItem, AcceptedProse, AcceptedSource, AcceptedSummary, CreateSessionRequest, Lease, SessionFailure, SessionView } from '../api/types'
 import { demoDocument } from './demoDocument'
 
 type Stamp = { wall: number; mono: number }
 type Contact = Stamp & { remaining: number }
 type Active = { handle: string; instance: string; language: 'nb' | 'en'; detail: 'brief' | 'detailed';
   contact: Contact; attempt: string | null; summary: AcceptedSummary | null }
+export type Explanation = AcceptedProse | AcceptedListItem
+export type SourceInspection = { epoch: number; handle: string; instance: string; attempt: string | null;
+  summary: AcceptedSummary; explanation: Explanation; sources: AcceptedSource[]; trigger: HTMLElement; scroll: number }
+const containsExplanation = (summary: AcceptedSummary, explanation: Explanation) => summary.blocks.some(block =>
+  block.type === 'prose' ? block === explanation : block.type === 'list' && block.items.some(item => item === explanation))
+const sourceUnavailableMessage = 'The saved source material is unavailable. Check the local demo installation before trying again.'
 type Recovery = 'retry' | 'validate' | null
 export type StudyState = { document: string; language: '' | 'nb' | 'en'; detail: '' | 'brief' | 'detailed';
   acknowledged: boolean; active: Active | null; phase: 'idle' | 'loading' | 'validating';
-  view: 'home' | 'summary'; uncertain: boolean; message: string; recovery: Recovery }
+  view: 'home' | 'summary'; uncertain: boolean; message: string; recovery: Recovery; source: SourceInspection | null }
 const initial = (): StudyState => ({ document: '', language: '', detail: '', acknowledged: false,
-  active: null, phase: 'idle', view: 'home', uncertain: false, message: '', recovery: null })
+  active: null, phase: 'idle', view: 'home', uncertain: false, message: '', recovery: null, source: null })
 const stamp = (): Stamp => ({ wall: Date.now(), mono: performance.now() })
 const elapsed = (at: Stamp) => Math.max(0, Date.now() - at.wall, performance.now() - at.mono)
 const alive = (active: Active) => elapsed(active.contact) < active.contact.remaining
@@ -57,8 +63,10 @@ export function useStudySession() {
   }
   const uncertain = () => {
     if (current.current.view === 'summary' && !current.current.uncertain) reading.current = window.scrollY
-    patch({ uncertain: true, phase: 'idle',
+    const hadSource = !!current.current.source
+    patch({ source: null, uncertain: true, phase: 'idle',
       message: 'Your session needs a local connection check before you can continue.', recovery: 'validate' })
+    if (hadSource) focusView('home')
   }
   const contact = (active: Active, lease: Lease, sent: Stamp): Active => {
     const latest = current.current.active!
@@ -136,7 +144,7 @@ export function useStudySession() {
         if (!summary) throw new Error('Unmatched study response')
         const openSummary = !active.summary && initialSummaryIntent.current
         initialSummaryIntent.current = false
-        patch({ active: { ...active, summary }, phase: 'idle', message: '', recovery: null,
+        patch({ source: null, active: { ...active, summary }, phase: 'idle', message: '', recovery: null,
           ...(openSummary ? { view: 'summary' as const } : {}) })
         if (openSummary) focusView('summary', 0)
         return
@@ -185,7 +193,7 @@ export function useStudySession() {
     if (!active || busy.current) return
     busy.current = true
     const epoch = generation.current
-    patch({ uncertain: true, phase: 'validating', message: 'Checking your temporary session…', recovery: null })
+    patch({ source: null, uncertain: true, phase: 'validating', message: 'Checking your temporary session…', recovery: null })
     const sent = stamp()
     try {
       const result = await request(signal => readStudySession(active.handle, signal))
@@ -201,7 +209,9 @@ export function useStudySession() {
       if (attempt?.status === 'accepted') {
         const summary = accepted(result.session, attempt.id)
         if (!summary) throw new Error('Unmatched summary')
-        renewed = { ...renewed, summary }
+        // Equivalent control reads retain the accepted object identity; a changed
+        // result never inherits an old source pointer, even when IDs repeat.
+        renewed = { ...renewed, summary: active.summary && JSON.stringify(active.summary) === JSON.stringify(summary) ? active.summary : summary }
       }
       const openSummary = !!renewed.summary && !active.summary && initialSummaryIntent.current
       if (renewed.summary) initialSummaryIntent.current = false
@@ -220,7 +230,7 @@ export function useStudySession() {
     if (!alive(active)) { uncertain(); await validate(); return }
     busy.current = true
     const epoch = generation.current
-    patch({ phase: 'loading', message: '', recovery: null })
+    patch({ source: null, phase: 'loading', message: '', recovery: null })
     try { await load(epoch, active) }
     catch { if (same(epoch, active)) patch({ phase: 'idle', message: 'The local study request failed. Check the connection, then try again.', recovery: 'retry' }) }
     finally { if (same(epoch, active)) busy.current = false }
@@ -243,8 +253,50 @@ export function useStudySession() {
       return
     }
     if (current.current.view === 'summary' && !current.current.uncertain) reading.current = window.scrollY
-    patch({ view })
+    patch({ view, source: null })
     focusView(view, view === 'summary' ? reading.current : 0)
+  }
+  function ownsSource(source: SourceInspection) {
+    const active = current.current.active
+    return same(source.epoch) && !!active && active.handle === source.handle && active.instance === source.instance &&
+      active.attempt === source.attempt && active.summary === source.summary && source.summary.documentId === demoDocument.id &&
+      containsExplanation(source.summary, source.explanation) && !current.current.uncertain &&
+      current.current.view === 'summary' && alive(active)
+  }
+  function openSource(summary: AcceptedSummary, explanation: Explanation, trigger: HTMLElement) {
+    const s = current.current, active = s.active
+    // Summary IDs and source IDs may repeat across sessions. The actual accepted
+    // object plus explanation membership is required before resolving any source.
+    if (!active || active.summary !== summary || s.view !== 'summary') return
+    if (s.uncertain || !alive(active)) { uncertain(); void validate(); return }
+    if (!containsExplanation(summary, explanation)) return
+    const sources = explanation.sourceIds.map(id => summary.sources.find(source => source.id === id))
+    if (!sources.length || sources.some(source => !source)) {
+      patch({ source: null, message: sourceUnavailableMessage, recovery: null })
+      return
+    }
+    focusIntent.current += 1
+    patch({ ...(s.message === sourceUnavailableMessage ? { message: '' } : {}), source: { epoch: generation.current, handle: active.handle, instance: active.instance, attempt: active.attempt,
+      summary, explanation, sources: sources as AcceptedSource[], trigger, scroll: window.scrollY } })
+  }
+  function closeSource(source: SourceInspection) {
+    // A delayed close from an obsolete panel cannot mutate a newer inspection.
+    if (current.current.source !== source) return
+    if (!ownsSource(source)) {
+      // A current panel can outlive its lease while JS is suspended, before the
+      // wake/timer handlers run. Its Close/Escape must withhold it immediately.
+      if (current.current.active && (!alive(current.current.active) || current.current.uncertain)) {
+        uncertain(); void validate()
+      } else { patch({ source: null }); focusView(visibleView()) }
+      return
+    }
+    patch({ source: null })
+    const intent = ++focusIntent.current
+    requestAnimationFrame(() => {
+      if (!ownsSource(source) || focusIntent.current !== intent || current.current.source) return
+      if (source.trigger.isConnected && source.trigger.getClientRects().length) source.trigger.focus({ preventScroll: true })
+      window.scrollTo(0, source.scroll)
+    })
   }
   useEffect(() => {
     const active = state.active
@@ -308,7 +360,7 @@ export function useStudySession() {
     // Lifetime listeners use the single current ref, never a captured snapshot.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  return { state, generate, retry, validate, navigate,
+  return { state, generate, retry, validate, navigate, openSource, closeSource,
     update: (choices: Partial<Pick<StudyState, 'document' | 'language' | 'detail' | 'acknowledged'>>) => {
       if (current.current.active || busy.current) return
       patch({ ...choices, ...('document' in choices ? { acknowledged: false } : {}), message: '', recovery: null })

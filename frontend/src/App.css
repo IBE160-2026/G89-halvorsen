@@ -163,3 +163,29 @@ button.primary:disabled { background: #e1e5e9; border-color: #737e8b; color: #59
   .summary-card h1 { font-size: 32px; }
   .new-session-dialog { padding: 24px 20px; }
 }
+/* The selected white source reader overlays the unchanged Summary reading place. */
+.source-link { display: block; min-height: 44px; padding: 7px 0; border: 0; border-radius: 0; background: transparent; color: #286441; text-align: left; font-size: 14px; line-height: 1.5; text-decoration: underline; text-underline-offset: 4px; }
+.source-link:hover { background: #eef5ef; }
+.source-panel { position: fixed; inset: 16px 16px 16px auto; margin: 0; width: min(440px, calc(100% - 32px)); max-width: none; max-height: calc(100svh - 32px); padding: 29px; border: 1px solid #737e8b; border-radius: 16px; background: white; color: #343a40; overflow-y: auto; overflow-wrap: anywhere; overscroll-behavior: contain; text-align: left; scrollbar-color: #737e8b #eef5ef; }
+.source-panel::backdrop { background: #171a1940; }
+.source-content { display: flow-root; }
+.source-heading { position: sticky; top: -29px; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 13px; margin: -29px -29px 0; padding: 22px 29px 15px; background: white; }
+.source-heading h2 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.4; text-align: left; }
+.source-heading button { flex-shrink: 0; }
+.source-note, .source-file, .source-language { font-size: 14px; line-height: 1.8; color: #526173; }
+.source-note { margin: 20px 0 25px; }
+.source-reference-list { display: grid; gap: 28px; }
+.source-reference { min-width: 0; }
+.source-reference + .source-reference { padding-top: 24px; border-top: 1px solid #737e8b; }
+.source-reference h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.source-file { margin-bottom: 14px; }
+.source-language { margin-bottom: 14px; }
+.source-panel blockquote { margin: 0; padding: 0; font-size: 17px; line-height: 1.8; white-space: pre-wrap; text-align: left; }
+.source-panel mark { font-weight: 700; background: #eef5ef; color: #343a40; padding-inline: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+@media (max-width: 540px) {
+  .source-panel { inset: 0; width: 100vw; height: 100svh; max-height: 100svh; border-radius: 0; padding: 25px 21px; }
+  .source-heading { top: -25px; margin: -25px -21px 0; padding: 21px 21px 15px; }
+}
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.source-boundary { user-select: none; }

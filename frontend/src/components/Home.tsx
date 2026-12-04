@@ -45,7 +45,7 @@ export function Home({ study, onNewSession }: { study: StudyController; onNewSes
       <h3>Temporary, local study space</h3>
       <p>Your choices and study material stay in this tab’s memory. Reloading or closing it restores nothing. A quiet reading session sends a text-free local heartbeat every 60 seconds; the local service expires sessions after 30 minutes without accepted contact.</p>
       <p>This demo loads pre-saved material without external processing. Own PDFs and fresh generation require separately configured live operation. Live use sends extracted text to an external AI service. Do not use sensitive, confidential or non-permitted material.</p>
-      <p id="coming-soon">Flashcards and Quiz are not available yet. Source inspection follows in a later update.</p>
+      <p id="coming-soon">Flashcards and Quiz are not available yet. Open a Summary explanation’s source to inspect its original passages.</p>
     </div>
   </>
 }
