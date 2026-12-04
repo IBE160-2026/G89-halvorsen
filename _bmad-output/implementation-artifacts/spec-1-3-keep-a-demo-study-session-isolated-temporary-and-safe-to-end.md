@@ -99,7 +99,18 @@ fields are required in generated types. Ten added regression cases cover these
 boundaries, retained-material orphan cleanup and both loader-exception gaps.
 The session log's planning state is superseded by the actual approval/result.
 Final full verification and native smoke pass; approved intent SHA is unchanged.
-Sprint status is `review`, not final user/factual acceptance.
+At the implementation handoff sprint status was `review`, not final user/factual acceptance.
+
+## Owner acceptance — 4 December 2026
+
+Camilla approved the combined Epic 1 implementation and reported successful manual
+session ending on macOS. All six independent service acceptance blocks have passing
+evidence and mandatory review is complete, so sprint Story 1.3 is now `done`.
+The existing owned-clock expiry/cleanup evidence is explicitly permitted by the
+canonical criteria; no real 31-minute wait or future browser check is added as a
+service gate. No tests were repeated and no approved intent or criterion changed.
+The separate Windows, full human factual-review and UI accessibility gaps remain
+open in their owning stories; see [the combined review](epic-1-review-2026-12-04.md).
 
 ## Verification
 

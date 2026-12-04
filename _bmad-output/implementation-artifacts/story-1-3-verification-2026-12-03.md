@@ -1,5 +1,16 @@
 # Story 1.3 verification — 3 December 2026
 
+## Owner acceptance update — 4 December 2026
+
+Camilla approved the combined Epic 1 implementation and reported successful manual
+session ending on macOS. All six independent service acceptance blocks below
+already have passing technical evidence and mandatory code review is complete;
+sprint Story 1.3 is now **done**. Existing tests were reused without rerunning them.
+Owned-clock expiry checks are explicitly allowed; a real 31-minute wait is not a
+missing service criterion. This decision does not pass Story 1.1's Windows gate,
+Story 1.2's full human factual review or the later UI's accessibility checks.
+See the [current combined decision](epic-1-review-2026-12-04.md).
+
 ## Scope and result
 
 Technical service integration passes on the native macOS environment using the
