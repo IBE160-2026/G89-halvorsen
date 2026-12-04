@@ -32,3 +32,23 @@ Dokumentasjon er lagret i lokal commit **cf39197** (`docs: record final Epic 1 a
 - Offentlig publiserings-/sikkerhetsgodkjenning for eksakt godkjent demo med avledede assets, og aksept eller ønsket håndtering av identifiserende metadata, er et nytt konkret punkt i issues.md. Ingen push før brukerens godkjenning.
 - Windows, full menneskelig fagkontroll og gjenstående tilgjengelighets-/enhets-/flytdetaljer videreføres uverifisert i eksisterende akseptansepunkter; godkjenningen aksepterer manglende bevis uten å svekke kriteriene.
 - Epic 2 tas først i en ny chat etter brukerens videre instruks; stoppgrensen er bevart i sprint/rapport/eksisterende 1.6-punkt.
+
+## 2026-12-04 kl. 21:13 — Camilla Halvorsen — autorisert GitHub-push
+
+### Oppgave
+Utføre Camillas uttrykkelige instruks «Push til github» etter den konkrete sikkerhetsrapporten og opplysningene om demomateriale og identifiserende metadata. Ikke starte Epic 2 eller endre sprintens uverifiserte kriterier.
+
+### Plan
+- Bekrefte rent arbeidsområde og uendret kontrollert HEAD 79afa58, hente siste origin/main uten tags og kontrollere at oppdateringen er en vanlig fast-forward.
+- Pushe bare HEAD til refs/heads/main uten force. Registrere resultat og lukke den avklarte publiseringsporten; committe/pushe påkrevd logg og bekrefte endelig remote-identitet.
+
+### Resultat
+- Før push: rent arbeidsområde, HEAD `79afa583a1f97d96a8ab4611d54d39335f4e093c`; fersk fetch av origin/main ga `9622cb8d82ed09e29d8d427b4eca3010d7b1401d`. Grenene hadde 0 remote-only / 32 local-only commits. Ingen ny kode eller uanmeldt historie var kommet til siden sikkerhetskontrollen.
+- `git push origin HEAD:refs/heads/main` fullførte med exit 0. GitHub bekreftet oppdatering `9622cb8..79afa58` på main i https://github.com/IBE160-2026/G89-halvorsen. Ingen force, tags eller andre grener ble pushet.
+- Instruksen ble gitt etter at sikkerhetsresultatet, eksakt demoutgave/avledede assets og Git-forfatter-/epost/lokal socket-sti var lagt frem. Den autoriserer denne konkrete repo-publiseringen med de opplyste metadataene. Dette avslutter den tidligere ventende publiseringsporten i sikkerhetsrapporten og permissions.md for denne pushen; ingen ny generell prosjekt-/innholdslisens eller rett til originaler/private bevis/API-behandling er utledet.
+- Publiseringspunktet i issues.md er lukket med dato. Originalene T1–T3 og privat audit-/manus-/PDF-bevis er fortsatt ignorert og utracket. Kun denne sesjonsloggen og issues.md inngår i påfølgende påkrevde loggcommit; den pusher også loggen som del av brukerens instruks og kontrolleres mot ekstern main før sluttmelding.
+- Ingen appkode, PDF-byte, akseptansekriterier eller sprintstatus er endret. Ingen gjentatte app-/KI-tester, providerkall, kostnader eller Epic 2-arbeid.
+
+### Åpne punkter
+- Ingen nye. Eksisterende uverifiserte Windows-, fag- og tilgjengelighetskontroller består uendret i sine akseptansepunkter.
+- Epic 2 tas først i en ny chat etter videre brukerføring.
