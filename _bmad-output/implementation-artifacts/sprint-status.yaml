@@ -29,14 +29,14 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-01-2026 19:51
-last_updated: 12-04-2026 20:47
+last_updated: 12-04-2026 21:06
 project: G89-halvorsen
 project_key: NOKEY
 tracking_system: file-system
 story_location: _bmad-output/implementation-artifacts
 development_status:
   epic-1: in-progress
-  # Owner approved implementation/macOS functional review 2026-12-04; formal closure still requires the unverified criteria below.
+  # Final owner approval of implementation/macOS functional review 2026-12-04; owner accepts the documented gaps, not a PASS/waiver.
   # 1.1: implementation/macOS checks pass; native Windows and manual accessibility evidence remain unverified.
   1-1-run-the-local-app-without-private-credentials: in-progress
   # 1.2: four variants manually work on macOS; full human factual/semantic-support review remains unverified.
@@ -50,7 +50,7 @@ development_status:
   1-6-run-the-same-key-free-summary-demonstration-with-optional-do: review
   epic-1-retrospective: optional
 
-  # No Epic 2 implementation until a separate next-step decision with the owner.
+  # No Epic 2 implementation here: owner wants to continue in a separate new chat.
   epic-2: backlog
   2-1-prepare-reviewed-saved-quiz-sets-with-strict-structure-and-s: backlog
   2-2-answer-saved-quiz-questions-with-explicit-confirmation-and-s: backlog

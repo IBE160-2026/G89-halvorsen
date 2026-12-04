@@ -19,6 +19,16 @@ Owner acceptance is no longer an outstanding approval request. Remaining work is
 
 ## Status rules applied
 
+**Final owner confirmation, 4 December 2026:** Camilla explicitly considers the
+implementation of all six stories and her manual functional macOS review finished
+and approved. She accepts that Windows testing, full human factual review and
+some accessibility checks remain unverified, and instructs that none be marked
+passed. This is final approval of the work performed, not a waiver of the remaining
+mandatory criteria. The formal sprint states below therefore remain unchanged.
+Epic 2 implementation must wait for a separate new chat; no new story is started.
+The [pre-push security review](epic-1-pre-push-security-review-2026-12-04.md) is
+separate from functional acceptance and does not authorize publication or push.
+
 The local BMAD Build workflow finishes implementation at specification `done` and sprint `review`; it does not equate those two states. Sprint `done` here requires the story's mandatory acceptance blocks and applicable evidence obligations plus owner acceptance. Epic `done` requires all its stories complete. Existing code reviews are reused rather than reopened for this record-only update. No approved acceptance block is edited or waived.
 
 Story 1.3 is an independently testable service increment: its six blocks already have passing service/contract/integration evidence and owner acceptance is now recorded. Its owned-clock expiry tests are explicitly permitted by the canonical criteria; an unattended 31-minute wait and future browser accessibility checks are not added as new service gates. Windows verification remains a gate of 1.1, not an invented extra target requirement for 1.3. Conversely, the applicable built-app device/keyboard/screen-reader/zoom obligations in EV-9 and UX-DR20–UX-DR25 still apply to the UI and its optional packaging; functional owner approval does not establish them.
