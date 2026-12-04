@@ -1,0 +1,51 @@
+import type { StudyController } from '../study/useStudySession'
+import { demoDocument, detailLabel, languageLabel } from '../study/demoDocument'
+export function DocumentInfo({ language, detail }: { language: 'nb' | 'en'; detail: 'brief' | 'detailed' }) {
+  return <dl className="document-info"><div><dt>Demo PDF</dt><dd>{demoDocument.fileName}</dd></div>
+    <div><dt>Study language</dt><dd>{languageLabel[language]}</dd></div>
+    <div><dt>Summary detail</dt><dd>{detailLabel[detail]}</dd></div></dl>
+}
+export function Home({ study, onNewSession }: { study: StudyController; onNewSession: () => void }) {
+  const { state } = study
+  const active = state.active
+  const loading = state.phase !== 'idle'
+  return <>
+    <div className="welcome-intro">
+      <svg className="upload-cloud" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M19 47H15a11 11 0 0 1-1-22 18 18 0 0 1 35-3 13 13 0 0 1 0 25h-4M32 53V29m-9 9 9-9 9 9" /></svg>
+      <h2 id="home-title" tabIndex={-1}>{active ? 'Your study session' : 'Choose your saved summary'}</h2>
+      <p>Saved playback of the approved demo PDF. No API key or paid account is needed.</p>
+    </div>
+    {active ? <>
+      <DocumentInfo language={active.language} detail={active.detail} />
+      <p>These settings are fixed for this temporary session. Start a new session to change them.</p>
+      <div className="session-actions"><button className="primary" type="button" disabled={!active.summary || state.uncertain} onClick={() => study.navigate('summary')}>Continue studying</button>
+        <button className="new-session" type="button" onClick={onNewSession}>New session</button></div>
+    </> : <form onSubmit={event => { event.preventDefault(); void study.generate() }}>
+      <div className="startup-fields">
+        <label htmlFor="demo-document">Demo PDF</label>
+        <select id="demo-document" value={state.document} disabled={loading} onChange={event => study.update({ document: event.target.value })}>
+          <option value="">Choose the approved demo PDF</option><option value={demoDocument.id}>{demoDocument.fileName}</option>
+        </select>
+        <button className="own-file" type="button" disabled={loading} onClick={study.ownFile}>Use my own PDF</button>
+        <label htmlFor="study-language">Study language</label>
+        <select id="study-language" value={state.language} disabled={loading} onChange={event => study.update({ language: event.target.value as typeof state.language })}>
+          <option value="">Choose a language</option><option value="nb">Norwegian Bokmål</option><option value="en">English</option>
+        </select>
+        <label htmlFor="summary-detail">Summary detail</label>
+        <select id="summary-detail" value={state.detail} disabled={loading} onChange={event => study.update({ detail: event.target.value as typeof state.detail })}>
+          <option value="">Choose a detail level</option><option value="brief">Brief</option><option value="detailed">Detailed</option>
+        </select>
+        <label className="acknowledgement"><input type="checkbox" disabled={!state.document || loading} checked={state.acknowledged} onChange={event => study.update({ acknowledged: event.target.checked })} />
+          <span>I have permission to use this selected document and understand the saved-demo and live-use restrictions below.</span></label>
+        <button className="primary" type="submit" disabled={loading || !state.document || !state.language || !state.detail || !state.acknowledged}>Generate Summary</button>
+        {loading && <button className="new-session" type="button" onClick={onNewSession}>New session</button>}
+      </div>
+    </form>}
+    <div className="local-note">
+      <h3>Temporary, local study space</h3>
+      <p>Your choices and study material stay in this tab’s memory. Reloading or closing it restores nothing. A quiet reading session sends a text-free local heartbeat every 60 seconds; the local service expires sessions after 30 minutes without accepted contact.</p>
+      <p>This demo loads pre-saved material without external processing. Own PDFs and fresh generation require separately configured live operation. Live use sends extracted text to an external AI service. Do not use sensitive, confidential or non-permitted material.</p>
+      <p id="coming-soon">Flashcards and Quiz are not available yet. Source inspection follows in a later update.</p>
+    </div>
+  </>
+}

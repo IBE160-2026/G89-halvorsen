@@ -22,3 +22,5 @@ p { margin-bottom: 1rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+input, select { font: inherit; }
+label { overflow-wrap: anywhere; }

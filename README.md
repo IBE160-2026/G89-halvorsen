@@ -8,14 +8,40 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 
 - Camilla Therese Halvorsen
 
-## AI Study Buddy — local starting screen
+## AI Study Buddy — saved Summary demo
 
-This increment provides the English **saved-content demo shell** and a local health
-check, plus an independently callable temporary saved-Summary session service.
-Summary, Flashcards, Quiz, uploads and session/settings browser controls are forthcoming.
+This increment provides the English **saved-content demo**: choose the approved
+`Strategisk ledelse - demoutgave 2.pdf`, Norwegian Bokmål or English, and Brief or
+Detailed Summary; acknowledge the selected document, then open its matching saved
+Summary. Flashcards, Quiz and source inspection follow in later stories.
 There is no runtime PDF processing, AI generation, provider integration or persisted user study
 content. No API key, paid account, cost file, database or other service is needed.
 An unrelated key in your host environment cannot enable a live mode.
+
+### Reading and ending a temporary session
+
+On Home, choose the demo PDF, study language and detail explicitly, then acknowledge
+the current document selection. **Generate Summary** loads pre-saved material; it
+does not extract a PDF or generate new AI text. **Use my own PDF** only explains
+the demo limitation and never opens, uploads or reads a device file. Fresh processing
+requires separately configured live operation, which sends extracted text externally;
+sensitive, confidential and non-permitted material must not be used.
+
+Settings lock after admission. Home → **Continue studying** returns to the accepted
+Summary and reading position without another generation. **New session** on Home or
+Summary opens one confirmation: Cancel/Escape preserves material and restores focus;
+**Start new session** immediately clears the tab before requesting local service
+cleanup. A fresh start requires fresh choices and acknowledgement even for the same PDF.
+
+Study state and the attached original source records exist only in React/process
+memory. Tabs own separate handles; reloading or closing restores nothing. Quiet reading
+sends a text-free local heartbeat every 60 seconds. The service remains the authority
+for the 30-minute lease; uncertain wake/disconnection hides cached material until a
+local **Check session** succeeds. An expired/ended session returns to empty Home.
+Suspended JavaScript has no guaranteed in-browser erasure deadline; existing server
+cleanup is the backstop. Failures never substitute another variant or switch to live
+processing. Retry is manual where applicable; unavailable/invalid assets require
+checking the local installation.
 
 ### Prerequisites and canonical baseline
 
@@ -170,12 +196,13 @@ Keep private files out of frontend source; the built browser bundle is public.
 
 ### Saved Summary data — Story 1.2 foundation
 
-The shell remains the starting screen. Separately, `demo/assets/` now contains the
+The Home/settings and Summary journey uses `demo/assets/`, which contains the
 exact approved 26-page PDF, an immutable native-text snapshot with explicit source
 eligibility/exclusions, a hash-bound manifest and exactly four saved candidates:
 `nb|en` × `brief|detailed`. Story 1.2 prepared these assets without a session,
 Summary view, source panel, content endpoint or runtime PDF parser. Story 1.3's
-independent service below now protects their temporary session use.
+service below protects their temporary use; Story 1.4 now connects that service
+to Home/settings and the Summary reader. Source inspection remains a later story.
 The PDF is not included in frontend source or the browser build.
 
 Run the independent local verifier after locked setup:
@@ -187,7 +214,7 @@ uv run --locked python scripts/verify_demo_data.py
 It prints exactly four `valid`, `rejected` or `missing` statuses and returns nonzero
 if any variant fails. It checks the approved PDF identity, snapshot/variant hashes,
 strict complete shape/settings and every contributing physical-page excerpt through
-the same reusable pure validator later saved adapters must call. It never substitutes,
+the same reusable pure validator called by the saved adapter. It never substitutes,
 repairs or generates content. `valid` means structure/source location; it does not
 prove factual correctness. Permissions, the source-first frozen coverage baseline,
 and every claim's separate original-PDF review are recorded in
@@ -212,10 +239,10 @@ npm --prefix frontend run generate:contracts
 uv run --locked python scripts/check_contracts.py
 ```
 
-The check detects schema and generated-type drift without rewriting files. Later
-readers must render typed content and original source segments inertly, including
-literal markup/instructions. App-owned IDs, filename, choices and source records are
-created outside candidate text. Original source segments avoid cross-language offsets.
+The check detects schema and generated-type drift without rewriting files. The
+Summary reader renders typed content inertly, including literal markup/instructions;
+the later source reader must preserve this treatment for original source segments.
+App-owned IDs, filename, choices and source records are created outside candidate text. Original source segments avoid cross-language offsets.
 
 ### Temporary saved-Summary session service — Story 1.3
 
@@ -225,8 +252,8 @@ third admission. Each successful admission gets fresh random session and documen
 instance identities, fixed choices and acknowledgement for that instance. A fresh
 request must supply every choice and `acknowledged: true` again. The only accepted
 document is the approved `strategisk-ledelse-v2`; filenames and candidate text
-cannot establish ownership. No browser session controller or confirmation UI is
-implemented yet.
+cannot establish ownership. The Story 1.4 per-tab browser controller and shared
+confirmation UI now call this service through the stateless typed client.
 
 | Operation | Request | Typed outcome |
 | --- | --- | --- |
@@ -259,9 +286,9 @@ invalidates all sessions, cancels and joins tasks/sweep, and restores nothing on
 restart. Ending never deletes shared assets, device originals or cost state.
 
 The stateless typed client in `frontend/src/api/client.ts` has no storage, timer or
-controller. Later browser consumers must hold each tab's handle only in memory,
-send their own text-free heartbeat every 60 seconds, and validate an uncertain
-wake with a read before reusing content. On confirmed New session they must clear
+controller state. `frontend/src/study/useStudySession.ts` holds each tab's handle
+only in memory, sends a text-free heartbeat every 60 seconds and validates an
+uncertain wake with a read before reusing content. Confirmed New session clears
 identity/content/progress **synchronously before awaiting** the end request, even
 if its response is delayed or unreachable. Cancelling confirmation sends nothing;
 blur alone does not end a session. Suspended browser JavaScript has no guaranteed
@@ -279,8 +306,11 @@ and delayed adapters cover expiry/cancellation without a real 30-minute wait;
 
 Executed evidence and matrix coverage are recorded in
 [`story-1-3-verification-2026-12-03.md`](_bmad-output/implementation-artifacts/story-1-3-verification-2026-12-03.md).
-These technical checks do not establish future browser behavior, Story 1.1 Windows
-verification, Story 1.2's complete human factual review or final demo acceptance.
+Those service checks alone do not establish browser behavior. The current browser
+journey and its limits are recorded in
+[`story-1-4-verification-2026-12-04.md`](_bmad-output/implementation-artifacts/story-1-4-verification-2026-12-04.md).
+Story 1.1 Windows verification, Story 1.2's complete human factual review and final
+demo acceptance remain outstanding.
 
 ### Local troubleshooting
 
@@ -307,15 +337,19 @@ until a person performs it and records the observed results.
 
 1. At 100% zoom, inspect a desktop window around 1280–1440 pixels wide. Check
    the original logo, grey Home canvas, typography, white card and saved-demo label.
-   Home must be active; Summary/Flashcards/Quiz must remain unavailable. The
-   screen must explain that uploads and study functions are forthcoming.
+   Home must initially be active; Summary is unavailable until accepted material
+   exists, while Flashcards/Quiz remain unavailable. Check the labelled demo PDF,
+   language/detail choices, acknowledgement and saved/live-use explanation.
 2. Use Chrome's responsive device toolbar, or equivalent browser tools, at
    390px and 320px CSS viewport widths, still at 100% zoom. Check wrapping
    navigation, readable text, visible controls and no horizontal page scrolling.
    Viewport emulation checks layout size; it is not evidence from a physical phone.
-3. Reload and use Tab/Shift+Tab: Skip to main content, Home and Check connection
-   should have a natural order and visible focus; disabled learning controls
-   should not activate. Check that the local status reports a running API.
+3. Reload and use Tab/Shift+Tab: Skip to main content, Home, the startup choices,
+   acknowledgement, Generate Summary and Check connection should have a natural
+   order and visible focus. Choose a variant and read Summary, return through
+   Home/Continue, then check New session: Cancel/Escape preserve material and
+   restore focus, while confirmation returns to empty Home. Unavailable practice
+   controls should not activate. Check that local status reports a running API.
 4. Return to a desktop window and test actual browser zoom at 200%. Inspect
    readability, reflow and all active controls. Separately check labels, reading
    order and live health announcements with VoiceOver. Automated axe and enlarged
@@ -352,9 +386,13 @@ configuration, PDFs or `.local` data between hosts.
    report **unverified**; after a failure, report that failure and its environment;
    mark only successfully executed checks as passed. Windows VM evidence applies
    to its recorded Windows/CPU combination. Do not change story 1.1 to done while
-   required evidence or review remains outstanding, and do not start story 1.2 automatically.
+   required evidence or review remains outstanding. Bootstrap checks do not verify later study behavior.
 
-### Observed native evidence and acceptance limits
+### Historical Story 1.1 native evidence and acceptance limits
+
+The following records the 1 December shell increment. It is preserved as historical
+evidence; the current settings/reader journey replaces its placeholder card and is
+verified separately in the Story 1.4 report linked above.
 
 | Native target | Observed environment | Result |
 | --- | --- | --- |
@@ -382,5 +420,5 @@ of the outstanding platform or manual accessibility checks.
 Platform verification is limited to the stated automated native checks. Manual
 browser zoom and VoiceOver/NVDA checks remain unverified. Story 1.1 is **not accepted
 as verified on both native targets** until the required Windows evidence and
-remaining manual accessibility checks are recorded. This shell does not establish
-acceptance of saved study content, source checking or later study features.
+remaining manual accessibility checks are recorded. That Story 1.1 shell evidence
+does not establish acceptance of saved study content, source checking or later study features.

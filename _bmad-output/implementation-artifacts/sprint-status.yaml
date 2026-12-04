@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-01-2026 19:51
-last_updated: 12-03-2026 20:49
+last_updated: 12-04-2026 08:57
 project: G89-halvorsen
 project_key: NOKEY
 tracking_system: file-system
@@ -41,7 +41,7 @@ development_status:
   # 1.2: walkthrough closed; automated/source checks pass, full human factual review remains unverified.
   1-2-prepare-permitted-source-checked-saved-summaries-for-the-dem: review
   1-3-keep-a-demo-study-session-isolated-temporary-and-safe-to-end: review
-  1-4-choose-fixed-demo-settings-and-read-the-matching-saved-summa: backlog
+  1-4-choose-fixed-demo-settings-and-read-the-matching-saved-summa: review
   1-5-inspect-original-supporting-passages-without-losing-my-readi: backlog
   1-6-run-the-same-key-free-summary-demonstration-with-optional-do: backlog
   epic-1-retrospective: optional

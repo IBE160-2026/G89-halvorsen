@@ -2,6 +2,7 @@ import type {
   CreateSessionOutcome, CreateSessionRequest, EndSessionOutcome, HealthResponse,
   HeartbeatOutcome, ReadSessionOutcome, SummaryAttemptOutcome,
 } from './types'
+import { validContract } from './validate'
 
 export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
   const response = await fetch('/api/health', { signal, credentials: 'same-origin' })
@@ -36,15 +37,12 @@ async function studyRequest<T extends StudyOutcome>(
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   })
   const value: unknown = await response.json().catch(() => null)
-  if (typeof value !== 'object' || value === null || !('status' in value)) {
-    throw new Error('Local study request unavailable')
-  }
-  if (value.status === 'rejected') {
-    if (!('code' in value) || typeof value.code !== 'string' ||
-      !['invalid-request', 'unavailable', 'capacity', 'saved-unavailable'].includes(value.code)) {
-      throw new Error('Unexpected local study response')
-    }
-  } else if (!response.ok || value.status !== success) {
+  const contract = { created: 'CreateSessionOutcome', active: 'ReadSessionOutcome',
+    renewed: 'HeartbeatOutcome', ended: 'EndSessionOutcome', loading: 'SummaryAttemptOutcome',
+    rejected: '' }[success]
+  if (!validContract(value, contract) ||
+    ((value as StudyOutcome).status !== 'rejected' &&
+      (!response.ok || (value as StudyOutcome).status !== success))) {
     throw new Error('Unexpected local study response')
   }
   return value as T

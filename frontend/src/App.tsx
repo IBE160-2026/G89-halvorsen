@@ -2,8 +2,28 @@ import { useEffect, useState } from 'react'
 import { getHealth } from './api/client'
 import brand from './assets/brand.svg'
 import './App.css'
+import { useStudySession } from './study/useStudySession'
+import { Home } from './components/Home'
+import { Summary } from './components/Summary'
+import { StudyStatus } from './components/StudyStatus'
+import { NewSessionDialog } from './components/NewSessionDialog'
 
 function App() {
+  const study = useStudySession()
+  const { state } = study
+  const showSummary = state.view === 'summary' && !!state.active?.summary && !state.uncertain
+  const [confirming, setConfirming] = useState<{ handle: string | null; summary: boolean; trigger: HTMLElement | null } | null>(null)
+  const openNewSession = () => setConfirming({ handle: state.active?.handle ?? null,
+    summary: showSummary, trigger: document.activeElement as HTMLElement | null })
+  const confirmationValid = !!confirming && confirming.handle === (state.active?.handle ?? null) &&
+    confirming.summary === showSummary && !!confirming.trigger?.isConnected && !!confirming.trigger.getClientRects().length
+  const cancelNewSession = () => { const target = confirming?.trigger; setConfirming(null); study.restoreFocus(target) }
+  useEffect(() => {
+    if (confirming && !confirmationValid) {
+      const frame = requestAnimationFrame(() => { setConfirming(null); study.restoreFocus() })
+      return () => cancelAnimationFrame(frame)
+    }
+  }, [confirming, confirmationValid, study])
   const [health, setHealth] = useState<'checking' | 'ok' | 'unavailable'>('checking')
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
@@ -16,24 +36,23 @@ function App() {
   }, [attempt])
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${showSummary ? 'summary-canvas' : ''}`}>
       <a className="skip-link" href="#main">Skip to main content</a>
       <header className="brandbar">
         <span className="brand"><img src={brand} alt="" />AI Study Buddy</span>
         <nav aria-label="Study navigation">
-          <a href="/home" aria-current="page">Home</a>
-          {['Summary', 'Flashcards', 'Quiz'].map(label => (
-            <button key={label} type="button" disabled aria-describedby="coming-soon">{label}</button>
-          ))}
+          <a href="/home" aria-current={!showSummary ? 'page' : undefined} onClick={event => { event.preventDefault(); study.navigate('home') }}>Home</a>
+          <button type="button" aria-current={showSummary ? 'page' : undefined} disabled={!state.active?.summary || state.uncertain} onClick={() => study.navigate('summary')}>Summary</button>
+          {['Flashcards', 'Quiz'].map(label => <button key={label} type="button" disabled aria-describedby="unavailable-features">{label}</button>)}
         </nav>
       </header>
       <main id="main" tabIndex={-1}>
-        <div className="home-artwork" aria-hidden="true">
+        <div hidden={showSummary} className="home-artwork" aria-hidden="true">
           <span className="corner-blob blob-sage" />
           <span className="corner-blob blob-yellow" />
           <span className="corner-blob blob-blue" />
         </div>
-        <div className="home-composition">
+        <div className="home-composition" hidden={showSummary}>
           <div className="intro">
             <h1>Make studying easier</h1>
             <p>Your study space for summaries, flashcards and quizzes.</p>
@@ -44,17 +63,9 @@ function App() {
               <div className="paper-sheet"><span className="paper-line" /><span className="paper-line" /><span className="paper-line" /><span className="paper-line" /><span className="pdf-badge">PDF</span></div>
               <svg className="paper-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="m15 10 5 5-5 5M4 4v7a4 4 0 0 0 4 4h12" /></svg>
             </div>
-            <section className="welcome-card" aria-labelledby="welcome-title">
-              <div className="welcome-intro">
-                <svg className="upload-cloud" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M19 47H15a11 11 0 0 1-1-22 18 18 0 0 1 35-3 13 13 0 0 1 0 25h-4M32 53V29m-9 9 9-9 9 9" /></svg>
-                <h2 id="welcome-title">Your study space is taking shape</h2>
-                <p id="coming-soon">Summary, Flashcards and Quiz are not available yet. Reviewed saved study material and temporary sessions are coming in later updates.</p>
-              </div>
-              <div className="local-note">
-                <h3>No document needed today</h3>
-                <p>This starting screen checks only your local app. Uploads, settings, study sessions and fresh AI generation are not available in this preview.</p>
-                <p>No API key or paid account is needed. No study document is shared or saved by this screen.</p>
-              </div>
+            <section className="welcome-card" aria-labelledby="home-title">
+              <Home study={study} onNewSession={openNewSession} />
+              <StudyStatus study={study} />
               <section className="health" aria-labelledby="health-title">
                 <h3 id="health-title">Local app status</h3>
                 <p role="status">{health === 'ok' ? 'Connected — your local API is running.' : health === 'checking' ? 'Checking the local API…' : 'Local API unavailable. Check the backend terminal and try again.'}</p>
@@ -74,8 +85,13 @@ function App() {
             </div>
           </div>
         </div>
+        {state.active?.summary && !state.uncertain && <div hidden={!showSummary}>
+          <Summary summary={state.active.summary} onNewSession={openNewSession} />
+          {showSummary && <StudyStatus study={study} />}
+        </div>}
       </main>
-      <footer>Made for focused learning. This preview contains no study content.</footer>
+      <footer id="unavailable-features">Made for focused learning. Flashcards and Quiz are not available yet.</footer>
+      {confirmationValid && <NewSessionDialog onCancel={cancelNewSession} onConfirm={() => { study.end(); setConfirming(null) }} />}
     </div>
   )
 }

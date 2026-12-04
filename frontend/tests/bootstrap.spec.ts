@@ -13,16 +13,16 @@ for (const path of ['/', '/home']) {
     await page.goto(path)
     await expect(page).toHaveTitle('AI Study Buddy — Saved-content demo')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Make studying easier')
-    await expect(page.getByRole('status')).toHaveText('Connected — your local API is running.')
+    await expect(page.locator('.health').getByRole('status')).toHaveText('Connected — your local API is running.')
     await expect(page.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('aria-current', 'page')
     for (const label of ['Summary', 'Flashcards', 'Quiz']) {
       await expect(page.getByRole('button', { name: label, exact: true })).toBeDisabled()
     }
-    await expect(page.getByRole('heading', { name: 'Your study space is taking shape' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Choose your saved summary' })).toBeVisible()
     expect(await page.locator('body').innerText()).not.toContain(syntheticKey)
     await expect(page.getByRole('button', { name: 'Check connection' })).toHaveCSS('min-height', '44px')
     await page.getByRole('button', { name: 'Check connection' }).click()
-    await expect(page.getByRole('status')).toContainText('Connected')
+    await expect(page.locator('.health').getByRole('status')).toContainText('Connected')
     const accessibility = await new AxeBuilder({ page }).analyze()
     expect(accessibility.violations).toEqual([])
     await page.screenshot({ path: testInfo.outputPath('home-desktop.png'), fullPage: true })
@@ -41,7 +41,7 @@ test('keyboard order, visible focus, reduced motion and narrow/zoom reflow', asy
   await expect(home).toBeFocused()
   await expect(home).toHaveCSS('outline-width', '3px')
   await page.keyboard.press('Tab')
-  await expect(page.getByRole('button', { name: 'Check connection' })).toBeFocused()
+  await expect(page.getByLabel('Demo PDF', { exact: true })).toBeFocused()
   for (const width of [1440, 1280, 900, 640, 390, 320]) {
     await page.setViewportSize({ width, height: 900 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy()
@@ -79,7 +79,7 @@ test('keyboard order, visible focus, reduced motion and narrow/zoom reflow', asy
 })
 
 test('Home composition shares spare desktop height and preserves the approved identity', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 1200 })
+  await page.setViewportSize({ width: 1440, height: 2400 })
   await page.goto('/')
   const main = await page.locator('main').boundingBox()
   const composition = await page.locator('.home-composition').boundingBox()
@@ -97,22 +97,22 @@ test('Home composition shares spare desktop height and preserves the approved id
 test('health failure and malformed contract are reported honestly and recover', async ({ page }) => {
   await page.route('**/api/health', route => route.fulfill({ json: { status: 'ok', private: 'unexpected' } }))
   await page.goto('/')
-  await expect(page.getByRole('status')).toContainText('Local API unavailable')
+  await expect(page.locator('.health').getByRole('status')).toContainText('Local API unavailable')
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy()
-    await expect(page.getByRole('status')).toHaveCSS('text-align', 'center')
+    await expect(page.locator('.health').getByRole('status')).toHaveCSS('text-align', 'center')
   }
   await page.unroute('**/api/health')
   await page.getByRole('button', { name: 'Check connection' }).click()
-  await expect(page.getByRole('status')).toContainText('Connected')
+  await expect(page.locator('.health').getByRole('status')).toContainText('Connected')
 })
 
 test('real development proxy and Vite HMR use the single local API', async ({ page }) => {
   const requests: string[] = []
   page.on('request', request => requests.push(request.url()))
   await page.goto('http://127.0.0.1:5173/home')
-  await expect(page.getByRole('status')).toContainText('Connected')
+  await expect(page.locator('.health').getByRole('status')).toContainText('Connected')
   const health = await page.request.get('http://127.0.0.1:5173/api/health')
   expect(await health.json()).toEqual({ status: 'ok' })
   const source = new URL('../src/App.tsx', import.meta.url)
@@ -120,7 +120,7 @@ test('real development proxy and Vite HMR use the single local API', async ({ pa
   try {
     await writeFile(source, original.replace('Make studying easier', 'HMR synthetic verification'))
     await expect(page.getByRole('heading', { name: 'HMR synthetic verification' })).toBeVisible()
-    await expect(page.getByRole('status')).toContainText('Connected')
+    await expect(page.locator('.health').getByRole('status')).toContainText('Connected')
   } finally {
     await writeFile(source, original)
   }
