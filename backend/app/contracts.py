@@ -1,5 +1,6 @@
 """Pure backend-owned wire contracts. Text is inert data, never markup or authority."""
 from typing import Annotated, Literal
+from unicodedata import normalize
 
 from pydantic import BaseModel, ConfigDict, Field, RootModel, StringConstraints, field_validator, model_validator
 from pydantic.alias_generators import to_camel
@@ -23,6 +24,8 @@ class Contract(BaseModel):
     @classmethod
     def nonblank(cls, value, info):
         if cls.__name__ in {"SnapshotPage", "SourceSegment"} and info.field_name == "text":
+            return value
+        if cls.__name__ == "QuizReference" and info.field_name == "excerpt":
             return value
         if isinstance(value, str) and not value.strip():
             raise ValueError("blank text")
@@ -299,4 +302,146 @@ class EndSessionOutcome(RootModel[Annotated[SessionEnded | SessionFailure, Field
 
 
 class SummaryAttemptOutcome(RootModel[Annotated[SummaryStarted | SessionFailure, Field(discriminator="status")]]):
+    pass
+
+
+# Quiz v1 freezes ordered questions/options and zero-based answer indexing.
+# Candidates cannot assign identities, filenames, choices, counts, scores or actions.
+MAX_QUIZ_QUESTIONS = 10
+MAX_QUIZ_SOURCES = 80
+QuizPrompt = Annotated[str, StringConstraints(min_length=1, max_length=1200)]
+QuizOption = Annotated[str, StringConstraints(min_length=1, max_length=600, pattern=r"\S")]
+QuizExplanation = Annotated[str, StringConstraints(min_length=1, max_length=2400)]
+QuizOptions = Annotated[list[QuizOption], Field(min_length=4, max_length=4)]
+QuizIndex = Annotated[int, Field(ge=0, le=3)]
+
+
+class QuizReference(CandidateReference):
+    # Empty text is a source failure for Quiz; wrong type/oversize is a shape failure.
+    excerpt: Annotated[str, StringConstraints(max_length=4000)]
+
+
+class QuizQuestionCandidate(Contract):
+    question: QuizPrompt
+    options: QuizOptions
+    correct_option_index: QuizIndex
+    explanation: QuizExplanation
+    references: Annotated[list[QuizReference], Field(min_length=1, max_length=8)]
+
+    @field_validator("options")
+    @classmethod
+    def distinct_options(cls, value):
+        keys = {" ".join(normalize("NFC", option).split()) for option in value}
+        if any(not option.strip() for option in value) or len(keys) != 4:
+            raise ValueError("four distinct nonblank options required")
+        return value
+
+
+class QuizCandidate(Contract):
+    version: Literal[1]
+    language: Language
+    questions: Annotated[list[QuizQuestionCandidate], Field(min_length=1, max_length=MAX_QUIZ_QUESTIONS)]
+
+    @field_validator("version", mode="before")
+    @classmethod
+    def integer_version(cls, value):
+        if type(value) is not int:
+            raise ValueError("integer version required")
+        return value
+
+    @model_validator(mode="after")
+    def bounded_text(self):
+        if sum(len(q.question) + sum(map(len, q.options)) + len(q.explanation) for q in self.questions) > 24000:
+            raise ValueError("quiz text too long")
+        return self
+
+
+class QuizVariantRecord(Contract):
+    language: Language
+    sha256: Digest
+
+
+class QuizManifest(Contract):
+    version: Literal[1]
+    document_id: Identifier
+    pdf_sha256: Digest
+    pages_sha256: Digest
+    variants: Annotated[list[QuizVariantRecord], Field(min_length=2, max_length=2)]
+
+    @field_validator("version", mode="before")
+    @classmethod
+    def integer_version(cls, value):
+        if type(value) is not int:
+            raise ValueError("integer version required")
+        return value
+
+    @model_validator(mode="after")
+    def exact_languages(self):
+        if {v.language for v in self.variants} != {"nb", "en"}:
+            raise ValueError("exactly two distinct languages required")
+        return self
+
+
+class AcceptedQuizQuestion(Contract):
+    id: Identifier
+    question: QuizPrompt
+    options: QuizOptions
+    correct_option_index: QuizIndex
+    explanation: QuizExplanation
+    source_ids: Annotated[list[Identifier], Field(min_length=1, max_length=8)]
+
+    @field_validator("options")
+    @classmethod
+    def distinct_options(cls, value):
+        return QuizQuestionCandidate.distinct_options(value)
+
+
+class QuizNotice(Contract):
+    code: Literal["saved-material", "location-not-factual-review", "limited-source-scope", "normalized-match", "reduced-set"]
+    text: ShortText
+
+
+class AcceptedQuiz(Contract):
+    version: Literal[1]
+    id: Identifier
+    document_id: Identifier
+    language: Language
+    actual_count: Annotated[int, Field(ge=1, le=MAX_QUIZ_QUESTIONS)]
+    questions: Annotated[list[AcceptedQuizQuestion], Field(min_length=1, max_length=MAX_QUIZ_QUESTIONS)]
+    sources: Annotated[list[AcceptedSource], Field(min_length=1, max_length=MAX_QUIZ_SOURCES)]
+    notices: Annotated[list[QuizNotice], Field(min_length=1, max_length=8)]
+
+    @field_validator("version", mode="before")
+    @classmethod
+    def integer_version(cls, value):
+        return QuizCandidate.integer_version(value)
+
+    @model_validator(mode="after")
+    def coherent_result(self):
+        source_ids = [s.id for s in self.sources]
+        referenced = {s for q in self.questions for s in q.source_ids}
+        if (self.actual_count != len(self.questions)
+                or len({q.id for q in self.questions}) != self.actual_count
+                or len(set(source_ids)) != len(source_ids) or referenced != set(source_ids)
+                or sum(len(s.text) for source in self.sources for s in source.segments) > MAX_SOURCE_CONTEXT_CHARACTERS):
+            raise ValueError("inconsistent accepted quiz")
+        return self
+
+
+class QuizAccepted(Contract):
+    status: Literal["accepted"] = "accepted"
+    quiz: AcceptedQuiz
+
+
+class QuizUnavailable(Contract):
+    status: Literal["unavailable"] = "unavailable"
+    code: Literal["saved-unavailable"] = "saved-unavailable"
+
+
+class QuizInvalid(Contract):
+    status: Literal["invalid"] = "invalid"
+    code: Literal["saved-invalid"] = "saved-invalid"
+
+
+class QuizLoadOutcome(RootModel[Annotated[QuizAccepted | QuizUnavailable | QuizInvalid, Field(discriminator="status")]]):
     pass

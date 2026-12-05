@@ -584,3 +584,69 @@ browser zoom and VoiceOver/NVDA checks remain unverified. Story 1.1 is **not acc
 as verified on both native targets** until the required Windows evidence and
 remaining manual accessibility checks are recorded. That Story 1.1 shell evidence
 does not establish acceptance of saved study content, source checking or later study features.
+
+### Saved Quiz preparation (Story 2.1)
+
+Run the independent local verifier from the repository root:
+
+```sh
+uv run --locked python scripts/verify_quiz_data.py
+```
+
+Expected output is `nb: valid` and `en: valid`; any unavailable or invalid variant
+returns a nonzero exit code. Verification rereads the exact JSON buffers and checks
+their consistency with the mutable adjacent Quiz catalogue hashes. This consistency
+check does not independently certify editorial review: coordinated candidate/catalogue
+changes still require the separate semantic review recorded in `demo/review/`.
+The loader separately enforces the independently pinned approved edition 2 PDF and
+page snapshot, and revalidates structure and every original physical-page reference
+on every load.
+No private key, provider/model request, PDF parsing worker, network call, session,
+account or cost-file initialization is involved. A key in the environment changes
+nothing. The four-status Summary verifier remains separate and unchanged:
+`uv run --locked python scripts/verify_demo_data.py`.
+
+`demo/assets/quizzes/nb.json` and `en.json` contain ten ordered reviewed questions
+each. Both Summary detail choices reuse the identical matching-language Quiz set.
+Quiz v1 freezes option order and zero-based `correctOptionIndex` (0–3); application
+code assigns accepted result/question/source identities, filename, settings and real
+`actualCount`. It contains no attempt score or history. Backend-owned contracts in
+`backend/app/contracts.py` also define the candidate, accepted set, catalogue and
+safe typed `accepted`/`unavailable`/`invalid` load outcomes; regenerate frontend
+schema/types with the existing documented contract-generation commands.
+
+The complete candidate shape is checked before reference matching: required fields,
+strict types, one to ten questions, four nonblank options distinct after NFC and
+collapsed-whitespace comparison (serialized text is preserved), key 0–3, prompt
+1–1,200 characters, option 1–600, explanation 1–2,400, total study text at most
+24,000, one to eight references per question and excerpt at most 4,000. Duplicate
+JSON keys reject the reply. Missing/nonstring/oversized excerpt fields are malformed;
+an empty or whitespace-only string is an invalid source that removes its entire
+question. Any wrong/excluded/nonmatching reference also removes the entire question,
+even alongside valid references. Resolution is transactional: discarded questions
+leave no sources or normalization notices. A nonempty accepted subset preserves
+question/option order and original keys, reports its real count and a truthful
+reduced-set notice whenever below the normal ten. Zero usable questions fails.
+There is no automatic repair, refill, retry or other-language fallback.
+
+Accepted references retain exact original Norwegian highlight segments using the
+same exact-then-NFC/collapsed-whitespace matching as Summary. No fuzzy/case/number/
+punctuation changes are allowed. References stay separately inspectable; deduplicated
+source records are bounded by 80 and 240,000 total context characters. A reference
+batch exceeding the context bound drops its question atomically. Source matching
+establishes location only. Text is inert data for later consumers, with no markup
+interpretation or content-directed actions. Runtime Quiz practice, confirmation,
+feedback presentation, results, review and restart remain later stories.
+
+The frozen review inventory and full per-question bilingual editorial judgments,
+exact candidate/source/schema/validator revisions and correction/retest history are
+in [Quiz coverage](demo/review/quiz-coverage.md) and
+[Quiz quality](demo/review/quiz-quality.md); use/evidence ownership conditions remain
+in [permissions](demo/review/permissions.md). Automated location checks and two Codex
+editorial passes are separate from pending human acceptance and the aggregate manual
+Epic 2 review. Existing Epic 1 manual/platform evidence gaps remain unchanged.
+
+The optional Docker artifact remains the existing Summary runtime. Its exact context
+includes the changed shared contracts/resolver and regenerated frontend types, but
+Quiz-only runtime modules and Quiz assets will be packaged with their later practice
+consumer. The allowlist remains explicit; no wider source/private folder is added.

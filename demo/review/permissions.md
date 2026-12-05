@@ -49,3 +49,26 @@ No private source copies were deleted by this implementation.
 
 Story 1.1's outstanding manual/macOS/Windows evidence remains outstanding. This slice
 implements no session, Summary UI, source panel, endpoint, parser, Quiz/cards or packaging.
+
+## Story 2.1 Quiz extension — 2026-12-04
+
+Camilla's existing exact-edition approval plus her explicit approval of the Story 2.1
+implementation specification authorizes the two derived saved Quiz sets and their
+local verification/review evidence under the same local/demo/repository/delivery
+conditions. This extends the existing derivative preparation use to Quiz; it grants
+no additional publication, push, provider-processing, account or cost authority.
+Only approved edition 2 and its unchanged independently pinned original-language
+snapshot/physical slots/exclusions are used. Synthetic fixtures remain tests.
+
+Camilla owns the Quiz review evidence. Shared `quiz-coverage.md` and `quiz-quality.md`
+contain the frozen inventory, safe editorial judgments, exact revisions and limitations.
+Fresh raw original-PDF extracts and disposable working reports stay in ignored private
+or local temporary storage, accessible only to the owner/authorized local reviewers.
+Review again whenever candidate/source/schema/validator bytes or source scope change;
+remove redundant disposable copies only after accepted evidence is verified, or on
+owner request, while preserving original documents and approval history. Existing
+private evidence was not deleted. Codex editorial judgments and independent location
+checks do not constitute Camilla's human original-PDF acceptance. Aggregate manual
+Epic 2 review remains pending, and all pre-existing Epic 1 evidence gaps remain open.
+No practice UI, endpoints/session store, scoring/history, PDF worker or live operation
+is introduced by this Quiz data-preparation extension.

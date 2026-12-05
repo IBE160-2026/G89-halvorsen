@@ -18,7 +18,13 @@ def test_owned_manifest_complete_and_current():
     for folder in ("backend/app", "frontend/src", "demo/assets"):
         expected.update(p.relative_to(ROOT).as_posix() for p in (ROOT / folder).rglob("*")
                         if p.is_file() and "__pycache__" not in p.parts)
-    assert set(files) == expected
+    # Quiz preparation has no runtime consumer in Story 2.1. Keep the exact
+    # existing Summary image; add these only with the later Quiz consumer.
+    deferred_quiz = {"backend/app/quiz_assets.py", "backend/app/quiz_validation.py",
+                     "demo/assets/quiz-manifest.json", "demo/assets/quizzes/nb.json",
+                     "demo/assets/quizzes/en.json"}
+    assert set(files) == expected - deferred_quiz
+    assert not set(files) & deferred_quiz
     assert len([n for n in files if n.startswith("demo/assets/")]) == 7
     with staged_context() as stage:
         verify_context(stage, files)

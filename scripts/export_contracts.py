@@ -10,14 +10,15 @@ from backend.app.contracts import (
     AcceptedSummary, CreateSessionOutcome, CreateSessionRequest, DemoManifest,
     EmptySessionRequest, EndSessionOutcome, HealthResponse, HeartbeatOutcome,
     PageSnapshot, ReadSessionOutcome, SummaryAttemptOutcome, SummaryCandidate,
+    QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome,
 )
 
 
 def schema_text() -> str:
-    models = [HealthResponse, SummaryCandidate, PageSnapshot, DemoManifest, AcceptedSummary,
+    models = [QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome, HealthResponse, SummaryCandidate, PageSnapshot, DemoManifest, AcceptedSummary,
               CreateSessionRequest, EmptySessionRequest, CreateSessionOutcome,
               ReadSessionOutcome, HeartbeatOutcome, EndSessionOutcome, SummaryAttemptOutcome]
-    inputs = {SummaryCandidate, PageSnapshot, DemoManifest, CreateSessionRequest, EmptySessionRequest}
+    inputs = {QuizCandidate, QuizManifest, SummaryCandidate, PageSnapshot, DemoManifest, CreateSessionRequest, EmptySessionRequest}
     modes = {m: "validation" if m in inputs else "serialization" for m in models}
     refs, schema = models_json_schema([(m, modes[m]) for m in models], ref_template="#/$defs/{model}")
     schema.update({"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Contracts", "type": "object",

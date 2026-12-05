@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "language": "en",
+  "questions": [
+    {
+      "question": "How does the text describe the relationship between planning and control and emergence?",
+      "options": [
+        "They can complement each other.",
+        "Emergence means experience never affects strategy.",
+        "The planning perspective excludes all preselected positions.",
+        "Both perspectives only concern budget follow-up."
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "The planning and control perspective emphasizes analysis and planned actions. Emergence emphasizes experience, interaction and new choices. The text says the perspectives can complement each other; the other alternatives do not describe this relationship.",
+      "references": [
+        {
+          "physicalPage": 4,
+          "excerpt": "Plan- og kontrollperspektivet legger vekt på analyse, forhåndsvalgte posisjoner og planlagte\nhandlinger. Emergensperspektivet retter oppmerksomheten mot hvordan strategien utvikles\ngjennom erfaringer, samspill og nye veivalg. Forskjellen gjelder dermed både hvordan en\nstrategi blir til, og hvordan den følges opp. Perspektivene kan utfylle hverandre."
+        }
+      ]
+    },
+    {
+      "question": "A business offers an existing product to a new customer group. Which growth option does this describe?",
+      "options": [
+        "Market penetration",
+        "Product development",
+        "Market development",
+        "Diversification"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Market development uses existing products in new markets, such as a new customer group. Market penetration uses existing products and markets; product development uses new products in existing markets; diversification uses new products and new markets.",
+      "references": [
+        {
+          "physicalPage": 5,
+          "excerpt": "- Markedspenetrering: Virksomheten selger eksisterende produkter i markedene den allerede\nbetjener, for eksempel ved å vinne flere kunder eller øke salget til dagens kunder.\n- Produktutvikling: Nye produkter tilbys i eksisterende markeder. Virksomheten bygger videre\npå kjennskapen til kundene, men utvikler et nytt tilbud.\n- Markedsutvikling: Eksisterende produkter tilbys i nye markeder, for eksempel i et nytt\ngeografisk område eller til en ny kundegruppe.\n- Diversifisering: Virksomheten går inn i nye markeder med nye produkter. Både tilbudet og\nmarkedet krever ny kunnskap."
+        }
+      ]
+    },
+    {
+      "question": "Which list gives all five SMART criteria in the text?",
+      "options": [
+        "Specific, measurable, ambitious, risk-free, time-bound",
+        "Specific, measurable, achievable, relevant, time-bound",
+        "Social, modern, automated, rapid, technical",
+        "Specific, measurable, achievable, relevant, timeless"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "SMART means specific, measurable, achievable, relevant and time-bound. Ambitious and risk-free do not replace achievable and relevant, and timeless does not mean time-bound.",
+      "references": [
+        {
+          "physicalPage": 8,
+          "excerpt": "MBO fungerer best med SMART-mål.\n- Spesifikke, målbare, oppnåelige (achievable), relevante, tidsfestede."
+        }
+      ]
+    },
+    {
+      "question": "A business targets a broad market with a distinctive offering that customers value. Which generic strategy fits best?",
+      "options": [
+        "Cost leadership",
+        "Low-cost focus on a narrow niche",
+        "Differentiation focus on a narrow niche",
+        "Differentiation"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Differentiation uses a distinctive offering that customers value in a broad market. The added value must justify the extra costs or a higher price. Cost leadership is based on lower costs, while focus limits the market to a narrow group.",
+      "references": [
+        {
+          "physicalPage": 11,
+          "excerpt": "- Kostnadslederskap: Målet er å ha lavere kostnader enn konkurrentene i et bredt marked.\nLave kostnader gir rom for konkurransedyktige priser eller bedre marginer.\n- Differensiering: Et særpreget tilbud som kundene verdsetter, skal gi en fordel i et bredt\nmarked. Merverdien må kunne forsvare merkostnadene eller en høyere pris.\n- Fokus- eller nisjestrategi: Virksomheten avgrenser seg til en smal kundegruppe eller et\nsegment. Innenfor nisjen kan den satse på enten lave kostnader eller differensiering."
+        }
+      ]
+    },
+    {
+      "question": "What should a make-or-buy decision be based on?",
+      "options": [
+        "Only the supplier's quoted price",
+        "Relevant total costs and quality, including finding, negotiating with and following up the supplier",
+        "Only internal production costs, excluding administration",
+        "The assumption that external production always costs less regardless of follow-up"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Internal production includes production and administration costs. Buying includes the supplier price plus search, negotiation and follow-up costs. Relevant total costs and quality must therefore be assessed; a low quoted price alone does not decide the choice.",
+      "references": [
+        {
+          "physicalPage": 11,
+          "excerpt": "Lage selv eller kjøpe fra andre?\nKostnadsavveining:\n- For en gitt kvalitet kan en sette ut oppgaver hvor andre har lavere produksjonskostnader\nhvis ikke dette medfører for store transaksjonskostnader.\nVed intern produksjon inngår egne produksjons- og administrasjonskostnader. Ved eksternt\nkjøp må leverandørprisen ses sammen med kostnader til å finne leverandør, forhandle og følge\nopp avtalen. Beslutningen må derfor bygge på relevante totalkostnader og kvalitet, ikke bare\ntilbudsprisen."
+        }
+      ]
+    },
+    {
+      "question": "A business unit has low relative market share in a high-growth market. Which BCG category does it belong to?",
+      "options": [
+        "Star",
+        "Cash cow",
+        "Question mark",
+        "Dog"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Question marks combine low relative market share with high market growth. Stars have high share and high growth; cash cows have high share and low growth; dogs have low share and low growth. Relative share is measured against the largest competitor.",
+      "references": [
+        {
+          "physicalPage": 12,
+          "excerpt": "BCG-matrisen sammenholder markedsvekst med relativ markedsandel, det vil si\nvirksomhetens posisjon målt mot den største konkurrenten. Høy eller lav verdi på hver akse gir\nfire kategorier:\n- Stjerner har høy relativ markedsandel i markeder med høy vekst. De kan ha gode utsikter,\nmen trenger ofte investeringer.\n- Spørsmålstegn har lav relativ markedsandel i markeder med høy vekst. De krever et valg\nom videre satsing.\n- Melkekuer har høy relativ markedsandel i markeder med lav vekst. De kan frigjøre penger til\nandre deler av porteføljen.\n- Tapere eller hunder har lav relativ markedsandel og lav markedsvekst. Videre drift må\nvurderes kritisk."
+        }
+      ]
+    },
+    {
+      "question": "What distinguishes the fourth consideration in VRIN from the one in VRIO?",
+      "options": [
+        "N concerns non-substitutability; O concerns organization to use the resource.",
+        "N and O both only mean the resource is rare.",
+        "N concerns organization; O concerns non-substitutability.",
+        "N and O both mean competitors can easily copy the resource."
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "N in VRIN means other available resources do not achieve the same strategic result. O in VRIO concerns responsibilities, work processes, management systems and incentives that enable use of the resource and capture of its value. These considerations must not be confused.",
+      "references": [
+        {
+          "physicalPage": 15,
+          "excerpt": "VRIN sammenfatter fire ressurskriterier: verdi, sjeldenhet, vanskelig imiterbarhet og mangel på\nlikeverdige substitutter (Barney, 1991). Kriteriene sier noe om potensialet for varige\nkonkurransefortrinn.\n- V - verdifull: Ressursen bidrar til å utnytte muligheter eller håndtere trusler.\n- R - sjelden: Få konkurrerende virksomheter har en tilsvarende ressurs.\n- I - vanskelig å imitere: Konkurrentene møter betydelige kostnader eller barrierer når de\nforsøker å kopiere ressursen.\n- N - ikke-substituerbar: Andre tilgjengelige ressurser gir ikke det samme strategiske\nresultatet.\nVRIO vurderer verdi, sjeldenhet og imiterbarhet, men har organisering som den fjerde\nvurderingen. N i VRIN skal derfor ikke blandes sammen med O i VRIO. Substitusjon er fortsatt\nrelevant: Barney (1995) drøfter både kopiering og substitusjon som imitasjonsmåter (se også\nBright og Cortes, 2019).\n- O - organisert for å utnytte ressursen: Ansvar, arbeidsprosesser, styringssystemer og\ninsentiver må gjøre det mulig å bruke ressursen og hente ut verdien. Det er ikke nok å eie\nnoe verdifullt; virksomheten må også kunne omsette ressursen til resultater."
+        }
+      ]
+    },
+    {
+      "question": "Which dynamic capability identifies threats and opportunities?",
+      "options": [
+        "Seizing",
+        "Reconfiguring/Transforming",
+        "None of them; the capabilities only concern owning resources.",
+        "Sensing"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Sensing identifies threats and opportunities. Seizing turns them into solutions and visions, while reconfiguring/transforming turns solutions and visions into change and action. They describe different capabilities, rather than just ownership of resources.",
+      "references": [
+        {
+          "physicalPage": 17,
+          "excerpt": "Ulike typer dynamiske kapabiliteter\n1. Sensing: Kapabiliteter for å fange opp trusler og muligheter.\n2. Seizing: Kapabiliteter for å omsette trusler og muligheter til løsninger og visjoner.\n3. Reconfiguring/Transforming: Kapabiliteter for å omsette løsninger og visjoner til endring og\nhandling."
+        }
+      ]
+    },
+    {
+      "question": "Which description combines the text's explanations of a business model and business model innovation?",
+      "options": [
+        "A business model only concerns revenue; every small change is a substantial innovation.",
+        "A business model connects value creation and delivery with revenue and costs; innovation involves intentional, new and substantial changes to core parts or their relationships.",
+        "A business model guarantees profit regardless of costs; innovation only requires a new name.",
+        "A business model only concerns internal costs; changes to relationships between parts do not matter."
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "A business model explains value creation and delivery and how the business captures value through revenue; profitability requires covering costs and allowing room for profit. Business model innovation is described as intentional, new and substantial changes to core parts or their relationships. Each passage supports a separate part of the answer.",
+      "references": [
+        {
+          "physicalPage": 19,
+          "excerpt": "En forretningsmodell forklarer hvordan virksomheten skaper og leverer verdi til kundene, og\nhvordan den selv fanger en del av denne verdien gjennom inntekter. For at modellen skal være\nlønnsom, må inntektene dekke kostnadene og gi rom for overskudd. Aktiviteter, ressurser,\nkunder og betalingsmåter må derfor henge sammen (Teece, 2010; Osterwalder og Pigneur,\n2010)."
+        },
+        {
+          "physicalPage": 21,
+          "excerpt": "- Foss og Saebi (2016 på nett; 2017 i tidsskrift) behandler forretningsmodellinnovasjon som\ntilsiktede, nye og vesentlige endringer i modellens sentrale deler eller i sammenhengene\nmellom dem."
+        }
+      ]
+    },
+    {
+      "question": "Which change fits the description of servitization for both supplier and customer?",
+      "options": [
+        "Keep a purely transaction-oriented approach and avoid new processes.",
+        "Eliminate long-term risk by ignoring it.",
+        "Develop a relationship and service culture, manage long-term risk and build service-delivery capabilities.",
+        "Only change the product name without changing the organization."
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Servitization requires changes in mindset and culture, a longer time horizon with risk management, and new capabilities and processes for service delivery. This applies to both supplier and customer; a new name or unchanged transaction orientation does not meet these requirements.",
+      "references": [
+        {
+          "physicalPage": 22,
+          "excerpt": "Servitization (tjenestefisering) krever endringer både hos leverandøren og\nkunden\nEndre tankesett og kultur:\n- Fra transaksjons- til relasjonsorientert.\n- Tjenestekultur.\n- Ny forståelse av hva kundeverdi og ytelse er.\nEndre tidshorisont:\n- Langsiktige kunde-leverandør kontrakter.\n- Håndtere langsiktig risiko.\n- Lønnsomhet i langsiktige relasjoner.\nEndre organisasjon:\n- Nye kapabiliteter og prosesser for tjenesteleveranse.\n- Fra produkt- til tjenesteutviklingskapabiliteter.\n- Ny kunnskap."
+        }
+      ]
+    }
+  ]
+}

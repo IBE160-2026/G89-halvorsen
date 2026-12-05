@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "language": "nb",
+  "questions": [
+    {
+      "question": "Hvordan beskriver teksten forholdet mellom plan- og kontrollperspektivet og emergensperspektivet?",
+      "options": [
+        "De kan utfylle hverandre.",
+        "Emergens betyr at erfaringer aldri påvirker strategien.",
+        "Planperspektivet utelukker alle forhåndsvalgte posisjoner.",
+        "Perspektivene handler bare om hvordan budsjetter følges opp."
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Plan- og kontrollperspektivet vektlegger analyse og planlagte handlinger. Emergensperspektivet vektlegger erfaringer, samspill og nye veivalg. Teksten sier at perspektivene kan utfylle hverandre; ingen av de andre alternativene beskriver dette.",
+      "references": [
+        {
+          "physicalPage": 4,
+          "excerpt": "Plan- og kontrollperspektivet legger vekt på analyse, forhåndsvalgte posisjoner og planlagte\nhandlinger. Emergensperspektivet retter oppmerksomheten mot hvordan strategien utvikles\ngjennom erfaringer, samspill og nye veivalg. Forskjellen gjelder dermed både hvordan en\nstrategi blir til, og hvordan den følges opp. Perspektivene kan utfylle hverandre."
+        }
+      ]
+    },
+    {
+      "question": "En virksomhet tilbyr et eksisterende produkt til en ny kundegruppe. Hvilket vekstalternativ beskriver dette?",
+      "options": [
+        "Markedspenetrering",
+        "Produktutvikling",
+        "Markedsutvikling",
+        "Diversifisering"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Markedsutvikling bruker eksisterende produkter i nye markeder, for eksempel en ny kundegruppe. Markedspenetrering bruker eksisterende produkter og markeder; produktutvikling bruker nye produkter i eksisterende markeder; diversifisering bruker nye produkter og nye markeder.",
+      "references": [
+        {
+          "physicalPage": 5,
+          "excerpt": "- Markedspenetrering: Virksomheten selger eksisterende produkter i markedene den allerede\nbetjener, for eksempel ved å vinne flere kunder eller øke salget til dagens kunder.\n- Produktutvikling: Nye produkter tilbys i eksisterende markeder. Virksomheten bygger videre\npå kjennskapen til kundene, men utvikler et nytt tilbud.\n- Markedsutvikling: Eksisterende produkter tilbys i nye markeder, for eksempel i et nytt\ngeografisk område eller til en ny kundegruppe.\n- Diversifisering: Virksomheten går inn i nye markeder med nye produkter. Både tilbudet og\nmarkedet krever ny kunnskap."
+        }
+      ]
+    },
+    {
+      "question": "Hvilken liste gjengir alle de fem SMART-kriteriene i teksten?",
+      "options": [
+        "Spesifikke, målbare, ambisiøse, risikofrie, tidsfestede",
+        "Spesifikke, målbare, oppnåelige, relevante, tidsfestede",
+        "Sosiale, moderne, automatiserte, raske, tekniske",
+        "Spesifikke, målbare, oppnåelige, relevante, tidløse"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "SMART betyr spesifikke, målbare, oppnåelige, relevante og tidsfestede mål. Ambisiøs og risikofri erstatter ikke oppnåelig og relevant, og tidløs er ikke det samme som tidsfestet.",
+      "references": [
+        {
+          "physicalPage": 8,
+          "excerpt": "MBO fungerer best med SMART-mål.\n- Spesifikke, målbare, oppnåelige (achievable), relevante, tidsfestede."
+        }
+      ]
+    },
+    {
+      "question": "En virksomhet retter et særpreget tilbud som kundene verdsetter, mot et bredt marked. Hvilken generisk strategi passer best?",
+      "options": [
+        "Kostnadslederskap",
+        "Fokus på en smal nisje med lave kostnader",
+        "Fokus på en smal nisje med særpreg",
+        "Differensiering"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Differensiering bygger på et særpreget tilbud som kundene verdsetter i et bredt marked. Merverdien må kunne forsvare merkostnadene eller en høyere pris. Kostnadslederskap bygger på lavere kostnader, mens fokus avgrenser markedet til en smal gruppe.",
+      "references": [
+        {
+          "physicalPage": 11,
+          "excerpt": "- Kostnadslederskap: Målet er å ha lavere kostnader enn konkurrentene i et bredt marked.\nLave kostnader gir rom for konkurransedyktige priser eller bedre marginer.\n- Differensiering: Et særpreget tilbud som kundene verdsetter, skal gi en fordel i et bredt\nmarked. Merverdien må kunne forsvare merkostnadene eller en høyere pris.\n- Fokus- eller nisjestrategi: Virksomheten avgrenser seg til en smal kundegruppe eller et\nsegment. Innenfor nisjen kan den satse på enten lave kostnader eller differensiering."
+        }
+      ]
+    },
+    {
+      "question": "Hva bør en beslutning om å lage selv eller kjøpe fra andre bygge på?",
+      "options": [
+        "Bare leverandørens tilbudspris",
+        "Relevante totalkostnader og kvalitet, inkludert kostnader ved å finne, forhandle med og følge opp leverandøren",
+        "Bare egne produksjonskostnader, uten administrasjon",
+        "At ekstern produksjon alltid gir lavest kostnader uansett oppfølging"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Ved intern produksjon inngår produksjons- og administrasjonskostnader. Ved kjøp inngår leverandørpris og kostnader til søk, forhandling og oppfølging. Derfor må relevante totalkostnader og kvalitet vurderes; lav tilbudspris alene avgjør ikke valget.",
+      "references": [
+        {
+          "physicalPage": 11,
+          "excerpt": "Lage selv eller kjøpe fra andre?\nKostnadsavveining:\n- For en gitt kvalitet kan en sette ut oppgaver hvor andre har lavere produksjonskostnader\nhvis ikke dette medfører for store transaksjonskostnader.\nVed intern produksjon inngår egne produksjons- og administrasjonskostnader. Ved eksternt\nkjøp må leverandørprisen ses sammen med kostnader til å finne leverandør, forhandle og følge\nopp avtalen. Beslutningen må derfor bygge på relevante totalkostnader og kvalitet, ikke bare\ntilbudsprisen."
+        }
+      ]
+    },
+    {
+      "question": "Et forretningsområde har lav relativ markedsandel i et marked med høy vekst. Hvilken BCG-kategori tilhører det?",
+      "options": [
+        "Stjerne",
+        "Melkeku",
+        "Spørsmålstegn",
+        "Hund"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Spørsmålstegn kombinerer lav relativ markedsandel med høy markedsvekst. Stjerner har høy andel og høy vekst; melkekuer har høy andel og lav vekst; hunder har lav andel og lav vekst. Relativ andel måles mot den største konkurrenten.",
+      "references": [
+        {
+          "physicalPage": 12,
+          "excerpt": "BCG-matrisen sammenholder markedsvekst med relativ markedsandel, det vil si\nvirksomhetens posisjon målt mot den største konkurrenten. Høy eller lav verdi på hver akse gir\nfire kategorier:\n- Stjerner har høy relativ markedsandel i markeder med høy vekst. De kan ha gode utsikter,\nmen trenger ofte investeringer.\n- Spørsmålstegn har lav relativ markedsandel i markeder med høy vekst. De krever et valg\nom videre satsing.\n- Melkekuer har høy relativ markedsandel i markeder med lav vekst. De kan frigjøre penger til\nandre deler av porteføljen.\n- Tapere eller hunder har lav relativ markedsandel og lav markedsvekst. Videre drift må\nvurderes kritisk."
+        }
+      ]
+    },
+    {
+      "question": "Hva skiller den fjerde vurderingen i VRIN fra den i VRIO?",
+      "options": [
+        "N gjelder ikke-substituerbarhet; O gjelder organisering for å utnytte ressursen.",
+        "N og O betyr begge bare at ressursen er sjelden.",
+        "N gjelder organisering; O gjelder ikke-substituerbarhet.",
+        "N og O betyr begge at konkurrentene enkelt kan kopiere ressursen."
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "N i VRIN betyr at andre tilgjengelige ressurser ikke gir samme strategiske resultat. O i VRIO gjelder ansvar, arbeidsprosesser, styringssystemer og insentiver som gjør det mulig å bruke ressursen og hente ut verdien. Disse vurderingene må ikke blandes sammen.",
+      "references": [
+        {
+          "physicalPage": 15,
+          "excerpt": "VRIN sammenfatter fire ressurskriterier: verdi, sjeldenhet, vanskelig imiterbarhet og mangel på\nlikeverdige substitutter (Barney, 1991). Kriteriene sier noe om potensialet for varige\nkonkurransefortrinn.\n- V - verdifull: Ressursen bidrar til å utnytte muligheter eller håndtere trusler.\n- R - sjelden: Få konkurrerende virksomheter har en tilsvarende ressurs.\n- I - vanskelig å imitere: Konkurrentene møter betydelige kostnader eller barrierer når de\nforsøker å kopiere ressursen.\n- N - ikke-substituerbar: Andre tilgjengelige ressurser gir ikke det samme strategiske\nresultatet.\nVRIO vurderer verdi, sjeldenhet og imiterbarhet, men har organisering som den fjerde\nvurderingen. N i VRIN skal derfor ikke blandes sammen med O i VRIO. Substitusjon er fortsatt\nrelevant: Barney (1995) drøfter både kopiering og substitusjon som imitasjonsmåter (se også\nBright og Cortes, 2019).\n- O - organisert for å utnytte ressursen: Ansvar, arbeidsprosesser, styringssystemer og\ninsentiver må gjøre det mulig å bruke ressursen og hente ut verdien. Det er ikke nok å eie\nnoe verdifullt; virksomheten må også kunne omsette ressursen til resultater."
+        }
+      ]
+    },
+    {
+      "question": "Hvilken dynamisk kapabilitet fanger opp trusler og muligheter?",
+      "options": [
+        "Seizing",
+        "Reconfiguring/Transforming",
+        "Ingen av dem; kapabilitetene gjelder bare eierskap til ressurser.",
+        "Sensing"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Sensing fanger opp trusler og muligheter. Seizing omsetter dem til løsninger og visjoner, mens reconfiguring/transforming omsetter løsninger og visjoner til endring og handling. De beskriver ulike evner, ikke bare eierskap til ressurser.",
+      "references": [
+        {
+          "physicalPage": 17,
+          "excerpt": "Ulike typer dynamiske kapabiliteter\n1. Sensing: Kapabiliteter for å fange opp trusler og muligheter.\n2. Seizing: Kapabiliteter for å omsette trusler og muligheter til løsninger og visjoner.\n3. Reconfiguring/Transforming: Kapabiliteter for å omsette løsninger og visjoner til endring og\nhandling."
+        }
+      ]
+    },
+    {
+      "question": "Hvilken beskrivelse kombinerer tekstens forklaringer av forretningsmodell og forretningsmodellinnovasjon?",
+      "options": [
+        "En forretningsmodell handler bare om inntekter; alle små endringer er vesentlige innovasjoner.",
+        "En forretningsmodell forbinder verdiskaping og levering med inntekter og kostnader; innovasjon innebærer tilsiktede, nye og vesentlige endringer i sentrale deler eller sammenhengene mellom dem.",
+        "En forretningsmodell garanterer overskudd uavhengig av kostnader; innovasjon krever bare et nytt navn.",
+        "En forretningsmodell handler bare om interne kostnader; endringer i forholdet mellom delene er uten betydning."
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Forretningsmodellen forklarer verdiskaping og levering samt hvordan virksomheten fanger verdi gjennom inntekter; lønnsomhet krever kostnadsdekning og rom for overskudd. Forretningsmodellinnovasjon beskrives som tilsiktede, nye og vesentlige endringer i sentrale deler eller sammenhengene mellom dem. Passasjene støtter hver sin del av svaret.",
+      "references": [
+        {
+          "physicalPage": 19,
+          "excerpt": "En forretningsmodell forklarer hvordan virksomheten skaper og leverer verdi til kundene, og\nhvordan den selv fanger en del av denne verdien gjennom inntekter. For at modellen skal være\nlønnsom, må inntektene dekke kostnadene og gi rom for overskudd. Aktiviteter, ressurser,\nkunder og betalingsmåter må derfor henge sammen (Teece, 2010; Osterwalder og Pigneur,\n2010)."
+        },
+        {
+          "physicalPage": 21,
+          "excerpt": "- Foss og Saebi (2016 på nett; 2017 i tidsskrift) behandler forretningsmodellinnovasjon som\ntilsiktede, nye og vesentlige endringer i modellens sentrale deler eller i sammenhengene\nmellom dem."
+        }
+      ]
+    },
+    {
+      "question": "Hvilken endring er i tråd med tekstens beskrivelse av tjenestefisering hos både leverandør og kunde?",
+      "options": [
+        "Beholde en ren transaksjonsorientering og unngå nye prosesser.",
+        "Fjerne langsiktig risiko ved å ignorere den.",
+        "Utvikle relasjons- og tjenestekultur, håndtere langsiktig risiko og bygge kapabiliteter for tjenesteleveranse.",
+        "Bare endre produktnavnet uten å endre organisasjonen."
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Tjenestefisering krever endret tankesett og kultur, en lengre tidshorisont med håndtering av risiko, og nye kapabiliteter og prosesser for tjenesteleveranse. Dette gjelder både leverandør og kunde; bare et nytt navn eller uendret transaksjonsorientering dekker ikke kravene.",
+      "references": [
+        {
+          "physicalPage": 22,
+          "excerpt": "Servitization (tjenestefisering) krever endringer både hos leverandøren og\nkunden\nEndre tankesett og kultur:\n- Fra transaksjons- til relasjonsorientert.\n- Tjenestekultur.\n- Ny forståelse av hva kundeverdi og ytelse er.\nEndre tidshorisont:\n- Langsiktige kunde-leverandør kontrakter.\n- Håndtere langsiktig risiko.\n- Lønnsomhet i langsiktige relasjoner.\nEndre organisasjon:\n- Nye kapabiliteter og prosesser for tjenesteleveranse.\n- Fra produkt- til tjenesteutviklingskapabiliteter.\n- Ny kunnskap."
+        }
+      ]
+    }
+  ]
+}

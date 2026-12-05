@@ -85,6 +85,8 @@ def _occurrences(text: str, excerpt: str):
 
 
 def _locate(page, excerpt: str):
+    if not excerpt.strip():
+        raise SummaryRejected("Source rejected")
     excluded = [span for fragment in page.excluded_excerpts for span in _occurrences(page.text, fragment)]
 
     def eligible(start, end):
@@ -106,6 +108,60 @@ def _locate(page, excerpt: str):
     raise SummaryRejected("Source rejected")
 
 
+
+class SourceResolver:
+    """Shared bounded resolver; a failed batch never publishes sources or notices.
+
+    Summary treats any failure as whole-result rejection. Quiz calls once per question
+    and may drop a failed question without leaking even its earlier valid references.
+    """
+
+    def __init__(self, pages: PageSnapshot, file_name: str):
+        self.pages = pages
+        self.file_name = file_name
+        self.sources = []
+        self.source_ids = {}
+        self.context_characters = 0
+        self.normalized_match = False
+
+    def resolve(self, references):
+        sources = list(self.sources)
+        source_ids = dict(self.source_ids)
+        context_characters = self.context_characters
+        normalized_match = self.normalized_match
+        ids = []
+        for reference in references:
+            if reference.physical_page > len(self.pages.pages):
+                raise SummaryRejected("Source rejected")
+            page = self.pages.pages[reference.physical_page - 1]
+            if not page.source_eligible:
+                raise SummaryRejected("Source rejected")
+            start, end, match = _locate(page, reference.excerpt)
+            normalized_match = normalized_match or match == "normalized"
+            key = (page.physical_page, start, end)
+            if key in source_ids:
+                ids.append(source_ids[key])
+                continue
+            context_characters += len(page.text)
+            if context_characters > MAX_SOURCE_CONTEXT_CHARACTERS:
+                raise SummaryRejected("Source context limit exceeded")
+            source_id = f"source-{len(sources) + 1}"
+            segments = [
+                {"text": text, "highlighted": highlight}
+                for text, highlight in ((page.text[:start], False), (page.text[start:end], True),
+                                        (page.text[end:], False)) if text
+            ]
+            sources.append({"id": source_id, "fileName": self.file_name,
+                            "physicalPage": page.physical_page, "originalLanguage": self.pages.original_language,
+                            "match": match, "segments": segments})
+            source_ids[key] = source_id
+            ids.append(source_id)
+        self.sources = sources
+        self.source_ids = source_ids
+        self.context_characters = context_characters
+        self.normalized_match = normalized_match
+        return ids
+
 def accept_summary(candidate: object, snapshot: object, *, file_name: str,
                    language: str, detail: str) -> AcceptedSummary:
     """Validate all shape first, then all references; return one atomic accepted result."""
@@ -116,41 +172,8 @@ def accept_summary(candidate: object, snapshot: object, *, file_name: str,
             snapshot.model_dump(warnings=False) if isinstance(snapshot, PageSnapshot) else snapshot)
         if (value.language, value.detail) != (language, detail):
             raise SummaryRejected("Settings rejected")
-        sources = []
-        source_ids = {}
-        context_characters = 0
-        normalized_match = False
-
-        def resolve(references):
-            nonlocal context_characters, normalized_match
-            ids = []
-            for reference in references:
-                if reference.physical_page > len(pages.pages):
-                    raise SummaryRejected("Source rejected")
-                page = pages.pages[reference.physical_page - 1]
-                if not page.source_eligible:
-                    raise SummaryRejected("Source rejected")
-                start, end, match = _locate(page, reference.excerpt)
-                normalized_match = normalized_match or match == "normalized"
-                key = (page.physical_page, start, end)
-                if key in source_ids:
-                    ids.append(source_ids[key])
-                    continue
-                context_characters += len(page.text)
-                if context_characters > MAX_SOURCE_CONTEXT_CHARACTERS:
-                    raise SummaryRejected("Source context limit exceeded")
-                source_id = f"source-{len(sources) + 1}"
-                segments = [
-                    {"text": text, "highlighted": highlight}
-                    for text, highlight in ((page.text[:start], False), (page.text[start:end], True),
-                                            (page.text[end:], False)) if text
-                ]
-                sources.append({"id": source_id, "fileName": file_name,
-                                "physicalPage": page.physical_page, "originalLanguage": pages.original_language,
-                                "match": match, "segments": segments})
-                source_ids[key] = source_id
-                ids.append(source_id)
-            return ids
+        resolver = SourceResolver(pages, file_name)
+        resolve = resolver.resolve
 
         blocks = []
         for block in value.blocks:
@@ -170,12 +193,12 @@ def accept_summary(candidate: object, snapshot: object, *, file_name: str,
         ]
         if any(not p.source_eligible or p.excluded_excerpts for p in pages.pages):
             notices.append({"code": "limited-source-scope", "text": "Only the declared eligible native text is used; full-PDF coverage is not claimed."})
-        if normalized_match:
+        if resolver.normalized_match:
             notices.append({"code": "normalized-match", "text": "Some passages match after NFC and whitespace normalization; highlights retain original text."})
         return AcceptedSummary.model_validate({
             "id": f"summary-{language}-{detail}", "documentId": pages.document_id,
             "language": value.language, "detail": value.detail,
-            "blocks": blocks, "sources": sources, "notices": notices,
+            "blocks": blocks, "sources": resolver.sources, "notices": notices,
         })
     except ValidationError:
         raise SummaryRejected("Shape rejected") from None
