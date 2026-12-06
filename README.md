@@ -15,7 +15,7 @@ This increment provides the English **saved-content demo**: choose the approved
 Detailed Summary; acknowledge the selected document, then open its matching saved
 Summary and inspect its original supporting passages. Open Quiz to answer the matching
 saved questions with explicit confirmation, feedback and original sources. Flashcards
-and Quiz results/restart follow in later stories.
+follow in later stories. Quiz also supports completed results, answer review and restarting the same set.
 There is no runtime PDF processing, AI generation, provider integration or persisted user study
 content. No API key, paid account, cost file, database or other service is needed.
 An unrelated key in your host environment cannot enable a live mode.
@@ -639,8 +639,7 @@ source records are bounded by 80 and 240,000 total context characters. A referen
 batch exceeding the context bound drops its question atomically. Source matching
 establishes location only. Text is inert data for later consumers, with no markup
 interpretation or content-directed actions. Story 2.2 now consumes this material for
-the question/confirmation/feedback loop below. Results, completed-attempt review and
-restart remain Story 2.3.
+the question/confirmation/feedback loop below. Story 2.3 extends the loop with completed results, immutable review and same-set restart.
 
 The frozen review inventory and full per-question bilingual editorial judgments,
 exact candidate/source/schema/validator revisions and correction/retest history are
@@ -676,8 +675,7 @@ Summary/Home and returning preserves the current question, draft and locked answ
 Home **Continue studying** opens the last learning view. A pending load can finish in
 the background without moving you away from the selected view or resetting progress.
 At the last confirmed question, feedback remains at N of N with working previous
-navigation. Results, score, completed-attempt review and restarting are not implemented
-yet; there is no nonworking Finish or result button.
+navigation and an explicit transition to results once every question is confirmed.
 
 Transient failures offer an explicit **Try again** where appropriate. Missing/invalid
 installed assets require checking the local installation; repeated loading cannot
@@ -692,3 +690,26 @@ design. At widths through 540px, prompts/options/progress/feedback/actions are c
 original source prose remains left aligned. Actual keyboard, zoom, assistive-technology
 and device observations remain part of the aggregate manual Epic 2 review. Automated
 checks and viewport emulation do not supply those human results.
+
+
+### Quiz results, review and restart (Story 2.3)
+
+Final feedback remains available before you explicitly open results. Results show
+correct answers out of the actual accepted total and the percentage rounded to the
+nearest whole percent (`Math.round(100 * correct / total)`). Exact counts and answer
+comparisons remain unchanged. Only confirmed answers count; incomplete or empty
+sets produce no score. The wrong-question list contains only actual mistakes.
+
+Review shows your locked selection, the correct option, explanation and original
+source passages. Reviewing, opening sources or visiting Summary/Home never edits
+the result. Continue studying restores the active result/review position.
+
+Explicit restart clears this Quiz attempt's answers/result and begins at question
+one with a fresh practice identity. It reuses the same ordered questions and sources
+without content requests, reordering or refill, preserving Summary, fixed settings
+and PDF session. Old attempts are not retained as history. New session still clears
+the entire study session; Cancel preserves it. Existing uncertainty/expiry/reload
+rules apply to results and restarted practice too.
+
+Scores measure agreement with the accepted answer keys; they do not certify factual
+support or learning gain. Aggregate human Epic 2 review remains pending.

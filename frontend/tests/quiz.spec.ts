@@ -47,7 +47,7 @@ async function open(page: Page) {
   await expect(page.getByRole('radio')).toHaveCount(4)
 }
 for (const language of ['nb', 'en']) for (const detail of ['brief', 'detailed']) {
-  test(`real saved Quiz ${language}/${detail}: shared attempt, entire loop, original sources, no results`, async ({ page, request }) => {
+  test(`real saved Quiz ${language}/${detail}: shared attempt, entire loop, original sources, completion and restart`, async ({ page, request }) => {
     let realHandle: string | undefined
     let bundle: AcceptedQuiz | undefined
     let requests = 0
@@ -86,10 +86,21 @@ for (const language of ['nb', 'en']) for (const detail of ['brief', 'detailed'])
         await expect(trigger).toBeFocused()
         if (index < bundle!.actualCount - 1) await page.getByRole('button', { name: 'Next question' }).click()
       }
-      await expect(page.getByRole('button', { name: /result|finish|restart/i })).toHaveCount(0)
+      await expect(page.locator('.quiz-results')).toHaveCount(0)
+      await page.getByRole('button', { name: 'See results', exact: true }).click()
+      await expect(page.locator('.quiz-score')).toHaveText(`${Math.ceil(bundle!.actualCount / 2)}/${bundle!.actualCount} correct · ${Math.round(100 * Math.ceil(bundle!.actualCount / 2) / bundle!.actualCount)}%`)
+      await expect(page.locator('.quiz-wrong-list li')).toHaveCount(Math.floor(bundle!.actualCount / 2))
       await page.getByRole('link', { name: 'Home', exact: true }).click()
       await page.getByRole('button', { name: 'Continue studying' }).click()
-      await expect(page.locator('.quiz-progress')).toHaveText(`Question ${bundle!.actualCount} of ${bundle!.actualCount}`)
+      await expect(page.locator('.quiz-results')).toBeVisible()
+      await page.getByRole('button', { name: 'Review all answers' }).click()
+      await expect(page.locator('.quiz-progress')).toHaveText(`Question 1 of ${bundle!.actualCount}`)
+      await expect(page.locator('.quiz-feedback')).toContainText(bundle!.questions[0].explanation)
+      await page.getByRole('button', { name: 'Back to results' }).click()
+      await page.getByRole('button', { name: 'Restart same Quiz' }).click()
+      await expect(page.locator('#quiz-question')).toBeFocused()
+      await expect(page.getByRole('radio', { checked: true })).toHaveCount(0)
+      await expect(page.getByRole('button', { name: 'Confirm answer' })).toBeDisabled()
       expect(requests).toBe(1)
     } finally { if (realHandle) await request.post('/api/study/end', { headers: { 'X-Study-Session': realHandle }, data: {} }) }
   })

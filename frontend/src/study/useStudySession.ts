@@ -6,7 +6,11 @@ import { demoDocument } from './demoDocument'
 type Stamp = { wall: number; mono: number }
 type Contact = Stamp & { remaining: number }
 type LearningView = 'summary' | 'quiz'
-export type QuizPractice = { id: string; position: number; drafts: (number | null)[]; locked: (number | null)[] }
+export type QuizResult = { correct: number; total: number; wrong: number[] }
+export type QuizPractice = { id: string; position: number; drafts: (number | null)[]; locked: (number | null)[];
+  mode: 'answering' | 'results' | 'review'; result: QuizResult | null }
+const freshPractice = (quiz: AcceptedQuiz): QuizPractice => ({ id: crypto.randomUUID(), position: 0,
+  drafts: quiz.questions.map(() => null), locked: quiz.questions.map(() => null), mode: 'answering', result: null })
 type Active = { handle: string; instance: string; language: 'nb' | 'en'; detail: 'brief' | 'detailed';
   contact: Contact; attempt: string | null; summary: AcceptedSummary | null;
   quizAttempt: string | null; quiz: AcceptedQuiz | null; practice: QuizPractice | null }
@@ -292,8 +296,7 @@ export function useStudySession() {
       if (JSON.stringify(active.quiz) !== JSON.stringify(quiz)) throw new Error('Changed Quiz')
       return active // Control reads retain accepted membership, drafts and locks.
     }
-    return { ...active, quiz, practice: { id: crypto.randomUUID(), position: 0,
-      drafts: quiz.questions.map(() => null), locked: quiz.questions.map(() => null) } }
+    return { ...active, quiz, practice: freshPractice(quiz) }
   }
   async function requestQuiz() {
     let active = current.current.active
@@ -371,17 +374,21 @@ export function useStudySession() {
     patch({ view, source: null, ...(view !== 'home' ? { lastLearning: view } : {}) })
     focusView(view, view === 'summary' ? reading.current : 0)
   }
-  function ownsQuestion(quiz: AcceptedQuiz, practiceId: string, question: AcceptedQuizQuestion) {
+  function currentQuestion(quiz: AcceptedQuiz, practiceId: string, question: AcceptedQuizQuestion) {
     const s = current.current, active = s.active
     return !!active && active.quiz === quiz && active.quizAttempt !== null && active.practice?.id === practiceId &&
-      quiz.questions[active.practice.position] === question && s.view === 'quiz' && !s.uncertain && alive(active)
+      active.practice.mode !== 'results' && quiz.questions[active.practice.position] === question && s.view === 'quiz'
   }
-  function practiceAction(quiz: AcceptedQuiz, practiceId: string, question: AcceptedQuizQuestion, action: 'select' | 'confirm' | 'previous' | 'next', option?: number) {
+  function ownsQuestion(quiz: AcceptedQuiz, practiceId: string, question: AcceptedQuizQuestion) {
+    return currentQuestion(quiz, practiceId, question) && !current.current.uncertain && alive(current.current.active!)
+  }
+  function practiceAction(quiz: AcceptedQuiz, practiceId: string, question: AcceptedQuizQuestion, action: 'select' | 'confirm' | 'previous' | 'next' | 'complete', option?: number) {
     if (!ownsQuestion(quiz, practiceId, question)) {
-      if (current.current.active && !alive(current.current.active)) { uncertain(); void validate() }
+      if (currentQuestion(quiz, practiceId, question) && !alive(current.current.active!)) { uncertain(); void validate() }
       return
     }
     const active = current.current.active!, practice = active.practice!, index = practice.position
+    if (practice.mode !== 'answering') return
     const next = { ...practice, drafts: [...practice.drafts], locked: [...practice.locked] }
     if (action === 'select') {
       if (practice.locked[index] !== null || !Number.isInteger(option) || option! < 0 || option! > 3) return
@@ -389,6 +396,12 @@ export function useStudySession() {
     } else if (action === 'confirm') {
       if (practice.locked[index] !== null || practice.drafts[index] === null) return
       next.locked[index] = practice.drafts[index]
+    } else if (action === 'complete') {
+      if (index !== quiz.questions.length - 1 || !quiz.questions.length || practice.result ||
+        practice.locked.length !== quiz.questions.length || practice.locked.some(answer => answer === null)) return
+      const wrong = quiz.questions.flatMap((q, i) => practice.locked[i] !== q.correctOptionIndex ? [i] : [])
+      next.result = { correct: quiz.questions.length - wrong.length, total: quiz.questions.length, wrong }
+      next.mode = 'results'
     } else if (action === 'previous') {
       if (!index) return
       next.position -= 1
@@ -397,7 +410,35 @@ export function useStudySession() {
       next.position += 1
     }
     patch({ active: { ...active, practice: next }, source: null })
-    if (action === 'previous' || action === 'next') focusView('quiz')
+    if (action === 'complete') focusPractice(next)
+    else if (action === 'previous' || action === 'next') focusView('quiz')
+  }
+  function focusPractice(practice: QuizPractice) {
+    const epoch = generation.current, intent = ++focusIntent.current
+    requestAnimationFrame(() => {
+      const s = current.current, active = s.active
+      if (!same(epoch) || focusIntent.current !== intent || s.view !== 'quiz' || s.uncertain ||
+        !active || !alive(active) || active.practice !== practice) return
+      document.getElementById(practice.mode === 'results' ? 'quiz-result-title' : 'quiz-question')?.focus()
+    })
+  }
+  function resultAction(quiz: AcceptedQuiz, practiceId: string, result: QuizResult, action: 'review' | 'results' | 'restart', position = 0) {
+    const s = current.current, active = s.active, practice = active?.practice
+    if (!active || active.quiz !== quiz || !active.quizAttempt || practice?.id !== practiceId || practice.result !== result ||
+      s.view !== 'quiz') return
+    if (s.uncertain || !alive(active)) {
+      uncertain(); void validate()
+      return
+    }
+    if (practice.mode === 'answering') return
+    let next: QuizPractice
+    if (action === 'restart') next = freshPractice(quiz)
+    else if (action === 'review') {
+      if (!Number.isInteger(position) || !quiz.questions[position] || practice.locked[position] === null) return
+      next = { ...practice, mode: 'review', position }
+    } else next = { ...practice, mode: 'results' }
+    patch({ active: { ...active, practice: next }, source: null })
+    focusPractice(next)
   }
   function ownsSource(source: SourceInspection) {
     const active = current.current.active
@@ -423,8 +464,8 @@ export function useStudySession() {
       sources: sources as AcceptedSource[], trigger, scroll: window.scrollY } })
   }
   function openQuizSource(quiz: AcceptedQuiz, practiceId: string, question: AcceptedQuizQuestion, trigger: HTMLElement) {
-    if (current.current.active && (!alive(current.current.active) || current.current.uncertain)) { uncertain(); void validate(); return }
-    if (!ownsQuestion(quiz, practiceId, question)) return
+    if (!currentQuestion(quiz, practiceId, question)) return
+    if (!alive(current.current.active!) || current.current.uncertain) { uncertain(); void validate(); return }
     const active = current.current.active!
     if (active.practice!.locked[active.practice!.position] === null) return
     const sources = question.sourceIds.map(id => quiz.sources.find(source => source.id === id))
@@ -516,7 +557,7 @@ export function useStudySession() {
     // Lifetime listeners use the single current ref, never a captured snapshot.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  return { state, generate, retry, validate, navigate, openSource, openQuizSource, closeSource, requestQuiz, practiceAction,
+  return { state, generate, retry, validate, navigate, openSource, openQuizSource, closeSource, requestQuiz, practiceAction, resultAction,
     update: (choices: Partial<Pick<StudyState, 'document' | 'language' | 'detail' | 'acknowledged'>>) => {
       if (current.current.active || busy.current) return
       patch({ ...choices, ...('document' in choices ? { acknowledged: false } : {}), message: '', recovery: null })

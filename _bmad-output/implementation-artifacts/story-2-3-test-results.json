@@ -1,0 +1,1540 @@
+{
+  "identity": "SHA-256 of UTF-8 classname::full JUnit name; backend parameters excluded from public labels. Browser titles are static source labels.",
+  "browserUnion": "100 passed cases from the relevant 101-case run plus the corrected single keyboard case. Initial failure retained below; final native/container also execute the corrected complete Quiz/results suites.",
+  "initialFailure": [
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic results and review real Tab/Shift+Tab/Enter/Space journey",
+      "idSha256": "8755970e652514c58cbaf00ccaa29e75e9a49e8c2044df62d02a7d57bdc96032",
+      "status": "failure"
+    }
+  ],
+  "testedFiles": {
+    "frontend/src/study/useStudySession.ts": "05d90f7c1d504fa40cf2daa1b5839f6dee0b867c634fdb064f5a1166ec6abf17",
+    "frontend/src/components/Quiz.tsx": "bbae7da17a80556f96e5525dca1fe800541e9134bfcdb370396a7b24ed684569",
+    "frontend/src/App.css": "0e21be21fa39a9b08b15a04f8f056b2274d5fbd6b565bdb34f7bc73dc1a9c21c",
+    "frontend/tests/quiz.spec.ts": "81f0e8ad42cb734857a874d2e6e3e0aabdb38fc549d05a6d02ff575d42934cbe",
+    "frontend/tests/quiz-results.spec.ts": "1bdab9952bb82e0a199d7aca294ba89989a311cc00eaebe523a5cd3c48b643c1",
+    "deployment/context-files.json": "6a2cb92f2e95586aea1a26651ee797a3552284a5079213a925157130a3ad64d2"
+  },
+  "runs": [
+    {
+      "run": "context",
+      "passed": 50,
+      "cases": [
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_owned_manifest_complete_and_current",
+          "idSha256": "bd44a568d67b085e4b5d6df69dd9b1b81eaa4d2c4d6538d28b6380c1b48988dc",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_missing_changed_and_symlink_inputs_rejected",
+          "idSha256": "1b9c17d69a4e9a55c66e617f358005ed6f0c635204c3f6b346bf3e2d9f198d86",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_missing_changed_and_symlink_inputs_rejected",
+          "idSha256": "238be88ed12371d1c1e3eabd60e2b49e410504f4bb817dc0c6c53451c22e06b3",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_missing_changed_and_symlink_inputs_rejected",
+          "idSha256": "0e29b94638a96bc1cae9862446b95e08c25288cc5576db9bd00317dd0d365fb7",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_missing_changed_and_symlink_inputs_rejected",
+          "idSha256": "bb6b2e6472196b50de862a1e19e640e5ebc29756f89d84dff0e0ae1a2eabb92c",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_manifest_rejects_noncanonical_or_escaping_paths",
+          "idSha256": "275b29a98069d30810553297ca401e5c78bfffc1cced7f900be70552e8214651",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_manifest_rejects_noncanonical_or_escaping_paths",
+          "idSha256": "be706a9a2f0759257597be537e3f46a68c71056eab29cbcea997dd2229a60384",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_manifest_rejects_noncanonical_or_escaping_paths",
+          "idSha256": "64c3efbbd720f0259064187ec2cdd375dca879c3c5108f30619068d0db0b1f33",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_manifest_rejects_noncanonical_or_escaping_paths",
+          "idSha256": "42199620cd58d0771f4d7eb0391d674c52dc918ba3dcdf2dea0eccec992bf74c",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_manifest_rejects_noncanonical_or_escaping_paths",
+          "idSha256": "6839ab313c1ea20a03da254bb1b221b6218760ea08290faab3cddab8475e3762",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_manifest_rejects_noncanonical_or_escaping_paths",
+          "idSha256": "02407152ae1e0c1b38c6575fcacf5669249ef28e751a7b5c96df2107a163500a",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_staged_extras_and_mutation_rejected",
+          "idSha256": "849e2d2a4955460dcfd988006b7a1d7d0dbb8e8494c0c6c74b66db685f391eb7",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_manifest_default_deny_and_no_root_copy",
+          "idSha256": "6dc0c724d0c357ed57491839c52ae40aeb92a2771f17d9ae2b12dd0e1a068773",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_container_outbound_guard_isolated_before_app_import",
+          "idSha256": "ec867c4cd6d27d6bb139cc5672fe6d9fad0bd11c71576d9f7e136548f3b303b5",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_image_digests_match_prior_platform_baseline",
+          "idSha256": "9daa8629dd26110a62c844a0c44aaab3150b6df1bc87c6ccba25ad68188e34dc",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_startup_waits_for_health_then_checks_each_runtime_body_once",
+          "idSha256": "aa2b43f241ebc8201aa72558206e1be44ee4f8b5e7ad7b26d9ae87f97ea2628f",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_startup_rejects_declared_truncated_body_without_retry",
+          "idSha256": "dfeb5ab72efa552f1e894763c917164244f730422534363565eb3785884f7cd6",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_startup_health_deadline_is_bounded",
+          "idSha256": "92a019a4665c79c6be9b30a5e1d97f7281450d0349397881aa8a929178aea900",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_up_failure_reports_generic_nonzero_without_success_url",
+          "idSha256": "305258034d4396c2bb9bccf60cce4a95f33a2f42132fc4a77ee7614b0851c73e",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_up_failure_reports_generic_nonzero_without_success_url",
+          "idSha256": "c72b05eecba13a095e049c06d15581c66fde6da8373e9abd2b87ad2ec184ea64",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_up_failure_reports_generic_nonzero_without_success_url",
+          "idSha256": "a1f937b3529455aab9e89506a85037a7cac1b97708e40ce383c31e4ce65ba648",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_startup_rejects_error_unbounded_or_wrong_content_before_body",
+          "idSha256": "bc9ead57624025b7f7e0139ab1f82c8cd08f995868a66b4c50926c0c60190ba2",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_startup_rejects_error_unbounded_or_wrong_content_before_body",
+          "idSha256": "8ed3e6ee1685857fbb231123f2c8e34c4558c6a412348bf6738a9d23e6f52094",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_startup_rejects_error_unbounded_or_wrong_content_before_body",
+          "idSha256": "f3102c5176ccff335d592c670b24f5efd7730891421644304f7cb29bd24eb917",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_startup_rejects_error_unbounded_or_wrong_content_before_body",
+          "idSha256": "7b59a7575c99b0ba4ba02fef52bd5a9624dfbe36a2576dbf6e9412d7be3c45f5",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_docker_client_excludes_host_auth_proxy_and_secret_state",
+          "idSha256": "e1a51d90061bb1d593454e6308052e67f0a8e68e11d6a5d99a589b79303aba87",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_compose_pins_owned_project_despite_inherited_override",
+          "idSha256": "59c2dcf3649079126c111eb2e3f6a2acd4db4abba61401e489b6c3014e467b30",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_compose_pins_owned_project_despite_inherited_override",
+          "idSha256": "14bebfafea535c09727bfb03af8d82e7275d81a457cb2f4bf3bdabc8aac9dd7e",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_compose_pins_owned_project_despite_inherited_override",
+          "idSha256": "0cd5bd83b9d31e3bff10734862f79f660fa563875acc1ca1dd4fc01e2b0612bd",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_runtime_inventory_uses_pinned_compose_query",
+          "idSha256": "e3ce81d83933bb281d6fc9ff0b15824591e1ce6508a3045c6958452b4e941b69",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_owned_down_does_not_require_builder",
+          "idSha256": "33247c5eefc86bed50e407a21b2e1367697ac02cb9c6f205c70c559a94c886ad",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "69437c3d7f6154ae7b6d9b1b2645002c6f1ee53b2a56fc85a884026b41dff8c4",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "6602d7ca852f842cee275e92f116cd46ac871ba5432216e9c63dae7ea3515bc5",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "cb61738056e9868d36c314bb1c0cf11e178b705842ed13be34ef6d95c076e784",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "901bbdceb05e596679fe96dc91722f88b2c78b7a9d7cdace1d60c32c10509362",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "ab3d0edac696c5327a12372cb8af3a973d797db2a942e5e288615357e3dc9f4c",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "0a82dd4b6380afe5fbc3c447e5e7aa6ea4edada99b551bde18d8e09b0a7755b4",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "4cf615c05e3ddbe21af084daf957798f57455a4c6eb6ee28304b4703e6177130",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "e6ee8511811c7996d0ac1c2f9bea34ee45fead6c8c357d44fdb39725d59516ac",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "4fd743bbedee30947681f24f8bc5ff63b0a7d852c145a32894d8fd7c4909f653",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "831a8c15a0865a0beaa99f3da45c35ae5bc1f9a0bef66306bd20f8439013726c",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "67f4a0ca7977d5452787606f8615f92900f433ea625aaa41e89e99c4e5638e88",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "89faec76c3fbc7a869acaca45c0c04ab063e8374fc7879f86ed502e846c21a52",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "3ba33147b2913c2992c04d1cbbe679b167448728660e069211d931c39a654b24",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "179d009d55140fdc5ead6ede0287faf9f3d2f9cc702927f8c0c635eb9284d452",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "3f46e97bb27068733cc16d09d005f4cbe9d1c9d5040f66cbbcab7d85bb093b9b",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "436e7bb0e511a97b36a995739ebddde48228dd976f90b0a8ede20eeda5190ba9",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "904e0463c897666816366cf1049cc654624e6aaca017f9aa4d33275306e46afd",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_build_cli_rejects_unsafe_prerequisites_before_context_transfer",
+          "idSha256": "fadc342ef850957596388cc13080295ec6bb3fc9a99113e3feb5a182bb66d0cc",
+          "status": "passed"
+        },
+        {
+          "class": "backend.tests.test_container_context",
+          "name": "test_owned_down_still_rejects_remote_endpoint",
+          "idSha256": "a58971c2f61f4d1130434874a84f70cda82a15d8713494415570088243f8556c",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "browser-final-union",
+      "passed": 101,
+      "cases": [
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 6/8, 75%, immutable review and repeated same-set restart",
+          "idSha256": "54721d348b7d1c5b5ddeb4764ab33c8444121d782ecd7cfccc99213822859b2a",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 6/9, 67%, immutable review and repeated same-set restart",
+          "idSha256": "f930574c9076a1c6062a5ed4b18b863182907231190ce9e72fc39835cff8c89a",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 0/1, 0%, immutable review and repeated same-set restart",
+          "idSha256": "fb3ae0c5b83575b0aaef381797c3d60cd33e55c268b20ccd4aa2d42f18f1b2da",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 1/1, 100%, immutable review and repeated same-set restart",
+          "idSha256": "0301abad13414cf5312eeebc44988041534a8b36d1e6955e980103ddedbf1e3e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 3/3, 100%, immutable review and repeated same-set restart",
+          "idSha256": "b877a9cecf3af6c1c32d944c1c974ad512d4d9b20072240bcb2e22780ba46f58",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 0/3, 0%, immutable review and repeated same-set restart",
+          "idSha256": "22745782ce6a88b9976e7baeb7a81aceb01e495c9cb4539af7ab2d9339439682",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results/review 1280px reflow, keyboard, retained navigation, Cancel and wake",
+          "idSha256": "e28d8171e30b250c85bc24684ee28001bcbc38440d1dd831788bae833328a2d6",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results/review 390px reflow, keyboard, retained navigation, Cancel and wake",
+          "idSha256": "dd6227b18f49e7dd732c98a61af264a236b9f5b0bc4a0f164643a52dd4dcc6ee",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results/review 320px reflow, keyboard, retained navigation, Cancel and wake",
+          "idSha256": "93600e6216f89d095308718c328b54fdb3e0746020f5d4baebbcda9aa236695e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic expired completed result is withheld and cleared without revival",
+          "idSha256": "c3685e231a0f17985afa1d425ff9d51dc921dac9de4028c7b7fd81128acc757d",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic reload directly from active results restores empty startup",
+          "idSha256": "0aab0ae464464834710c757c23e71452af529c7b773946f5d430a31879488e75",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic reload directly from active restarted restores empty startup",
+          "idSha256": "6c111a607829f21feb54de9abddbf9c7a0ca83c131160933ff91398d69cafca0",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results and review real Tab/Shift+Tab/Enter/Space journey",
+          "idSha256": "8755970e652514c58cbaf00ccaa29e75e9a49e8c2044df62d02a7d57bdc96032",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz nb/brief: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "618ed1d7ed4b38ccb0f7f7031483fa3455d939d2a7b0fb8fb5d7700ae29bbeda",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz nb/detailed: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "bd56b5cbea344ab3912227e3f911c329242cd416815bddc5c1fe8e4ee6f3e286",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz en/brief: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "7447d7e3f1607e9b1417ffebae9db6f7213386480c8a0b2b8183e59a82878630",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz en/detailed: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "666be74c9f1efa657ca76d3d15e8504b561ad5aea48681e50fa6e7c65ccabfed",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic draft/lock/previous/navigation/Cancel preserve one attempt; reduced count and hostile text remain inert",
+          "idSha256": "943129b4e72666aca01bab066363689b949ef60c9fb43ef34a2b2bc80eab089e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 1280px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "6e23c05c854cda5fd88e9e8c265e3dd2778cff07ea0cb066bdb34ef8a9c6e475",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 540px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "26fa488ec7030080ee70e751fea3e255da565e03fb37d05ad6c1fdc375563724",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 390px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "8f3faf9a72717792ac456651fe5faa33f619cc2bec35c75022d40661ef202386",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 320px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "45e7448917b971c408d0cbc7b153e6cffa64a385119784b247016619816e2015",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic delayed publication while Home never navigates and repeated request is single admission",
+          "idSha256": "2dac14cf35ec1a949ab80bc8423375fcb38d75bd6f03e5926f82a49563e57ad9",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic saved-unavailable truthful recovery preserves Summary",
+          "idSha256": "ee88535329fa538bdb09030dc6496d8b4be5a16c41616748746553f5b0f109f5",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic saved-invalid truthful recovery preserves Summary",
+          "idSha256": "d27e5676e8eb6b050c9960d6b5c7eee94a8ede78963d6eb933e22caaff1e6189",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic operation-failed truthful recovery preserves Summary",
+          "idSha256": "9a46dbb3c0741e168964bba4ec76c62a8375e35226f31b7500ab8e641c09ba63",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic wake keeps draft/locked/current identity and sources after validation; ending/reload clear",
+          "idSha256": "fa9bfaca8f27fd8c72fc77b2c943ea9e67333af6e5a75780d0ab590746d13d52",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic malformed result cannot become practice",
+          "idSha256": "bb110d0693c0a646468b16e1862f43a32936c3d75ab78b5724945a5e9b38abcb",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic wrong-attempt result cannot become practice",
+          "idSha256": "3130882b14e5b25e676dfb1cbb3ec95f1607b041e795d9a9f1362e6003d1ddf9",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic wrong-language result cannot become practice",
+          "idSha256": "7b608fd40817cfdabd576e0b4603db63c5bd37a388f0b4ce466d5d71d3372fa6",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic bad-membership result cannot become practice",
+          "idSha256": "b6100aa702f7145f9900607c163985ef1341bbe4869f16571b978d9001d64d3d",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic zero result cannot become practice",
+          "idSha256": "96cbbe85e9b6c961a466e9ee794522c10f08cce11cd93210293a052e68b1d082",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic oversized-source result cannot become practice",
+          "idSha256": "dae569823dc16566f8f6ea7a5d5526dcfa27ddf50546bb160db5653c6363b16b",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic blank-prompt result cannot become practice",
+          "idSha256": "ec056cc8ce615d3bfc236e4fa04d2f5d3f1644d0793687268e0bdff6056a5891",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic blank-explanation result cannot become practice",
+          "idSha256": "9ca6f227d54390bdf9bd5655b0d8f757cdf9564ac566eacf8f20e9d9dcf6ed9e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic blank-option result cannot become practice",
+          "idSha256": "7563af9693da4bc8716b0ee847ec16b3ddb9b29ee4f477e2ac49b571a61fe316",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic pending Quiz response after confirmed ending cannot revive or navigate",
+          "idSha256": "42eba62915887853971c0cd71b37161866972d839fa6bedd3492e4a010f5f859",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic pending Quiz wake withholds result until explicit validation and does not duplicate loading",
+          "idSha256": "dbc22b766132b5788e9b319f875e513058567971529ec379ee0e117e6ffcaccf",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with accepted server state",
+          "idSha256": "46c00424aff4b8af0f6eb5396d7a44706c1fbb34757b66d07b8d36671200673f",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with loading server state",
+          "idSha256": "5b0bba447f4f889ce5935164fe8f2130f95f87aeffce5d878f63211426d6bd59",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with saved-unavailable server state",
+          "idSha256": "bc8a7f57ab8733a93baf0892cc498eed86c71415bc51c9682e6d0d1730853f24",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with saved-invalid server state",
+          "idSha256": "93de88d53f92e6b6cae4b11652f69eaabd29cee0fe48f1193d70958f19624067",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with operation-failed server state",
+          "idSha256": "d388bd5af1070e0b8b68ec619324eaffa931c73e314a824945ae59221094636a",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic known Quiz attempt mismatch on validation stays withheld and preserves practice for matching recovery",
+          "idSha256": "b3ef834509e847b515984e5b9da6a5549ef6b07cbd06a425e10de23fffea971b",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic actual keyboard confirmation focuses the existing feedback and continues through its source action",
+          "idSha256": "21b1aeb6570e1ca396d257df8d918b1c35212efb0b6e6c00c27afa5543713562",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic retained Quiz with matching loading validation stays withheld until accepted recovery",
+          "idSha256": "561f0e89429c4ff93f2c1e7dd0a06e0559cc03dd3e72c1492af19f63a8d8abbc",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic retained Quiz with matching rejected validation stays withheld until accepted recovery",
+          "idSha256": "3a513c480cf1786f842177d37fd1741b7bf823cc6c2f1d9d6f0a56c0f849dcc2",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic Quiz twenty-read exhaustion stops truthfully and explicit retry resumes the admitted attempt",
+          "idSha256": "b800e2beecc86bd1de3b9228612c86171b297164bf8a8a1c6c60f2c6b13c316c",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic Quiz ten-second read timeout stops truthfully and explicit retry resumes the admitted attempt",
+          "idSha256": "4e3d63ff43fff52944508c5384918888963092b075916b018292be3209f418e8",
+          "status": "passed"
+        },
+        {
+          "class": "source-panel.spec.ts",
+          "name": "exact multi-page/Unicode/empty-context source associations; repeated Close/Escape preserves reading, focus and accepted material without requests",
+          "idSha256": "d335e838d887f150858049e484c0f83dbb8c9748643f6281bf46b38c8022fb6a",
+          "status": "passed"
+        },
+        {
+          "class": "source-panel.spec.ts",
+          "name": "inert hostile reader desktop/390/320px, long content, enlarged text, focus targets, contrast and reduced motion",
+          "idSha256": "4a9f8aec8e0d41c67350180de77ab9b8d5b60f7e8ce8f192704f79dc0d7eed39",
+          "status": "passed"
+        },
+        {
+          "class": "source-panel.spec.ts",
+          "name": "offline clears sources; equivalent local validation never restores excerpts automatically or generates again",
+          "idSha256": "8628b354aa4ab685d2762275434effd7d4ae58666c56e7e9c7c1bfd6173ef04f",
+          "status": "passed"
+        },
+        {
+          "class": "source-panel.spec.ts",
+          "name": "wake clears sources; equivalent local validation never restores excerpts automatically or generates again",
+          "idSha256": "40d8055b5f6984c571cd7fe46ffd4aa18cde21d144e56f61928f104c0aecb5a7",
+          "status": "passed"
+        },
+        {
+          "class": "source-panel.spec.ts",
+          "name": "heartbeat failure clears sources; equivalent local validation never restores excerpts automatically or generates again",
+          "idSha256": "c06a7bc7a4fcd3d2a1f413132e315a460acecb79c159012a3f2a2755bbcfc002",
+          "status": "passed"
+        },
+        {
+          "class": "source-panel.spec.ts",
+          "name": "expired lease removes open source and focuses empty Home without revival",
+          "idSha256": "0e9cacf38af51e85fd54d8cd395ea009799e77807f5e9970412dc65668dd8282",
+          "status": "passed"
+        },
+        {
+          "class": "source-panel.spec.ts",
+          "name": "backend restart removes open source and focuses empty Home without revival",
+          "idSha256": "d49b848231ca9d2b28fd79a908a73377781a50d2c1afd428a5354586d8334f13",
+          "status": "passed"
+        },
+        {
+          "class": "source-panel.spec.ts",
+          "name": "obsolete close cannot close a newer inspection; ended/restarted same IDs cannot revive old sources or steal focus",
+          "idSha256": "61a1cd8ecfba60e702a683a1462c5b1db5b41b43b90fbca49ccbd5ec38725194",
+          "status": "passed"
+        },
+        {
+          "class": "source-panel.spec.ts",
+          "name": "changed accepted result on validation supersedes old pointers even with the same ID; delayed validation after end is ignored",
+          "idSha256": "cfa94271a588ef2a8c439a92ba78d478769cbfbc27dd4e7f895e3df562a934fe",
+          "status": "passed"
+        },
+        {
+          "class": "source-panel.spec.ts",
+          "name": "synthetic missing and nonmember explanation pointers preserve the active accepted bundle with safe recovery",
+          "idSha256": "9e92cf4e88da97018dc2a87065431033e03dfc57ff5ab558a3ce1efc6fc0de89",
+          "status": "passed"
+        },
+        {
+          "class": "source-panel.spec.ts",
+          "name": "current panel Close at elapsed lease withholds immediately before wake timers and validates without reopening",
+          "idSha256": "045872f0297694a262a65a093a9717874fc2eabe40cea09a4b389f7e3a848c29",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "real approved nb/brief journey, focus, cancel and synchronous end",
+          "idSha256": "9a9254d27faac9bc1328d4f2ef3868d403b436e124963f5ac0691e285f12f5b6",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "real approved nb/detailed journey, focus, cancel and synchronous end",
+          "idSha256": "a84a25f1d193dadfbdeabe0cd22ecd9ddfa35c2379d3ced0a8c1d0f4ba07ee63",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "real approved en/brief journey, focus, cancel and synchronous end",
+          "idSha256": "f53e9b0341b4a18a20076eb220fc30e55247b50bbd56e0679ab9a3df9b45136d",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "real approved en/detailed journey, focus, cancel and synchronous end",
+          "idSha256": "586e4f4e534eb298bc913e69387496cb8dd3d4759bc4959c9cf2d3aac34507ea",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "startup requires every explicit choice and fresh document acknowledgement; own-file action never opens a file",
+          "idSha256": "0b7adcd943590f43069b153c9d5d6955cbbe2dc3f0bf87f5456ca4358423d484",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "StrictMode and repeated start activation admit one session and one attempt",
+          "idSha256": "e045248c8b4ce12a9a71b08357b37bd1822457cc0bd040a60b5e83590f416c7e",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "literal hostile text, controlled emphasis and long-text narrow/zoom reflow",
+          "idSha256": "387259686c98a73a3b2ee4802eb4efa5d5c84707465de5c37f6186939632c7e4",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "withholds entire missing saved result with honest manual recovery",
+          "idSha256": "2b5125e8babd6f5711ded811c9be8f126aca333de6cd6949fe94eb960843982a",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "withholds entire invalid-reference saved result with honest manual recovery",
+          "idSha256": "813fcfba887cbb9b876ace7399783b08870d49a4a2b01f0545ca2d1ab018213f",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "withholds entire malformed saved result with honest manual recovery",
+          "idSha256": "a066316174a78c5c3c0574ece0deff5346a2912f93486b5f3aaaa3bc4a99405f",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "withholds entire wrong-document saved result with honest manual recovery",
+          "idSha256": "9726c9200d60886bdbd895003c3b6e8b3630904956646149821c097af40d288c",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "withholds entire wrong-variant saved result with honest manual recovery",
+          "idSha256": "c35b45942f306578f89e73c5c98b40bad38608b0a1dd058ceeef73e78f1fca4b",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "withholds entire wrong-attempt saved result with honest manual recovery",
+          "idSha256": "41e6e07693370b2e31c30f901e2f9aecbd49e1516a41bfdb1fd0259d92776340",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "withholds entire wrong-instance saved result with honest manual recovery",
+          "idSha256": "064b7745067e643f9d187940da32af3e5e66082eff1ca648060a1541d0f007b2",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "capacity and unavailable assets never substitute or retry automatically",
+          "idSha256": "222e99efb410f281287c194d763cb59acd08b0f692754457cfeb2050b6e3e461",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "network retry is manual and reuses the admitted session",
+          "idSha256": "c21c3d7c2dcf8ea16ba3aff95f9cf9ea3b7f0cb89579b9d3b5108c572027ee35",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "ending disposes delayed admission and late read; delayed end never blocks empty fresh Home",
+          "idSha256": "8d08f542ee32ed317af928f30d26f1770d750f735ffc6e14f4493e13d744e180",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "bounded polling stops without automatic new attempts",
+          "idSha256": "dc598b8c7383637f2eeaf95cb4a7d056a57d7fef6ed3f97a1a8445997bdcbea5",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "heartbeat is text-free, independent of interaction; blur alone keeps reading",
+          "idSha256": "5d12e2837cd64a1461bc0c3e34d02ed3deb587a77b11c96e4048f08d83bb286f",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "uncertain disconnect hides retained material; manual check restores without generation; confirmed expiry clears",
+          "idSha256": "6eef0a2e323175684f38f69b94b55c020ca4434f5cd81ec3fb94b23187cbfb46",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "suspended clock/wake validates before reuse and confirmed expiry clears",
+          "idSha256": "b2b5e22c8b7b7210d4c75faeaae98fa333e40109f146ae787ca72ca44c265344",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "reload and two real tabs never share identities or settings; cost files remain unchanged",
+          "idSha256": "a757e4aad164f9c9ddd93d411c93294352a74678a56495487301216337a2bb7a",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "failed validation preserves the accepted bundle and reading position; later acceptance while Home never forces navigation",
+          "idSha256": "7755ba239182cf5cd78e9678ec3b8e1a1ad5194ae8f4c0462fb4872e6e2fb9cd",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "no-attempt admission can be revalidated and manually retried without accepting untracked results",
+          "idSha256": "4abba000741b008e139c8bd832f32dd14abefe02d246880308580f019233fce2",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "a genuinely delayed renewal cannot add its network round trip to the local lease",
+          "idSha256": "8d896a44452086fe7718bbe087ae60f38b1083c22a505a9a3be04b1531fd758d",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "explicit Home during the first delayed read wins over initial Summary destination intent",
+          "idSha256": "02a0543507f46753c44dba510e96e7085ab2aecb61808e88780158805b955182",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "queued focus callbacks cannot change superseded view intent or an ended/new generation",
+          "idSha256": "baef4aaa3c3c4387065ecfec3672cc6ab958debd11155b811db89e696a9f52c1",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: disconnect during pending saved start retains returned attempt for manual validation",
+          "idSha256": "5c57eab9cf0071df01686de2d0fcce36c49bdd88da0bafa04994e5d3fff6e635",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: visibility during pending saved start retains returned attempt for manual validation",
+          "idSha256": "e5e04c574dd2d807146b4636685d3f165fff728c3d1a2249f1939dc9959a5031",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: visibility wake during outstanding read withholds that material until validated",
+          "idSha256": "6426fd628d22c8c5d043fe291ae8756fbda2010b865375d13469e7475d488573",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: hide/show before admission does not suppress quiet heartbeat",
+          "idSha256": "725f057a6b0f24e512a83ff24cb899eb3a55798d0874704d2c079e519ad5f34d",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: confirmed invalidity returns reader focus and scroll to empty Home",
+          "idSha256": "21c5a159ddb44b38c524e0f22437f2d77b26be9581519d11a93da02298eac20d",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: pending Home confirmation closes when first acceptance changes its visible destination",
+          "idSha256": "cccf8d18071ef1fb914ab8c3bbfbdcf49c1582e2621f835b1a6c1012d4f10fef",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: expired Summary confirmation closes and returns focus to empty Home",
+          "idSha256": "c3d0ea18c8ba639818afb6ebcc5afd1f58ba18ece04561ae6f580430aa25cdb8",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: JSON-owned constructor is rejected as an extra schema property",
+          "idSha256": "e629fd54c9d2d16211ef6a944502dd6249d37d2248cad49d01b1b86293ae5ace",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: JSON-owned __proto__ is rejected as an extra schema property",
+          "idSha256": "59e13be386f5a41019672aeb163f30a92bf26a4954c16c4b60ab4cee8bc3dfe7",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: JSON-owned toString is rejected as an extra schema property",
+          "idSha256": "817e20a1afbc7e31253b5af84f293ac3ed53014c3cdd52e69517a3b68c794c6d",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: JSON-owned hasOwnProperty is rejected as an extra schema property",
+          "idSha256": "6e08fd72d5091a7cdc29eb4e97d3e8981fd8e83500bce2083a0eb53b634ed1e9",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: admission timeout retry survives a late original admission and ends only its handle",
+          "idSha256": "c7671f117b8d59cf4aee787de0d7354c6b9b7cbfc1f1ed27e17d68a16fe1b37e",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: unreachable end keeps fresh empty Home and rejects late material",
+          "idSha256": "895f64e1b0878a08107d04eb66c7220e37779db0b85e40d8ee0055d1cf2b6b58",
+          "status": "passed"
+        },
+        {
+          "class": "study-session.spec.ts",
+          "name": "review: heartbeat transport failure alone hides material until manual recovery without generation",
+          "idSha256": "31c710a0bba00198e0cbfc0f823597d3bf7f110fd29ca2d089b49ca5d1fa209c",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "native",
+      "passed": 49,
+      "cases": [
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 6/8, 75%, immutable review and repeated same-set restart",
+          "idSha256": "54721d348b7d1c5b5ddeb4764ab33c8444121d782ecd7cfccc99213822859b2a",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 6/9, 67%, immutable review and repeated same-set restart",
+          "idSha256": "f930574c9076a1c6062a5ed4b18b863182907231190ce9e72fc39835cff8c89a",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 0/1, 0%, immutable review and repeated same-set restart",
+          "idSha256": "fb3ae0c5b83575b0aaef381797c3d60cd33e55c268b20ccd4aa2d42f18f1b2da",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 1/1, 100%, immutable review and repeated same-set restart",
+          "idSha256": "0301abad13414cf5312eeebc44988041534a8b36d1e6955e980103ddedbf1e3e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 3/3, 100%, immutable review and repeated same-set restart",
+          "idSha256": "b877a9cecf3af6c1c32d944c1c974ad512d4d9b20072240bcb2e22780ba46f58",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 0/3, 0%, immutable review and repeated same-set restart",
+          "idSha256": "22745782ce6a88b9976e7baeb7a81aceb01e495c9cb4539af7ab2d9339439682",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results/review 1280px reflow, keyboard, retained navigation, Cancel and wake",
+          "idSha256": "e28d8171e30b250c85bc24684ee28001bcbc38440d1dd831788bae833328a2d6",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results/review 390px reflow, keyboard, retained navigation, Cancel and wake",
+          "idSha256": "dd6227b18f49e7dd732c98a61af264a236b9f5b0bc4a0f164643a52dd4dcc6ee",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results/review 320px reflow, keyboard, retained navigation, Cancel and wake",
+          "idSha256": "93600e6216f89d095308718c328b54fdb3e0746020f5d4baebbcda9aa236695e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic expired completed result is withheld and cleared without revival",
+          "idSha256": "c3685e231a0f17985afa1d425ff9d51dc921dac9de4028c7b7fd81128acc757d",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic reload directly from active results restores empty startup",
+          "idSha256": "0aab0ae464464834710c757c23e71452af529c7b773946f5d430a31879488e75",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic reload directly from active restarted restores empty startup",
+          "idSha256": "6c111a607829f21feb54de9abddbf9c7a0ca83c131160933ff91398d69cafca0",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results and review real Tab/Shift+Tab/Enter/Space journey",
+          "idSha256": "8755970e652514c58cbaf00ccaa29e75e9a49e8c2044df62d02a7d57bdc96032",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz nb/brief: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "618ed1d7ed4b38ccb0f7f7031483fa3455d939d2a7b0fb8fb5d7700ae29bbeda",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz nb/detailed: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "bd56b5cbea344ab3912227e3f911c329242cd416815bddc5c1fe8e4ee6f3e286",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz en/brief: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "7447d7e3f1607e9b1417ffebae9db6f7213386480c8a0b2b8183e59a82878630",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz en/detailed: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "666be74c9f1efa657ca76d3d15e8504b561ad5aea48681e50fa6e7c65ccabfed",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic draft/lock/previous/navigation/Cancel preserve one attempt; reduced count and hostile text remain inert",
+          "idSha256": "943129b4e72666aca01bab066363689b949ef60c9fb43ef34a2b2bc80eab089e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 1280px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "6e23c05c854cda5fd88e9e8c265e3dd2778cff07ea0cb066bdb34ef8a9c6e475",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 540px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "26fa488ec7030080ee70e751fea3e255da565e03fb37d05ad6c1fdc375563724",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 390px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "8f3faf9a72717792ac456651fe5faa33f619cc2bec35c75022d40661ef202386",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 320px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "45e7448917b971c408d0cbc7b153e6cffa64a385119784b247016619816e2015",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic delayed publication while Home never navigates and repeated request is single admission",
+          "idSha256": "2dac14cf35ec1a949ab80bc8423375fcb38d75bd6f03e5926f82a49563e57ad9",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic saved-unavailable truthful recovery preserves Summary",
+          "idSha256": "ee88535329fa538bdb09030dc6496d8b4be5a16c41616748746553f5b0f109f5",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic saved-invalid truthful recovery preserves Summary",
+          "idSha256": "d27e5676e8eb6b050c9960d6b5c7eee94a8ede78963d6eb933e22caaff1e6189",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic operation-failed truthful recovery preserves Summary",
+          "idSha256": "9a46dbb3c0741e168964bba4ec76c62a8375e35226f31b7500ab8e641c09ba63",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic wake keeps draft/locked/current identity and sources after validation; ending/reload clear",
+          "idSha256": "fa9bfaca8f27fd8c72fc77b2c943ea9e67333af6e5a75780d0ab590746d13d52",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic malformed result cannot become practice",
+          "idSha256": "bb110d0693c0a646468b16e1862f43a32936c3d75ab78b5724945a5e9b38abcb",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic wrong-attempt result cannot become practice",
+          "idSha256": "3130882b14e5b25e676dfb1cbb3ec95f1607b041e795d9a9f1362e6003d1ddf9",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic wrong-language result cannot become practice",
+          "idSha256": "7b608fd40817cfdabd576e0b4603db63c5bd37a388f0b4ce466d5d71d3372fa6",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic bad-membership result cannot become practice",
+          "idSha256": "b6100aa702f7145f9900607c163985ef1341bbe4869f16571b978d9001d64d3d",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic zero result cannot become practice",
+          "idSha256": "96cbbe85e9b6c961a466e9ee794522c10f08cce11cd93210293a052e68b1d082",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic oversized-source result cannot become practice",
+          "idSha256": "dae569823dc16566f8f6ea7a5d5526dcfa27ddf50546bb160db5653c6363b16b",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic blank-prompt result cannot become practice",
+          "idSha256": "ec056cc8ce615d3bfc236e4fa04d2f5d3f1644d0793687268e0bdff6056a5891",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic blank-explanation result cannot become practice",
+          "idSha256": "9ca6f227d54390bdf9bd5655b0d8f757cdf9564ac566eacf8f20e9d9dcf6ed9e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic blank-option result cannot become practice",
+          "idSha256": "7563af9693da4bc8716b0ee847ec16b3ddb9b29ee4f477e2ac49b571a61fe316",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic pending Quiz response after confirmed ending cannot revive or navigate",
+          "idSha256": "42eba62915887853971c0cd71b37161866972d839fa6bedd3492e4a010f5f859",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic pending Quiz wake withholds result until explicit validation and does not duplicate loading",
+          "idSha256": "dbc22b766132b5788e9b319f875e513058567971529ec379ee0e117e6ffcaccf",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with accepted server state",
+          "idSha256": "46c00424aff4b8af0f6eb5396d7a44706c1fbb34757b66d07b8d36671200673f",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with loading server state",
+          "idSha256": "5b0bba447f4f889ce5935164fe8f2130f95f87aeffce5d878f63211426d6bd59",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with saved-unavailable server state",
+          "idSha256": "bc8a7f57ab8733a93baf0892cc498eed86c71415bc51c9682e6d0d1730853f24",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with saved-invalid server state",
+          "idSha256": "93de88d53f92e6b6cae4b11652f69eaabd29cee0fe48f1193d70958f19624067",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with operation-failed server state",
+          "idSha256": "d388bd5af1070e0b8b68ec619324eaffa931c73e314a824945ae59221094636a",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic known Quiz attempt mismatch on validation stays withheld and preserves practice for matching recovery",
+          "idSha256": "b3ef834509e847b515984e5b9da6a5549ef6b07cbd06a425e10de23fffea971b",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic actual keyboard confirmation focuses the existing feedback and continues through its source action",
+          "idSha256": "21b1aeb6570e1ca396d257df8d918b1c35212efb0b6e6c00c27afa5543713562",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic retained Quiz with matching loading validation stays withheld until accepted recovery",
+          "idSha256": "561f0e89429c4ff93f2c1e7dd0a06e0559cc03dd3e72c1492af19f63a8d8abbc",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic retained Quiz with matching rejected validation stays withheld until accepted recovery",
+          "idSha256": "3a513c480cf1786f842177d37fd1741b7bf823cc6c2f1d9d6f0a56c0f849dcc2",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic Quiz twenty-read exhaustion stops truthfully and explicit retry resumes the admitted attempt",
+          "idSha256": "b800e2beecc86bd1de3b9228612c86171b297164bf8a8a1c6c60f2c6b13c316c",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic Quiz ten-second read timeout stops truthfully and explicit retry resumes the admitted attempt",
+          "idSha256": "4e3d63ff43fff52944508c5384918888963092b075916b018292be3209f418e8",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "container",
+      "passed": 49,
+      "cases": [
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 6/8, 75%, immutable review and repeated same-set restart",
+          "idSha256": "54721d348b7d1c5b5ddeb4764ab33c8444121d782ecd7cfccc99213822859b2a",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 6/9, 67%, immutable review and repeated same-set restart",
+          "idSha256": "f930574c9076a1c6062a5ed4b18b863182907231190ce9e72fc39835cff8c89a",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 0/1, 0%, immutable review and repeated same-set restart",
+          "idSha256": "fb3ae0c5b83575b0aaef381797c3d60cd33e55c268b20ccd4aa2d42f18f1b2da",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 1/1, 100%, immutable review and repeated same-set restart",
+          "idSha256": "0301abad13414cf5312eeebc44988041534a8b36d1e6955e980103ddedbf1e3e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 3/3, 100%, immutable review and repeated same-set restart",
+          "idSha256": "b877a9cecf3af6c1c32d944c1c974ad512d4d9b20072240bcb2e22780ba46f58",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic exact 0/3, 0%, immutable review and repeated same-set restart",
+          "idSha256": "22745782ce6a88b9976e7baeb7a81aceb01e495c9cb4539af7ab2d9339439682",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results/review 1280px reflow, keyboard, retained navigation, Cancel and wake",
+          "idSha256": "e28d8171e30b250c85bc24684ee28001bcbc38440d1dd831788bae833328a2d6",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results/review 390px reflow, keyboard, retained navigation, Cancel and wake",
+          "idSha256": "dd6227b18f49e7dd732c98a61af264a236b9f5b0bc4a0f164643a52dd4dcc6ee",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results/review 320px reflow, keyboard, retained navigation, Cancel and wake",
+          "idSha256": "93600e6216f89d095308718c328b54fdb3e0746020f5d4baebbcda9aa236695e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic expired completed result is withheld and cleared without revival",
+          "idSha256": "c3685e231a0f17985afa1d425ff9d51dc921dac9de4028c7b7fd81128acc757d",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic reload directly from active results restores empty startup",
+          "idSha256": "0aab0ae464464834710c757c23e71452af529c7b773946f5d430a31879488e75",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic reload directly from active restarted restores empty startup",
+          "idSha256": "6c111a607829f21feb54de9abddbf9c7a0ca83c131160933ff91398d69cafca0",
+          "status": "passed"
+        },
+        {
+          "class": "quiz-results.spec.ts",
+          "name": "synthetic results and review real Tab/Shift+Tab/Enter/Space journey",
+          "idSha256": "8755970e652514c58cbaf00ccaa29e75e9a49e8c2044df62d02a7d57bdc96032",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz nb/brief: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "618ed1d7ed4b38ccb0f7f7031483fa3455d939d2a7b0fb8fb5d7700ae29bbeda",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz nb/detailed: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "bd56b5cbea344ab3912227e3f911c329242cd416815bddc5c1fe8e4ee6f3e286",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz en/brief: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "7447d7e3f1607e9b1417ffebae9db6f7213386480c8a0b2b8183e59a82878630",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "real saved Quiz en/detailed: shared attempt, entire loop, original sources, completion and restart",
+          "idSha256": "666be74c9f1efa657ca76d3d15e8504b561ad5aea48681e50fa6e7c65ccabfed",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic draft/lock/previous/navigation/Cancel preserve one attempt; reduced count and hostile text remain inert",
+          "idSha256": "943129b4e72666aca01bab066363689b949ef60c9fb43ef34a2b2bc80eab089e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 1280px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "6e23c05c854cda5fd88e9e8c265e3dd2778cff07ea0cb066bdb34ef8a9c6e475",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 540px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "26fa488ec7030080ee70e751fea3e255da565e03fb37d05ad6c1fdc375563724",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 390px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "8f3faf9a72717792ac456651fe5faa33f619cc2bec35c75022d40661ef202386",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic 320px selected Quiz reflow/keyboard/source/a11y",
+          "idSha256": "45e7448917b971c408d0cbc7b153e6cffa64a385119784b247016619816e2015",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic delayed publication while Home never navigates and repeated request is single admission",
+          "idSha256": "2dac14cf35ec1a949ab80bc8423375fcb38d75bd6f03e5926f82a49563e57ad9",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic saved-unavailable truthful recovery preserves Summary",
+          "idSha256": "ee88535329fa538bdb09030dc6496d8b4be5a16c41616748746553f5b0f109f5",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic saved-invalid truthful recovery preserves Summary",
+          "idSha256": "d27e5676e8eb6b050c9960d6b5c7eee94a8ede78963d6eb933e22caaff1e6189",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic operation-failed truthful recovery preserves Summary",
+          "idSha256": "9a46dbb3c0741e168964bba4ec76c62a8375e35226f31b7500ab8e641c09ba63",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic wake keeps draft/locked/current identity and sources after validation; ending/reload clear",
+          "idSha256": "fa9bfaca8f27fd8c72fc77b2c943ea9e67333af6e5a75780d0ab590746d13d52",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic malformed result cannot become practice",
+          "idSha256": "bb110d0693c0a646468b16e1862f43a32936c3d75ab78b5724945a5e9b38abcb",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic wrong-attempt result cannot become practice",
+          "idSha256": "3130882b14e5b25e676dfb1cbb3ec95f1607b041e795d9a9f1362e6003d1ddf9",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic wrong-language result cannot become practice",
+          "idSha256": "7b608fd40817cfdabd576e0b4603db63c5bd37a388f0b4ce466d5d71d3372fa6",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic bad-membership result cannot become practice",
+          "idSha256": "b6100aa702f7145f9900607c163985ef1341bbe4869f16571b978d9001d64d3d",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic zero result cannot become practice",
+          "idSha256": "96cbbe85e9b6c961a466e9ee794522c10f08cce11cd93210293a052e68b1d082",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic oversized-source result cannot become practice",
+          "idSha256": "dae569823dc16566f8f6ea7a5d5526dcfa27ddf50546bb160db5653c6363b16b",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic blank-prompt result cannot become practice",
+          "idSha256": "ec056cc8ce615d3bfc236e4fa04d2f5d3f1644d0793687268e0bdff6056a5891",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic blank-explanation result cannot become practice",
+          "idSha256": "9ca6f227d54390bdf9bd5655b0d8f757cdf9564ac566eacf8f20e9d9dcf6ed9e",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic blank-option result cannot become practice",
+          "idSha256": "7563af9693da4bc8716b0ee847ec16b3ddb9b29ee4f477e2ac49b571a61fe316",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic pending Quiz response after confirmed ending cannot revive or navigate",
+          "idSha256": "42eba62915887853971c0cd71b37161866972d839fa6bedd3492e4a010f5f859",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic pending Quiz wake withholds result until explicit validation and does not duplicate loading",
+          "idSha256": "dbc22b766132b5788e9b319f875e513058567971529ec379ee0e117e6ffcaccf",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with accepted server state",
+          "idSha256": "46c00424aff4b8af0f6eb5396d7a44706c1fbb34757b66d07b8d36671200673f",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with loading server state",
+          "idSha256": "5b0bba447f4f889ce5935164fe8f2130f95f87aeffce5d878f63211426d6bd59",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with saved-unavailable server state",
+          "idSha256": "bc8a7f57ab8733a93baf0892cc498eed86c71415bc51c9682e6d0d1730853f24",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with saved-invalid server state",
+          "idSha256": "93de88d53f92e6b6cae4b11652f69eaabd29cee0fe48f1193d70958f19624067",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic lost Quiz admission acknowledgement plus offline with operation-failed server state",
+          "idSha256": "d388bd5af1070e0b8b68ec619324eaffa931c73e314a824945ae59221094636a",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic known Quiz attempt mismatch on validation stays withheld and preserves practice for matching recovery",
+          "idSha256": "b3ef834509e847b515984e5b9da6a5549ef6b07cbd06a425e10de23fffea971b",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic actual keyboard confirmation focuses the existing feedback and continues through its source action",
+          "idSha256": "21b1aeb6570e1ca396d257df8d918b1c35212efb0b6e6c00c27afa5543713562",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic retained Quiz with matching loading validation stays withheld until accepted recovery",
+          "idSha256": "561f0e89429c4ff93f2c1e7dd0a06e0559cc03dd3e72c1492af19f63a8d8abbc",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic retained Quiz with matching rejected validation stays withheld until accepted recovery",
+          "idSha256": "3a513c480cf1786f842177d37fd1741b7bf823cc6c2f1d9d6f0a56c0f849dcc2",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic Quiz twenty-read exhaustion stops truthfully and explicit retry resumes the admitted attempt",
+          "idSha256": "b800e2beecc86bd1de3b9228612c86171b297164bf8a8a1c6c60f2c6b13c316c",
+          "status": "passed"
+        },
+        {
+          "class": "quiz.spec.ts",
+          "name": "synthetic Quiz ten-second read timeout stops truthfully and explicit retry resumes the admitted attempt",
+          "idSha256": "4e3d63ff43fff52944508c5384918888963092b075916b018292be3209f418e8",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}
