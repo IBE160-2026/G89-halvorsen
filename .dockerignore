@@ -12,6 +12,8 @@
 /demo/assets/**
 !/frontend/src/
 /frontend/src/**
+!/demo/assets/quizzes/
+/demo/assets/quizzes/**
 !/demo/assets/summaries/
 /demo/assets/summaries/**
 !/frontend/src/api/
@@ -64,3 +66,9 @@
 !/frontend/vite.config.ts
 !/pyproject.toml
 !/uv.lock
+!/backend/app/quiz_assets.py
+!/backend/app/quiz_validation.py
+!/demo/assets/quiz-manifest.json
+!/demo/assets/quizzes/en.json
+!/demo/assets/quizzes/nb.json
+!/frontend/src/components/Quiz.tsx

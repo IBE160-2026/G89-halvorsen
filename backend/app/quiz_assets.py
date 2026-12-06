@@ -15,31 +15,42 @@ from backend.app.quiz_validation import accept_quiz
 LANGUAGES = ("nb", "en")
 
 
+class QuizAssetUnavailable(ValueError):
+    """Safe installation failure with no content or path."""
+
+
+def load_quiz_candidate(language: str, detail: str = "brief", assets: Path = ASSETS, *, document=None):
+    """Bounded raw buffers shared by catalogue verification and runtime publication."""
+    if language not in LANGUAGES or detail not in ("brief", "detailed"):
+        raise AssetRejected("Asset rejected")
+    required = [assets / name for name in ("quiz-manifest.json", "manifest.json", "source.pdf", "pages.json")]
+    required.append(assets / "quizzes" / f"{language}.json")
+    if any(not p.exists() and not p.is_symlink() for p in required):
+        raise QuizAssetUnavailable("Saved material unavailable")
+    document = document or load_document(assets)
+    raw_manifest, _ = _read_json(assets / "quiz-manifest.json", 30000)
+    manifest = QuizManifest.model_validate(raw_manifest)
+    if (manifest.document_id != document.manifest.document_id
+            or manifest.pdf_sha256 != document.manifest.pdf_sha256
+            or manifest.pages_sha256 != document.manifest.pages_sha256):
+        raise AssetRejected("Asset rejected")
+    if {p.name for p in (assets / "quizzes").iterdir()} - {"nb.json", "en.json"}:
+        raise AssetRejected("Asset rejected")
+    candidate, digest = _read_json(assets / "quizzes" / f"{language}.json", 250000)
+    record = next(v for v in manifest.variants if v.language == language)
+    if digest != record.sha256:
+        raise AssetRejected("Asset rejected")
+    return candidate, document
+
+
 def load_quiz(language: str, detail: str = "brief", assets: Path = ASSETS) -> QuizLoadOutcome:
     """Summary detail never alters the language-selected set. No fallback or retry."""
     try:
-        if language not in LANGUAGES or detail not in ("brief", "detailed"):
-            return QuizLoadOutcome(QuizInvalid())
-        # Missing selected files are unavailable; symlinks (even dangling) are invalid.
-        required = [assets / name for name in ("quiz-manifest.json", "manifest.json", "source.pdf", "pages.json")]
-        required.append(assets / "quizzes" / f"{language}.json")
-        if any(not p.exists() and not p.is_symlink() for p in required):
-            return QuizLoadOutcome(QuizUnavailable())
-        document = load_document(assets)
-        raw_manifest, _ = _read_json(assets / "quiz-manifest.json", 30000)
-        manifest = QuizManifest.model_validate(raw_manifest)
-        if (manifest.document_id != document.manifest.document_id
-                or manifest.pdf_sha256 != document.manifest.pdf_sha256
-                or manifest.pages_sha256 != document.manifest.pages_sha256):
-            raise AssetRejected("Asset rejected")
-        if {p.name for p in (assets / "quizzes").iterdir()} - {"nb.json", "en.json"}:
-            raise AssetRejected("Asset rejected")
-        candidate, digest = _read_json(assets / "quizzes" / f"{language}.json", 250000)
-        record = next(v for v in manifest.variants if v.language == language)
-        if digest != record.sha256:
-            raise AssetRejected("Asset rejected")
+        candidate, document = load_quiz_candidate(language, detail, assets)
         quiz = accept_quiz(candidate, document.snapshot, file_name=document.manifest.file_name, language=language)
         return QuizLoadOutcome(QuizAccepted(quiz=quiz))
+    except QuizAssetUnavailable:
+        return QuizLoadOutcome(QuizUnavailable())
     except (OSError, ValueError, RecursionError, StopIteration):
         return QuizLoadOutcome(QuizInvalid())
 

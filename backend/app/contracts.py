@@ -252,6 +252,8 @@ class SessionView(Contract):
     lease: Lease
     attempt: AttemptState | None
     summary: AcceptedSummary | None
+    quiz_attempt: "QuizAttemptState | None"
+    quiz: "AcceptedQuiz | None"
 
 
 class SessionFailure(Contract):
@@ -445,3 +447,22 @@ class QuizInvalid(Contract):
 
 class QuizLoadOutcome(RootModel[Annotated[QuizAccepted | QuizUnavailable | QuizInvalid, Field(discriminator="status")]]):
     pass
+
+
+class QuizAttemptState(Contract):
+    id: OpaqueHandle
+    status: Literal["loading", "accepted", "rejected"]
+    code: Literal["saved-unavailable", "saved-invalid", "operation-failed"] | None = None
+
+
+class QuizStarted(Contract):
+    status: Literal["loading"] = "loading"
+    attempt_id: OpaqueHandle
+    lease: Lease
+
+
+class QuizAttemptOutcome(RootModel[Annotated[QuizStarted | SessionFailure, Field(discriminator="status")]]):
+    pass
+
+
+SessionView.model_rebuild()

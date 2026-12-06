@@ -271,6 +271,7 @@ import asyncio, hashlib, json, shutil
 from backend.app.contracts import CreateSessionRequest
 from backend.app.demo_assets import load_document, load_candidate
 from backend.app.sessions import SessionStore
+from backend.app.quiz_assets import load_quiz
 root=Path('/tmp/owned-negative')
 async def check():
     for failure in ('missing','malformed','bad-source'):
@@ -310,6 +311,27 @@ async def check():
                 if view.session.attempt.status!='loading': break
             assert view.session.summary is None and view.session.attempt.status=='rejected'
         finally: await store.shutdown()
+    # Owned tmpfs Quiz copies reach shape/source acceptance with matching catalogue hashes.
+    for failure in ('missing', 'malformed', 'zero', 'reduced'):
+        if root.exists(): shutil.rmtree(root)
+        shutil.copytree('/app/demo/assets', root)
+        candidate = root/'quizzes/en.json'
+        if failure == 'missing': candidate.unlink()
+        else:
+            value = json.loads(candidate.read_text())
+            if failure == 'malformed': value['questions'][-1]['options'] = ['owned-negative']
+            else:
+                for question in value['questions'] if failure == 'zero' else value['questions'][:1]:
+                    question['references'].append({'physicalPage': 1, 'excerpt': 'owned-negative-no-source'})
+            candidate.write_text(json.dumps(value))
+            manifest = json.loads((root/'quiz-manifest.json').read_text())
+            for variant in manifest['variants']:
+                if variant['language'] == 'en': variant['sha256'] = hashlib.sha256(candidate.read_bytes()).hexdigest()
+            (root/'quiz-manifest.json').write_text(json.dumps(manifest))
+        outcome = load_quiz('en', assets=root).root
+        if failure == 'missing': assert outcome.status == 'unavailable'
+        elif failure == 'reduced': assert outcome.status == 'accepted' and outcome.quiz.actual_count == 9
+        else: assert outcome.status == 'invalid'
     shutil.rmtree(root)
 asyncio.run(check())
 '''

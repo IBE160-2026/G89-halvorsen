@@ -791,6 +791,69 @@
       "title": "QuizAccepted",
       "type": "object"
     },
+    "QuizAttemptOutcome": {
+      "discriminator": {
+        "mapping": {
+          "loading": "#/$defs/QuizStarted",
+          "rejected": "#/$defs/SessionFailure"
+        },
+        "propertyName": "status"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/QuizStarted"
+        },
+        {
+          "$ref": "#/$defs/SessionFailure"
+        }
+      ],
+      "title": "QuizAttemptOutcome"
+    },
+    "QuizAttemptState": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "enum": [
+                "saved-unavailable",
+                "saved-invalid",
+                "operation-failed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "id": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "loading",
+            "accepted",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "code"
+      ],
+      "title": "QuizAttemptState",
+      "type": "object"
+    },
     "QuizCandidate": {
       "additionalProperties": false,
       "properties": {
@@ -1014,6 +1077,34 @@
         "excerpt"
       ],
       "title": "QuizReference",
+      "type": "object"
+    },
+    "QuizStarted": {
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Attemptid",
+          "type": "string"
+        },
+        "lease": {
+          "$ref": "#/$defs/Lease"
+        },
+        "status": {
+          "const": "loading",
+          "default": "loading",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "attemptId",
+        "lease"
+      ],
+      "title": "QuizStarted",
       "type": "object"
     },
     "QuizUnavailable": {
@@ -1241,6 +1332,26 @@
         "lease": {
           "$ref": "#/$defs/Lease"
         },
+        "quiz": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AcceptedQuiz"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quizAttempt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QuizAttemptState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "summary": {
           "anyOf": [
             {
@@ -1260,7 +1371,9 @@
         "acknowledged",
         "lease",
         "attempt",
-        "summary"
+        "summary",
+        "quizAttempt",
+        "quiz"
       ],
       "title": "SessionView",
       "type": "object"
@@ -1545,6 +1658,9 @@
     "PageSnapshot": {
       "$ref": "#/$defs/PageSnapshot"
     },
+    "QuizAttemptOutcome": {
+      "$ref": "#/$defs/QuizAttemptOutcome"
+    },
     "QuizCandidate": {
       "$ref": "#/$defs/QuizCandidate"
     },
@@ -1565,6 +1681,7 @@
     }
   },
   "required": [
+    "QuizAttemptOutcome",
     "QuizCandidate",
     "QuizManifest",
     "AcceptedQuiz",

@@ -14,10 +14,13 @@ import time
 from backend.app.contracts import (
     AcceptedSummary, AttemptState, CreateSessionRequest, Lease, SessionActive,
     SessionCreated, SessionEnded, SessionFailure, SessionRenewed, SessionView,
-    SummaryStarted,
+    SummaryStarted, AcceptedQuiz, QuizAttemptState, QuizStarted,
 )
 from backend.app.demo_assets import DemoDocument, load_candidate, load_document
 from backend.app.summary_validation import accept_summary
+from backend.app.quiz_validation import accept_quiz, QuizRejected
+from backend.app.quiz_assets import load_quiz_candidate, QuizAssetUnavailable
+from backend.app.demo_assets import AssetRejected
 
 LEASE_SECONDS = 30 * 60
 SWEEP_SECONDS = 30
@@ -42,16 +45,20 @@ class _Workspace:
     active: bool = True
     attempt: AttemptState | None = None
     summary: AcceptedSummary | None = None
+    quiz_attempt: QuizAttemptState | None = None
+    quiz: AcceptedQuiz | None = None
     tasks: dict[str, asyncio.Task] = field(default_factory=dict)
 
 
 class SessionStore:
     def __init__(self, *, clock: Callable[[], float] = time.monotonic,
                  document_loader: Callable[[], DemoDocument] = load_document,
-                 candidate_loader: Callable[[str, str], Awaitable[object]] | None = None):
+                 candidate_loader: Callable[[str, str], Awaitable[object]] | None = None,
+                 quiz_candidate_loader: Callable[[str, str], Awaitable[object]] | None = None):
         self._clock = clock
         self._document_loader = document_loader
         self._candidate_loader = candidate_loader
+        self._quiz_candidate_loader = quiz_candidate_loader
         self._lock = asyncio.Lock()
         self._workspaces: dict[str, _Workspace] = {}
         self._changed = asyncio.Event()
@@ -76,6 +83,8 @@ class SessionStore:
         for task in workspace.tasks.values():
             if not task.done() and not task.cancelling():
                 task.cancel()
+        workspace.quiz = None
+        workspace.quiz_attempt = None
         workspace.summary = None
         workspace.document = None
         workspace.attempt = None
@@ -110,6 +119,8 @@ class SessionStore:
             lease=self._lease(workspace),
             attempt=workspace.attempt.model_copy(deep=True) if workspace.attempt else None,
             summary=workspace.summary.model_copy(deep=True) if workspace.summary else None,
+            quizAttempt=workspace.quiz_attempt.model_copy(deep=True) if workspace.quiz_attempt else None,
+            quiz=workspace.quiz.model_copy(deep=True) if workspace.quiz else None,
         )
 
     async def create(self, request: CreateSessionRequest):
@@ -168,9 +179,9 @@ class SessionStore:
             if len(workspace.tasks) >= MAX_OWNED_ATTEMPTS:
                 return SessionFailure(code="capacity")
             workspace.last_contact = self._clock()
-            for task in workspace.tasks.values():
-                if not task.done() and not task.cancelling():
-                    task.cancel()
+            task = workspace.tasks.get(workspace.attempt.id) if workspace.attempt else None
+            if task and not task.done() and not task.cancelling():
+                task.cancel()
             attempt_id = secrets.token_urlsafe(32)
             workspace.attempt = AttemptState(id=attempt_id, status="loading")
             task = asyncio.create_task(self._run_attempt(handle, attempt_id, workspace.language, workspace.detail,
@@ -219,6 +230,79 @@ class SessionStore:
                 return False
             workspace.summary = accepted.model_copy(deep=True)
             workspace.attempt = AttemptState(id=attempt_id, status="accepted")
+            return True
+
+    async def start_quiz(self, handle: str | None):
+        async with self._lock:
+            self._reap()
+            workspace = self._live(handle)
+            if workspace is None:
+                return SessionFailure(code="unavailable")
+            if workspace.summary is None:
+                return SessionFailure(code="invalid-request")
+            # Repeated requests resume the same admitted/published function.
+            if workspace.quiz_attempt and workspace.quiz_attempt.status in ("loading", "accepted"):
+                workspace.last_contact = self._clock()
+                return QuizStarted(attemptId=workspace.quiz_attempt.id, lease=self._lease(workspace))
+            if len(workspace.tasks) >= MAX_OWNED_ATTEMPTS:
+                return SessionFailure(code="capacity")
+            workspace.last_contact = self._clock()
+            attempt_id = secrets.token_urlsafe(32)
+            workspace.quiz_attempt = QuizAttemptState(id=attempt_id, status="loading")
+            task = asyncio.create_task(self._run_quiz(handle, attempt_id, workspace.language,
+                                                       workspace.detail, workspace.document))
+            workspace.tasks[attempt_id] = task
+            task.add_done_callback(lambda _task: self._changed.set())
+            return QuizStarted(attemptId=attempt_id, lease=self._lease(workspace))
+
+    async def _run_quiz(self, handle, attempt_id, language, detail, document):
+        try:
+            try:
+                if self._quiz_candidate_loader is not None:
+                    candidate = await self._quiz_candidate_loader(language, detail)
+                else:
+                    await asyncio.sleep(0)
+                    candidate, _ = load_quiz_candidate(language, detail, document=document)
+            except QuizAssetUnavailable:
+                await self._reject_quiz(handle, attempt_id, "saved-unavailable")
+                return
+            except (AssetRejected, ValueError, OSError, StopIteration, RecursionError):
+                await self._reject_quiz(handle, attempt_id, "saved-invalid")
+                return
+            await self.publish_quiz(handle, attempt_id, candidate)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            await self._reject_quiz(handle, attempt_id, "operation-failed")
+
+    async def _reject_quiz(self, handle, attempt_id, code):
+        async with self._lock:
+            workspace = self._live(handle)
+            if (workspace and workspace.quiz_attempt and workspace.quiz_attempt.id == attempt_id
+                    and workspace.quiz_attempt.status == "loading"):
+                workspace.quiz_attempt = QuizAttemptState(id=attempt_id, status="rejected", code=code)
+
+    async def publish_quiz(self, handle: str, attempt_id: str, candidate: object) -> bool:
+        """Raw shape/source revalidation and atomic publication under the lease lock."""
+        async with self._lock:
+            workspace = self._live(handle)
+            if (workspace is None or workspace.document is None or workspace.quiz_attempt is None
+                    or workspace.quiz_attempt.id != attempt_id or workspace.quiz_attempt.status != "loading"):
+                return False
+            try:
+                accepted = accept_quiz(candidate, workspace.document.snapshot,
+                                       file_name=workspace.document.manifest.file_name, language=workspace.language)
+                if accepted.document_id != "strategisk-ledelse-v2":
+                    raise QuizRejected("Document rejected")
+            except QuizRejected:
+                if self._live(handle) is None:
+                    return False
+                workspace.quiz_attempt = QuizAttemptState(id=attempt_id, status="rejected", code="saved-invalid")
+                return False
+            if self._live(handle) is None:
+                return False
+            workspace.quiz = accepted.model_copy(deep=True)
+            workspace.quiz_attempt = QuizAttemptState(id=attempt_id, status="accepted")
             return True
 
     def _expire_all(self):

@@ -6,7 +6,7 @@ function Runs({ content }: { content: TextRun[] }) {
   return content.map((run, index) => run.emphasis === 'strong' ? <strong key={index}>{run.text}</strong> :
     run.emphasis === 'emphasis' ? <em key={index}>{run.text}</em> : <span key={index}>{run.text}</span>)
 }
-export function Summary({ summary, onNewSession, onSource }: { summary: AcceptedSummary; onNewSession: () => void;
+export function Summary({ summary, onNewSession, onSource, onQuiz }: { summary: AcceptedSummary; onNewSession: () => void; onQuiz: () => void;
   onSource: (explanation: Explanation, trigger: HTMLButtonElement) => void }) {
   const prefix = useId()
   const explanations = summary.blocks.flatMap(block => block.type === 'prose' ? [block] : block.type === 'list' ? block.items : [])
@@ -31,5 +31,6 @@ export function Summary({ summary, onNewSession, onSource }: { summary: Accepted
         {summary.notices.map((notice, index) => <p key={index} lang={summary.language}>{notice.text}</p>)}
       </aside>
     </div>
+    <button className="primary summary-to-quiz" type="button" lang="en" onClick={onQuiz}>Go to Quiz</button>
   </section>
 }

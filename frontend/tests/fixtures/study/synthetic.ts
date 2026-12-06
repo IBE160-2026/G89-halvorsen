@@ -15,7 +15,7 @@ export function summary(language: 'nb' | 'en' = 'en', detail: 'brief' | 'detaile
 }
 export function session(overrides: Partial<SessionView> = {}): SessionView {
   return { documentId: 'strategisk-ledelse-v2', documentInstanceId: instance, acknowledged: true,
-    language: 'en', detail: 'brief', lease: { ...lease }, attempt: null, summary: null, ...overrides }
+    language: 'en', detail: 'brief', lease: { ...lease }, attempt: null, summary: null, quizAttempt: null, quiz: null, ...overrides }
 }
 
 // Ordered multi-page/Unicode/empty-context and long inert original text controls.

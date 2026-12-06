@@ -10,12 +10,12 @@ from backend.app.contracts import (
     AcceptedSummary, CreateSessionOutcome, CreateSessionRequest, DemoManifest,
     EmptySessionRequest, EndSessionOutcome, HealthResponse, HeartbeatOutcome,
     PageSnapshot, ReadSessionOutcome, SummaryAttemptOutcome, SummaryCandidate,
-    QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome,
+    QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome, QuizAttemptOutcome,
 )
 
 
 def schema_text() -> str:
-    models = [QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome, HealthResponse, SummaryCandidate, PageSnapshot, DemoManifest, AcceptedSummary,
+    models = [QuizAttemptOutcome, QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome, HealthResponse, SummaryCandidate, PageSnapshot, DemoManifest, AcceptedSummary,
               CreateSessionRequest, EmptySessionRequest, CreateSessionOutcome,
               ReadSessionOutcome, HeartbeatOutcome, EndSessionOutcome, SummaryAttemptOutcome]
     inputs = {QuizCandidate, QuizManifest, SummaryCandidate, PageSnapshot, DemoManifest, CreateSessionRequest, EmptySessionRequest}

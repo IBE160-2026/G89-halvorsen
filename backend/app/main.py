@@ -15,7 +15,7 @@ import uvicorn
 from backend.app.contracts import (
     CreateSessionOutcome, CreateSessionRequest, EmptySessionRequest,
     EndSessionOutcome, HealthResponse, HeartbeatOutcome, OpaqueHandle,
-    ReadSessionOutcome, SessionFailure, SummaryAttemptOutcome,
+    ReadSessionOutcome, SessionFailure, SummaryAttemptOutcome, QuizAttemptOutcome,
 )
 from backend.app.sessions import SessionStore
 
@@ -149,6 +149,10 @@ def create_app(build: Path = BUILD, *, development: bool = False, port: int = 80
     @api.post("/api/study/summary", response_model=SummaryAttemptOutcome)
     async def summary(body: EmptySessionRequest, handle: Handle = None):
         return await api.state.sessions.start_summary(handle)
+
+    @api.post("/api/study/quiz", response_model=QuizAttemptOutcome)
+    async def quiz(body: EmptySessionRequest, handle: Handle = None):
+        return await api.state.sessions.start_quiz(handle)
 
     @api.get("/")
     @api.get("/home")

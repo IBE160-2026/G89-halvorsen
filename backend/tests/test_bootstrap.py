@@ -145,3 +145,37 @@ def test_container_binding_cannot_enable_dev(monkeypatch):
     with pytest.raises(SystemExit) as stopped:
         entry.main()
     assert stopped.value.code == 2
+
+
+@pytest.mark.parametrize("with_key", [False, True])
+def test_saved_quiz_runtime_never_uses_outbound_or_cost_state(build, monkeypatch, with_key):
+    """Owned no-key/dummy-key runtime evidence; no semantic content approval."""
+    import time
+    from scripts.smoke_bootstrap import snapshot
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    if with_key:
+        monkeypatch.setenv("OPENAI_API_KEY", "owned-synthetic-unused-key")
+    monkeypatch.setattr(socket.socket, "connect", lambda *_: pytest.fail("Unexpected outbound connection"))
+    before = snapshot()
+    with TestClient(create_app(build)) as client:
+        created = client.post("/api/study/sessions", json={"documentId": "strategisk-ledelse-v2",
+            "language": "en", "detail": "brief", "acknowledged": True}).json()
+        headers = {"X-Study-Session": created["sessionHandle"]}
+        for function, attempt_name in (("summary", "attempt"), ("quiz", "quizAttempt")):
+            assert client.post(f"/api/study/{function}", headers=headers, json={}).json()["status"] == "loading"
+            for _ in range(50):
+                view = client.get("/api/study/session", headers=headers).json()["session"]
+                if view[attempt_name]["status"] != "loading": break
+                time.sleep(.001)
+            assert view[attempt_name]["status"] == "accepted"
+        assert view["quiz"]["actualCount"] == 10
+    assert snapshot() == before
+
+
+def test_exported_wire_surfaces_are_required_once():
+    """JSON Schema required is a unique set of declared wire surfaces."""
+    import json
+    from scripts.export_contracts import schema_text
+    schema = json.loads(schema_text())
+    assert set(schema["required"]) == set(schema["properties"])
+    assert len(schema["required"]) == len(set(schema["required"]))

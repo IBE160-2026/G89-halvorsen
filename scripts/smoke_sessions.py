@@ -45,6 +45,7 @@ def verify_variants(port):
     from backend.app.demo_assets import load_candidate, load_document
     from backend.app.summary_validation import accept_summary
     document = load_document()
+    from backend.app.quiz_assets import load_quiz
     for language in ("nb", "en"):
         for detail in ("brief", "detailed"):
             _, admitted = contact(port, "sessions", body={**REQUEST, "language": language, "detail": detail})
@@ -57,6 +58,20 @@ def verify_variants(port):
                                       language=language, detail=detail).model_dump(by_alias=True)
             assert actual == expected, "Accepted saved variant/source bundle differs"
             assert all(any(s["highlighted"] for s in source["segments"]) for source in actual["sources"])
+            # Reading/navigation alone never admits Quiz; one explicit request does.
+            assert contact(port, "session", handle=handle)[1]["session"]["quiz"] is None
+            admitted_quiz = contact(port, "quiz", handle=handle, body={})[1]
+            assert admitted_quiz["status"] == "loading"
+            assert contact(port, "quiz", handle=handle, body={})[1]["attemptId"] == admitted_quiz["attemptId"]
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                quiz_view = contact(port, "session", handle=handle)[1]["session"]
+                if quiz_view["quizAttempt"]["status"] != "loading": break
+                time.sleep(.02)
+            assert quiz_view["quizAttempt"]["status"] == "accepted"
+            assert quiz_view["quiz"] == load_quiz(language, detail).root.quiz.model_dump(by_alias=True)
+            assert quiz_view["summary"] == actual
+            assert contact(port, "quiz", handle=handle, body={"answer": 0})[0] == 422
             assert contact(port, "end", handle=handle, body={})[1] == {"status": "ended"}
             assert contact(port, "session", handle=handle)[1]["code"] == "unavailable"
     assert contact(port, "heartbeat", body={})[1]["code"] == "unavailable"
@@ -98,7 +113,7 @@ def main():
         assert contact(port, "session", handle=prior_handle)[1]["code"] == "unavailable"
     assert snapshot() == before_cost
     assert before_assets == {p: p.read_bytes() for folder in protected for p in folder.rglob("*") if p.is_file()}
-    print("PASS: native no-key/dummy-key session isolation, two-workspace admission, fixed saved variants, heartbeat, safe repeated ending, clean shutdown/restart; no external traffic or protected-file/cost changes.")
+    print("PASS: native no-key/dummy-key session isolation, two-workspace admission, fixed saved Summary/Quiz variants, deduplicated Quiz requests, heartbeat, safe repeated ending, clean shutdown/restart; no external traffic or protected-file/cost changes.")
 
 
 if __name__ == "__main__":

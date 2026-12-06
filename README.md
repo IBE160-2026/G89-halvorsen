@@ -8,12 +8,14 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 
 - Camilla Therese Halvorsen
 
-## AI Study Buddy — saved Summary demo
+## AI Study Buddy — saved Summary and Quiz demo
 
 This increment provides the English **saved-content demo**: choose the approved
 `Strategisk ledelse - demoutgave 2.pdf`, Norwegian Bokmål or English, and Brief or
 Detailed Summary; acknowledge the selected document, then open its matching saved
-Summary and inspect its original supporting passages. Flashcards and Quiz follow in later stories.
+Summary and inspect its original supporting passages. Open Quiz to answer the matching
+saved questions with explicit confirmation, feedback and original sources. Flashcards
+and Quiz results/restart follow in later stories.
 There is no runtime PDF processing, AI generation, provider integration or persisted user study
 content. No API key, paid account, cost file, database or other service is needed.
 An unrelated key in your host environment cannot enable a live mode.
@@ -27,9 +29,10 @@ the demo limitation and never opens, uploads or reads a device file. Fresh proce
 requires separately configured live operation, which sends extracted text externally;
 sensitive, confidential and non-permitted material must not be used.
 
-Settings lock after admission. Home → **Continue studying** returns to the accepted
-Summary and reading position without another generation. **New session** on Home or
-Summary opens one confirmation: Cancel/Escape preserves material and restores focus;
+Settings lock after admission. Home → **Continue studying** returns to the last visited
+learning view, initially Summary, with its reading/question position and saved progress.
+It does not request new content. **New session** on Home, Summary or Quiz opens one
+confirmation: Cancel/Escape preserves material and restores focus;
 **Start new session** immediately clears the tab before requesting local service
 cleanup. A fresh start requires fresh choices and acknowledgement even for the same PDF.
 
@@ -500,7 +503,7 @@ until a person performs it and records the observed results.
 1. At 100% zoom, inspect a desktop window around 1280–1440 pixels wide. Check
    the original logo, grey Home canvas, typography, white card and saved-demo label.
    Home must initially be active; Summary is unavailable until accepted material
-   exists, while Flashcards/Quiz remain unavailable. Check the labelled demo PDF,
+   exists; Quiz then becomes available, while Flashcards remains unavailable. Check the labelled demo PDF,
    language/detail choices, acknowledgement and saved/live-use explanation.
 2. Use Chrome's responsive device toolbar, or equivalent browser tools, at
    390px and 320px CSS viewport widths, still at 100% zoom. Check wrapping
@@ -510,8 +513,8 @@ until a person performs it and records the observed results.
    acknowledgement, Generate Summary and Check connection should have a natural
    order and visible focus. Choose a variant and read Summary, return through
    Home/Continue, then check New session: Cancel/Escape preserve material and
-   restore focus, while confirmation returns to empty Home. Unavailable practice
-   controls should not activate. Check that local status reports a running API.
+   restore focus, while confirmation returns to empty Home. Flashcards should not
+   activate; Quiz should open its explicit saved request. Check that local status reports a running API.
 4. Return to a desktop window and test actual browser zoom at 200%. Inspect
    readability, reflow and all active controls. Separately check labels, reading
    order and live health announcements with VoiceOver. Automated axe and enlarged
@@ -635,8 +638,9 @@ punctuation changes are allowed. References stay separately inspectable; dedupli
 source records are bounded by 80 and 240,000 total context characters. A reference
 batch exceeding the context bound drops its question atomically. Source matching
 establishes location only. Text is inert data for later consumers, with no markup
-interpretation or content-directed actions. Runtime Quiz practice, confirmation,
-feedback presentation, results, review and restart remain later stories.
+interpretation or content-directed actions. Story 2.2 now consumes this material for
+the question/confirmation/feedback loop below. Results, completed-attempt review and
+restart remain Story 2.3.
 
 The frozen review inventory and full per-question bilingual editorial judgments,
 exact candidate/source/schema/validator revisions and correction/retest history are
@@ -646,7 +650,45 @@ in [permissions](demo/review/permissions.md). Automated location checks and two 
 editorial passes are separate from pending human acceptance and the aggregate manual
 Epic 2 review. Existing Epic 1 manual/platform evidence gaps remain unchanged.
 
-The optional Docker artifact remains the existing Summary runtime. Its exact context
-includes the changed shared contracts/resolver and regenerated frontend types, but
-Quiz-only runtime modules and Quiz assets will be packaged with their later practice
-consumer. The allowlist remains explicit; no wider source/private folder is added.
+The optional Docker artifact now includes the Quiz runtime modules, both Quiz assets
+and the Quiz component through the same explicit context allowlist. No wider
+source/private folder is added. Native startup still requires no Docker.
+
+### Answering saved Quiz questions (Story 2.2)
+
+After Summary is accepted, open **Quiz** in the study menu or **Go to Quiz** below
+Summary. Opening the view requests nothing. Select **Load saved Quiz** once to load
+the reviewed questions in your fixed study language; Brief/Detailed affects Summary
+only. The status says **Loading saved Quiz…**, without claiming live generation.
+
+Choose one of four answer boxes, then select **Confirm answer**. You can edit a draft
+choice before confirmation. Correctness, explanation and source controls are withheld
+until confirmation; afterward the answer stays locked for this attempt. Feedback is
+labelled **Correct** or **Incorrect** in English. An incorrect answer shows the correct
+option and the reviewed explanation in the study language. **View source** opens the
+existing reader with every contributing original-language passage separately. Close
+or Escape returns to the same locked question and restores the source button's focus.
+
+**Next question** becomes available only after confirmation. **Previous question**
+reviews earlier questions without changing their locked answers. Progress uses the
+actual accepted count, including a smaller valid set with its notice. Visiting
+Summary/Home and returning preserves the current question, draft and locked answers;
+Home **Continue studying** opens the last learning view. A pending load can finish in
+the background without moving you away from the selected view or resetting progress.
+At the last confirmed question, feedback remains at N of N with working previous
+navigation. Results, score, completed-attempt review and restarting are not implemented
+yet; there is no nonworking Finish or result button.
+
+Transient failures offer an explicit **Try again** where appropriate. Missing/invalid
+installed assets require checking the local installation; repeated loading cannot
+repair them. No automatic retry, replacement language, question refill or live fallback
+runs. Cancelled New session preserves Quiz/Summary/progress; confirmed ending clears
+all of them before backend cleanup. Uncertain wake/connection withholds cached material
+until validation, while reload/closing restores no questions or answer history.
+
+The selected pale-blue Quiz canvas, separate rounded native-radio answer boxes,
+neutral disabled Confirm, labelled outcomes and visible focus follow the approved
+design. At widths through 540px, prompts/options/progress/feedback/actions are centred;
+original source prose remains left aligned. Actual keyboard, zoom, assistive-technology
+and device observations remain part of the aggregate manual Epic 2 review. Automated
+checks and viewport emulation do not supply those human results.

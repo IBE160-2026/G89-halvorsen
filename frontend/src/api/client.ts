@@ -1,6 +1,6 @@
 import type {
   CreateSessionOutcome, CreateSessionRequest, EndSessionOutcome, HealthResponse,
-  HeartbeatOutcome, ReadSessionOutcome, SummaryAttemptOutcome,
+  HeartbeatOutcome, ReadSessionOutcome, SummaryAttemptOutcome, QuizAttemptOutcome,
 } from './types'
 import { validContract } from './validate'
 
@@ -22,11 +22,11 @@ export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
 // its handle/content/progress synchronously BEFORE awaiting endStudySession.
 // Cancelling confirmation calls nothing; changing views does not end an attempt.
 type StudyOutcome = CreateSessionOutcome | ReadSessionOutcome | HeartbeatOutcome |
-  EndSessionOutcome | SummaryAttemptOutcome
+  EndSessionOutcome | SummaryAttemptOutcome | QuizAttemptOutcome
 
 async function studyRequest<T extends StudyOutcome>(
   path: string, method: 'GET' | 'POST', success: StudyOutcome['status'], handle?: string,
-  body?: CreateSessionRequest | Record<string, never>, signal?: AbortSignal,
+  body?: CreateSessionRequest | Record<string, never>, signal?: AbortSignal, contractName?: string,
 ): Promise<T> {
   const response = await fetch(`/api/study/${path}`, {
     method, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal,
@@ -40,7 +40,7 @@ async function studyRequest<T extends StudyOutcome>(
   const contract = { created: 'CreateSessionOutcome', active: 'ReadSessionOutcome',
     renewed: 'HeartbeatOutcome', ended: 'EndSessionOutcome', loading: 'SummaryAttemptOutcome',
     rejected: '' }[success]
-  if (!validContract(value, contract) ||
+  if (!validContract(value, contractName ?? contract) ||
     ((value as StudyOutcome).status !== 'rejected' &&
       (!response.ok || (value as StudyOutcome).status !== success))) {
     throw new Error('Unexpected local study response')
@@ -66,4 +66,8 @@ export function endStudySession(handle: string, signal?: AbortSignal): Promise<E
 
 export function startSavedSummary(handle: string, signal?: AbortSignal): Promise<SummaryAttemptOutcome> {
   return studyRequest('summary', 'POST', 'loading', handle, {}, signal)
+}
+
+export function startSavedQuiz(handle: string, signal?: AbortSignal): Promise<QuizAttemptOutcome> {
+  return studyRequest('quiz', 'POST', 'loading', handle, {}, signal, 'QuizAttemptOutcome')
 }

@@ -443,10 +443,13 @@ export type Documentinstanceid = string
 export type Language2 = 'nb' | 'en'
 export type Heartbeatintervalms = 60000
 export type Remainingms = number
+export type Code2 = ('saved-unavailable' | 'saved-invalid' | 'operation-failed') | null
+export type Id5 = string
+export type Status1 = 'loading' | 'accepted' | 'rejected'
 export type Sessionhandle = string
-export type Status1 = 'created'
-export type Code2 = 'invalid-request' | 'unavailable' | 'capacity' | 'saved-unavailable'
-export type Status2 = 'rejected'
+export type Status2 = 'created'
+export type Code3 = 'invalid-request' | 'unavailable' | 'capacity' | 'saved-unavailable'
+export type Status3 = 'rejected'
 export type Acknowledged1 = true
 export type Detail2 = 'brief' | 'detailed'
 export type Documentid3 = 'strategisk-ledelse-v2'
@@ -465,10 +468,10 @@ export type Detail3 = 'brief' | 'detailed'
 export type Language4 = 'nb' | 'en'
 export type Sha256 = string
 export type EndSessionOutcome = SessionEnded | SessionFailure
-export type Status3 = 'ended'
-export type Status4 = 'ok'
+export type Status4 = 'ended'
+export type Status5 = 'ok'
 export type HeartbeatOutcome = SessionRenewed | SessionFailure
-export type Status5 = 'renewed'
+export type Status6 = 'renewed'
 export type Documentid5 = string
 export type Originallanguage1 = 'nb' | 'en'
 /**
@@ -484,6 +487,9 @@ export type Physicalpage1 = number
 export type Sourceeligible = boolean
 export type Text4 = string
 export type Pdfsha2561 = string
+export type QuizAttemptOutcome = QuizStarted | SessionFailure
+export type Attemptid = string
+export type Status7 = 'loading'
 export type Language5 = 'nb' | 'en'
 /**
  * @minItems 1
@@ -579,11 +585,11 @@ export type Excerpt = string
 export type Physicalpage2 = number
 export type Version1 = 1
 export type QuizLoadOutcome = QuizAccepted | QuizUnavailable | QuizInvalid
-export type Status6 = 'accepted'
-export type Code3 = 'saved-unavailable'
-export type Status7 = 'unavailable'
-export type Code4 = 'saved-invalid'
-export type Status8 = 'invalid'
+export type Status8 = 'accepted'
+export type Code4 = 'saved-unavailable'
+export type Status9 = 'unavailable'
+export type Code5 = 'saved-invalid'
+export type Status10 = 'invalid'
 export type Documentid6 = string
 export type Pagessha2561 = string
 export type Pdfsha2562 = string
@@ -596,10 +602,10 @@ export type Language6 = 'nb' | 'en'
 export type Sha2561 = string
 export type Version2 = 1
 export type ReadSessionOutcome = SessionActive | SessionFailure
-export type Status9 = 'active'
+export type Status11 = 'active'
 export type SummaryAttemptOutcome = SummaryStarted | SessionFailure
-export type Attemptid = string
-export type Status10 = 'loading'
+export type Attemptid1 = string
+export type Status12 = 'loading'
 /**
  * @minItems 1
  * @maxItems 60
@@ -938,6 +944,7 @@ export interface Contracts {
   HealthResponse: HealthResponse
   HeartbeatOutcome: HeartbeatOutcome
   PageSnapshot: PageSnapshot
+  QuizAttemptOutcome: QuizAttemptOutcome
   QuizCandidate: QuizCandidate
   QuizLoadOutcome: QuizLoadOutcome
   QuizManifest: QuizManifest
@@ -1017,7 +1024,7 @@ export interface SummaryNotice {
 export interface SessionCreated {
   session: SessionView
   sessionHandle: Sessionhandle
-  status: Status1
+  status: Status2
 }
 export interface SessionView {
   acknowledged: Acknowledged
@@ -1027,6 +1034,8 @@ export interface SessionView {
   documentInstanceId: Documentinstanceid
   language: Language2
   lease: Lease
+  quiz: AcceptedQuiz | null
+  quizAttempt: QuizAttemptState | null
   summary: AcceptedSummary | null
 }
 export interface AttemptState {
@@ -1040,9 +1049,14 @@ export interface Lease {
   heartbeatIntervalMs: Heartbeatintervalms
   remainingMs: Remainingms
 }
-export interface SessionFailure {
+export interface QuizAttemptState {
   code: Code2
-  status: Status2
+  id: Id5
+  status: Status1
+}
+export interface SessionFailure {
+  code: Code3
+  status: Status3
 }
 export interface CreateSessionRequest {
   acknowledged: Acknowledged1
@@ -1068,14 +1082,14 @@ export interface VariantRecord {
  */
 export interface EmptySessionRequest {}
 export interface SessionEnded {
-  status: Status3
+  status: Status4
 }
 export interface HealthResponse {
-  status: Status4
+  status: Status5
 }
 export interface SessionRenewed {
   lease: Lease
-  status: Status5
+  status: Status6
 }
 export interface PageSnapshot {
   documentId: Documentid5
@@ -1088,6 +1102,11 @@ export interface SnapshotPage {
   physicalPage: Physicalpage1
   sourceEligible: Sourceeligible
   text: Text4
+}
+export interface QuizStarted {
+  attemptId: Attemptid
+  lease: Lease
+  status: Status7
 }
 export interface QuizCandidate {
   language: Language5
@@ -1107,15 +1126,15 @@ export interface QuizReference {
 }
 export interface QuizAccepted {
   quiz: AcceptedQuiz
-  status: Status6
+  status: Status8
 }
 export interface QuizUnavailable {
-  code: Code3
-  status: Status7
+  code: Code4
+  status: Status9
 }
 export interface QuizInvalid {
-  code: Code4
-  status: Status8
+  code: Code5
+  status: Status10
 }
 export interface QuizManifest {
   documentId: Documentid6
@@ -1130,12 +1149,12 @@ export interface QuizVariantRecord {
 }
 export interface SessionActive {
   session: SessionView
-  status: Status9
+  status: Status11
 }
 export interface SummaryStarted {
-  attemptId: Attemptid
+  attemptId: Attemptid1
   lease: Lease
-  status: Status10
+  status: Status12
 }
 export interface SummaryCandidate {
   blocks: Blocks1

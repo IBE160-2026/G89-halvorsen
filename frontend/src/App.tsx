@@ -4,6 +4,7 @@ import brand from './assets/brand.svg'
 import './App.css'
 import { useStudySession } from './study/useStudySession'
 import { Home } from './components/Home'
+import { Quiz } from './components/Quiz'
 import { Summary } from './components/Summary'
 import { StudyStatus } from './components/StudyStatus'
 import { SourcePanel } from './components/SourcePanel'
@@ -13,6 +14,8 @@ function App() {
   const study = useStudySession()
   const { state } = study
   const showSummary = state.view === 'summary' && !!state.active?.summary && !state.uncertain
+  const showQuiz = state.view === 'quiz' && !!state.active?.summary && !state.uncertain
+  const showLearning = showSummary || showQuiz
   const [confirming, setConfirming] = useState<{ handle: string | null; summary: boolean; trigger: HTMLElement | null } | null>(null)
   const openNewSession = () => setConfirming({ handle: state.active?.handle ?? null,
     summary: showSummary, trigger: document.activeElement as HTMLElement | null })
@@ -37,23 +40,24 @@ function App() {
   }, [attempt])
 
   return (
-    <div className={`app-shell ${showSummary ? 'summary-canvas' : ''}`}>
+    <div className={`app-shell ${showSummary ? 'summary-canvas' : showQuiz ? 'quiz-canvas' : ''}`}>
       <a className="skip-link" href="#main">Skip to main content</a>
       <header className="brandbar">
         <span className="brand"><img src={brand} alt="" />AI Study Buddy</span>
         <nav aria-label="Study navigation">
-          <a href="/home" aria-current={!showSummary ? 'page' : undefined} onClick={event => { event.preventDefault(); study.navigate('home') }}>Home</a>
+          <a href="/home" aria-current={!showLearning ? 'page' : undefined} onClick={event => { event.preventDefault(); study.navigate('home') }}>Home</a>
           <button type="button" aria-current={showSummary ? 'page' : undefined} disabled={!state.active?.summary || state.uncertain} onClick={() => study.navigate('summary')}>Summary</button>
-          {['Flashcards', 'Quiz'].map(label => <button key={label} type="button" disabled aria-describedby="unavailable-features">{label}</button>)}
+          <button type="button" disabled aria-describedby="unavailable-features">Flashcards</button>
+          <button type="button" aria-current={showQuiz ? 'page' : undefined} disabled={!state.active?.summary || state.uncertain} onClick={() => study.navigate('quiz')}>Quiz</button>
         </nav>
       </header>
       <main id="main" tabIndex={-1}>
-        <div hidden={showSummary} className="home-artwork" aria-hidden="true">
+        <div hidden={showLearning} className="home-artwork" aria-hidden="true">
           <span className="corner-blob blob-sage" />
           <span className="corner-blob blob-yellow" />
           <span className="corner-blob blob-blue" />
         </div>
-        <div className="home-composition" hidden={showSummary}>
+        <div className="home-composition" hidden={showLearning}>
           <div className="intro">
             <h1>Make studying easier</h1>
             <p>Your study space for summaries, flashcards and quizzes.</p>
@@ -66,7 +70,7 @@ function App() {
             </div>
             <section className="welcome-card" aria-labelledby="home-title">
               <Home study={study} onNewSession={openNewSession} />
-              <StudyStatus study={study} />
+              {!showLearning && <StudyStatus study={study} />}
               <section className="health" aria-labelledby="health-title">
                 <h3 id="health-title">Local app status</h3>
                 <p role="status">{health === 'ok' ? 'Connected — your local API is running.' : health === 'checking' ? 'Checking the local API…' : 'Local API unavailable. Check the backend terminal and try again.'}</p>
@@ -88,12 +92,13 @@ function App() {
         </div>
         {state.active?.summary && !state.uncertain && <div hidden={!showSummary}>
           <Summary summary={state.active.summary} onNewSession={openNewSession}
-            onSource={(explanation, trigger) => study.openSource(state.active!.summary!, explanation, trigger)} />
+            onQuiz={() => study.navigate('quiz')} onSource={(explanation, trigger) => study.openSource(state.active!.summary!, explanation, trigger)} />
           {showSummary && <StudyStatus study={study} />}
         </div>}
+        {showQuiz && <><Quiz study={study} onNewSession={openNewSession} /><StudyStatus study={study} /></>}
       </main>
-      <footer id="unavailable-features">Made for focused learning. Flashcards and Quiz are not available yet.</footer>
-      {showSummary && state.source && <SourcePanel inspection={state.source} onClose={study.closeSource} />}
+      <footer id="unavailable-features">Made for focused learning. Flashcards are not available yet.</footer>
+      {showLearning && state.source && <SourcePanel inspection={state.source} onClose={study.closeSource} />}
       {confirmationValid && <NewSessionDialog onCancel={cancelNewSession} onConfirm={() => { study.end(); setConfirming(null) }} />}
     </div>
   )
