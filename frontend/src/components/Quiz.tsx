@@ -23,6 +23,16 @@ export function Quiz({ study, onNewSession }: { study: StudyController; onNewSes
       study.practiceAction(quiz, practice.id, question, kind, option)
     }
   }
+  const navigation = quiz && practice && question && <div className={`quiz-navigation${reviewing ? '' : ` quiz-question-navigation${practice.position === 0 ? ' quiz-first-question' : ''}`}`}>
+        {practice.position > 0 && <button className="quiz-previous" type="button" onClick={() => reviewing
+          ? study.resultAction(quiz, practice.id, result!, 'review', practice.position - 1) : action('previous')}>Previous question</button>}
+        {locked === null && <button className="primary quiz-confirm-button" type="button" disabled={practice.drafts[practice.position] === null} onClick={() => action('confirm')}>Confirm answer</button>}
+        {practice.position < quiz.actualCount - 1 && <button className="quiz-next" type="button" disabled={locked === null} onClick={() => reviewing
+          ? study.resultAction(quiz, practice.id, result!, 'review', practice.position + 1) : action('next')}>Next question</button>}
+        {!reviewing && practice.position === quiz.actualCount - 1 && locked !== null &&
+          <button className="primary quiz-result-button" type="button" onClick={() => action('complete')}>See results</button>}
+        {reviewing && <button className="quiz-back-results" type="button" onClick={() => study.resultAction(quiz, practice.id, result!, 'results')}>Back to results</button>}
+      </div>
   return <section className="quiz-card" aria-labelledby="quiz-title">
     <header><h1 id="quiz-title" tabIndex={-1}>Quiz</h1>
       <DocumentInfo language={active.language} detail={active.detail} />
@@ -55,8 +65,9 @@ export function Quiz({ study, onNewSession }: { study: StudyController; onNewSes
             checked={practice.drafts[practice.position] === index} onChange={() => action('select', index)} />
           <span>{option}</span></label>)}
       </fieldset>
-      {locked === null ? <div className="quiz-confirm"><p>Choose one answer, then confirm to see feedback.</p>
-        <button className="primary" type="button" disabled={practice.drafts[practice.position] === null} onClick={() => action('confirm')}>Confirm answer</button></div> :
+      {locked === null && <div className="quiz-confirm"><p>Choose one answer, then confirm to see feedback.</p></div>}
+      {locked === null && navigation}
+      {locked !== null &&
         <section ref={feedback} tabIndex={-1} className="quiz-feedback" aria-label="Answer feedback" role="status">
           <h2>{locked === question.correctOptionIndex ? 'Correct' : 'Incorrect'}</h2>
           {reviewing && <p>Your answer: <span lang={quiz.language}>{question.options[locked!]}</span></p>}
@@ -64,15 +75,7 @@ export function Quiz({ study, onNewSession }: { study: StudyController; onNewSes
             <p lang={quiz.language}>{question.explanation}</p></>}
           <button className="source-link" type="button" aria-haspopup="dialog" onClick={event => study.openQuizSource(quiz, practice.id, question, event.currentTarget)}>View source</button>
         </section>}
-      <div className="quiz-navigation">
-        {practice.position > 0 && <button type="button" onClick={() => reviewing
-          ? study.resultAction(quiz, practice.id, result!, 'review', practice.position - 1) : action('previous')}>Previous question</button>}
-        {practice.position < quiz.actualCount - 1 && <button type="button" disabled={locked === null} onClick={() => reviewing
-          ? study.resultAction(quiz, practice.id, result!, 'review', practice.position + 1) : action('next')}>Next question</button>}
-        {!reviewing && practice.position === quiz.actualCount - 1 && locked !== null &&
-          <button className="primary" type="button" onClick={() => action('complete')}>See results</button>}
-        {reviewing && <button type="button" onClick={() => study.resultAction(quiz, practice.id, result!, 'results')}>Back to results</button>}
-      </div>
+      {locked !== null && navigation}
     </>}
     {quiz && <aside className="quiz-notices" aria-label="Saved Quiz notices">{quiz.notices.map((notice, index) => <p key={index}>{notice.text}</p>)}</aside>}
   </section>

@@ -72,3 +72,7 @@ checks do not constitute Camilla's human original-PDF acceptance. Aggregate manu
 Epic 2 review remains pending, and all pre-existing Epic 1 evidence gaps remain open.
 No practice UI, endpoints/session store, scoring/history, PDF worker or live operation
 is introduced by this Quiz data-preparation extension.
+
+## Owner publication instruction — 2026-12-06
+
+Camilla explicitly requests pushing the reviewed Epic 2 implementation, approved-source Quiz derivatives and content-safe documentation/logs to origin/main if the security check passes. This dated instruction supersedes the earlier no-push wording for this reviewed delivery only. The exact approved PDF/snapshot remain unchanged; private originals, .env, keys and raw private evidence remain excluded. No new licence or provider-processing authority is granted. Aggregate functional acceptance is recorded in the dated Epic 2 acceptance record; unreported human original-PDF acceptance remains unverified.

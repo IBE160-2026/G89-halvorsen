@@ -153,3 +153,7 @@ exploit or production mutation is claimed.
 Spec status `done` records completed implementation/review; sprint Story 2.1 remains
 `review` until aggregate human Epic 2 acceptance, as instructed. Epic 1 states and
 all original source/Quiz asset bytes remain unchanged.
+
+## Owner closure — 2026-12-06
+
+Owner-reported manual functional acceptance and requested Epic closure are recorded in [Epic 2 acceptance](epic-2-acceptance-2026-12-06.md). Sprint Epic 2/Stories 2.1–2.3 are done by that decision; earlier pending aggregate wording above is historical. Unreported platform/accessibility/human factual-review evidence remains unverified, not inferred from functional approval.

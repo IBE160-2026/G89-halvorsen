@@ -1,0 +1,251 @@
+{
+  "run": "final owner-directed layout regression",
+  "passed": 49,
+  "cases": [
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic exact 6/8, 75%, immutable review and repeated same-set restart",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic exact 6/9, 67%, immutable review and repeated same-set restart",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic exact 0/1, 0%, immutable review and repeated same-set restart",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic exact 1/1, 100%, immutable review and repeated same-set restart",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic exact 3/3, 100%, immutable review and repeated same-set restart",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic exact 0/3, 0%, immutable review and repeated same-set restart",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic results/review 1280px reflow, keyboard, retained navigation, Cancel and wake",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic results/review 390px reflow, keyboard, retained navigation, Cancel and wake",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic results/review 320px reflow, keyboard, retained navigation, Cancel and wake",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic expired completed result is withheld and cleared without revival",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic reload directly from active results restores empty startup",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic reload directly from active restarted restores empty startup",
+      "status": "passed"
+    },
+    {
+      "class": "quiz-results.spec.ts",
+      "name": "synthetic results and review real Tab/Shift+Tab/Enter/Space journey",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "real saved Quiz nb/brief: shared attempt, entire loop, original sources, completion and restart",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "real saved Quiz nb/detailed: shared attempt, entire loop, original sources, completion and restart",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "real saved Quiz en/brief: shared attempt, entire loop, original sources, completion and restart",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "real saved Quiz en/detailed: shared attempt, entire loop, original sources, completion and restart",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic draft/lock/previous/navigation/Cancel preserve one attempt; reduced count and hostile text remain inert",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic 1280px selected Quiz reflow/keyboard/source/a11y",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic 540px selected Quiz reflow/keyboard/source/a11y",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic 390px selected Quiz reflow/keyboard/source/a11y",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic 320px selected Quiz reflow/keyboard/source/a11y",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic delayed publication while Home never navigates and repeated request is single admission",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic saved-unavailable truthful recovery preserves Summary",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic saved-invalid truthful recovery preserves Summary",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic operation-failed truthful recovery preserves Summary",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic wake keeps draft/locked/current identity and sources after validation; ending/reload clear",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic malformed result cannot become practice",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic wrong-attempt result cannot become practice",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic wrong-language result cannot become practice",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic bad-membership result cannot become practice",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic zero result cannot become practice",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic oversized-source result cannot become practice",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic blank-prompt result cannot become practice",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic blank-explanation result cannot become practice",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic blank-option result cannot become practice",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic pending Quiz response after confirmed ending cannot revive or navigate",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic pending Quiz wake withholds result until explicit validation and does not duplicate loading",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic lost Quiz admission acknowledgement plus offline with accepted server state",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic lost Quiz admission acknowledgement plus offline with loading server state",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic lost Quiz admission acknowledgement plus offline with saved-unavailable server state",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic lost Quiz admission acknowledgement plus offline with saved-invalid server state",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic lost Quiz admission acknowledgement plus offline with operation-failed server state",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic known Quiz attempt mismatch on validation stays withheld and preserves practice for matching recovery",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic actual keyboard confirmation focuses the existing feedback and continues through its source action",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic retained Quiz with matching loading validation stays withheld until accepted recovery",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic retained Quiz with matching rejected validation stays withheld until accepted recovery",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic Quiz twenty-read exhaustion stops truthfully and explicit retry resumes the admitted attempt",
+      "status": "passed"
+    },
+    {
+      "class": "quiz.spec.ts",
+      "name": "synthetic Quiz ten-second read timeout stops truthfully and explicit retry resumes the admitted attempt",
+      "status": "passed"
+    }
+  ]
+}

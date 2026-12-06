@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-01-2026 19:51
-last_updated: 12-06-2026 21:04
+last_updated: 12-06-2026 23:23
 project: G89-halvorsen
 project_key: NOKEY
 tracking_system: file-system
@@ -50,11 +50,11 @@ development_status:
   1-6-run-the-same-key-free-summary-demonstration-with-optional-do: review
   epic-1-retrospective: optional
 
-  # Story 2.1 implementation authorized 2026-12-04; aggregate manual Epic 2 review follows implementation.
-  epic-2: in-progress
-  2-1-prepare-reviewed-saved-quiz-sets-with-strict-structure-and-s: review
-  2-2-answer-saved-quiz-questions-with-explicit-confirmation-and-s: review
-  2-3-see-my-quiz-result-review-answers-and-restart-the-same-quest: review
+  # Owner closes Epic 2 after reported manual functional review 2026-12-06; see dated acceptance record for unverified project follow-ups.
+  epic-2: done
+  2-1-prepare-reviewed-saved-quiz-sets-with-strict-structure-and-s: done
+  2-2-answer-saved-quiz-questions-with-explicit-confirmation-and-s: done
+  2-3-see-my-quiz-result-review-answers-and-restart-the-same-quest: done
   epic-2-retrospective: optional
 
   epic-3: backlog

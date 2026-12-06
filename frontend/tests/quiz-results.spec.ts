@@ -48,6 +48,7 @@ async function complete(page: Page, count: number, correct: number, capture = fa
     await expect(page.getByRole('button', { name: 'See results', exact: true })).toHaveCount(0)
     await page.getByRole('radio').nth(i < correct ? 0 : 1).check()
     await expect(page.getByRole('button', { name: 'See results', exact: true })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Confirm answer', exact: true })).toBeEnabled()
     await retain(page.getByRole('button', { name: 'Confirm answer', exact: true }), 'confirmTwice')
     if (capture && i === 0) await retain(page.getByRole('button', { name: 'Confirm answer', exact: true }), 'oldConfirm')
     await replay(page, 'confirmTwice', 'confirmTwice')

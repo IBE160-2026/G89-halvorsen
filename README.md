@@ -712,4 +712,5 @@ the entire study session; Cancel preserves it. Existing uncertainty/expiry/reloa
 rules apply to results and restarted practice too.
 
 Scores measure agreement with the accepted answer keys; they do not certify factual
-support or learning gain. Aggregate human Epic 2 review remains pending.
+support or learning gain. Camilla has completed her manual functional review and requested
+Epic 2 closure; see the [dated acceptance and evidence limits](_bmad-output/implementation-artifacts/epic-2-acceptance-2026-12-06.md). Unreported platform, accessibility and human factual-review checks remain unverified.

@@ -18,3 +18,7 @@ Review corrections add real duplicate callback invocation, full bidirectional im
 Initial review follow-up used stale dist without the new score description; rebuilding corrected those seven failures. The remaining keyboard test advanced before the queued question-focus frame; awaiting the observable focus transition corrected its setup without weakening the focus expectation. The focused regression passed; both final delivery suites pass. No criterion was relaxed.
 
 15 local screenshots cover final feedback/results/review/original sources/restart at three widths. Physical devices, actual browser zoom, screen readers, native Windows and human original-PDF correctness/support remain unverified. Scores do not prove learning gain or factual support. Existing deferred file-reader race is unchanged.
+
+## Owner closure — 2026-12-06
+
+Owner-reported manual functional acceptance and requested Epic closure are recorded in [Epic 2 acceptance](epic-2-acceptance-2026-12-06.md). Sprint Epic 2/Stories 2.1–2.3 are done by that decision; earlier pending aggregate wording above is historical. Unreported platform/accessibility/human factual-review evidence remains unverified, not inferred from functional approval.

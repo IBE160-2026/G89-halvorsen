@@ -114,3 +114,7 @@ The Story commit binds these revisions to the tests and approved specification. 
 ## Remaining acceptance
 
 Aggregate manual Epic 2 review, native Windows and the existing human content/accessibility gaps remain open. The pre-existing file check/open race is already recorded in `deferred-work.md` and the owner's issues list; this Story does not claim to fix it. Formal Story 2.2 sprint status will remain review; spec done means implementation/review completion only. No Story 2.3, live model, billing or paid account work is started here.
+
+## Owner closure — 2026-12-06
+
+Owner-reported manual functional acceptance and requested Epic closure are recorded in [Epic 2 acceptance](epic-2-acceptance-2026-12-06.md). Sprint Epic 2/Stories 2.1–2.3 are done by that decision; earlier pending aggregate wording above is historical. Unreported platform/accessibility/human factual-review evidence remains unverified, not inferred from functional approval.

@@ -125,3 +125,7 @@ understanding question. Preserve the frozen table and ten-item denominators; all
 correctness/support/joint judgments remain unchanged. This correction changes no
 question, option, key, explanation, reference or candidate/source bytes. The sets
 still contain factual, understanding and simple-application items without quotas.
+
+## Functional closure — 2026-12-06
+
+The owner reports completion of manual Epic 2 functional review and requests closure; see [the dated acceptance record](../../_bmad-output/implementation-artifacts/epic-2-acceptance-2026-12-06.md). Earlier pending aggregate functional wording is historical. This report's per-question Codex editorial evidence is unchanged; a full human original-PDF answer/support review was not separately reported and remains unverified.
