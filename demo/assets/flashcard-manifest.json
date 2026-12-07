@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "documentId": "strategisk-ledelse-v2",
+  "pdfSha256": "5022ba76174adabef1b7dfceaa796f27ff78179231db12ec0e2e29faa0171084",
+  "pagesSha256": "4183f358829cf667d9a3598cec01c96fcffac43409b5b4bdd1b320e90586f9aa",
+  "variants": [
+    {
+      "language": "nb",
+      "sha256": "2fbbbda6d654bdf3ddc91a972923f4a6ae494e9168dd1e5f5b0fdd9f9ab90914"
+    },
+    {
+      "language": "en",
+      "sha256": "a598cf2a81e44516ee4e87b6a8087b1cdf3a611a2f7369aa7147836799a50deb"
+    }
+  ]
+}

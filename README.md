@@ -714,3 +714,21 @@ rules apply to results and restarted practice too.
 Scores measure agreement with the accepted answer keys; they do not certify factual
 support or learning gain. Camilla has completed her manual functional review and requested
 Epic 2 closure; see the [dated acceptance and evidence limits](_bmad-output/implementation-artifacts/epic-2-acceptance-2026-12-06.md). Unreported platform, accessibility and human factual-review checks remain unverified.
+
+Saved Flashcards data can be checked independently of a running app or study session:
+
+```sh
+uv run --locked python scripts/verify_flashcard_data.py
+```
+
+Expected output is `nb: valid` and `en: valid` (nonzero exit for missing/invalid
+material). The two reviewed ten-card sets use the approved edition 2 PDF and original
+Norwegian sources. Language selects the set; Summary Brief/Detailed has no effect.
+The verifier checks whole structure and original source locations on every load,
+with safe status-only output and no provider/key/cost access or automatic fallback.
+Source location matching does not certify answer correctness. Frozen coverage,
+per-card editorial judgments, permissions and remaining human review limits are in
+[frozen coverage](demo/review/flashcard-coverage.md),
+[per-card quality review](demo/review/flashcard-quality.md) and
+[permissions](demo/review/permissions.md).
+Flashcard reveal/navigation/resumption/restart remains Story 3.2 work.

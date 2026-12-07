@@ -72,3 +72,10 @@
 !/demo/assets/quizzes/en.json
 !/demo/assets/quizzes/nb.json
 !/frontend/src/components/Quiz.tsx
+!/demo/assets/flashcards/
+/demo/assets/flashcards/**
+!/backend/app/flashcard_assets.py
+!/backend/app/flashcard_validation.py
+!/demo/assets/flashcard-manifest.json
+!/demo/assets/flashcards/nb.json
+!/demo/assets/flashcards/en.json

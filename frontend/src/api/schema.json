@@ -1,5 +1,133 @@
 {
   "$defs": {
+    "AcceptedFlashcard": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/AcceptedFlashcardAnswer"
+        },
+        "front": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Front",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "front",
+        "answer"
+      ],
+      "title": "AcceptedFlashcard",
+      "type": "object"
+    },
+    "AcceptedFlashcardAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "sourceIds": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9-]{0,79}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Sourceids",
+          "type": "array"
+        },
+        "text": {
+          "maxLength": 2400,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "sourceIds"
+      ],
+      "title": "AcceptedFlashcardAnswer",
+      "type": "object"
+    },
+    "AcceptedFlashcards": {
+      "additionalProperties": false,
+      "properties": {
+        "actualCount": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Actualcount",
+          "type": "integer"
+        },
+        "cards": {
+          "items": {
+            "$ref": "#/$defs/AcceptedFlashcard"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Cards",
+          "type": "array"
+        },
+        "documentId": {
+          "pattern": "^[a-z][a-z0-9-]{0,79}$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "nb",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "notices": {
+          "items": {
+            "$ref": "#/$defs/FlashcardNotice"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Notices",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/AcceptedSource"
+          },
+          "maxItems": 80,
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "version": {
+          "const": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version",
+        "id",
+        "documentId",
+        "language",
+        "actualCount",
+        "cards",
+        "sources",
+        "notices"
+      ],
+      "title": "AcceptedFlashcards",
+      "type": "object"
+    },
     "AcceptedList": {
       "additionalProperties": false,
       "properties": {
@@ -639,6 +767,280 @@
         }
       ],
       "title": "EndSessionOutcome"
+    },
+    "FlashcardAccepted": {
+      "additionalProperties": false,
+      "properties": {
+        "flashcards": {
+          "$ref": "#/$defs/AcceptedFlashcards"
+        },
+        "status": {
+          "const": "accepted",
+          "default": "accepted",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "flashcards"
+      ],
+      "title": "FlashcardAccepted",
+      "type": "object"
+    },
+    "FlashcardCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/$defs/FlashcardCandidateItem"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Cards",
+          "type": "array"
+        },
+        "language": {
+          "enum": [
+            "nb",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "version": {
+          "const": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version",
+        "language",
+        "cards"
+      ],
+      "title": "FlashcardCandidate",
+      "type": "object"
+    },
+    "FlashcardCandidateItem": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "maxLength": 2400,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Answer",
+          "type": "string"
+        },
+        "front": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Front",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/FlashcardReference"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "front",
+        "answer",
+        "references"
+      ],
+      "title": "FlashcardCandidateItem",
+      "type": "object"
+    },
+    "FlashcardInvalid": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "saved-invalid",
+          "default": "saved-invalid",
+          "title": "Code",
+          "type": "string"
+        },
+        "status": {
+          "const": "invalid",
+          "default": "invalid",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "code"
+      ],
+      "title": "FlashcardInvalid",
+      "type": "object"
+    },
+    "FlashcardLoadOutcome": {
+      "discriminator": {
+        "mapping": {
+          "accepted": "#/$defs/FlashcardAccepted",
+          "invalid": "#/$defs/FlashcardInvalid",
+          "unavailable": "#/$defs/FlashcardUnavailable"
+        },
+        "propertyName": "status"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FlashcardAccepted"
+        },
+        {
+          "$ref": "#/$defs/FlashcardUnavailable"
+        },
+        {
+          "$ref": "#/$defs/FlashcardInvalid"
+        }
+      ],
+      "title": "FlashcardLoadOutcome"
+    },
+    "FlashcardManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "documentId": {
+          "pattern": "^[a-z][a-z0-9-]{0,79}$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "pagesSha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Pagessha256",
+          "type": "string"
+        },
+        "pdfSha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Pdfsha256",
+          "type": "string"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/$defs/FlashcardVariantRecord"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Variants",
+          "type": "array"
+        },
+        "version": {
+          "const": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version",
+        "documentId",
+        "pdfSha256",
+        "pagesSha256",
+        "variants"
+      ],
+      "title": "FlashcardManifest",
+      "type": "object"
+    },
+    "FlashcardNotice": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "saved-material",
+            "location-not-factual-review",
+            "limited-source-scope",
+            "normalized-match",
+            "reduced-set"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "text"
+      ],
+      "title": "FlashcardNotice",
+      "type": "object"
+    },
+    "FlashcardReference": {
+      "additionalProperties": false,
+      "properties": {
+        "excerpt": {
+          "maxLength": 4000,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "physicalPage": {
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Physicalpage",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "physicalPage",
+        "excerpt"
+      ],
+      "title": "FlashcardReference",
+      "type": "object"
+    },
+    "FlashcardUnavailable": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "saved-unavailable",
+          "default": "saved-unavailable",
+          "title": "Code",
+          "type": "string"
+        },
+        "status": {
+          "const": "unavailable",
+          "default": "unavailable",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "code"
+      ],
+      "title": "FlashcardUnavailable",
+      "type": "object"
+    },
+    "FlashcardVariantRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "enum": [
+            "nb",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "language",
+        "sha256"
+      ],
+      "title": "FlashcardVariantRecord",
+      "type": "object"
     },
     "HeadingBlock": {
       "additionalProperties": false,
@@ -1628,6 +2030,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
+    "AcceptedFlashcards": {
+      "$ref": "#/$defs/AcceptedFlashcards"
+    },
     "AcceptedQuiz": {
       "$ref": "#/$defs/AcceptedQuiz"
     },
@@ -1648,6 +2053,15 @@
     },
     "EndSessionOutcome": {
       "$ref": "#/$defs/EndSessionOutcome"
+    },
+    "FlashcardCandidate": {
+      "$ref": "#/$defs/FlashcardCandidate"
+    },
+    "FlashcardLoadOutcome": {
+      "$ref": "#/$defs/FlashcardLoadOutcome"
+    },
+    "FlashcardManifest": {
+      "$ref": "#/$defs/FlashcardManifest"
     },
     "HealthResponse": {
       "$ref": "#/$defs/HealthResponse"
@@ -1681,6 +2095,10 @@
     }
   },
   "required": [
+    "FlashcardCandidate",
+    "FlashcardManifest",
+    "AcceptedFlashcards",
+    "FlashcardLoadOutcome",
     "QuizAttemptOutcome",
     "QuizCandidate",
     "QuizManifest",

@@ -1,0 +1,27 @@
+{
+  "documentId": "owned-flashcard-fixture",
+  "pdfSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "originalLanguage": "nb",
+  "pages": [
+    {
+      "physicalPage": 1,
+      "text": "Før. Café\t\n   strategi. Slutt.",
+      "sourceEligible": true,
+      "excludedExcerpts": []
+    },
+    {
+      "physicalPage": 2,
+      "text": "Only excluded. Eligible repeated. Only excluded.",
+      "sourceEligible": true,
+      "excludedExcerpts": [
+        "Only excluded."
+      ]
+    },
+    {
+      "physicalPage": 3,
+      "text": "Metadata not eligible.",
+      "sourceEligible": false,
+      "excludedExcerpts": []
+    }
+  ]
+}

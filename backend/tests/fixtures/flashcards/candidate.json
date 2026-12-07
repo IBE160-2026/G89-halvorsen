@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "language": "nb",
+  "cards": [
+    {
+      "front": "Owned fixture prompt 1?",
+      "answer": "Owned synthetic answer 1; not approved study material.",
+      "references": [
+        {
+          "physicalPage": 1,
+          "excerpt": "Café strategi."
+        }
+      ]
+    },
+    {
+      "front": "Owned fixture prompt 2?",
+      "answer": "Owned synthetic answer 2; not approved study material.",
+      "references": [
+        {
+          "physicalPage": 2,
+          "excerpt": "Eligible repeated."
+        }
+      ]
+    },
+    {
+      "front": "Owned fixture prompt 3?",
+      "answer": "Owned synthetic answer 3; not approved study material.",
+      "references": [
+        {
+          "physicalPage": 1,
+          "excerpt": "Før."
+        },
+        {
+          "physicalPage": 2,
+          "excerpt": "Eligible repeated."
+        }
+      ]
+    }
+  ]
+}

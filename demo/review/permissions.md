@@ -76,3 +76,24 @@ is introduced by this Quiz data-preparation extension.
 ## Owner publication instruction — 2026-12-06
 
 Camilla explicitly requests pushing the reviewed Epic 2 implementation, approved-source Quiz derivatives and content-safe documentation/logs to origin/main if the security check passes. This dated instruction supersedes the earlier no-push wording for this reviewed delivery only. The exact approved PDF/snapshot remain unchanged; private originals, .env, keys and raw private evidence remain excluded. No new licence or provider-processing authority is granted. Aggregate functional acceptance is recorded in the dated Epic 2 acceptance record; unreported human original-PDF acceptance remains unverified.
+
+## Story 3.1 Flashcards extension — 2026-12-07
+
+Camilla's exact-edition approval and explicit approval of the Story 3.1 implementation
+specification authorize the two derived bilingual saved Flashcards sets and local
+review/verification evidence under the existing local/demo/repository/packaging and
+examiner-delivery conditions. Only approved edition 2 and its unchanged pinned page
+snapshot/exclusions are used. No additional publication/push, provider processing,
+key/billing access or licence authority is granted by this extension.
+
+Camilla owns this evidence. Shared `flashcard-coverage.md` and `flashcard-quality.md`
+contain the frozen inventory, safe per-item judgments, revisions and limits. Disposable
+raw original-PDF extracts/renderings stay local in ignored private/output or temporary
+storage with access limited to the owner/authorized reviewers; none enter ordinary
+application logs or browser bundles. Recheck affected cards whenever candidate,
+source, schema or validator revisions change. Remove redundant disposable evidence
+after accepted assets/evidence are verified or on owner request; preserve original
+user documents and approval history. No original/private evidence was deleted.
+Codex editorial review is separate from source-location validation and independent
+human sign-off. Earlier human/platform gaps remain; manual Epic 3 review follows all
+three stories. No learning-gain claim follows from these saved assets.

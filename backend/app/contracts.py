@@ -25,7 +25,7 @@ class Contract(BaseModel):
     def nonblank(cls, value, info):
         if cls.__name__ in {"SnapshotPage", "SourceSegment"} and info.field_name == "text":
             return value
-        if cls.__name__ == "QuizReference" and info.field_name == "excerpt":
+        if cls.__name__ in {"QuizReference", "FlashcardReference"} and info.field_name == "excerpt":
             return value
         if isinstance(value, str) and not value.strip():
             raise ValueError("blank text")
@@ -466,3 +466,124 @@ class QuizAttemptOutcome(RootModel[Annotated[QuizStarted | SessionFailure, Field
 
 
 SessionView.model_rebuild()
+
+
+# Flashcards v1: answer-side source associations, with no practice state or keys.
+MAX_FLASHCARDS = 10
+MAX_FLASHCARD_SOURCES = 80
+FlashcardFront = Annotated[str, StringConstraints(min_length=1, max_length=1200, pattern=r"\S")]
+FlashcardAnswer = Annotated[str, StringConstraints(min_length=1, max_length=2400, pattern=r"\S")]
+
+
+class FlashcardReference(CandidateReference):
+    # Empty excerpts fail source resolution, rather than whole-reply shape validation.
+    excerpt: Annotated[str, StringConstraints(max_length=4000)]
+
+
+class FlashcardCandidateItem(Contract):
+    front: FlashcardFront
+    answer: FlashcardAnswer
+    references: Annotated[list[FlashcardReference], Field(min_length=1, max_length=8)]
+
+
+class FlashcardCandidate(Contract):
+    version: Literal[1]
+    language: Language
+    cards: Annotated[list[FlashcardCandidateItem], Field(min_length=1, max_length=MAX_FLASHCARDS)]
+
+    @field_validator("version", mode="before")
+    @classmethod
+    def integer_version(cls, value):
+        return QuizCandidate.integer_version(value)
+
+    @model_validator(mode="after")
+    def bounded_text(self):
+        if sum(len(c.front) + len(c.answer) for c in self.cards) > 24000:
+            raise ValueError("flashcard text too long")
+        return self
+
+
+class FlashcardVariantRecord(Contract):
+    language: Language
+    sha256: Digest
+
+
+class FlashcardManifest(Contract):
+    version: Literal[1]
+    document_id: Identifier
+    pdf_sha256: Digest
+    pages_sha256: Digest
+    variants: Annotated[list[FlashcardVariantRecord], Field(min_length=2, max_length=2)]
+
+    @field_validator("version", mode="before")
+    @classmethod
+    def integer_version(cls, value):
+        return QuizCandidate.integer_version(value)
+
+    @model_validator(mode="after")
+    def exact_languages(self):
+        if {v.language for v in self.variants} != {"nb", "en"}:
+            raise ValueError("exactly two distinct languages required")
+        return self
+
+
+class AcceptedFlashcardAnswer(Contract):
+    text: FlashcardAnswer
+    source_ids: Annotated[list[Identifier], Field(min_length=1, max_length=8)]
+
+
+class AcceptedFlashcard(Contract):
+    id: Identifier
+    front: FlashcardFront
+    answer: AcceptedFlashcardAnswer
+
+
+class FlashcardNotice(Contract):
+    code: Literal["saved-material", "location-not-factual-review", "limited-source-scope", "normalized-match", "reduced-set"]
+    text: ShortText
+
+
+class AcceptedFlashcards(Contract):
+    version: Literal[1]
+    id: Identifier
+    document_id: Identifier
+    language: Language
+    actual_count: Annotated[int, Field(ge=1, le=MAX_FLASHCARDS)]
+    cards: Annotated[list[AcceptedFlashcard], Field(min_length=1, max_length=MAX_FLASHCARDS)]
+    sources: Annotated[list[AcceptedSource], Field(min_length=1, max_length=MAX_FLASHCARD_SOURCES)]
+    notices: Annotated[list[FlashcardNotice], Field(min_length=1, max_length=8)]
+
+    @field_validator("version", mode="before")
+    @classmethod
+    def integer_version(cls, value):
+        return QuizCandidate.integer_version(value)
+
+    @model_validator(mode="after")
+    def coherent_result(self):
+        source_ids = [s.id for s in self.sources]
+        referenced = {s for c in self.cards for s in c.answer.source_ids}
+        if (self.actual_count != len(self.cards)
+                or len({c.id for c in self.cards}) != self.actual_count
+                or len(set(source_ids)) != len(source_ids) or referenced != set(source_ids)
+                or sum(len(s.text) for source in self.sources for s in source.segments) > MAX_SOURCE_CONTEXT_CHARACTERS):
+            raise ValueError("inconsistent accepted flashcards")
+        return self
+
+
+class FlashcardAccepted(Contract):
+    status: Literal["accepted"] = "accepted"
+    flashcards: AcceptedFlashcards
+
+
+class FlashcardUnavailable(Contract):
+    status: Literal["unavailable"] = "unavailable"
+    code: Literal["saved-unavailable"] = "saved-unavailable"
+
+
+class FlashcardInvalid(Contract):
+    status: Literal["invalid"] = "invalid"
+    code: Literal["saved-invalid"] = "saved-invalid"
+
+
+class FlashcardLoadOutcome(RootModel[Annotated[FlashcardAccepted | FlashcardUnavailable | FlashcardInvalid, Field(discriminator="status")]]):
+    pass

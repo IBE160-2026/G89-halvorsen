@@ -24,6 +24,8 @@ COPY --from=ui /build/frontend/dist/ /app/frontend/dist/
 COPY backend/app/ /app/backend/app/
 COPY demo/assets/manifest.json demo/assets/pages.json demo/assets/source.pdf /app/demo/assets/
 COPY demo/assets/quiz-manifest.json /app/demo/assets/
+COPY demo/assets/flashcard-manifest.json /app/demo/assets/
+COPY demo/assets/flashcards/ /app/demo/assets/flashcards/
 COPY demo/assets/quizzes/ /app/demo/assets/quizzes/
 COPY demo/assets/summaries/ /app/demo/assets/summaries/
 USER 10001:10001

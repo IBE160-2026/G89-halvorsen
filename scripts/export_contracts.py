@@ -11,14 +11,15 @@ from backend.app.contracts import (
     EmptySessionRequest, EndSessionOutcome, HealthResponse, HeartbeatOutcome,
     PageSnapshot, ReadSessionOutcome, SummaryAttemptOutcome, SummaryCandidate,
     QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome, QuizAttemptOutcome,
+    FlashcardCandidate, FlashcardManifest, AcceptedFlashcards, FlashcardLoadOutcome,
 )
 
 
 def schema_text() -> str:
-    models = [QuizAttemptOutcome, QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome, HealthResponse, SummaryCandidate, PageSnapshot, DemoManifest, AcceptedSummary,
+    models = [FlashcardCandidate, FlashcardManifest, AcceptedFlashcards, FlashcardLoadOutcome, QuizAttemptOutcome, QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome, HealthResponse, SummaryCandidate, PageSnapshot, DemoManifest, AcceptedSummary,
               CreateSessionRequest, EmptySessionRequest, CreateSessionOutcome,
               ReadSessionOutcome, HeartbeatOutcome, EndSessionOutcome, SummaryAttemptOutcome]
-    inputs = {QuizCandidate, QuizManifest, SummaryCandidate, PageSnapshot, DemoManifest, CreateSessionRequest, EmptySessionRequest}
+    inputs = {FlashcardCandidate, FlashcardManifest, QuizCandidate, QuizManifest, SummaryCandidate, PageSnapshot, DemoManifest, CreateSessionRequest, EmptySessionRequest}
     modes = {m: "validation" if m in inputs else "serialization" for m in models}
     refs, schema = models_json_schema([(m, modes[m]) for m in models], ref_template="#/$defs/{model}")
     schema.update({"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Contracts", "type": "object",

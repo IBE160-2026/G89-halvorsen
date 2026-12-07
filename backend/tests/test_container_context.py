@@ -21,7 +21,9 @@ def test_owned_manifest_complete_and_current():
     assert set(files) == expected
     assert {"backend/app/quiz_assets.py", "backend/app/quiz_validation.py", "frontend/src/components/Quiz.tsx",
             "demo/assets/quiz-manifest.json", "demo/assets/quizzes/nb.json", "demo/assets/quizzes/en.json"} <= set(files)
-    assert len([n for n in files if n.startswith("demo/assets/")]) == 10
+    assert {"backend/app/flashcard_assets.py", "backend/app/flashcard_validation.py",
+            "demo/assets/flashcard-manifest.json", "demo/assets/flashcards/nb.json", "demo/assets/flashcards/en.json"} <= set(files)
+    assert len([n for n in files if n.startswith("demo/assets/")]) == 13
     with staged_context() as stage:
         verify_context(stage, files)
         assert not any((stage / name).exists() for name in SENTINELS)
@@ -430,3 +432,35 @@ def test_owned_down_still_rejects_remote_endpoint(synthetic_docker, monkeypatch,
         delivery.main()
     assert stopped.value.code == 1
     assert "owned-private" not in capsys.readouterr().err
+
+
+def test_staged_flashcards_import_loading_and_private_exclusions():
+    """Changed COPY inputs work from the isolated exact context without repo fallback."""
+    import os
+    import subprocess
+    import sys
+    with staged_context() as stage:
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(stage)
+        code = '''
+import socket, sys
+from pathlib import Path
+
+def denied(*args, **kwargs):
+    raise AssertionError("network unavailable")
+socket.socket.connect = denied
+socket.getaddrinfo = denied
+from backend.app.flashcard_assets import verify_dataset
+assert verify_dataset(Path("demo/assets")) == {"nb": "valid", "en": "valid"}
+assert "backend.app.main" not in sys.modules
+assert "backend.app.sessions" not in sys.modules
+assert not any(name.startswith(("openai", "pypdf")) for name in sys.modules)
+assert not Path("demo/review").exists()
+assert not Path("backend/tests").exists()
+assert not Path(".logs").exists()
+print("valid staged Flashcards")
+'''
+        result = subprocess.run([sys.executable, "-c", code], cwd=stage, env=env,
+                                capture_output=True, text=True, timeout=10)
+        assert result.returncode == 0, result.stderr
+        assert result.stdout == "valid staged Flashcards\n"
