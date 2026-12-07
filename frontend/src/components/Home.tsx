@@ -18,7 +18,7 @@ export function Home({ study, onNewSession }: { study: StudyController; onNewSes
     {active ? <>
       <DocumentInfo language={active.language} detail={active.detail} />
       <p>These settings are fixed for this temporary session. Start a new session to change them.</p>
-      <div className="session-actions"><button className="primary" type="button" disabled={!active.summary || state.uncertain} onClick={() => study.navigate(state.lastLearning)}>Continue studying</button>
+      <div className="session-actions"><button className="primary" type="button" disabled={state.uncertain || (state.lastLearning !== 'flashcards' && !active.summary)} onClick={() => study.navigate(state.lastLearning)}>Continue studying</button>
         <button className="new-session" type="button" onClick={onNewSession}>New session</button></div>
     </> : <form onSubmit={event => { event.preventDefault(); void study.generate() }}>
       <div className="startup-fields">
@@ -45,7 +45,7 @@ export function Home({ study, onNewSession }: { study: StudyController; onNewSes
       <h3>Temporary, local study space</h3>
       <p>Your choices and study material stay in this tab’s memory. Reloading or closing it restores nothing. A quiet reading session sends a text-free local heartbeat every 60 seconds; the local service expires sessions after 30 minutes without accepted contact.</p>
       <p>This demo loads pre-saved material without external processing. Own PDFs and fresh generation require separately configured live operation. Live use sends extracted text to an external AI service. Do not use sensitive, confidential or non-permitted material.</p>
-      <p id="coming-soon">Flashcards are not available yet. Quiz opens after your Summary is accepted. Open a Summary explanation’s source to inspect its original passages.</p>
+      <p id="coming-soon">Flashcards are available during your session. Quiz opens after your Summary is accepted. Open a Summary explanation’s source to inspect its original passages.</p>
     </div>
   </>
 }

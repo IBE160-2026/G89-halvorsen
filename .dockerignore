@@ -79,3 +79,4 @@
 !/demo/assets/flashcard-manifest.json
 !/demo/assets/flashcards/nb.json
 !/demo/assets/flashcards/en.json
+!/frontend/src/components/Flashcards.tsx

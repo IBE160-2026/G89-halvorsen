@@ -250,3 +250,28 @@ button.primary:disabled { background: #e1e5e9; border-color: #737e8b; color: #59
   .quiz-results { padding: 18px; }
   .quiz-wrong-list button { text-align: center; }
 }
+
+.flashcards-canvas { background: #fbf7e5; }
+.flashcards-page { max-width: 860px; margin: 0 auto; padding: 32px 24px; }
+.flashcards-page header { margin-bottom: 28px; }
+.flashcard-face { background: #fff; border: 1px solid #d5ceac; border-radius: 22px; padding: 32px; text-align: center; overflow-wrap: anywhere; }
+.flashcard-face h2 { line-height: 1.5; }
+.card-answer { white-space: pre-wrap; line-height: 1.7; }
+.card-progress { text-align: center; }
+.card-navigation { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 24px 0; }
+.card-notices { margin-top: 28px; font-size: .9rem; line-height: 1.6; }
+@media (max-width: 540px) {
+  .flashcards-page { padding: 24px 16px; text-align: center; }
+  .flashcard-face { padding: 24px 16px; }
+  .flashcards-canvas .study-status { text-align: center; }
+}
+
+.flashcards-page .primary { background: #f2dfa0; color: #514319; border-color: #887234; }
+.flashcards-page .primary:hover:not(:disabled) { background: #ead080; }
+.flashcards-page .primary:disabled { background: #e1e5e9; border-color: #737e8b; color: #59636f; }
+.flashcards-page button:focus-visible, .flashcards-canvas .source-panel button:focus-visible { outline: 3px solid #766023; outline-offset: 3px; }
+.flashcards-page .source-link { color: #766023; }
+.flashcards-page .source-link:hover { background: #fbf7e5; }
+@media (max-width: 540px) {
+  .flashcards-page .source-link { margin-inline: auto; text-align: center; }
+}

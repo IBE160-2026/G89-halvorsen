@@ -8,14 +8,13 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 
 - Camilla Therese Halvorsen
 
-## AI Study Buddy — saved Summary and Quiz demo
+## AI Study Buddy — saved Summary, Quiz and Flashcards demo
 
 This increment provides the English **saved-content demo**: choose the approved
 `Strategisk ledelse - demoutgave 2.pdf`, Norwegian Bokmål or English, and Brief or
 Detailed Summary; acknowledge the selected document, then open its matching saved
 Summary and inspect its original supporting passages. Open Quiz to answer the matching
-saved questions with explicit confirmation, feedback and original sources. Flashcards
-follow in later stories. Quiz also supports completed results, answer review and restarting the same set.
+saved questions with explicit confirmation, feedback and original sources. Flashcards offer front-first recall, original sources and same-set restart. Quiz also supports completed results, answer review and restarting the same set.
 There is no runtime PDF processing, AI generation, provider integration or persisted user study
 content. No API key, paid account, cost file, database or other service is needed.
 An unrelated key in your host environment cannot enable a live mode.
@@ -31,7 +30,7 @@ sensitive, confidential and non-permitted material must not be used.
 
 Settings lock after admission. Home → **Continue studying** returns to the last visited
 learning view, initially Summary, with its reading/question position and saved progress.
-It does not request new content. **New session** on Home, Summary or Quiz opens one
+It does not request new content. **New session** on Home, Summary, Quiz or Flashcards opens one
 confirmation: Cancel/Escape preserves material and restores focus;
 **Start new session** immediately clears the tab before requesting local service
 cleanup. A fresh start requires fresh choices and acknowledgement even for the same PDF.
@@ -503,7 +502,7 @@ until a person performs it and records the observed results.
 1. At 100% zoom, inspect a desktop window around 1280–1440 pixels wide. Check
    the original logo, grey Home canvas, typography, white card and saved-demo label.
    Home must initially be active; Summary is unavailable until accepted material
-   exists; Quiz then becomes available, while Flashcards remains unavailable. Check the labelled demo PDF,
+   exists; Quiz and Flashcards then offer explicit saved-material requests. Check the labelled demo PDF,
    language/detail choices, acknowledgement and saved/live-use explanation.
 2. Use Chrome's responsive device toolbar, or equivalent browser tools, at
    390px and 320px CSS viewport widths, still at 100% zoom. Check wrapping
@@ -513,8 +512,7 @@ until a person performs it and records the observed results.
    acknowledgement, Generate Summary and Check connection should have a natural
    order and visible focus. Choose a variant and read Summary, return through
    Home/Continue, then check New session: Cancel/Escape preserve material and
-   restore focus, while confirmation returns to empty Home. Flashcards should not
-   activate; Quiz should open its explicit saved request. Check that local status reports a running API.
+   restore focus, while confirmation returns to empty Home. Flashcards and Quiz should open their explicit saved requests. Check that local status reports a running API.
 4. Return to a desktop window and test actual browser zoom at 200%. Inspect
    readability, reflow and all active controls. Separately check labels, reading
    order and live health announcements with VoiceOver. Automated axe and enlarged
@@ -731,4 +729,32 @@ per-card editorial judgments, permissions and remaining human review limits are 
 [frozen coverage](demo/review/flashcard-coverage.md),
 [per-card quality review](demo/review/flashcard-quality.md) and
 [permissions](demo/review/permissions.md).
-Flashcard reveal/navigation/resumption/restart remains Story 3.2 work.
+Flashcard reveal/navigation/resumption/restart is available as described below.
+
+### Practising saved Flashcards (Story 3.2)
+
+Open **Flashcards** during an active session and select **Load saved Flashcards**.
+Navigation requests no material. The fixed study language chooses the reviewed set;
+Summary detail does not change it, and Quiz is not required. Loading reports only
+saved material. No PDF parsing, provider/model operation or cost-file initialization runs.
+
+Read one front, think of your answer, then use **Reveal answer**. The answer and
+**View source** exist only on the back. Each source panel shows the original
+contributing passages. **Close** or Escape keeps the back and returns focus to its
+source button. **Previous card** and **Next card** use the actual count and show a
+front. Leaving for Summary, Quiz or Home and returning keeps your card position
+and shows the front. Home **Continue studying** returns to the last learning function.
+
+After the final card, **Finish cards** opens the end surface with the actual total.
+**Restart the same cards** returns to the first front of the identical ordered set;
+**Back to last card** returns to the final front. These actions request no content
+and preserve Summary, Quiz drafts/confirmations/results and session settings.
+There is no grading, mastery tracking or learning-gain claim for cards.
+
+Failed work offers appropriate explicit recovery without automatic retry/refill or
+language fallback. Cancelled **New session** preserves practice; confirmed ending
+clears the session synchronously. Wake checks, the renewable server lease and
+reload/close rules apply to cards too. Native and optional container checks use
+the same eight saved variants (four Summaries, two Quizzes, two card sets).
+Story 3.1 factual/source review remains separate from runtime/browser checks;
+full observed journey and platform acceptance remains Story 3.3 work.

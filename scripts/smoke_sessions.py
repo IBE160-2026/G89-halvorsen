@@ -46,6 +46,7 @@ def verify_variants(port):
     from backend.app.summary_validation import accept_summary
     document = load_document()
     from backend.app.quiz_assets import load_quiz
+    from backend.app.flashcard_assets import load_flashcards
     for language in ("nb", "en"):
         for detail in ("brief", "detailed"):
             _, admitted = contact(port, "sessions", body={**REQUEST, "language": language, "detail": detail})
@@ -71,6 +72,19 @@ def verify_variants(port):
             assert quiz_view["quizAttempt"]["status"] == "accepted"
             assert quiz_view["quiz"] == load_quiz(language, detail).root.quiz.model_dump(by_alias=True)
             assert quiz_view["summary"] == actual
+            assert quiz_view["flashcards"] is None
+            admitted_cards = contact(port, "flashcards", handle=handle, body={})[1]
+            assert admitted_cards["status"] == "loading"
+            assert contact(port, "flashcards", handle=handle, body={})[1]["attemptId"] == admitted_cards["attemptId"]
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                card_view = contact(port, "session", handle=handle)[1]["session"]
+                if card_view["flashcardAttempt"]["status"] != "loading": break
+                time.sleep(.02)
+            assert card_view["flashcardAttempt"]["status"] == "accepted"
+            assert card_view["flashcards"] == load_flashcards(language, detail).root.flashcards.model_dump(by_alias=True)
+            assert card_view["summary"] == actual and card_view["quiz"] == quiz_view["quiz"]
+            assert contact(port, "flashcards", handle=handle, body={"answer": "owned-invalid"})[0] == 422
             assert contact(port, "quiz", handle=handle, body={"answer": 0})[0] == 422
             assert contact(port, "end", handle=handle, body={})[1] == {"status": "ended"}
             assert contact(port, "session", handle=handle)[1]["code"] == "unavailable"
@@ -113,7 +127,7 @@ def main():
         assert contact(port, "session", handle=prior_handle)[1]["code"] == "unavailable"
     assert snapshot() == before_cost
     assert before_assets == {p: p.read_bytes() for folder in protected for p in folder.rglob("*") if p.is_file()}
-    print("PASS: native no-key/dummy-key session isolation, two-workspace admission, fixed saved Summary/Quiz variants, deduplicated Quiz requests, heartbeat, safe repeated ending, clean shutdown/restart; no external traffic or protected-file/cost changes.")
+    print("PASS: native no-key/dummy-key session isolation, two-workspace admission, fixed saved Summary/Quiz/Flashcards variants, deduplicated Quiz/Flashcards requests, heartbeat, safe repeated ending, clean shutdown/restart; no external traffic or protected-file/cost changes.")
 
 
 if __name__ == "__main__":

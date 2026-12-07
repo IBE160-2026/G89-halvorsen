@@ -140,7 +140,7 @@ test('inert hostile reader desktop/390/320px, long content, enlarged text, focus
   expect(await panelFor(page).evaluate(element => element.scrollWidth <= element.clientWidth)).toBeTruthy()
   await page.screenshot({ path: testInfo.outputPath('source-enlarged-320.png') })
   await expect(page.locator('.app-shell')).toHaveCSS('transition-duration', '0s')
-  expect(requests.every(url => new URL(url).origin === 'http://127.0.0.1:8000')).toBeTruthy()
+  expect(requests.every(url => new URL(url).origin === new URL(page.url()).origin)).toBeTruthy()
   expect(dialogs).toEqual([])
   expect(logs.some(log => /hostile.invalid|Originalt sitat|LongUnbrokenText/.test(log))).toBeFalsy()
 })

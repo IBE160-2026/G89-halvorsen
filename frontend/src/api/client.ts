@@ -1,6 +1,6 @@
 import type {
   CreateSessionOutcome, CreateSessionRequest, EndSessionOutcome, HealthResponse,
-  HeartbeatOutcome, ReadSessionOutcome, SummaryAttemptOutcome, QuizAttemptOutcome,
+  HeartbeatOutcome, ReadSessionOutcome, SummaryAttemptOutcome, QuizAttemptOutcome, FlashcardAttemptOutcome,
 } from './types'
 import { validContract } from './validate'
 
@@ -22,7 +22,7 @@ export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
 // its handle/content/progress synchronously BEFORE awaiting endStudySession.
 // Cancelling confirmation calls nothing; changing views does not end an attempt.
 type StudyOutcome = CreateSessionOutcome | ReadSessionOutcome | HeartbeatOutcome |
-  EndSessionOutcome | SummaryAttemptOutcome | QuizAttemptOutcome
+  EndSessionOutcome | SummaryAttemptOutcome | QuizAttemptOutcome | FlashcardAttemptOutcome
 
 async function studyRequest<T extends StudyOutcome>(
   path: string, method: 'GET' | 'POST', success: StudyOutcome['status'], handle?: string,
@@ -70,4 +70,8 @@ export function startSavedSummary(handle: string, signal?: AbortSignal): Promise
 
 export function startSavedQuiz(handle: string, signal?: AbortSignal): Promise<QuizAttemptOutcome> {
   return studyRequest('quiz', 'POST', 'loading', handle, {}, signal, 'QuizAttemptOutcome')
+}
+
+export function startSavedFlashcards(handle: string, signal?: AbortSignal): Promise<FlashcardAttemptOutcome> {
+  return studyRequest('flashcards', 'POST', 'loading', handle, {}, signal, 'FlashcardAttemptOutcome')
 }

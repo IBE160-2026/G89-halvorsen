@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { createStudySession, endStudySession, heartbeatStudySession, readStudySession, startSavedSummary, startSavedQuiz } from '../api/client'
-import type { AcceptedListItem, AcceptedProse, AcceptedSource, AcceptedSummary, AcceptedQuiz, AcceptedQuizQuestion, CreateSessionRequest, Lease, SessionFailure, SessionView } from '../api/types'
+import { createStudySession, endStudySession, heartbeatStudySession, readStudySession, startSavedSummary, startSavedQuiz, startSavedFlashcards } from '../api/client'
+import type { AcceptedListItem, AcceptedProse, AcceptedSource, AcceptedSummary, AcceptedQuiz, AcceptedQuizQuestion, AcceptedFlashcards, AcceptedFlashcard, CreateSessionRequest, Lease, SessionFailure, SessionView } from '../api/types'
 import { demoDocument } from './demoDocument'
 
 type Stamp = { wall: number; mono: number }
 type Contact = Stamp & { remaining: number }
-type LearningView = 'summary' | 'quiz'
+type LearningView = 'summary' | 'quiz' | 'flashcards'
+export type CardPractice = { id: string; display: string; position: number; revealed: boolean; ended: boolean }
+const freshCards = (): CardPractice => ({ id: crypto.randomUUID(), display: crypto.randomUUID(), position: 0, revealed: false, ended: false })
 export type QuizResult = { correct: number; total: number; wrong: number[] }
 export type QuizPractice = { id: string; position: number; drafts: (number | null)[]; locked: (number | null)[];
   mode: 'answering' | 'results' | 'review'; result: QuizResult | null }
@@ -13,21 +15,22 @@ const freshPractice = (quiz: AcceptedQuiz): QuizPractice => ({ id: crypto.random
   drafts: quiz.questions.map(() => null), locked: quiz.questions.map(() => null), mode: 'answering', result: null })
 type Active = { handle: string; instance: string; language: 'nb' | 'en'; detail: 'brief' | 'detailed';
   contact: Contact; attempt: string | null; summary: AcceptedSummary | null;
-  quizAttempt: string | null; quiz: AcceptedQuiz | null; practice: QuizPractice | null }
+  quizAttempt: string | null; quiz: AcceptedQuiz | null; practice: QuizPractice | null; flashcardAttempt: string | null; flashcards: AcceptedFlashcards | null; cards: CardPractice | null }
 export type Explanation = AcceptedProse | AcceptedListItem
 type SourceBase = { epoch: number; handle: string; instance: string; attempt: string | null;
   sources: AcceptedSource[]; trigger: HTMLElement; scroll: number }
 export type SourceInspection = SourceBase & ({ kind: 'summary'; summary: AcceptedSummary; explanation: Explanation } |
-  { kind: 'quiz'; quiz: AcceptedQuiz; question: AcceptedQuizQuestion; practiceId: string })
+  { kind: 'quiz'; quiz: AcceptedQuiz; question: AcceptedQuizQuestion; practiceId: string } |
+  { kind: 'flashcards'; flashcards: AcceptedFlashcards; card: AcceptedFlashcard; display: string })
 const containsExplanation = (summary: AcceptedSummary, explanation: Explanation) => summary.blocks.some(block =>
   block.type === 'prose' ? block === explanation : block.type === 'list' && block.items.some(item => item === explanation))
 const sourceUnavailableMessage = 'The saved source material is unavailable. Check the local demo installation before trying again.'
 type Recovery = 'retry' | 'validate' | null
 export type StudyState = { document: string; language: '' | 'nb' | 'en'; detail: '' | 'brief' | 'detailed';
-  acknowledged: boolean; active: Active | null; phase: 'idle' | 'loading' | 'loading-quiz' | 'validating';
+  cardLoading: boolean; cardMessage: string; cardRecovery: boolean; acknowledged: boolean; active: Active | null; phase: 'idle' | 'loading' | 'loading-quiz' | 'validating';
   view: 'home' | LearningView; lastLearning: LearningView; retryFunction: LearningView; uncertain: boolean; message: string; recovery: Recovery; source: SourceInspection | null }
 const initial = (): StudyState => ({ document: '', language: '', detail: '', acknowledged: false,
-  active: null, phase: 'idle', view: 'home', lastLearning: 'summary', retryFunction: 'summary', uncertain: false, message: '', recovery: null, source: null })
+  cardLoading: false, cardMessage: '', cardRecovery: false, active: null, phase: 'idle', view: 'home', lastLearning: 'summary', retryFunction: 'summary', uncertain: false, message: '', recovery: null, source: null })
 const stamp = (): Stamp => ({ wall: Date.now(), mono: performance.now() })
 const elapsed = (at: Stamp) => Math.max(0, Date.now() - at.wall, performance.now() - at.mono)
 const alive = (active: Active) => elapsed(active.contact) < active.contact.remaining
@@ -46,6 +49,7 @@ export function useStudySession() {
   const generation = useRef(0)
   const busy = useRef(false)
   const quizBusy = useRef(false)
+  const cardBusy = useRef(false)
   const mounted = useRef(true)
   const pending = useRef(new Set<AbortController>())
   const reading = useRef(0)
@@ -62,6 +66,7 @@ export function useStudySession() {
     const old = current.current.active
     generation.current += 1
     busy.current = false
+    cardBusy.current = false
     quizBusy.current = false
     for (const controller of pending.current) controller.abort()
     pending.current.clear()
@@ -75,7 +80,8 @@ export function useStudySession() {
   const uncertain = () => {
     if (current.current.view === 'summary' && !current.current.uncertain) reading.current = window.scrollY
     const hadSource = !!current.current.source
-    patch({ source: null, uncertain: true, phase: 'idle',
+    const active = current.current.active
+    patch({ ...(active?.cards ? { active: { ...active, cards: { ...active.cards, display: crypto.randomUUID() } } } : {}), source: null, uncertain: true, phase: 'idle',
       message: 'Your session needs a local connection check before you can continue.', recovery: 'validate' })
     if (hadSource) focusView('home')
   }
@@ -155,7 +161,7 @@ export function useStudySession() {
         if (!summary) throw new Error('Unmatched study response')
         const openSummary = !active.summary && initialSummaryIntent.current
         initialSummaryIntent.current = false
-        patch({ source: null, active: { ...active, summary }, phase: 'idle', message: '', recovery: null,
+        patch({ ...(current.current.source?.kind === 'summary' ? { source: null } : {}), active: { ...active, summary }, phase: 'idle', message: '', recovery: null,
           ...(openSummary ? { view: 'summary' as const } : {}) })
         if (openSummary) focusView('summary', 0)
         return
@@ -189,10 +195,10 @@ export function useStudySession() {
       }
       const view = created.session
       if (view.documentId !== body.documentId || view.language !== body.language || view.detail !== body.detail ||
-        view.attempt !== null || view.summary !== null || view.quizAttempt !== null || view.quiz !== null) { dispose(created.sessionHandle); throw new Error('Unmatched admission') }
+        view.attempt !== null || view.summary !== null || view.quizAttempt !== null || view.quiz !== null || view.flashcardAttempt !== null || view.flashcards !== null) { dispose(created.sessionHandle); throw new Error('Unmatched admission') }
       const active: Active = { handle: created.sessionHandle, instance: view.documentInstanceId,
         language: view.language, detail: view.detail, contact: leaseAt(view.lease, sent), attempt: null, summary: null,
-        quizAttempt: null, quiz: null, practice: null }
+        quizAttempt: null, quiz: null, practice: null, flashcardAttempt: null, flashcards: null, cards: null }
       patch({ active })
       if (!alive(active)) { uncertain(); return }
       await load(epoch, active)
@@ -240,13 +246,19 @@ export function useStudySession() {
         else if (current.current.view === 'quiz') focusView('quiz')
         return
       }
-      renewed = withQuiz(renewed, result.session)
+      renewed = withCards(withQuiz(renewed, result.session), result.session)
       const openSummary = !!renewed.summary && !active.summary && initialSummaryIntent.current
       if (renewed.summary) initialSummaryIntent.current = false
-      patch({ active: renewed, uncertain: false, phase: 'idle', message: '', recovery: null,
+      const cardAttempt = result.session.flashcardAttempt
+      const cardStatus = renewed.flashcards ? { cardMessage: '', cardRecovery: false } : cardAttempt?.status === 'rejected' ? {
+        cardMessage: cardAttempt.code === 'operation-failed' ? 'The local Flashcards operation failed. Try again.' :
+          'The saved Flashcards material is unavailable or invalid. Check the local demo installation before trying again.',
+        cardRecovery: cardAttempt.code === 'operation-failed' } : {}
+      patch({ ...cardStatus, active: renewed, uncertain: false, phase: 'idle', message: '', recovery: null,
         ...(openSummary ? { view: 'summary' as const } : {}) })
       if (renewed.summary && current.current.view === 'summary') focusView('summary', openSummary ? 0 : reading.current)
       else if (renewed.summary && current.current.view === 'quiz') focusView('quiz')
+      else if (current.current.view === 'flashcards') { if (renewed.cards) focusCards(renewed.cards); else focusView('flashcards') }
       if (!renewed.summary) patch({ message: 'Your session is available. Try loading the saved summary again.', recovery: 'retry', retryFunction: 'summary' })
       else if (!renewed.quiz && current.current.retryFunction === 'quiz') {
         const transient = !result.session.quizAttempt || result.session.quizAttempt.status === 'loading' || result.session.quizAttempt.code === 'operation-failed'
@@ -260,6 +272,7 @@ export function useStudySession() {
     if (current.current.uncertain) { await validate(); return }
     const active = current.current.active
     if (!active) { await generate(); return }
+    if (current.current.view === 'flashcards') { await requestCards(); return }
     if (current.current.retryFunction === 'quiz') { await requestQuiz(); return }
     if (busy.current) return
     if (!alive(active)) { uncertain(); await validate(); return }
@@ -353,25 +366,130 @@ export function useStudySession() {
       if (same(epoch, active) && !current.current.uncertain && current.current.phase === 'loading-quiz') patch({ phase: 'idle', message: 'The local Quiz request failed. Check the connection, then try again.', recovery: 'retry' })
     } finally { if (same(epoch, active)) quizBusy.current = false }
   }
-  const visibleView = (): 'home' | LearningView => current.current.view !== 'home' && !!current.current.active?.summary && !current.current.uncertain ? current.current.view : 'home'
+  function withCards(active: Active, view: SessionView): Active {
+    if (active.flashcardAttempt === null && view.flashcardAttempt !== null) return active // lost acknowledgement: deliberate retry reacquires identity
+    if ((view.flashcardAttempt?.id ?? null) !== active.flashcardAttempt) throw new Error('Unmatched card attempt')
+    if (view.flashcardAttempt?.status !== 'accepted') {
+      if (active.flashcards) throw new Error('Unconfirmed cards')
+      return active
+    }
+    const cards = view.flashcards
+    if (!cards || cards.documentId !== demoDocument.id || cards.language !== active.language || cards.actualCount !== cards.cards.length ||
+      new Set(cards.cards.map(card => card.id)).size !== cards.actualCount) throw new Error('Invalid cards')
+    const ids = new Set(cards.sources.map(source => source.id))
+    if (ids.size !== cards.sources.length || cards.sources.some(source => !source.fileName.trim() || !source.segments.some(s => s.highlighted && s.text.trim())) ||
+      cards.cards.some(card => !card.front.trim() || !card.answer.text.trim() || card.answer.sourceIds.some(id => !ids.has(id))) ||
+      new Set(cards.cards.flatMap(card => card.answer.sourceIds)).size !== ids.size ||
+      cards.sources.reduce((total, source) => total + source.segments.reduce((n, s) => n + [...s.text].length, 0), 0) > 240000) throw new Error('Invalid sources')
+    if (active.flashcards) {
+      if (JSON.stringify(active.flashcards) !== JSON.stringify(cards)) throw new Error('Changed cards')
+      return active
+    }
+    return { ...active, flashcards: cards, cards: freshCards() }
+  }
+  async function requestCards() {
+    let active = current.current.active
+    if (!active || active.flashcards || cardBusy.current || current.current.uncertain) return
+    if (!alive(active)) { uncertain(); void validate(); return }
+    cardBusy.current = true
+    const epoch = generation.current
+    patch({ cardLoading: true, cardMessage: '', cardRecovery: false })
+    try {
+      const sent = stamp(), started = await request(signal => startSavedFlashcards(active!.handle, signal))
+      if (!same(epoch, active)) return
+      if (started.status === 'loading') { active = { ...current.current.active!, flashcardAttempt: started.attemptId }; patch({ active }) }
+      if (current.current.uncertain || !alive(current.current.active!)) { uncertain(); return }
+      if (started.status === 'rejected') {
+        if (started.code === 'unavailable') clear(failureMessage(started))
+        else patch({ cardMessage: failureMessage(started), cardRecovery: started.code === 'capacity' })
+        return
+      }
+      patch({ active: contact(active, started.lease, sent) })
+      for (let count = 0; count < 20; count++) {
+        if (count) await new Promise(resolve => window.setTimeout(resolve, 250))
+        if (!same(epoch, active) || current.current.active?.flashcardAttempt !== started.attemptId || current.current.uncertain) return
+        if (!alive(current.current.active)) { uncertain(); return }
+        const readSent = stamp(), result = await request(signal => readStudySession(active!.handle, signal))
+        if (!same(epoch, active) || current.current.active?.flashcardAttempt !== started.attemptId || current.current.uncertain) return
+        if (!alive(current.current.active)) { uncertain(); return }
+        if (result.status === 'rejected') { clear(failureMessage(result)); return }
+        if (!matches(result.session, active) || result.session.flashcardAttempt?.id !== started.attemptId) throw new Error('Unmatched cards')
+        active = contact(active, result.session.lease, readSent)
+        if (!alive(active)) { uncertain(); return }
+        patch({ active })
+        if (result.session.flashcardAttempt.status === 'rejected') {
+          patch({ cardMessage: result.session.flashcardAttempt.code === 'operation-failed' ? 'The local Flashcards operation failed. Try again.' : 'The saved Flashcards material is unavailable or invalid. Check the local demo installation before trying again.', cardRecovery: result.session.flashcardAttempt.code === 'operation-failed' }); return
+        }
+        if (result.session.flashcardAttempt.status === 'accepted') {
+          patch({ active: withCards(current.current.active!, result.session), cardMessage: '', cardRecovery: false }); return
+        }
+      }
+      patch({ cardMessage: 'The saved Flashcards are taking longer than expected. Try again.', cardRecovery: true })
+    } catch { if (same(epoch, active)) patch({ cardMessage: 'The local Flashcards request failed. Check the connection, then try again.', cardRecovery: true }) }
+    finally { if (same(epoch, active)) { cardBusy.current = false; patch({ cardLoading: false }) } }
+  }
+  function ownsCard(cards: AcceptedFlashcards, display: string, card?: AcceptedFlashcard) {
+    const s = current.current, active = s.active, practice = active?.cards
+    return !!active && active.flashcards === cards && !!active.flashcardAttempt && practice?.display === display && s.view === 'flashcards' &&
+      !s.uncertain && alive(active) && (!card || (!practice.ended && cards.cards[practice.position] === card))
+  }
+  function cardAction(cards: AcceptedFlashcards, display: string, action: 'reveal' | 'previous' | 'next' | 'finish' | 'restart' | 'last') {
+    if (!ownsCard(cards, display)) {
+      if (current.current.active && !alive(current.current.active)) { uncertain(); void validate() }
+      return
+    }
+    const active = current.current.active!, practice = active.cards!, next = { ...practice, display: crypto.randomUUID() }
+    if (action === 'restart' || action === 'last') {
+      if (!practice.ended) return
+      next.position = action === 'restart' ? 0 : cards.actualCount - 1; next.ended = false; next.revealed = false
+      if (action === 'restart') next.id = crypto.randomUUID()
+    } else {
+      if (practice.ended) return
+      if (action === 'reveal') { if (practice.revealed) return; next.revealed = true }
+      else if (action === 'finish') { if (practice.position !== cards.actualCount - 1) return; next.ended = true; next.revealed = false }
+      else { const position = practice.position + (action === 'next' ? 1 : -1); if (position < 0 || position >= cards.actualCount) return; next.position = position; next.revealed = false }
+    }
+    patch({ active: { ...active, cards: next }, source: null })
+    focusCards(next)
+  }
+  function focusCards(practice: CardPractice) {
+    const epoch = generation.current, intent = ++focusIntent.current
+    requestAnimationFrame(() => {
+      const s = current.current, active = s.active
+      if (!same(epoch) || focusIntent.current !== intent || s.view !== 'flashcards' || s.uncertain ||
+        !active || !alive(active) || active.cards !== practice || s.source) return
+      document.getElementById(practice.ended ? 'card-end' : practice.revealed ? 'card-answer' : 'card-prompt')?.focus()
+    })
+  }
+  function openCardSource(cards: AcceptedFlashcards, display: string, card: AcceptedFlashcard, trigger: HTMLElement) {
+    if (current.current.active && !alive(current.current.active)) { uncertain(); void validate(); return }
+    if (!ownsCard(cards, display, card) || !current.current.active?.cards?.revealed) return
+    const active = current.current.active!, sources = card.answer.sourceIds.map(id => cards.sources.find(source => source.id === id))
+    if (!sources.length || sources.some(source => !source)) { patch({ cardMessage: sourceUnavailableMessage }); return }
+    focusIntent.current += 1
+    patch({ source: { kind: 'flashcards', epoch: generation.current, handle: active.handle, instance: active.instance, attempt: active.flashcardAttempt,
+      flashcards: cards, card, display, sources: sources as AcceptedSource[], trigger, scroll: window.scrollY } })
+  }
+  const visibleView = (): 'home' | LearningView => current.current.view !== 'home' && !!current.current.active && !current.current.uncertain ? current.current.view : 'home'
   function focusView(view: 'home' | LearningView, scroll = 0) {
     const epoch = generation.current
     const intent = ++focusIntent.current
     requestAnimationFrame(() => {
       if (!same(epoch) || focusIntent.current !== intent || visibleView() !== view ||
-        (view !== 'home' && (current.current.uncertain || !current.current.active?.summary || !alive(current.current.active)))) return
+        (view !== 'home' && (current.current.uncertain || !current.current.active || !alive(current.current.active)))) return
       document.getElementById(`${view}-title`)?.focus({ preventScroll: true })
       window.scrollTo(0, scroll)
     })
   }
   function navigate(view: 'home' | LearningView) {
     initialSummaryIntent.current = false
-    if (view !== 'home' && (!current.current.active?.summary || current.current.uncertain || !alive(current.current.active))) {
+    if (view !== 'home' && (!current.current.active || (view !== 'flashcards' && !current.current.active.summary) || current.current.uncertain || !alive(current.current.active))) {
       if (current.current.active) { uncertain(); void validate() }
       return
     }
     if (current.current.view === 'summary' && !current.current.uncertain) reading.current = window.scrollY
-    patch({ view, source: null, ...(view !== 'home' ? { lastLearning: view } : {}) })
+    const active = current.current.active
+    patch({ ...(active?.cards ? { active: { ...active, cards: { ...active.cards, revealed: false, ended: false, display: crypto.randomUUID() } } } : {}), view, source: null, ...(view !== 'home' ? { lastLearning: view } : {}) })
     focusView(view, view === 'summary' ? reading.current : 0)
   }
   function currentQuestion(quiz: AcceptedQuiz, practiceId: string, question: AcceptedQuizQuestion) {
@@ -444,6 +562,7 @@ export function useStudySession() {
     const active = current.current.active
     if (!same(source.epoch) || !active || active.handle !== source.handle || active.instance !== source.instance ||
       current.current.uncertain || !alive(active)) return false
+    if (source.kind === 'flashcards') return ownsCard(source.flashcards, source.display, source.card) && !!active.cards?.revealed && active.flashcardAttempt === source.attempt
     return source.kind === 'summary' ? active.attempt === source.attempt && active.summary === source.summary &&
       containsExplanation(source.summary, source.explanation) && current.current.view === 'summary' :
       active.quizAttempt === source.attempt && ownsQuestion(source.quiz, source.practiceId, source.question) &&
@@ -557,7 +676,7 @@ export function useStudySession() {
     // Lifetime listeners use the single current ref, never a captured snapshot.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  return { state, generate, retry, validate, navigate, openSource, openQuizSource, closeSource, requestQuiz, practiceAction, resultAction,
+  return { state, generate, retry, validate, navigate, openSource, openQuizSource, openCardSource, closeSource, requestQuiz, requestCards, cardAction, practiceAction, resultAction,
     update: (choices: Partial<Pick<StudyState, 'document' | 'language' | 'detail' | 'acknowledged'>>) => {
       if (current.current.active || busy.current) return
       patch({ ...choices, ...('document' in choices ? { acknowledged: false } : {}), message: '', recovery: null })

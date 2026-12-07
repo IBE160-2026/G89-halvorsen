@@ -552,16 +552,19 @@ export type Status = 'loading' | 'accepted' | 'rejected'
 export type Detail1 = 'brief' | 'detailed'
 export type Documentid3 = 'strategisk-ledelse-v2'
 export type Documentinstanceid = string
-export type Language3 = 'nb' | 'en'
-export type Heartbeatintervalms = 60000
-export type Remainingms = number
 export type Code3 = ('saved-unavailable' | 'saved-invalid' | 'operation-failed') | null
 export type Id7 = string
 export type Status1 = 'loading' | 'accepted' | 'rejected'
+export type Language3 = 'nb' | 'en'
+export type Heartbeatintervalms = 60000
+export type Remainingms = number
+export type Code4 = ('saved-unavailable' | 'saved-invalid' | 'operation-failed') | null
+export type Id8 = string
+export type Status2 = 'loading' | 'accepted' | 'rejected'
 export type Sessionhandle = string
-export type Status2 = 'created'
-export type Code4 = 'invalid-request' | 'unavailable' | 'capacity' | 'saved-unavailable'
-export type Status3 = 'rejected'
+export type Status3 = 'created'
+export type Code5 = 'invalid-request' | 'unavailable' | 'capacity' | 'saved-unavailable'
+export type Status4 = 'rejected'
 export type Acknowledged1 = true
 export type Detail2 = 'brief' | 'detailed'
 export type Documentid4 = 'strategisk-ledelse-v2'
@@ -580,7 +583,10 @@ export type Detail3 = 'brief' | 'detailed'
 export type Language5 = 'nb' | 'en'
 export type Sha256 = string
 export type EndSessionOutcome = SessionEnded | SessionFailure
-export type Status4 = 'ended'
+export type Status5 = 'ended'
+export type FlashcardAttemptOutcome = FlashcardStarted | SessionFailure
+export type Attemptid = string
+export type Status6 = 'loading'
 /**
  * @minItems 1
  * @maxItems 10
@@ -691,11 +697,11 @@ export type Physicalpage1 = number
 export type Language6 = 'nb' | 'en'
 export type Version2 = 1
 export type FlashcardLoadOutcome = FlashcardAccepted | FlashcardUnavailable | FlashcardInvalid
-export type Status5 = 'accepted'
-export type Code5 = 'saved-unavailable'
-export type Status6 = 'unavailable'
-export type Code6 = 'saved-invalid'
-export type Status7 = 'invalid'
+export type Status7 = 'accepted'
+export type Code6 = 'saved-unavailable'
+export type Status8 = 'unavailable'
+export type Code7 = 'saved-invalid'
+export type Status9 = 'invalid'
 export type Documentid6 = string
 export type Pagessha2561 = string
 export type Pdfsha2561 = string
@@ -707,9 +713,9 @@ export type Variants1 = [FlashcardVariantRecord, FlashcardVariantRecord]
 export type Language7 = 'nb' | 'en'
 export type Sha2561 = string
 export type Version3 = 1
-export type Status8 = 'ok'
+export type Status10 = 'ok'
 export type HeartbeatOutcome = SessionRenewed | SessionFailure
-export type Status9 = 'renewed'
+export type Status11 = 'renewed'
 export type Documentid7 = string
 export type Originallanguage1 = 'nb' | 'en'
 /**
@@ -726,8 +732,8 @@ export type Sourceeligible = boolean
 export type Text6 = string
 export type Pdfsha2562 = string
 export type QuizAttemptOutcome = QuizStarted | SessionFailure
-export type Attemptid = string
-export type Status10 = 'loading'
+export type Attemptid1 = string
+export type Status12 = 'loading'
 export type Language8 = 'nb' | 'en'
 /**
  * @minItems 1
@@ -823,11 +829,11 @@ export type Excerpt1 = string
 export type Physicalpage3 = number
 export type Version4 = 1
 export type QuizLoadOutcome = QuizAccepted | QuizUnavailable | QuizInvalid
-export type Status11 = 'accepted'
-export type Code7 = 'saved-unavailable'
-export type Status12 = 'unavailable'
-export type Code8 = 'saved-invalid'
-export type Status13 = 'invalid'
+export type Status13 = 'accepted'
+export type Code8 = 'saved-unavailable'
+export type Status14 = 'unavailable'
+export type Code9 = 'saved-invalid'
+export type Status15 = 'invalid'
 export type Documentid8 = string
 export type Pagessha2562 = string
 export type Pdfsha2563 = string
@@ -840,10 +846,10 @@ export type Language9 = 'nb' | 'en'
 export type Sha2562 = string
 export type Version5 = 1
 export type ReadSessionOutcome = SessionActive | SessionFailure
-export type Status14 = 'active'
+export type Status16 = 'active'
 export type SummaryAttemptOutcome = SummaryStarted | SessionFailure
-export type Attemptid1 = string
-export type Status15 = 'loading'
+export type Attemptid2 = string
+export type Status17 = 'loading'
 /**
  * @minItems 1
  * @maxItems 60
@@ -1180,6 +1186,7 @@ export interface Contracts {
   DemoManifest: DemoManifest
   EmptySessionRequest: EmptySessionRequest
   EndSessionOutcome: EndSessionOutcome
+  FlashcardAttemptOutcome: FlashcardAttemptOutcome
   FlashcardCandidate: FlashcardCandidate
   FlashcardLoadOutcome: FlashcardLoadOutcome
   FlashcardManifest: FlashcardManifest
@@ -1289,7 +1296,7 @@ export interface SummaryNotice {
 export interface SessionCreated {
   session: SessionView
   sessionHandle: Sessionhandle
-  status: Status2
+  status: Status3
 }
 export interface SessionView {
   acknowledged: Acknowledged
@@ -1297,6 +1304,8 @@ export interface SessionView {
   detail: Detail1
   documentId: Documentid3
   documentInstanceId: Documentinstanceid
+  flashcardAttempt: FlashcardAttemptState | null
+  flashcards: AcceptedFlashcards | null
   language: Language3
   lease: Lease
   quiz: AcceptedQuiz | null
@@ -1307,6 +1316,11 @@ export interface AttemptState {
   id: Id6
   status: Status
 }
+export interface FlashcardAttemptState {
+  code: Code3
+  id: Id7
+  status: Status1
+}
 /**
  * Server-monotonic remaining duration at response construction, in milliseconds.
  */
@@ -1315,13 +1329,13 @@ export interface Lease {
   remainingMs: Remainingms
 }
 export interface QuizAttemptState {
-  code: Code3
-  id: Id7
-  status: Status1
+  code: Code4
+  id: Id8
+  status: Status2
 }
 export interface SessionFailure {
-  code: Code4
-  status: Status3
+  code: Code5
+  status: Status4
 }
 export interface CreateSessionRequest {
   acknowledged: Acknowledged1
@@ -1347,7 +1361,12 @@ export interface VariantRecord {
  */
 export interface EmptySessionRequest {}
 export interface SessionEnded {
-  status: Status4
+  status: Status5
+}
+export interface FlashcardStarted {
+  attemptId: Attemptid
+  lease: Lease
+  status: Status6
 }
 export interface FlashcardCandidate {
   cards: Cards1
@@ -1365,15 +1384,15 @@ export interface FlashcardReference {
 }
 export interface FlashcardAccepted {
   flashcards: AcceptedFlashcards
-  status: Status5
+  status: Status7
 }
 export interface FlashcardUnavailable {
-  code: Code5
-  status: Status6
+  code: Code6
+  status: Status8
 }
 export interface FlashcardInvalid {
-  code: Code6
-  status: Status7
+  code: Code7
+  status: Status9
 }
 export interface FlashcardManifest {
   documentId: Documentid6
@@ -1387,11 +1406,11 @@ export interface FlashcardVariantRecord {
   sha256: Sha2561
 }
 export interface HealthResponse {
-  status: Status8
+  status: Status10
 }
 export interface SessionRenewed {
   lease: Lease
-  status: Status9
+  status: Status11
 }
 export interface PageSnapshot {
   documentId: Documentid7
@@ -1406,9 +1425,9 @@ export interface SnapshotPage {
   text: Text6
 }
 export interface QuizStarted {
-  attemptId: Attemptid
+  attemptId: Attemptid1
   lease: Lease
-  status: Status10
+  status: Status12
 }
 export interface QuizCandidate {
   language: Language8
@@ -1428,15 +1447,15 @@ export interface QuizReference {
 }
 export interface QuizAccepted {
   quiz: AcceptedQuiz
-  status: Status11
+  status: Status13
 }
 export interface QuizUnavailable {
-  code: Code7
-  status: Status12
+  code: Code8
+  status: Status14
 }
 export interface QuizInvalid {
-  code: Code8
-  status: Status13
+  code: Code9
+  status: Status15
 }
 export interface QuizManifest {
   documentId: Documentid8
@@ -1451,12 +1470,12 @@ export interface QuizVariantRecord {
 }
 export interface SessionActive {
   session: SessionView
-  status: Status14
+  status: Status16
 }
 export interface SummaryStarted {
-  attemptId: Attemptid1
+  attemptId: Attemptid2
   lease: Lease
-  status: Status15
+  status: Status17
 }
 export interface SummaryCandidate {
   blocks: Blocks1

@@ -27,7 +27,7 @@ for (const path of ['/', '/home']) {
     expect(accessibility.violations).toEqual([])
     await page.screenshot({ path: testInfo.outputPath('home-desktop.png'), fullPage: true })
     expect(failures).toEqual([])
-    expect(requests.every(url => new URL(url).origin === 'http://127.0.0.1:8000')).toBeTruthy()
+    expect(requests.every(url => new URL(url).origin === new URL(page.url()).origin)).toBeTruthy()
   })
 }
 

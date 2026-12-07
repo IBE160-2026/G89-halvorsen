@@ -4,6 +4,7 @@ import brand from './assets/brand.svg'
 import './App.css'
 import { useStudySession } from './study/useStudySession'
 import { Home } from './components/Home'
+import { Flashcards } from './components/Flashcards'
 import { Quiz } from './components/Quiz'
 import { Summary } from './components/Summary'
 import { StudyStatus } from './components/StudyStatus'
@@ -15,7 +16,8 @@ function App() {
   const { state } = study
   const showSummary = state.view === 'summary' && !!state.active?.summary && !state.uncertain
   const showQuiz = state.view === 'quiz' && !!state.active?.summary && !state.uncertain
-  const showLearning = showSummary || showQuiz
+  const showFlashcards = state.view === 'flashcards' && !!state.active && !state.uncertain
+  const showLearning = showSummary || showQuiz || showFlashcards
   const [confirming, setConfirming] = useState<{ handle: string | null; summary: boolean; trigger: HTMLElement | null } | null>(null)
   const openNewSession = () => setConfirming({ handle: state.active?.handle ?? null,
     summary: showSummary, trigger: document.activeElement as HTMLElement | null })
@@ -40,14 +42,14 @@ function App() {
   }, [attempt])
 
   return (
-    <div className={`app-shell ${showSummary ? 'summary-canvas' : showQuiz ? 'quiz-canvas' : ''}`}>
+    <div className={`app-shell ${showSummary ? 'summary-canvas' : showQuiz ? 'quiz-canvas' : showFlashcards ? 'flashcards-canvas' : ''}`}>
       <a className="skip-link" href="#main">Skip to main content</a>
       <header className="brandbar">
         <span className="brand"><img src={brand} alt="" />AI Study Buddy</span>
         <nav aria-label="Study navigation">
           <a href="/home" aria-current={!showLearning ? 'page' : undefined} onClick={event => { event.preventDefault(); study.navigate('home') }}>Home</a>
           <button type="button" aria-current={showSummary ? 'page' : undefined} disabled={!state.active?.summary || state.uncertain} onClick={() => study.navigate('summary')}>Summary</button>
-          <button type="button" disabled aria-describedby="unavailable-features">Flashcards</button>
+          <button type="button" aria-current={showFlashcards ? 'page' : undefined} disabled={!state.active || state.uncertain} onClick={() => study.navigate('flashcards')}>Flashcards</button>
           <button type="button" aria-current={showQuiz ? 'page' : undefined} disabled={!state.active?.summary || state.uncertain} onClick={() => study.navigate('quiz')}>Quiz</button>
         </nav>
       </header>
@@ -96,8 +98,9 @@ function App() {
           {showSummary && <StudyStatus study={study} />}
         </div>}
         {showQuiz && <><Quiz study={study} onNewSession={openNewSession} /><StudyStatus study={study} /></>}
+        {showFlashcards && <><Flashcards study={study} onNewSession={openNewSession} /><StudyStatus study={study} /></>}
       </main>
-      <footer id="unavailable-features">Made for focused learning. Flashcards are not available yet.</footer>
+      <footer id="unavailable-features">Made for focused learning.</footer>
       {showLearning && state.source && <SourcePanel inspection={state.source} onClose={study.closeSource} />}
       {confirmationValid && <NewSessionDialog onCancel={cancelNewSession} onConfirm={() => { study.end(); setConfirming(null) }} />}
     </div>

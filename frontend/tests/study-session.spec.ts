@@ -129,7 +129,7 @@ for (const language of ['nb', 'en']) for (const detail of ['brief', 'detailed'])
     await expect(page.getByRole('checkbox')).not.toBeChecked()
     for (const select of await page.getByRole('combobox').all()) await expect(select).toHaveValue('')
     expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 })
-    expect(requests.every(url => new URL(url).origin === 'http://127.0.0.1:8000')).toBeTruthy()
+    expect(requests.every(url => new URL(url).origin === new URL(page.url()).origin)).toBeTruthy()
     expect(requests.some(url => /upload|provider|model|token|billing|budget|cost/i.test(url))).toBeFalsy()
   })
 }
@@ -212,7 +212,7 @@ test('literal hostile text, controlled emphasis and long-text narrow/zoom reflow
     elements.map(element => parseFloat(getComputedStyle(element).fontSize)))
   expect(enlargedSizes).toEqual(readingSizes.map(size => size * 2))
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
-  expect(requests.every(url => new URL(url).origin === 'http://127.0.0.1:8000')).toBeTruthy()
+  expect(requests.every(url => new URL(url).origin === new URL(page.url()).origin)).toBeTruthy()
 })
 
 for (const negative of ['missing', 'invalid-reference', 'malformed', 'wrong-document', 'wrong-variant', 'wrong-attempt', 'wrong-instance']) {

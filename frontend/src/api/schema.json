@@ -788,6 +788,69 @@
       "title": "FlashcardAccepted",
       "type": "object"
     },
+    "FlashcardAttemptOutcome": {
+      "discriminator": {
+        "mapping": {
+          "loading": "#/$defs/FlashcardStarted",
+          "rejected": "#/$defs/SessionFailure"
+        },
+        "propertyName": "status"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FlashcardStarted"
+        },
+        {
+          "$ref": "#/$defs/SessionFailure"
+        }
+      ],
+      "title": "FlashcardAttemptOutcome"
+    },
+    "FlashcardAttemptState": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "enum": [
+                "saved-unavailable",
+                "saved-invalid",
+                "operation-failed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "id": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "loading",
+            "accepted",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "code"
+      ],
+      "title": "FlashcardAttemptState",
+      "type": "object"
+    },
     "FlashcardCandidate": {
       "additionalProperties": false,
       "properties": {
@@ -993,6 +1056,34 @@
         "excerpt"
       ],
       "title": "FlashcardReference",
+      "type": "object"
+    },
+    "FlashcardStarted": {
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Attemptid",
+          "type": "string"
+        },
+        "lease": {
+          "$ref": "#/$defs/Lease"
+        },
+        "status": {
+          "const": "loading",
+          "default": "loading",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "attemptId",
+        "lease"
+      ],
+      "title": "FlashcardStarted",
       "type": "object"
     },
     "FlashcardUnavailable": {
@@ -1723,6 +1814,26 @@
           "title": "Documentinstanceid",
           "type": "string"
         },
+        "flashcardAttempt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FlashcardAttemptState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "flashcards": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AcceptedFlashcards"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "language": {
           "enum": [
             "nb",
@@ -1775,7 +1886,9 @@
         "attempt",
         "summary",
         "quizAttempt",
-        "quiz"
+        "quiz",
+        "flashcardAttempt",
+        "flashcards"
       ],
       "title": "SessionView",
       "type": "object"
@@ -2054,6 +2167,9 @@
     "EndSessionOutcome": {
       "$ref": "#/$defs/EndSessionOutcome"
     },
+    "FlashcardAttemptOutcome": {
+      "$ref": "#/$defs/FlashcardAttemptOutcome"
+    },
     "FlashcardCandidate": {
       "$ref": "#/$defs/FlashcardCandidate"
     },
@@ -2095,6 +2211,7 @@
     }
   },
   "required": [
+    "FlashcardAttemptOutcome",
     "FlashcardCandidate",
     "FlashcardManifest",
     "AcceptedFlashcards",

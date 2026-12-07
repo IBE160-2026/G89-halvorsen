@@ -86,7 +86,7 @@ def check_logs(name):
     for forbidden in (KEY, "runtime-network-denied", "Traceback", "sessionHandle", "5022ba76174a",
                       "owned-negative", "T1.pdf", ".local/ai-study-buddy-costs"):
         assert forbidden not in text, "Unsafe or unexpected runtime diagnostic"
-    assert all(line == "AI Study Buddy: http://127.0.0.1:8000 (Ctrl+C to stop)" for line in text.splitlines())
+    assert all(line == f"AI Study Buddy: http://127.0.0.1:{PORT} (Ctrl+C to stop)" for line in text.splitlines())
 
 
 @contextmanager
@@ -94,11 +94,12 @@ def guarded_container(*, key=False):
     arguments = ["run", "-d", "--name", CONTAINER, "--platform", PLATFORM,
                  "--init", "--user", "10001:10001", "--read-only",
                  "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777",
-                 "--publish", "127.0.0.1:8000:8000", "--cap-drop", "ALL",
+                 "--publish", f"127.0.0.1:{PORT}:{PORT}", "--cap-drop", "ALL",
                  "--security-opt", "no-new-privileges:true", "--pids-limit", "64", "--memory", "256m"]
     if key:
         arguments += ["--env", "OPENAI_API_KEY=" + KEY]
-    docker(*arguments, IMAGE, capture=True)
+    command = [] if PORT == 8000 else ["python", "-m", "backend.app.container_entry", "--container-bind", "--port", str(PORT)]
+    docker(*arguments, IMAGE, *command, capture=True)
     original = None
     try:
         wait_ready()
@@ -162,8 +163,8 @@ def check_configuration(name):
     assert host["SecurityOpt"] == ["no-new-privileges:true"]
     assert host["PidsLimit"] == 64
     assert host["Memory"] == 256 * 1024 * 1024
-    assert host["PortBindings"] == {"8000/tcp": [{"HostIp": "127.0.0.1", "HostPort": "8000"}]}
-    assert view["NetworkSettings"]["Ports"] == {"8000/tcp": [{"HostIp": "127.0.0.1", "HostPort": "8000"}]}
+    assert host["PortBindings"] == {f"{PORT}/tcp": [{"HostIp": "127.0.0.1", "HostPort": str(PORT)}]}
+    assert {key: value for key, value in view["NetworkSettings"]["Ports"].items() if value} == {f"{PORT}/tcp": [{"HostIp": "127.0.0.1", "HostPort": str(PORT)}]}
     assert not host["Binds"] and not host.get("Mounts")
     assert all(m["Type"] == "tmpfs" and m["Destination"] == "/tmp" for m in view["Mounts"])
     mounts = execute(name, "from pathlib import Path; print(Path('/proc/mounts').read_text())")
@@ -404,7 +405,7 @@ def main():
     assert stopped(PORT)
     assert snapshot() == before_cost
     assert all(p.read_bytes() == raw for p, raw in protected.items())
-    print("PASS: native/container four-variant exact parity, safe serving, actual-image no-key/dummy-key outbound denial, owned negatives, stages/layers/runtime/process/mounts, graceful/forced restart/recreation, protected bytes unchanged")
+    print("PASS: native/container eight-variant exact parity, safe serving, actual-image no-key/dummy-key outbound denial, owned negatives, stages/layers/runtime/process/mounts, graceful/forced restart/recreation, protected bytes unchanged")
     print("LIMIT: inherited lease tests use owned clocks; no accelerated-clock or 30-minute production-container expiry proof. Windows/manual accessibility/human factual review and Epic 4 parser/live proofs remain unverified.")
 
 

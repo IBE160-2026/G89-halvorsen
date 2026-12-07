@@ -254,6 +254,8 @@ class SessionView(Contract):
     summary: AcceptedSummary | None
     quiz_attempt: "QuizAttemptState | None"
     quiz: "AcceptedQuiz | None"
+    flashcard_attempt: "FlashcardAttemptState | None"
+    flashcards: "AcceptedFlashcards | None"
 
 
 class SessionFailure(Contract):
@@ -465,7 +467,7 @@ class QuizAttemptOutcome(RootModel[Annotated[QuizStarted | SessionFailure, Field
     pass
 
 
-SessionView.model_rebuild()
+
 
 
 # Flashcards v1: answer-side source associations, with no practice state or keys.
@@ -587,3 +589,18 @@ class FlashcardInvalid(Contract):
 
 class FlashcardLoadOutcome(RootModel[Annotated[FlashcardAccepted | FlashcardUnavailable | FlashcardInvalid, Field(discriminator="status")]]):
     pass
+
+
+class FlashcardAttemptState(QuizAttemptState):
+    pass
+
+
+class FlashcardStarted(QuizStarted):
+    pass
+
+
+class FlashcardAttemptOutcome(RootModel[Annotated[FlashcardStarted | SessionFailure, Field(discriminator="status")]]):
+    pass
+
+
+SessionView.model_rebuild()
