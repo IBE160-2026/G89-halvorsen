@@ -1,7 +1,60 @@
-import { expect, test } from '@playwright/test'
+import { expect, test as base } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import type { AcceptedFlashcards } from '../src/api/types'
+import type { AcceptedFlashcards, AcceptedQuiz, AcceptedSummary, AcceptedSource } from '../src/api/types'
 import { attempt, handle, hostile, lease, session, sourceSummary, summary } from './fixtures/study/synthetic'
+
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+// Teardown has its own deadline even when the test body times out. The body also
+// keeps its original finally cleanup; ending an owned handle is idempotent.
+const test = base.extend<{ ownedSession: { handle?: string } }>({
+  ownedSession: [async ({ request }, provideOwnedSession) => {
+    const owned: { handle?: string } = {}
+    try { await provideOwnedSession(owned) } finally {
+      if (owned.handle) {
+        const ended = await request.post('/api/study/end', { headers: { 'X-Study-Session': owned.handle }, data: {}, timeout: 5000 })
+        expect(ended.ok()).toBeTruthy()
+        expect(await ended.json()).toEqual({ status: 'ended' })
+      }
+    }
+  }, { timeout: 10000 }],
+})
+const root = fileURLToPath(new URL('../../', import.meta.url))
+// Reuse the production catalogue loaders and validators, never a second validator.
+const approved: Record<string, { summary: AcceptedSummary; quiz: AcceptedQuiz; flashcards: AcceptedFlashcards }> = JSON.parse(execFileSync('uv', ['run', '--locked', 'python', '-c', `
+import json
+from backend.app.demo_assets import load_document, load_candidate
+from backend.app.summary_validation import accept_summary
+from backend.app.quiz_assets import load_quiz
+from backend.app.flashcard_assets import load_flashcards
+document = load_document()
+print(json.dumps({f'{language}/{detail}': {
+    'summary': accept_summary(load_candidate(language, detail), document.snapshot, file_name=document.manifest.file_name, language=language, detail=detail).model_dump(by_alias=True),
+    'quiz': load_quiz(language, detail).root.quiz.model_dump(by_alias=True),
+    'flashcards': load_flashcards(language, detail).root.flashcards.model_dump(by_alias=True)
+} for language in ('nb', 'en') for detail in ('brief', 'detailed')}))
+`], { cwd: root, encoding: 'utf8' }))
+const snapshotBytes = readFileSync(new URL('../../demo/assets/pages.json', import.meta.url))
+expect(createHash('sha256').update(snapshotBytes).digest('hex')).toBe('4183f358829cf667d9a3598cec01c96fcffac43409b5b4bdd1b320e90586f9aa')
+const snapshot = JSON.parse(snapshotBytes.toString('utf8')) as { pages: { physicalPage: number; text: string; sourceEligible: boolean }[] }
+async function assertSources(page: import('@playwright/test').Page, ids: string[], sources: AcceptedSource[]) {
+  const refs = page.getByRole('dialog').locator('.source-reference')
+  await expect(refs).toHaveCount(ids.length)
+  for (const [i, id] of ids.entries()) {
+    const source = sources.find(s => s.id === id)!
+    const original = snapshot.pages.find(p => p.physicalPage === source.physicalPage)!
+    expect(original.sourceEligible).toBe(true)
+    expect(original.text).toContain(source.segments.map(s => s.text).join(''))
+    expect(source.originalLanguage).toBe('nb')
+    await expect(refs.nth(i).locator('.source-file')).toHaveText(`${source.fileName} · Physical page ${source.physicalPage}`)
+    await expect(refs.nth(i).locator('blockquote')).toHaveAttribute('lang', source.originalLanguage)
+    expect(await refs.nth(i).locator('.source-original-segment').allTextContents()).toEqual(source.segments.map(s => s.text))
+    expect(await refs.nth(i).locator('mark').allTextContents()).toEqual(source.segments.filter(s => s.highlighted).map(s => s.text))
+  }
+}
 
 async function start(page: import('@playwright/test').Page, language = 'en', detail = 'brief') {
   await page.goto('/')
@@ -12,23 +65,88 @@ async function start(page: import('@playwright/test').Page, language = 'en', det
   await page.getByRole('button', { name: 'Generate Summary', exact: true }).click()
   await expect(page.locator('.summary-card')).toBeVisible()
 }
+async function practiseQuiz(page: import('@playwright/test').Page, expected: AcceptedQuiz) {
+  await page.getByRole('button', { name: 'Quiz', exact: true }).click()
+  const response = page.waitForResponse(async res => res.url().endsWith('/api/study/session') && !!(await res.json()).session?.quiz)
+  await page.getByRole('button', { name: 'Load saved Quiz', exact: true }).click()
+  const quiz: AcceptedQuiz = (await (await response).json()).session.quiz
+  expect(quiz).toEqual(expected)
+  for (const [index, question] of quiz.questions.entries()) {
+    await expect(page.locator('#quiz-question')).toHaveText(question.question)
+    await expect(page.locator('.quiz-progress')).toHaveText(`Question ${index + 1} of ${quiz.actualCount}`)
+    await expect(page.getByRole('button', { name: 'Confirm answer', exact: true })).toBeDisabled()
+    const selected = index === 0 ? (question.correctOptionIndex + 1) % 4 : question.correctOptionIndex
+    await page.getByRole('radio').nth(selected).check()
+    await expect(page.locator('.quiz-feedback')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Confirm answer', exact: true }).click()
+    await expect(page.getByRole('radio').nth(selected)).toBeDisabled()
+    await expect(page.locator('.quiz-feedback h2')).toHaveText(index === 0 ? 'Incorrect' : 'Correct')
+    if (index === 0) {
+      await expect(page.locator('.quiz-feedback')).toContainText(question.explanation)
+      await expect(page.locator('.quiz-feedback')).toContainText(question.options[question.correctOptionIndex])
+    }
+    const source = page.getByRole('button', { name: 'View source', exact: true })
+    await source.click()
+    await assertSources(page, question.sourceIds, quiz.sources)
+    await page.keyboard.press('Escape')
+    await expect(source).toBeFocused()
+    if (index < quiz.actualCount - 1) await page.getByRole('button', { name: 'Next question', exact: true }).click()
+  }
+  await page.getByRole('button', { name: 'See results', exact: true }).click()
+  const score = `${quiz.actualCount - 1}/${quiz.actualCount} correct · ${Math.round(100 * (quiz.actualCount - 1) / quiz.actualCount)}%`
+  await expect(page.locator('.quiz-score')).toHaveText(score)
+  await expect(page.locator('.quiz-wrong-list li')).toHaveCount(1)
+  await page.locator('.quiz-wrong-list button').click()
+  await expect(page.locator('#quiz-question')).toHaveText(quiz.questions[0].question)
+  await expect(page.locator('.quiz-review-label')).toContainText(score)
+  await page.getByRole('link', { name: 'Home', exact: true }).click()
+  await page.getByRole('button', { name: 'Continue studying' }).click()
+  await expect(page.locator('.quiz-review-label')).toContainText(score)
+  await page.getByRole('button', { name: 'Back to results', exact: true }).click()
+  await page.getByRole('button', { name: 'Restart same Quiz', exact: true }).click()
+  await expect(page.locator('#quiz-question')).toHaveText(quiz.questions[0].question)
+  await expect(page.getByRole('radio', { checked: true })).toHaveCount(0)
+  await expect(page.locator('.quiz-feedback, .quiz-results')).toHaveCount(0)
+  await page.getByRole('radio').nth(2).check()
+}
 for (const language of ['nb', 'en']) for (const detail of ['brief', 'detailed']) for (const order of ['cards-first', 'quiz-first']) {
-  test(`real cards ${language}/${detail}/${order}: recall sources resume end and same set`, async ({ page, request }) => {
-    let realHandle: string | undefined, bundle: AcceptedFlashcards | undefined, calls = 0
-    page.on('response', async response => { if (response.url().endsWith('/api/study/sessions')) realHandle = (await response.json()).sessionHandle })
-    page.on('request', req => { if (req.url().endsWith('/api/study/flashcards')) calls++ })
+  test(`real cards ${language}/${detail}/${order}: recall sources resume end and same set`, async ({ page, request, ownedSession }) => {
+    let realHandle: string | undefined, bundle: AcceptedFlashcards | undefined, calls = 0, quizCalls = 0, summaryCalls = 0, ends = 0
+    page.on('response', async response => { if (response.url().endsWith('/api/study/sessions')) ownedSession.handle = realHandle = (await response.json()).sessionHandle })
+    page.on('request', req => { if (req.url().endsWith('/api/study/flashcards')) calls++; if (req.url().endsWith('/api/study/quiz')) quizCalls++; if (req.url().endsWith('/api/study/summary')) summaryCalls++; if (req.url().endsWith('/api/study/end')) ends++ })
+    const nonControlRequests: string[] = []
+    let interacting = false
+    page.on('request', req => {
+      const url = new URL(req.url())
+      const allowed = ['/api/health', '/api/study/sessions', '/api/study/summary', '/api/study/quiz', '/api/study/flashcards', '/api/study/session', '/api/study/heartbeat', '/api/study/end']
+      if (interacting && !allowed.includes(url.pathname)) nonControlRequests.push(`${req.method()} ${url.pathname}`)
+      if (interacting && url.origin !== new URL(page.url()).origin && !['about:', 'data:'].includes(url.protocol)) nonControlRequests.push('nonlocal-request')
+    })
     try {
+      const summaryResponse = page.waitForResponse(async res => res.url().endsWith('/api/study/session') && !!(await res.json()).session?.summary)
       await start(page, language, detail)
-      if (order === 'quiz-first') {
-        await page.getByRole('button', { name: 'Quiz', exact: true }).click()
-        await page.getByRole('button', { name: 'Load saved Quiz', exact: true }).click()
-        await page.getByRole('radio').nth(2).check()
+      interacting = true
+      const selected = approved[`${language}/${detail}`]
+      const acceptedSummary: AcceptedSummary = (await (await summaryResponse).json()).session.summary
+      expect(acceptedSummary).toEqual(selected.summary)
+      expect([acceptedSummary.language, acceptedSummary.detail]).toEqual([language, detail])
+      await expect(page.locator('.summary-card')).toHaveAttribute('lang', language)
+      await expect(page.locator('.summary-card .document-info')).toContainText(detail === 'brief' ? 'Brief' : 'Detailed')
+      const originalSummary = await page.locator('.summary-card').textContent()
+      const explanations = acceptedSummary.blocks.flatMap(block => block.type === 'prose' ? [block] : block.type === 'list' ? block.items : [])
+      for (const [i, explanation] of explanations.entries()) {
+        await page.getByRole('button', { name: `View source for explanation ${i + 1}`, exact: true }).click()
+        await assertSources(page, explanation.sourceIds, acceptedSummary.sources)
+        await page.keyboard.press('Escape')
       }
+      if (order === 'quiz-first') await practiseQuiz(page, selected.quiz)
       await page.getByRole('button', { name: 'Flashcards', exact: true }).click()
       expect(calls).toBe(0)
       const response = page.waitForResponse(async res => res.url().endsWith('/api/study/session') && !!(await res.json()).session?.flashcards)
       await page.getByRole('button', { name: 'Load saved Flashcards' }).click()
       bundle = (await (await response).json()).session.flashcards
+      expect(bundle).toEqual(selected.flashcards)
+      expect(bundle!.language).toBe(language)
       for (let index = 0; index < bundle!.actualCount; index++) {
         await expect(page.locator('.card-progress')).toHaveText(`Card ${index + 1} of ${bundle!.actualCount} · Front`)
         await expect(page.locator('#card-prompt')).toHaveText(bundle!.cards[index].front)
@@ -36,16 +154,15 @@ for (const language of ['nb', 'en']) for (const detail of ['brief', 'detailed'])
         else await expect(page.getByRole('button', { name: 'Previous card' })).toBeEnabled()
         await expect(page.locator('.card-answer')).toHaveCount(0)
         await expect(page.getByRole('button', { name: 'View source', exact: true })).toHaveCount(0)
+        if (index > 0) await expect(page.locator('#card-prompt')).toBeFocused()
         await page.getByRole('button', { name: 'Reveal answer' }).focus()
+        await expect(page.getByRole('button', { name: 'Reveal answer' })).toBeFocused()
         await page.keyboard.press('Enter')
         await expect(page.locator('.card-answer')).toHaveText(bundle!.cards[index].answer.text)
         await expect(page.locator('#card-answer')).toBeFocused()
         const source = page.getByRole('button', { name: 'View source', exact: true })
         await source.click()
-        const panel = page.getByRole('dialog')
-        const refs = bundle!.cards[index].answer.sourceIds
-        await expect(panel.locator('.source-reference')).toHaveCount(refs.length)
-        for (const [i, id] of refs.entries()) expect((await panel.locator('.source-reference').nth(i).locator('.source-original-segment').allTextContents()).join('')).toBe(bundle!.sources.find(s => s.id === id)!.segments.map(s => s.text).join(''))
+        await assertSources(page, bundle!.cards[index].answer.sourceIds, bundle!.sources)
         await page.keyboard.press('Escape')
         await expect(source).toBeFocused()
         await expect(page.locator('.card-answer')).toBeVisible()
@@ -78,10 +195,33 @@ for (const language of ['nb', 'en']) for (const detail of ['brief', 'detailed'])
       await expect(page.locator('.card-progress')).toContainText(`Card 1 of ${bundle!.actualCount} · Front`)
       await page.getByRole('button', { name: 'Quiz', exact: true }).click()
       if (order === 'quiz-first') await expect(page.getByRole('radio').nth(2)).toBeChecked()
-      else { await page.getByRole('button', { name: 'Load saved Quiz' }).click(); await expect(page.getByRole('radio')).toHaveCount(4) }
+      else await practiseQuiz(page, selected.quiz)
       await page.getByRole('button', { name: 'Flashcards', exact: true }).click()
-      await expect(page.locator('.card-progress')).toContainText('Card 1')
-      expect(calls).toBe(1)
+      await expect(page.locator('.card-progress')).toHaveText(`Card 1 of ${bundle!.actualCount} · Front`)
+      await expect(page.locator('#card-prompt')).toHaveText(bundle!.cards[0].front)
+      await expect(page.locator('.card-answer')).toHaveCount(0)
+      await expect(page.getByRole('button', { name: 'View source', exact: true })).toHaveCount(0)
+      await page.getByRole('button', { name: 'Summary', exact: true }).click()
+      await expect(page.locator('.summary-card')).toHaveText(originalSummary)
+      await page.getByRole('button', { name: 'Quiz', exact: true }).click()
+      await expect(page.getByRole('radio').nth(2)).toBeChecked()
+      await page.getByRole('button', { name: 'New session', exact: true }).click()
+      await page.getByRole('button', { name: 'Cancel', exact: true }).click()
+      await expect(page.getByRole('radio').nth(2)).toBeChecked()
+      await page.getByRole('button', { name: 'New session', exact: true }).click()
+      const ending = page.waitForResponse(res => res.url().endsWith('/api/study/end'))
+      await page.getByRole('button', { name: 'Start new session', exact: true }).click()
+      const ended = await ending
+      expect(ended.ok()).toBeTruthy()
+      expect(await ended.json()).toEqual({ status: 'ended' })
+      const oldSession = await request.get('/api/study/session', { headers: { 'X-Study-Session': realHandle! } })
+      expect(await oldSession.json()).toEqual({ status: 'rejected', code: 'unavailable' })
+      await expect(page.getByRole('heading', { name: 'Choose your saved summary' })).toBeVisible()
+      await expect(page.getByRole('checkbox')).not.toBeChecked()
+      await expect(page.getByRole('button', { name: 'Quiz', exact: true })).toBeDisabled()
+      await expect.poll(() => ends).toBe(1)
+      expect([summaryCalls, quizCalls, calls]).toEqual([1, 1, 1])
+      expect(nonControlRequests).toEqual([])
     } finally { if (realHandle) await request.post('/api/study/end', { headers: { 'X-Study-Session': realHandle }, data: {} }) }
   })
 }

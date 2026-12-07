@@ -1,5 +1,7 @@
 # Åpne punkter
 
+- [x] 2026-12-07 [AI Study Buddy – historie 3.3](967-2026-12-07-18-19-47-ai-study-buddy-historie-3-3.md) — Draft klar ved obligatorisk BMAD Checkpoint 1. README-/integrasjonstest-/handoff-arbeid følger etter godkjenning. Full demo-readiness og Epic 3-avslutning krever videre faktisk fag-/plattform-/tilgjengelighets-/observert UJ-1-bevis eller ærlig blokkert status, samt samlet manuell gjennomgang. (løst 2026-12-07: implementert, testet og obligatorisk Build-review fullført; gjeldende akseptansegap står separat.)
+
 - [x] 2026-12-07 [AI Study Buddy – historie 3.2](968-2026-12-07-17-39-41-ai-study-buddy-historie-3-2.md) — Draft-spesifikasjon klar ved obligatorisk BMAD Checkpoint 1; implementering, integrerte tester og Build-review følger etter godkjenning. Samlet manuell Epic 3-gjennomgang og eksisterende bevisgap videreføres. (løst 2026-12-07: godkjent og implementert med obligatorisk review; sluttkontroller består.)
 
 - [x] 2026-12-07 [AI Study Buddy – historie 3.1](969-2026-12-07-17-08-00-ai-study-buddy-historie-3-1.md) — Kontekst og konkret draft-spesifikasjon er laget. Obligatorisk BMAD Checkpoint 1 krever godkjenning før implementering, tester og kort-/original-/kildebevis. Samlet manuell Epic 3-gjennomgang følger etter alle tre historiene; eksisterende bevisgap videreføres. (løst 2026-12-07: spesifikasjonen ble godkjent og implementert; gjeldende manuell oppfølging står separat nedenfor.)
@@ -60,3 +62,5 @@
 - [ ] 2026-12-07 [AI Study Buddy – historie 3.1](969-2026-12-07-17-08-00-ai-study-buddy-historie-3-1.md) — Lagrede kort, obligatorisk trelags review og 454 backendtester er verifisert. Separat menneskelig original-PDF fag-/støtteaksept og samlet manuell Epic 3-gjennomgang etter alle historiene gjenstår; tidligere plattform-/tilgjengelighetsgap og filinnleserrace er uendret. Ingen ny Docker-image/layer-/hostkjøring er påstått.
 
 - [ ] 2026-12-07 [AI Study Buddy – historie 3.2](968-2026-12-07-17-39-41-ai-study-buddy-historie-3-2.md) — Samlet manuell Epic 3-aksept og uutførte menneskelige original-/plattform-/tilgjengelighets-/brukerreisekontroller gjenstår. 474 backend/137 native/31 Docker-korttester og trelags review består; ingen nye utsatte funn. Eksisterende filinnleserrace videreføres separat.
+
+- [ ] 2026-12-07 [Epic 3 – samlet manuell gjennomgang](967-2026-12-07-18-19-47-ai-study-buddy-historie-3-3.md) — Stories 3.1–3.3 er implementert/review. Samlet manuell aksept, menneskelig fag-/kildeaksept, native Windows, faktisk device/zoom/skjermleser, tillatt observert UJ-1 og original oppgave/rubrikk/frist gjenstår; ny fixed-port Compose-livssyklus krever ledig 8000. Komplett demo-readiness er blokkert; se epic-3-acceptance-2026-12-07.md. Eksisterende filinnleserrace videreføres separat.

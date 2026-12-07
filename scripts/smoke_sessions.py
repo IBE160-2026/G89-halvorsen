@@ -49,45 +49,42 @@ def verify_variants(port):
     from backend.app.flashcard_assets import load_flashcards
     for language in ("nb", "en"):
         for detail in ("brief", "detailed"):
-            _, admitted = contact(port, "sessions", body={**REQUEST, "language": language, "detail": detail})
-            assert admitted["status"] == "created"
-            handle = admitted["sessionHandle"]
-            assert contact(port, "summary", handle=handle, body={})[1]["status"] == "loading"
-            actual = material(port, handle)["session"]["summary"]
-            expected = accept_summary(load_candidate(language, detail), document.snapshot,
-                                      file_name=document.manifest.file_name,
-                                      language=language, detail=detail).model_dump(by_alias=True)
-            assert actual == expected, "Accepted saved variant/source bundle differs"
-            assert all(any(s["highlighted"] for s in source["segments"]) for source in actual["sources"])
-            # Reading/navigation alone never admits Quiz; one explicit request does.
-            assert contact(port, "session", handle=handle)[1]["session"]["quiz"] is None
-            admitted_quiz = contact(port, "quiz", handle=handle, body={})[1]
-            assert admitted_quiz["status"] == "loading"
-            assert contact(port, "quiz", handle=handle, body={})[1]["attemptId"] == admitted_quiz["attemptId"]
-            deadline = time.monotonic() + 5
-            while time.monotonic() < deadline:
-                quiz_view = contact(port, "session", handle=handle)[1]["session"]
-                if quiz_view["quizAttempt"]["status"] != "loading": break
-                time.sleep(.02)
-            assert quiz_view["quizAttempt"]["status"] == "accepted"
-            assert quiz_view["quiz"] == load_quiz(language, detail).root.quiz.model_dump(by_alias=True)
-            assert quiz_view["summary"] == actual
-            assert quiz_view["flashcards"] is None
-            admitted_cards = contact(port, "flashcards", handle=handle, body={})[1]
-            assert admitted_cards["status"] == "loading"
-            assert contact(port, "flashcards", handle=handle, body={})[1]["attemptId"] == admitted_cards["attemptId"]
-            deadline = time.monotonic() + 5
-            while time.monotonic() < deadline:
-                card_view = contact(port, "session", handle=handle)[1]["session"]
-                if card_view["flashcardAttempt"]["status"] != "loading": break
-                time.sleep(.02)
-            assert card_view["flashcardAttempt"]["status"] == "accepted"
-            assert card_view["flashcards"] == load_flashcards(language, detail).root.flashcards.model_dump(by_alias=True)
-            assert card_view["summary"] == actual and card_view["quiz"] == quiz_view["quiz"]
-            assert contact(port, "flashcards", handle=handle, body={"answer": "owned-invalid"})[0] == 422
-            assert contact(port, "quiz", handle=handle, body={"answer": 0})[0] == 422
-            assert contact(port, "end", handle=handle, body={})[1] == {"status": "ended"}
-            assert contact(port, "session", handle=handle)[1]["code"] == "unavailable"
+            for order in (("quiz", "flashcards"), ("flashcards", "quiz")):
+                _, admitted = contact(port, "sessions", body={**REQUEST, "language": language, "detail": detail})
+                assert admitted["status"] == "created"
+                handle = admitted["sessionHandle"]
+                assert contact(port, "summary", handle=handle, body={})[1]["status"] == "loading"
+                actual = material(port, handle)["session"]["summary"]
+                expected = accept_summary(load_candidate(language, detail), document.snapshot,
+                                          file_name=document.manifest.file_name,
+                                          language=language, detail=detail).model_dump(by_alias=True)
+                assert actual == expected, "Accepted saved variant/source bundle differs"
+                assert all(any(s["highlighted"] for s in source["segments"]) for source in actual["sources"])
+                expected_functions = {
+                    "quiz": load_quiz(language, detail).root.quiz.model_dump(by_alias=True),
+                    "flashcards": load_flashcards(language, detail).root.flashcards.model_dump(by_alias=True),
+                }
+                retained = {"summary": actual}
+                for function in order:
+                    view = contact(port, "session", handle=handle)[1]["session"]
+                    assert view[function] is None
+                    admitted_function = contact(port, function, handle=handle, body={})[1]
+                    assert admitted_function["status"] == "loading"
+                    assert contact(port, function, handle=handle, body={})[1]["attemptId"] == admitted_function["attemptId"]
+                    attempt = "quizAttempt" if function == "quiz" else "flashcardAttempt"
+                    deadline = time.monotonic() + 5
+                    while time.monotonic() < deadline:
+                        view = contact(port, "session", handle=handle)[1]["session"]
+                        if view[attempt]["status"] != "loading": break
+                        time.sleep(.02)
+                    assert view[attempt]["status"] == "accepted"
+                    assert view[function] == expected_functions[function]
+                    assert all(view[name] == value for name, value in retained.items())
+                    retained[function] = view[function]
+                assert contact(port, "flashcards", handle=handle, body={"answer": "owned-invalid"})[0] == 422
+                assert contact(port, "quiz", handle=handle, body={"answer": 0})[0] == 422
+                assert contact(port, "end", handle=handle, body={})[1] == {"status": "ended"}
+                assert contact(port, "session", handle=handle)[1]["code"] == "unavailable"
     assert contact(port, "heartbeat", body={})[1]["code"] == "unavailable"
     assert contact(port, "sessions", body={**REQUEST, "acknowledged": False})[0] == 422
 
@@ -127,7 +124,7 @@ def main():
         assert contact(port, "session", handle=prior_handle)[1]["code"] == "unavailable"
     assert snapshot() == before_cost
     assert before_assets == {p: p.read_bytes() for folder in protected for p in folder.rglob("*") if p.is_file()}
-    print("PASS: native no-key/dummy-key session isolation, two-workspace admission, fixed saved Summary/Quiz/Flashcards variants, deduplicated Quiz/Flashcards requests, heartbeat, safe repeated ending, clean shutdown/restart; no external traffic or protected-file/cost changes.")
+    print("PASS: native no-key/dummy-key session isolation, two-workspace admission, four fixed choices × both saved Quiz/Flashcards request orders, deduplicated Quiz/Flashcards requests, heartbeat, safe repeated ending, clean shutdown/restart; no external traffic or protected-file/cost changes.")
 
 
 if __name__ == "__main__":

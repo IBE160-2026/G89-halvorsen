@@ -156,8 +156,11 @@ def test_recreate_starts_with_accepted_summary(monkeypatch):
     assert len(recreated) == 1
 
 
-def test_default_image_launcher_probe_runs_for_no_key_and_dummy_key(tmp_path, monkeypatch):
-    keys, probes = [], []
+@pytest.mark.parametrize("isolated", [False, True])
+def test_default_image_launcher_probe_runs_for_no_key_and_dummy_key(tmp_path, monkeypatch, isolated):
+    keys, probes, configurations, compose_calls = [], [], [], []
+    monkeypatch.setattr(smoke, "PORT", 49123)
+    monkeypatch.setattr(smoke, "available_port", lambda: 49124)
     monkeypatch.setattr(smoke, "ROOT", tmp_path)
     monkeypatch.setattr(smoke, "snapshot", lambda: {})
     monkeypatch.setattr(smoke, "stopped", lambda _: True)
@@ -172,11 +175,20 @@ def test_default_image_launcher_probe_runs_for_no_key_and_dummy_key(tmp_path, mo
         yield "keyed" if key else "keyless"
 
     monkeypatch.setattr(smoke, "running", native)
-    monkeypatch.setattr(smoke, "compose_service", native)
+    @contextmanager
+    def compose_service():
+        compose_calls.append(smoke.PORT)
+        yield
+
+    monkeypatch.setattr(smoke, "compose_service", compose_service)
     monkeypatch.setattr(smoke, "guarded_container", container)
     monkeypatch.setattr(smoke, "launcher_probe", lambda name: probes.append(name))
+    monkeypatch.setattr(smoke, "check_configuration", lambda name: configurations.append(name))
     for name in ("require_native_build", "sentinel_preflight", "local_engine", "verify_serving", "verify_variants",
                  "inspect_stages_and_layers", "negative_assets", "assert_no_layer_study", "verify_compose_service"):
         monkeypatch.setattr(smoke, name, lambda *_args, **_kw: None)
-    smoke.main()
+    smoke.main(["--isolated-port"] if isolated else [])
     assert keys == [False, True] and probes == ["keyless", "keyed"]
+    assert configurations == ["keyless", "keyed"]
+    assert smoke.PORT == (49124 if isolated else 8000)
+    assert compose_calls == ([] if isolated else [8000])

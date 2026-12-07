@@ -5,6 +5,7 @@ owned negative copies inside disposable tmpfs. Never mounts study/cost directori
 The permanent same-process saved-container launcher denies ordinary Python
 socket/DNS outbound operations. This is not a namespace firewall or arbitrary-code sandbox.
 """
+import argparse
 from contextlib import contextmanager
 import hashlib
 import json
@@ -20,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.docker_demo import (IMAGE, PLATFORM, SENTINELS, build,
                                compose, docker, local_engine, read_manifest, sentinel_preflight)
-from scripts.smoke_bootstrap import KEY, fetch, running, snapshot, stopped, verify_serving
+from scripts.smoke_bootstrap import KEY, available_port, fetch, running, snapshot, stopped, verify_serving
 from scripts.smoke_sessions import REQUEST, contact, material, verify_variants
 
 PORT = 8000
@@ -379,7 +380,13 @@ def require_native_build():
         raise SystemExit(message)
 
 
-def main():
+def main(argv=()):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--isolated-port', action='store_true',
+                        help='Use an owned free port; omit fixed-port Compose lifecycle checks.')
+    args = parser.parse_args(argv)
+    global PORT
+    PORT = available_port() if args.isolated_port else 8000
     require_native_build()
     sentinel_preflight()
     local_engine()
@@ -396,16 +403,20 @@ def main():
     for key in (False, True):
         with guarded_container(key=key) as name:
             launcher_probe(name)
+            check_configuration(name)
             verify_serving(PORT)
             verify_variants(PORT)
             negative_assets(name)
             assert_no_layer_study(name)
-    with compose_service():
-        verify_compose_service()
+    if not args.isolated_port:
+        with compose_service():
+            verify_compose_service()
+    else:
+        print("LIMIT: isolated-port run omits fixed-port Compose stop/kill/recreation; reuse only unchanged revision-bound lifecycle evidence or rerun with port 8000 free.")
     assert stopped(PORT)
     assert snapshot() == before_cost
     assert all(p.read_bytes() == raw for p, raw in protected.items())
-    print("PASS: native/container eight-variant exact parity, safe serving, actual-image no-key/dummy-key outbound denial, owned negatives, stages/layers/runtime/process/mounts, graceful/forced restart/recreation, protected bytes unchanged")
+    print("PASS: native/container eight-variant exact parity, safe serving, actual-image no-key/dummy-key outbound denial, owned negatives, stages/layers/runtime/process/mounts, protected bytes unchanged (Compose lifecycle runs only in fixed-port mode)")
     print("LIMIT: inherited lease tests use owned clocks; no accelerated-clock or 30-minute production-container expiry proof. Windows/manual accessibility/human factual review and Epic 4 parser/live proofs remain unverified.")
 
 
@@ -455,4 +466,4 @@ def compose_id():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

@@ -19,6 +19,24 @@ There is no runtime PDF processing, AI generation, provider integration or persi
 content. No API key, paid account, cost file, database or other service is needed.
 An unrelated key in your host environment cannot enable a live mode.
 
+### Examiner journey and acceptance
+
+Follow the locked native setup below, then choose the approved PDF, **Bokmål** or
+**English**, **Brief** or **Detailed**, and acknowledge the document. Load Summary
+and inspect **View source**. Visit Quiz and Flashcards in either order; each requires
+its explicit **Load saved** action. In Quiz select an answer, **Confirm answer**,
+inspect feedback/sources, complete the set, then open results, review and
+**Restart same Quiz**. For every card recall before **Reveal answer**, inspect its
+sources, continue to **Finish cards**, then **Restart the same cards**. Return via
+Home/**Continue studying**; cancel New session to keep progress, then confirm
+**Start new session** to clear it. Changed language/detail requires a fresh session.
+
+The [dated acceptance record](_bmad-output/implementation-artifacts/epic-3-acceptance-2026-12-07.md)
+identifies exact delivered assets, revision-bound checks and blocked requirements.
+Automated saved playback does not establish complete-demo readiness: native Windows,
+human factual review, real device/zoom/screen-reader checks and an observed permitted
+UJ-1 walkthrough remain blocked until performed. Epic 3 stays open for manual review.
+
 ### Reading and ending a temporary session
 
 On Home, choose the demo PDF, study language and detail explicitly, then acknowledge
@@ -133,11 +151,11 @@ Press **Ctrl+C** in the server terminal to shut down. Repeat the final command t
 restart; no hidden service or persisted session is needed. The server listens on
 IPv4 loopback only and starts no reload supervisor or extra API worker.
 
-### Optional Docker demonstration — Story 1.6
+### Optional Docker demonstration
 
 Native startup above remains independent of Docker. The optional image packages the
-same four approved Summary variants, original-source reader and temporary sessions.
-It adds no live processing, account/key setup, practice functions or persistent data.
+same eight approved variants (four Summaries, two Quizzes and two Flashcards sets),
+original-source reader, practice functions and temporary sessions. It needs no key or paid account.
 
 The observed container target is **Docker Desktop on macOS Apple arm64**, local
 `desktop-linux` Unix socket, building/running **linux/arm64**. Other Docker hosts,
@@ -190,7 +208,7 @@ recursive directory/glob entries to the manifest.
 
 The pinned Node/npm stage builds the UI; the pinned Python/uv stage installs only
 locked production dependencies. The final image contains Python, the built UI,
-backend application and exactly seven approved asset files. Node, uv, parsers,
+backend application and exactly thirteen approved asset files (PDF, page snapshot, three manifests and eight variants). Node, uv, parsers,
 provider SDKs, tests, planning/logs, private PDFs/extracts, `.env`, `.git`, caches and
 the entire `.local` cost directory/sidecars are excluded from application delivery.
 Base operating-system files and Python standard tooling remain in the official
@@ -225,12 +243,17 @@ npm --prefix frontend run build
 uv run --locked python scripts/smoke_containers.py
 ```
 
+If port 8000 belongs to another session, preserve it and run
+`uv run --locked python scripts/smoke_containers.py --isolated-port` for owned-free-port
+native/container parity, safety and asset checks. This mode explicitly omits fixed-port
+Compose stop/kill/recreation; it does not establish new lifecycle evidence.
+
 The comparison fails early with setup instructions if the host build is missing,
 before any Docker action. Docker `build` and `up` themselves still require no host
 `frontend/dist`; the image builds and verifies its own UI.
 
 This builds/inspects local stage artifacts, checks the actual runtime filesystem,
-process/configuration/mounts/layers, compares all four accepted variants and sources
+process/configuration/mounts/layers, compares all four fixed choices in both Quiz/Flashcards request orders and their sources
 through shared native/container assertions, tests no-key/dummy-key behavior and
 owned negative asset copies in tmpfs, and measures graceful/forced stop/restart and
 recreation. Temporary inspection images stay local. It never imports private inputs.
@@ -250,6 +273,13 @@ try { npm --prefix frontend run test:e2e }
 finally { Remove-Item Env:PLAYWRIGHT_EXTERNAL_SERVER -ErrorAction SilentlyContinue }
 ```
 
+For an owned alternate native port, start the built server with `--port 8001` and
+set `PLAYWRIGHT_BASE_URL=http://127.0.0.1:8001` together with
+`PLAYWRIGHT_EXTERNAL_SERVER=1` for the browser command. On PowerShell set/remove both
+environment variables using the same try/finally pattern above. Preserve any existing
+service owned by another session. To repeat just the complete eight-cell journey,
+append `-- --grep "real cards"` to `npm --prefix frontend run test:e2e`.
+
 This mode starts no Vite/API process and skips only the source-mutating Vite/HMR
 case. The default browser command below retains full development/proxy/HMR coverage.
 Browser tests include owned route/clock fixtures; they are distinct from actual
@@ -258,11 +288,11 @@ human source-support review and later parser/live-cost proofs remain unverified
 until executed. Exact observed delivery results and limitations are recorded in
 [`story-1-6-verification-2026-12-04.md`](_bmad-output/implementation-artifacts/story-1-6-verification-2026-12-04.md).
 
-A diagnosed large-response regression was fixed in the container-only guard:
+Historical Story 1.6 evidence (4 December 2026): a large-response regression was fixed in the container-only guard:
 CPython 3.14 uses `sendmsg` to drain buffered TCP replies. The guard now permits
 that operation only without a destination on an already connected INET stream;
 new connects, DNS, sendto and addressed/datagram/unconnected sendmsg remain denied.
-Native and rebuilt-container JS bodies now agree completely (262,579 bytes and
+That native and rebuilt-container revision agreed completely (262,579 bytes and
 SHA-256), including Connection: close and range checks. Regression tests force
 real buffered delivery of 8 MiB; no compression, static-file chunk size, serving
 middleware, dependencies or Docker security settings were changed to hide it.
