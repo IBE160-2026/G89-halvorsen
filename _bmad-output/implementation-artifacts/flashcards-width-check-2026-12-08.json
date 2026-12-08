@@ -1,0 +1,149 @@
+{
+  "statesPassed": 168,
+  "groups": [
+    {
+      "viewport": 1440,
+      "language": "nb",
+      "checkedStates": 21,
+      "faceX": 314,
+      "faceWidth": 812,
+      "headerAndSessionInfoIdentical": true,
+      "horizontalOverflow": false,
+      "requestedStates": [
+        "3-front",
+        "3-back",
+        "6-front",
+        "6-back",
+        "7-front",
+        "7-back",
+        "complete"
+      ]
+    },
+    {
+      "viewport": 1440,
+      "language": "en",
+      "checkedStates": 21,
+      "faceX": 314,
+      "faceWidth": 812,
+      "headerAndSessionInfoIdentical": true,
+      "horizontalOverflow": false,
+      "requestedStates": [
+        "3-front",
+        "3-back",
+        "6-front",
+        "6-back",
+        "7-front",
+        "7-back",
+        "complete"
+      ]
+    },
+    {
+      "viewport": 1280,
+      "language": "nb",
+      "checkedStates": 21,
+      "faceX": 234,
+      "faceWidth": 812,
+      "headerAndSessionInfoIdentical": true,
+      "horizontalOverflow": false,
+      "requestedStates": [
+        "3-front",
+        "3-back",
+        "6-front",
+        "6-back",
+        "7-front",
+        "7-back",
+        "complete"
+      ]
+    },
+    {
+      "viewport": 1280,
+      "language": "en",
+      "checkedStates": 21,
+      "faceX": 234,
+      "faceWidth": 812,
+      "headerAndSessionInfoIdentical": true,
+      "horizontalOverflow": false,
+      "requestedStates": [
+        "3-front",
+        "3-back",
+        "6-front",
+        "6-back",
+        "7-front",
+        "7-back",
+        "complete"
+      ]
+    },
+    {
+      "viewport": 390,
+      "language": "nb",
+      "checkedStates": 21,
+      "faceX": 32,
+      "faceWidth": 326,
+      "headerAndSessionInfoIdentical": true,
+      "horizontalOverflow": false,
+      "requestedStates": [
+        "3-front",
+        "3-back",
+        "6-front",
+        "6-back",
+        "7-front",
+        "7-back",
+        "complete"
+      ]
+    },
+    {
+      "viewport": 390,
+      "language": "en",
+      "checkedStates": 21,
+      "faceX": 32,
+      "faceWidth": 326,
+      "headerAndSessionInfoIdentical": true,
+      "horizontalOverflow": false,
+      "requestedStates": [
+        "3-front",
+        "3-back",
+        "6-front",
+        "6-back",
+        "7-front",
+        "7-back",
+        "complete"
+      ]
+    },
+    {
+      "viewport": 320,
+      "language": "nb",
+      "checkedStates": 21,
+      "faceX": 32,
+      "faceWidth": 256,
+      "headerAndSessionInfoIdentical": true,
+      "horizontalOverflow": false,
+      "requestedStates": [
+        "3-front",
+        "3-back",
+        "6-front",
+        "6-back",
+        "7-front",
+        "7-back",
+        "complete"
+      ]
+    },
+    {
+      "viewport": 320,
+      "language": "en",
+      "checkedStates": 21,
+      "faceX": 32,
+      "faceWidth": 256,
+      "headerAndSessionInfoIdentical": true,
+      "horizontalOverflow": false,
+      "requestedStates": [
+        "3-front",
+        "3-back",
+        "6-front",
+        "6-back",
+        "7-front",
+        "7-back",
+        "complete"
+      ]
+    }
+  ]
+}

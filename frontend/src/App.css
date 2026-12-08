@@ -252,7 +252,7 @@ button.primary:disabled { background: #e1e5e9; border-color: #737e8b; color: #59
 }
 
 .flashcards-canvas { background: #fbf7e5; }
-.flashcards-page { max-width: 860px; margin: 0 auto; padding: 32px 24px; }
+.flashcards-page { width: 100%; max-width: 860px; margin: 0 auto; padding: 32px 24px; }
 .flashcards-page header { margin-bottom: 28px; }
 .flashcard-face { background: #fff; border: 1px solid #d5ceac; border-radius: 22px; padding: 32px; text-align: center; overflow-wrap: anywhere; }
 .flashcard-face h2 { line-height: 1.5; }

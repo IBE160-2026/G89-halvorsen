@@ -32,7 +32,7 @@
     "frontend/index.html": "0ee87d564091c7105fa515f334eec028c7d7331f3d3c37b66b9c8e7f6f540261",
     "frontend/package-lock.json": "24d1d272acd144cf6a9f5d0addac665b8b0df59f0f524a3f13912a7201acd8d4",
     "frontend/package.json": "db8cff90adc42ce9c454e8fbef69043710ff0e7639348172183f772f0403c949",
-    "frontend/src/App.css": "b2a620c9adca63f34d42b9b5d9f8a79e21d98107b10b95a8502a3ed9120c8334",
+    "frontend/src/App.css": "0e69db3d528ff48fbf80b9cb24af6514dc32f3c5313b045927b81164a0a3a65e",
     "frontend/src/App.tsx": "ff1692ce6ee17694456b641fced90aa389625cdc84f8990cc686d4dd71513607",
     "frontend/src/api/client.ts": "7ca0a3aabd5db7ccfaf7d29c8e5a37e137ca7130f3f492198833d3d8a383cbe9",
     "frontend/src/api/schema.json": "896993eb638ab237b2b09805f9a66d321855cd48466ab34d6de436e9af11d131",
