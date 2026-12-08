@@ -97,3 +97,7 @@ user documents and approval history. No original/private evidence was deleted.
 Codex editorial review is separate from source-location validation and independent
 human sign-off. Earlier human/platform gaps remain; manual Epic 3 review follows all
 three stories. No learning-gain claim follows from these saved assets.
+
+## Owner publication instruction — 2026-12-08
+
+After manual Epic 3 functional/layout review, Camilla instructs pushing the reviewed local history to origin/main if the security audit passes. This explicitly authorizes this delivery's approved PDF derivative, reviewed saved Flashcards assets and content-safe code/docs/logs under the recorded uses. Only the exact already approved demo PDF qualifies; no private original/test PDF, raw evidence, environment/credential/cost file, new licence or provider processing is authorized. Previous no-push statements remain historical for their earlier stages.

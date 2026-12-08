@@ -54,3 +54,7 @@ Final controlled image: `sha256:5bbb8dd98da21301a2b3c2de4b565afc9ca17efa874f0ad8
 | `demo/assets/pages.json` | `4183f358829cf667d9a3598cec01c96fcffac43409b5b4bdd1b320e90586f9aa` |
 | `demo/assets/flashcards/nb.json` | `2fbbbda6d654bdf3ddc91a972923f4a6ae494e9168dd1e5f5b0fdd9f9ab90914` |
 | `demo/assets/flashcards/en.json` | `a598cf2a81e44516ee4e87b6a8087b1cdf3a611a2f7369aa7147836799a50deb` |
+
+## Owner follow-up — 2026-12-08
+
+Camilla reports completed manual Epic 3 functional review and accepts Flashcards/layout behavior. Sprint Story is done by [dated owner closure](epic-3-acceptance-2026-12-08.md). This supersedes pending aggregate functional acceptance only; unreported factual/platform/accessibility/observed checks remain unverified, and these original results retain their recorded revision scope.

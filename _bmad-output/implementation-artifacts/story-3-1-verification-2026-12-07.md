@@ -98,3 +98,7 @@ owns full post-review verification. No wider suite was rerun for these correctio
 ## Final parent Build review and verification
 
 All three mandatory layers completed. Eleven findings received individual verdicts in the spec; applicable fixes are complete, with no new deferred issue. Parent inspected the staged diff and follow-up fixes and audited every matrix row against executed tests. Final post-patch suite: **454/454 passed**, no errors/failures/skips; 82 Flashcards cases. Contract drift, lint/build, all eight saved variants and exact 53-file context pass. Sanitized durable per-case outcomes: `story-3-1-test-results.json`. Source assets and resolver remain unchanged. Existing reader/platform/human gaps remain as stated; sprint stays review for aggregate Epic 3 acceptance.
+
+## Owner follow-up — 2026-12-08
+
+Camilla reports completed manual Epic 3 functional review and accepts Flashcards/layout behavior. Sprint Story is done by [dated owner closure](epic-3-acceptance-2026-12-08.md). This supersedes pending aggregate functional acceptance only; unreported factual/platform/accessibility/observed checks remain unverified, and these original results retain their recorded revision scope.

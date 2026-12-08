@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-01-2026 19:51
-last_updated: 12-07-2026 19:04
+last_updated: 12-08-2026 10:47
 project: G89-halvorsen
 project_key: NOKEY
 tracking_system: file-system
@@ -57,10 +57,11 @@ development_status:
   2-3-see-my-quiz-result-review-answers-and-restart-the-same-quest: done
   epic-2-retrospective: optional
 
-  epic-3: in-progress
-  3-1-prepare-reviewed-saved-flashcards-with-source-backed-answers: review
-  3-2-practise-recall-with-front-back-cards-and-resume-the-same-se: review
-  3-3-run-the-complete-key-free-study-demo-from-readme-with-verifi: review
+  # Owner functional review/closure 2026-12-08; unreported manual/platform evidence remains unverified in dated acceptance.
+  epic-3: done
+  3-1-prepare-reviewed-saved-flashcards-with-source-backed-answers: done
+  3-2-practise-recall-with-front-back-cards-and-resume-the-same-se: done
+  3-3-run-the-complete-key-free-study-demo-from-readme-with-verifi: done
   epic-3-retrospective: optional
 
   epic-4: backlog

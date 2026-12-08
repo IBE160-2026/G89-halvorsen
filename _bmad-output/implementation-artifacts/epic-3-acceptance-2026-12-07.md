@@ -1,3 +1,5 @@
+> Owner update — 2026-12-08: Camilla completed functional review, accepted the Flashcards/layout behavior and requested BMAD closure. Epic 3/Stories 3.1–3.3 are done in delivery tracking. [Dated closure and unverified evidence](epic-3-acceptance-2026-12-08.md) supersede only pending aggregate functional-review wording below; no unreported test is promoted to PASS. The rest is the original revision-bound automated record.
+
 # Epic 3 saved-demo acceptance and examiner handoff — 2026-12-07
 
 **Status: review pending; complete-demo readiness is blocked.** Story 3.3 provides

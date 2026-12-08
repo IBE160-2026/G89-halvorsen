@@ -33,9 +33,11 @@ Home/**Continue studying**; cancel New session to keep progress, then confirm
 
 The [dated acceptance record](_bmad-output/implementation-artifacts/epic-3-acceptance-2026-12-07.md)
 identifies exact delivered assets, revision-bound checks and blocked requirements.
-Automated saved playback does not establish complete-demo readiness: native Windows,
-human factual review, real device/zoom/screen-reader checks and an observed permitted
-UJ-1 walkthrough remain blocked until performed. Epic 3 stays open for manual review.
+Camilla completed manual Epic 3 functional review on 8 December 2026, including the
+Flashcards layout correction; Epic 3 and Stories 3.1–3.3 are closed in BMAD delivery
+tracking. Unreported human factual, native Windows, actual device/zoom/screen-reader
+and observed UJ-1 checks remain unverified. Functional closure does not certify all
+such controls. See the [dated closure and evidence limits](_bmad-output/implementation-artifacts/epic-3-acceptance-2026-12-08.md).
 
 ### Reading and ending a temporary session
 
