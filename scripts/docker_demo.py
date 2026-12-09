@@ -32,6 +32,10 @@ OVERRIDES = ("DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_TLS_VERIFY", "DOCKER_CERT_
 SENTINELS = (".env", "private/T1.pdf", "test-data/pdfs/T2.pdf", "private/T3.pdf",
              "extracted-data/private.txt", ".local/ai-study-buddy-costs/costs.json",
              ".local/ai-study-buddy-costs/costs.json.lock", ".local/sidecar.tmp",
+             ".local/ai-study-buddy-costs/budget.json",
+             ".local/ai-study-buddy-costs/budget.lock",
+             ".local/ai-study-buddy-costs/budget.next",
+             ".local/ai-study-buddy-costs/budget.owner/0",
              ".git/config", ".logs/private.log", "_bmad-output/planning-artifacts/private.md",
              "frontend/node_modules/cache/private.txt", "frontend/dist/private.js",
              "backend/app/__pycache__/private.pyc")
@@ -123,7 +127,7 @@ def sentinel_preflight(files=None):
         for name in SENTINELS:
             path = fixture / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(b"SYNTHETIC-PRIVATE-EXCLUSION-SENTINEL")
+            path.write_bytes(b"0\n" if name.startswith(".local/") else b"SYNTHETIC-PRIVATE-EXCLUSION-SENTINEL")
         (fixture / "private-link").symlink_to(fixture / ".env")
         with staged_context(fixture, files) as stage:
             verify_context(stage, files)

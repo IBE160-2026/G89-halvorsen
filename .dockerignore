@@ -87,3 +87,8 @@
 !/backend/app/pdf_scratch.py
 !/backend/app/preparation.py
 !/backend/app/source_policy.py
+
+!/backend/app/budget.py
+# Runtime accounting DIRECTORY and every atomic/ownership sidecar stay outside images.
+/.local/
+/.local/**

@@ -464,3 +464,15 @@ print("valid staged Flashcards")
                                 capture_output=True, text=True, timeout=10)
         assert result.returncode == 0, result.stderr
         assert result.stdout == "valid staged Flashcards\n"
+
+
+def test_accounting_directory_and_all_sidecars_excluded_before_transfer():
+    from scripts.docker_demo import SENTINELS
+    files = read_manifest()
+    assert 'backend/app/budget.py' in files
+    assert not any(name.startswith('.local/') for name in files)
+    for name in ('budget.json', 'budget.lock', 'budget.next', 'budget.owner/0'):
+        assert '.local/ai-study-buddy-costs/' + name in SENTINELS
+    lines = (ROOT / '.dockerignore').read_text().splitlines()
+    assert '/.local/' in lines and '/.local/**' in lines
+    sentinel_preflight(files)

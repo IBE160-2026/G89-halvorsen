@@ -907,3 +907,79 @@ demo derivative, without changing demo selection/assets or printing source text.
 It establishes a bounded policy outcome, not visual, semantic or learning quality.
 Native Windows, wider representative documents and collective owner acceptance
 remain open; see the [dated Story 4.3 verification record](_bmad-output/implementation-artifacts/story-4-3-verification-2026-12-09.md).
+
+### Durable accounting for later authorised integration (Story 4.4)
+
+`backend.app.budget` is a separate parent-only numeric service; saved startup,
+health, Summary, Quiz and Flashcards do not import it or access accounting storage.
+This implementation does not configure a real ledger, account, key, provider limit,
+financial interface or paid call. Numeric tests are isolated temporary fixtures.
+
+The canonical future directory is `.local/ai-study-buddy-costs/`, with `budget.json`
+containing only version `1`, integer `known` nanodollars and an ordered integer
+`held` list. One USD is 1,000,000,000 nanodollars. `usd()` accepts exact decimal
+strings/Decimals or integers and rounds any positive fraction upward, independently
+of decimal context; binary floats, negatives, nonfinite and unsupported values are
+rejected. Integer amounts support at most 332 bits (0 through 2^332−1); held
+amounts must be positive, with at most 1,000 entries. Decimal inputs support at most
+100 coefficient digits and an exponent from −100 through 100, and their rounded
+nanodollar result must fit the same 332-bit limit. Inputs/sidecars must contain no content, filenames, study/session/user/
+provider identities, timestamps, fingerprints or credentials. The directory and
+all `budget.lock`, `budget.owner` and `budget.next` sidecars stay Git-ignored and
+excluded from the exact staged Docker context before transfer.
+
+An operator must independently verify whole-project monetary state before explicit
+setup in an owned directory. The Python service accepts
+`Budget(directory, initial_known=verified_known, initial_held=verified_holds, verified=True)`
+only if no ledger exists; `verified_known` and `verified_holds` are integer amounts,
+not account reports or identifiers. Normal `Budget(directory)` never creates a blank
+replacement for missing, invalid, unreadable, unwritable or unsupported state.
+Do not run setup to recover an existing project or infer zero from missing files.
+
+Keep one live owner of the same persistent **directory**, outside images and the
+container writable layer. Future native/container operation must mount that entire
+directory, including sidecars; mounting only `budget.json` breaks replacement and
+ownership. `Budget` serializes updates, writes/flushes/fsyncs a numeric next file,
+atomically replaces the ledger, then fsyncs its directory before returning a
+reservation capability. Any uncertainty poisons that owner and prevents permission.
+The empty atomic `budget.owner` directory excludes simultaneous host/container
+owners even where Docker Desktop advisory locks do not interoperate. Clean close
+removes it; a crash intentionally leaves ownership blocked. Neither file age nor an
+unlocked native advisory lock proves another kernel's owner stopped.
+
+For recovery, first independently verify **all native and container owners are
+stopped**, then call `recover_ownership(directory, verified=True)` if the empty
+ownership claim remains. This never edits charges or holds. Reopen and reconcile
+whole-project amounts outside the learning UI with
+`owner.reconcile(verified_known, verified_holds, verified=True)`; known spending
+cannot decrease. Reopening unresolved holds pauses admission. No equal-amount match
+restores callback authority. A complete leftover `budget.next` also requires
+verified reconciliation covering at least its known spending; corrupt/partial or
+unsafe sidecars remain blocked for operator investigation, never automatic deletion
+or reset. Preserve the files and verify the project's monetary evidence before any
+manual repair. Reconciliation requires stopped/reconciled operations and invalidates
+all old callback capabilities.
+
+Later backend integration supplies a verified complete monetary upper bound to
+`reserve(full_bound)` before any transfer. Bounds up to US$0.35 reserve that fixed
+conditional seed; larger, absent or unsupported bounds stop for review. Known plus
+all held plus the seed must fit the unchanged US$5 project allowance. Only owning
+backend operations retain transient opaque capabilities; none survive a restart.
+`settle(capability, actual, verified=True)` records numeric actual charges regardless
+of study success, failure, timeout, stale output or ended session. Unknown `actual=None`
+keeps the hold. Matching duplicates are idempotent; mismatched/old capabilities fail.
+Verified unused hold is released; an above-reserve charge is recorded truthfully,
+retains an unresolved hold and blocks admission pending reconciliation. Spending
+above US$5 remains recorded and cannot grant further admission.
+
+This service does not verify full request/context fit, exact usage, trustworthy
+account charge metadata, every billed dimension, endpoint availability, or authority
+for spending/material transfer. Later integration must independently verify the
+8192 output ceiling (including reasoning billing), adopted maximum US$0.30 input /
+US$2.50 output per million token bounds, complete charge bounds, and provider-side
+US$5 lifetime/no-reset usage cap. No automatic allowance/seed increases or account
+counter resets are supported. Fees/taxes are outside the local model/API allowance.
+POSIX macOS and mounted Linux container evidence must be measured separately;
+Windows ownership/filesystem behavior remains unverified and the service blocks it.
+See the [dated Story 4.4 verification record](_bmad-output/implementation-artifacts/story-4-4-verification-2026-12-09.md)
+for actual evidence and remaining gates.

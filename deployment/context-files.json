@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "purpose": "Owned exact local builder inputs; refresh hashes only after source review. No workspace root context.",
   "files": {
-    ".dockerignore": "0f025b0620f50817277186e598e0e89543a013fd71c07f5b01d5ec940149b998",
+    ".dockerignore": "1312f50ec9c3aa17ad17297fe19127c9962b4be04e82b404a5bbb31a5acd8eac",
     "Dockerfile": "a0f8a099e13f6df44adda32f9d8d478837a0881170946bb1be793bb51fb6a233",
     "backend/app/__init__.py": "4a8dc3131945eec9b02d4e465235c8209e5c29f3a67f0d243cbfde33f68f707c",
     "backend/app/container_entry.py": "cd5d3a840dc4908579e4d680d4f39136bf63149315efb635cdfd482612c52c42",
@@ -61,6 +61,7 @@
     "frontend/vite.config.ts": "7c63cb988dab717a2adb65de1b8efcb85b459690cf95692e19de923aa5831ad0",
     "pyproject.toml": "abc52e1ed034939178915b9ee140caae9d57904ddcef5742dbdc8fcd869e1848",
     "uv.lock": "e8d71be178661bab42a5c738c0b9743ae5401b1e3422709019a7480df5ab9b0c",
-    "backend/app/source_policy.py": "fdec6e677331b6198a0ef9f5bb19aeaa827c650ba091d293427a6c204231856c"
+    "backend/app/source_policy.py": "fdec6e677331b6198a0ef9f5bb19aeaa827c650ba091d293427a6c204231856c",
+    "backend/app/budget.py": "9e850de4fc6c1c1a83979df5c66e81cedf2610229779b0a8e8cb65e170d59b12"
   }
 }
