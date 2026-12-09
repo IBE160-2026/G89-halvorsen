@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "purpose": "Owned exact local builder inputs; refresh hashes only after source review. No workspace root context.",
   "files": {
-    ".dockerignore": "8f241c3b0520a881acbed85116e176a15b482c41c64b39598b387144d806e725",
+    ".dockerignore": "5c416e3edea960763331821dd7d22b68d5cc86aaf45b60c44f59f9644fe31bb5",
     "Dockerfile": "a0f8a099e13f6df44adda32f9d8d478837a0881170946bb1be793bb51fb6a233",
     "backend/app/__init__.py": "4a8dc3131945eec9b02d4e465235c8209e5c29f3a67f0d243cbfde33f68f707c",
     "backend/app/container_entry.py": "cd5d3a840dc4908579e4d680d4f39136bf63149315efb635cdfd482612c52c42",
@@ -10,10 +10,14 @@
     "backend/app/demo_assets.py": "17084e94d42cf19e7a987730aa1f26104f2cf2659901abfc4b9c3cfe89075c70",
     "backend/app/flashcard_assets.py": "6d2054d3927cf33a5c4e8faa0ca9bdab1cb0366d09bcc0d508d90b6fe6e2b198",
     "backend/app/flashcard_validation.py": "1e3a930e0ef998c745c620074aa9bca5e4685ab33c5c00bc430d8a277f645ed0",
-    "backend/app/main.py": "a86b4930ad8e392d3fdcabd1291fd76069e0bca6280152da8019a13e561dbecc",
+    "backend/app/main.py": "3b47349160457c29360ebe9271a84684001d909d4c3517483a0da08a83201a04",
+    "backend/app/pdf_ipc.py": "904ef9c3eb3e32360e11e793b0dfe3ffaa4f4550c30158fe42b9303c23d2a94f",
+    "backend/app/pdf_jobs.py": "e14dc4b812879f9b2d47ace1db9bd9d655d5d75a62877cec61ec3623c1426ed7",
+    "backend/app/pdf_scratch.py": "fa5de0855f7b15ecfc58566aa86e44ffbbe5dd597d39e1ebccaf52ca6f53a238",
+    "backend/app/pdf_worker.py": "6c15ec0ceef9c7921106e740c67ff423987df2b3c7484a7e31fc65dab7ded859",
     "backend/app/quiz_assets.py": "a049a3ddfb761927c011c95cae8e950cf99e15f28c520c10409beecc6a5421af",
     "backend/app/quiz_validation.py": "5644a9379fff0f24b59fe36caaa831f488529e61decd90fad7bad0d7ed0b8d4f",
-    "backend/app/sessions.py": "49c35266ea52088deb4d4a1f5522f781d2b9764a8c5430a2452d862385ab209e",
+    "backend/app/sessions.py": "e2a36168844623c35c733c4686ed958a13e41a2d21b2bebbce1ca81ef0256065",
     "backend/app/summary_validation.py": "ed91940713c93dfcad14514b492f7a850a319bceff9fd8e36abc631db05f80cb",
     "demo/assets/flashcard-manifest.json": "ccce91d0478570dcd214b512c8e71855fa21ec8c3d59225a54a35b8be9749a45",
     "demo/assets/flashcards/en.json": "a598cf2a81e44516ee4e87b6a8087b1cdf3a611a2f7369aa7147836799a50deb",
@@ -54,7 +58,7 @@
     "frontend/tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
     "frontend/tsconfig.node.json": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8",
     "frontend/vite.config.ts": "7c63cb988dab717a2adb65de1b8efcb85b459690cf95692e19de923aa5831ad0",
-    "pyproject.toml": "16fd45e384175fbb588ebd6ea46d05499138f1ab37f21c06f4daa238a7503584",
-    "uv.lock": "adc828b88e13c22c3025256d872b48624f69e8c2dfad2e3bb6a0f61dc6934f36"
+    "pyproject.toml": "abc52e1ed034939178915b9ee140caae9d57904ddcef5742dbdc8fcd869e1848",
+    "uv.lock": "e8d71be178661bab42a5c738c0b9743ae5401b1e3422709019a7480df5ab9b0c"
   }
 }

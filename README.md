@@ -15,8 +15,8 @@ This increment provides the English **saved-content demo**: choose the approved
 Detailed Summary; acknowledge the selected document, then open its matching saved
 Summary and inspect its original supporting passages. Open Quiz to answer the matching
 saved questions with explicit confirmation, feedback and original sources. Flashcards offer front-first recall, original sources and same-set restart. Quiz also supports completed results, answer review and restarting the same set.
-There is no runtime PDF processing, AI generation, provider integration or persisted user study
-content. No API key, paid account, cost file, database or other service is needed.
+The saved journey performs no PDF extraction or AI generation and has no provider integration or persisted user study
+content. Story 4.1 adds an internal supervised extraction harness, separate from this journey. No API key, paid account, cost file, database or other service is needed.
 An unrelated key in your host environment cannot enable a live mode.
 
 ### Examiner journey and acceptance
@@ -790,3 +790,39 @@ reload/close rules apply to cards too. Native and optional container checks use
 the same eight saved variants (four Summaries, two Quizzes, two card sets).
 Story 3.1 factual/source review remains separate from runtime/browser checks;
 full observed journey and platform acceptance remains Story 3.3 work.
+
+### Internal bounded PDF extraction (Story 4.1)
+
+Run the fixed synthetic mechanical check with `uv run --locked python scripts/verify_pdf_extraction.py`.
+It registers an internal preparation with the existing session authority, creates its own test PDF,
+and verifies plain text/Unicode/whitespace plus an empty physical page through a fresh isolated
+Python child. It accepts no private path arguments, exposes no uploader or new student action,
+and performs no provider/model request or SourceReady/retained-source acceptance.
+
+Application pins are [pypdf 7.3.1](https://pypi.org/project/pypdf/7.3.1/) and
+[psutil 7.2.2](https://pypi.org/project/psutil/7.2.2/), verified with the unchanged Python 3.14.7 baseline.
+The independent inclusive limits are 10 MiB input, 50 physical pages (including empty slots),
+1,000,000 original Unicode code points (including whitespace), 2 MiB received UTF-8 JSON,
+and 30 seconds from worker launch through result receipt. Live identity-aware RSS is sampled
+every 250 ms and stops at an observed 256 MiB; this is a soft watchdog and can overshoot.
+Malformed/incomplete/oversized results are discarded whole. Parser diagnostics are discarded,
+and failures expose allowlisted codes. The child has a minimal environment and its own outbound
+operation denial, independently of the saved-container parent boundary.
+
+Registration reserves the same authority-owned heavy slot through copy, child/pipe release and
+owned scratch deletion; future upload/live-generation integration must consume this reservation.
+Unused registration expires after its separate 30-second admission clock. At most two workspaces,
+including pending cleanup, remain admitted. Session controls stay outside that reservation.
+Saved playback retains its existing behavior; new saved attempts reject while extraction owns the slot.
+Cleanup failure retains capacity and retries on maintenance. Startup scavenging only removes app-owned
+job directories with a verified dead/replaced owner identity; payload deletion precedes marker deletion,
+and transient orphan deletion failures retry. Originals, demo and cost files are preserved.
+
+The server explicitly uses Uvicorn's asyncio loop, one worker and no reload. Native macOS checks
+include the real 30-second worker lifetime and maintenance scheduling, parent loss, forced stop,
+reaping, live RSS, scratch release and responsive controls. Focused rebuilt linux/arm64 container checks pass for non-root extraction, signal forwarding/reaping,
+and forced-restart tmpfs deletion. Reproduce them after the allowlisted local build with
+`uv run --locked python scripts/verify_pdf_container.py` (local image tag `ai-study-buddy-demo:story-4.1`).
+Native Windows Proactor execution remains unverified. Existing container limits establish neither
+a hard child RSS ceiling nor native parity. Story acceptance remains open;
+see [dated extraction evidence](_bmad-output/implementation-artifacts/story-4-1-verification-2026-12-09.md).

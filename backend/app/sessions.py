@@ -10,6 +10,11 @@ from dataclasses import dataclass, field
 import math
 import secrets
 import time
+from pathlib import Path
+
+from backend.app.pdf_ipc import PdfFailure, PdfRequest, PdfResult
+from backend.app.pdf_jobs import extract_pdf, finish_cleanup
+from backend.app.pdf_scratch import PdfScratch, copy_input
 
 from backend.app.contracts import (
     AcceptedSummary, AttemptState, CreateSessionRequest, Lease, SessionActive,
@@ -29,12 +34,22 @@ SWEEP_SECONDS = 30
 RELEASE_TARGET_SECONDS = 5
 CAPACITY = 2
 MAX_OWNED_ATTEMPTS = 2
+PDF_REGISTRATION_SECONDS = 30
 
 
 async def saved_candidate(language: str, detail: str, *, document: DemoDocument):
     # This bounded local read has no executor/thread that could outlive its task.
     await asyncio.sleep(0)
     return load_candidate(language, detail, document=document)
+
+
+@dataclass
+class _Preparation:
+    request: PdfRequest
+    state: str = "registered"
+    started: bool = False
+    registered_at: float = 0
+    expiry: asyncio.Task | None = None
 
 
 @dataclass
@@ -51,6 +66,7 @@ class _Workspace:
     quiz: AcceptedQuiz | None = None
     flashcard_attempt: FlashcardAttemptState | None = None
     flashcards: AcceptedFlashcards | None = None
+    preparation: _Preparation | None = None
     tasks: dict[str, asyncio.Task] = field(default_factory=dict)
 
 
@@ -59,7 +75,8 @@ class SessionStore:
                  document_loader: Callable[[], DemoDocument] = load_document,
                  candidate_loader: Callable[[str, str], Awaitable[object]] | None = None,
                  quiz_candidate_loader: Callable[[str, str], Awaitable[object]] | None = None,
-                 flashcard_candidate_loader: Callable[[str, str], Awaitable[object]] | None = None):
+                 flashcard_candidate_loader: Callable[[str, str], Awaitable[object]] | None = None,
+                 pdf_scratch: Path | None = None):
         self._clock = clock
         self._document_loader = document_loader
         self._candidate_loader = candidate_loader
@@ -70,9 +87,13 @@ class SessionStore:
         self._changed = asyncio.Event()
         self._maintenance: asyncio.Task | None = None
         self._closing = False
+        self._heavy: PdfRequest | None = None
+        self._pdf_scratch = PdfScratch(pdf_scratch)
+        self._pdf_pending: dict[PdfRequest, Path] = {}
 
     async def start(self):
         if self._maintenance is None and not self._closing:
+            self._pdf_scratch.start()
             self._maintenance = asyncio.create_task(self._maintain())
 
     async def _maintain(self):
@@ -86,6 +107,13 @@ class SessionStore:
 
     def _invalidate(self, workspace: _Workspace):
         workspace.active = False  # first: no completion can publish after this point
+        if workspace.preparation:
+            workspace.preparation.state = "invalidated"
+            if workspace.preparation.expiry:
+                workspace.preparation.expiry.cancel()
+            if (workspace.preparation.request == self._heavy and self._heavy not in self._pdf_pending
+                    and not workspace.tasks.get(self._heavy.attempt)):
+                self._heavy = None
         for task in workspace.tasks.values():
             if not task.done() and not task.cancelling():
                 task.cancel()
@@ -100,7 +128,8 @@ class SessionStore:
     def _reap(self):
         for handle, workspace in list(self._workspaces.items()):
             workspace.tasks = {key: task for key, task in workspace.tasks.items() if not task.done()}
-            if not workspace.active and not workspace.tasks:
+            pending = any(request.session == handle for request in self._pdf_pending)
+            if not workspace.active and not workspace.tasks and not pending:
                 del self._workspaces[handle]
 
     def _live(self, handle: str | None, *, renew: bool = False) -> _Workspace | None:
@@ -178,9 +207,170 @@ class SessionStore:
             # Unknown, ended and expired handles share the same idempotent safe result.
             return SessionEnded()
 
+    async def register_pdf(self, handle: str | None = None) -> PdfRequest:
+        """Internal preparation admission; no HTTP/student action or SourceReady.
+
+        A caller can hand this same reservation to run_pdf after a future upload.
+        Registered work counts against workspace and shared heavy capacity now.
+        """
+        async with self._lock:
+            self._expire_all()
+            self._reap()
+            if self._closing:
+                raise PdfFailure("unavailable")
+            if self._heavy is not None:
+                raise PdfFailure("busy")
+            workspace = self._live(handle) if handle is not None else None
+            if handle is not None and workspace is None:
+                raise PdfFailure("unavailable")
+            if workspace is None:
+                if len(self._workspaces) >= CAPACITY:
+                    raise PdfFailure("capacity")
+                handle = secrets.token_urlsafe(32)
+                workspace = _Workspace(secrets.token_urlsafe(32), "nb", "brief", self._clock(), None)
+                self._workspaces[handle] = workspace
+            elif workspace.preparation and workspace.preparation.state in ("registered", "running"):
+                raise PdfFailure("busy")
+            request = PdfRequest(handle, secrets.token_urlsafe(32))
+            workspace.preparation = _Preparation(request, registered_at=self._clock())
+            workspace.preparation.expiry = asyncio.create_task(self._expire_pdf_registration(request))
+            self._heavy = request
+            workspace.last_contact = self._clock()
+            return request
+
+    async def _expire_pdf_registration(self, request):
+        await asyncio.sleep(PDF_REGISTRATION_SECONDS)
+        async with self._lock:
+            workspace = self._workspaces.get(request.session)
+            if (workspace and workspace.preparation and workspace.preparation.request == request
+                    and workspace.preparation.state == "registered"):
+                workspace.preparation.state = "invalidated"
+                if self._heavy == request:
+                    self._heavy = None
+                self._changed.set()
+
+    async def run_pdf(self, request: PdfRequest, source: Path) -> PdfResult:
+        """Trusted harness/upload handoff of an original path, never an HTTP path.
+
+        The bounded owned copy and child belong to the registered task. Awaiting
+        caller cancellation cannot detach it or free its reservation prematurely.
+        """
+        async with self._lock:
+            workspace = self._live(request.session)
+            preparation = workspace.preparation if workspace else None
+            if (not preparation or preparation.request != request or self._heavy != request
+                    or preparation.state != "registered"):
+                raise PdfFailure("unavailable")
+            if self._clock() >= preparation.registered_at + PDF_REGISTRATION_SECONDS:
+                preparation.state = "invalidated"
+                preparation.expiry.cancel()
+                self._heavy = None
+                raise PdfFailure("unavailable")
+            preparation.expiry.cancel()
+            preparation.state = "running"
+            task = asyncio.create_task(self._run_pdf_owned(request, source))
+            workspace.tasks[request.attempt] = task
+            task.add_done_callback(lambda done: asyncio.create_task(self._pdf_done(request, preparation, done)))
+        try:
+            return await asyncio.shield(task)
+        except asyncio.CancelledError:
+            await finish_cleanup(self._cancel_and_join_pdf(request, task))
+            raise
+
+    async def _cancel_and_join_pdf(self, request, task):
+        await self.cancel_pdf(request)
+        await asyncio.gather(task, return_exceptions=True)
+
+    async def cancel_pdf(self, request: PdfRequest):
+        async with self._lock:
+            workspace = self._workspaces.get(request.session)
+            if not workspace or not workspace.preparation or workspace.preparation.request != request:
+                return
+            workspace.preparation.state = "invalidated"  # before task cancellation
+            if workspace.preparation.expiry:
+                workspace.preparation.expiry.cancel()
+            task = workspace.tasks.get(request.attempt)
+            if task and not task.done():
+                if not task.cancelling():
+                    task.cancel()
+            elif self._heavy == request and request not in self._pdf_pending:
+                self._heavy = None
+
+    async def _pdf_done(self, request, preparation, task):
+        async with self._lock:
+            # A task cancelled before its first instruction never owned resources.
+            if not preparation.started and self._heavy == request:
+                self._heavy = None
+            workspace = self._workspaces.get(request.session)
+            if workspace and request not in self._pdf_pending:
+                workspace.tasks.pop(request.attempt, None)
+            self._changed.set()
+
+    async def _invalidate_pdf(self, request):
+        async with self._lock:
+            workspace = self._workspaces.get(request.session)
+            if workspace and workspace.preparation and workspace.preparation.request == request:
+                workspace.preparation.state = "invalidated"
+
+    async def _run_pdf_owned(self, request, source):
+        try:
+            return await self._run_pdf_owned_inner(request, source)
+        except BaseException as error:
+            cancelled = isinstance(error, asyncio.CancelledError)
+            code = error.code if isinstance(error, PdfFailure) else "worker"
+        finally:
+            source = None
+        # Do not attach the underlying copy/parser/cleanup traceback to the
+        # task result: its frames may contain abandoned source data.
+        if cancelled:
+            raise asyncio.CancelledError()
+        raise PdfFailure(code)
+
+    async def _run_pdf_owned_inner(self, request, source):
+        directory, result = None, None
+        self._workspaces[request.session].preparation.started = True
+        try:
+            directory = self._pdf_scratch.allocate()
+            self._pdf_pending[request] = directory
+            self._pdf_scratch.write_owner(directory)
+            await copy_input(source, directory)
+            # Dropping the private original path before parser launch avoids child exposure.
+            source = None
+            result = await extract_pdf(directory, request, invalidate=lambda: self._invalidate_pdf(request))
+        except BaseException as error:
+            await self._invalidate_pdf(request)
+            if isinstance(error, (PdfFailure, asyncio.CancelledError)):
+                raise
+            raise PdfFailure("worker") from None
+        finally:
+            source = None
+            # Supervisor has stopped/reaped/released every pipe before scratch/slot release.
+            if directory is not None:
+                try:
+                    self._pdf_scratch.release(directory)
+                    del self._pdf_pending[request]
+                except OSError:
+                    await self._invalidate_pdf(request)
+                    self._changed.set()
+                    raise PdfFailure("cleanup") from None
+            async with self._lock:
+                if self._heavy == request:
+                    self._heavy = None
+        async with self._lock:
+            workspace = self._live(request.session)
+            if (not workspace or not workspace.preparation or workspace.preparation.request != request
+                    or workspace.preparation.state != "running"):
+                result = None
+                raise PdfFailure("unavailable")
+            workspace.preparation.state = "complete"
+            # Original-page map only. No accepted-source state, demo mutation or AI call.
+            return result
+
     async def start_summary(self, handle: str | None):
         async with self._lock:
             self._reap()
+            if self._heavy is not None:
+                return SessionFailure(code="capacity")
             workspace = self._live(handle)
             if workspace is None:
                 return SessionFailure(code="unavailable")
@@ -254,6 +444,8 @@ class SessionStore:
             if workspace.quiz_attempt and workspace.quiz_attempt.status in ("loading", "accepted"):
                 workspace.last_contact = self._clock()
                 return QuizStarted(attemptId=workspace.quiz_attempt.id, lease=self._lease(workspace))
+            if self._heavy is not None:
+                return SessionFailure(code="capacity")
             if len(workspace.tasks) >= MAX_OWNED_ATTEMPTS:
                 return SessionFailure(code="capacity")
             workspace.last_contact = self._clock()
@@ -325,6 +517,8 @@ class SessionStore:
             if workspace.flashcard_attempt and workspace.flashcard_attempt.status in ("loading", "accepted"):
                 workspace.last_contact = self._clock()
                 return FlashcardStarted(attemptId=workspace.flashcard_attempt.id, lease=self._lease(workspace))
+            if self._heavy is not None:
+                return SessionFailure(code="capacity")
             if len(workspace.tasks) >= MAX_OWNED_ATTEMPTS:
                 return SessionFailure(code="capacity")
             workspace.last_contact = self._clock()
@@ -391,6 +585,21 @@ class SessionStore:
             self._live(handle)
 
     async def sweep(self):
+        self._pdf_scratch.retry_orphans()
+        # Failed filesystem release keeps both admission and workspace capacity.
+        # Retry only resources whose supervisor task is actually finished.
+        for request, directory in list(self._pdf_pending.items()):
+            workspace = self._workspaces.get(request.session)
+            task = workspace.tasks.get(request.attempt) if workspace else None
+            if task is not None and not task.done():
+                continue
+            try:
+                self._pdf_scratch.release(directory)
+            except OSError:
+                continue
+            del self._pdf_pending[request]
+            if self._heavy == request:
+                self._heavy = None
         async with self._lock:
             self._expire_all()
             self._reap()
@@ -405,6 +614,7 @@ class SessionStore:
             if maintenance:
                 maintenance.cancel()
         await asyncio.gather(*tasks, *([maintenance] if maintenance else []), return_exceptions=True)
+        await self.sweep()
         async with self._lock:
-            self._workspaces.clear()
+            self._reap()
             self._maintenance = None

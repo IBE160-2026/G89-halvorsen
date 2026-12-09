@@ -80,3 +80,8 @@
 !/demo/assets/flashcards/nb.json
 !/demo/assets/flashcards/en.json
 !/frontend/src/components/Flashcards.tsx
+
+!/backend/app/pdf_ipc.py
+!/backend/app/pdf_worker.py
+!/backend/app/pdf_jobs.py
+!/backend/app/pdf_scratch.py

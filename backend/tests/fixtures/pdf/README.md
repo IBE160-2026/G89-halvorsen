@@ -1,0 +1,7 @@
+# PDF extraction test material
+
+All inputs in the PDF tests and `scripts/verify_pdf_extraction.py` are generated locally for this repository. They contain only owned synthetic text, blank physical slots, artificial malformed bytes, a synthetic password, or an owned FIFO used to block a worker during parent-loss verification. No personal, shared representative, private or final-demo PDF is selected.
+
+Permission: repository test use only. Ownership/access: the local test runner and repository contributors; generated files reside in private temporary test directories. Tests do not retain PDF bytes, extracted text, private paths, credentials or stderr in ordinary application logs. Test assertion failure output is deliberately retained local development evidence, distinct from application logs; review/delete it with the owner's normal test evidence cleanup. Temporary material is removed by pytest/temporary-directory cleanup; parent-loss leftovers are also tested through the app-owned startup scavenger. The README and code remain source-controlled until the feature's next review. Separately permitted representative PDFs require a new ownership/access/review-deletion record before use.
+
+Mechanical extraction success establishes neither retained-source eligibility nor semantic/omission/model quality. Native Windows and container execution require separate evidence. Scaled clock/limit tests do not prove 31 minutes of wall-clock orphan deletion.

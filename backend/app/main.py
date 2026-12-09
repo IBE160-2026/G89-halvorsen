@@ -203,7 +203,7 @@ def main() -> int:
         print(f"Cannot open local port {args.port}. Stop the process using it or choose --port with an unused port.")
         return 1
     try:
-        config = uvicorn.Config(create_app(BUILD, development=args.dev, port=args.port), host=bind, port=args.port, workers=1, access_log=False, log_level="warning")
+        config = uvicorn.Config(create_app(BUILD, development=args.dev, port=args.port), host=bind, port=args.port, workers=1, loop="asyncio", reload=False, access_log=False, log_level="warning")
         print(f"AI Study Buddy: http://127.0.0.1:{args.port} (Ctrl+C to stop)", flush=True)
         try:
             uvicorn.Server(config).run(sockets=[server_socket])
