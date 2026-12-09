@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.docker_demo import docker, local_engine
 
-IMAGE = "ai-study-buddy-demo:story-4.2"
+IMAGE = "ai-study-buddy-demo:story-4.3"
 OPTIONS = ["--pull=never", "--init", "--network=none", "--read-only",
            "--user=10001:10001", "--cap-drop=ALL", "--security-opt=no-new-privileges:true",
            "--pids-limit=64", "--memory=256m",
@@ -19,13 +19,20 @@ import hashlib,http.client,io,json,os,signal,socket,subprocess,sys,time
 from pathlib import Path
 import psutil
 from pypdf import PdfWriter
+from pypdf.generic import DictionaryObject,NameObject,DecodedStreamObject
 
 mode=sys.argv[1]
 assert os.geteuid()==10001
 scratch=Path('/tmp/study-buddy-pdf-10001')
 original=Path('/tmp/owned-original.pdf')
 stream,writer=io.BytesIO(),PdfWriter()
-for _ in range(2):writer.add_blank_page(width=72,height=72)
+for index in range(2):
+    page=writer.add_blank_page(width=72,height=72)
+    if index==0:
+        font=DictionaryObject({NameObject('/Type'):NameObject('/Font'),NameObject('/Subtype'):NameObject('/Type1'),NameObject('/BaseFont'):NameObject('/Helvetica')})
+        page[NameObject('/Resources')]=DictionaryObject({NameObject('/Font'):DictionaryObject({NameObject('/F1'):writer._add_object(font)})})
+        content=DecodedStreamObject();content.set_data(b'BT /F1 10 Tf 5 50 Td (Cells use ATP for energy.) Tj ET')
+        page[NameObject('/Contents')]=writer._add_object(content)
 writer.write(stream)
 raw=stream.getvalue()
 original.write_bytes(raw)
@@ -100,7 +107,8 @@ try:
         deadline=time.monotonic()+5
         while True:
             status=request('GET',path,handle)
-            if status['phase']=='complete':break
+            if status['phase']=='source-ready':break
+            assert status['phase'] in {'extracting','assessing'},status
             assert time.monotonic()<deadline
             time.sleep(.01)
         assert status['pageCount']==2 and status['receivedBytes']==len(raw)

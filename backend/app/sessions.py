@@ -12,7 +12,8 @@ import secrets
 import time
 from pathlib import Path
 
-from backend.app.pdf_ipc import PdfFailure, PdfRequest, PdfResult
+from backend.app.pdf_ipc import PdfFailure, PdfRequest, PdfResult, LIFETIME_SECONDS, parse_result, encode
+from backend.app.source_policy import assess_source, SourceScope
 from backend.app.pdf_jobs import extract_pdf, finish_cleanup
 from backend.app.pdf_scratch import PdfScratch, copy_input
 from backend.app.preparation import UploadRejected, content_length, receive_pdf
@@ -58,6 +59,10 @@ class _Preparation:
     code: str | None = None
     completed: bool = False
     owner_task: asyncio.Task | None = None
+    scope: SourceScope | None = None
+    pending_scope: SourceScope | None = None
+    transport_released: bool = False
+    deadline: float | None = None
 
 
 @dataclass
@@ -117,6 +122,7 @@ class SessionStore:
         workspace.active = False  # first: no completion can publish after this point
         if workspace.preparation:
             workspace.preparation.candidate = None
+            workspace.preparation.scope = workspace.preparation.pending_scope = None
             workspace.preparation.state = "invalidated"
             if workspace.preparation.expiry:
                 workspace.preparation.expiry.cancel()
@@ -247,7 +253,7 @@ class SessionStore:
                 workspace = _Workspace(secrets.token_urlsafe(32), registration.language if registration else "nb",
                                        registration.detail if registration else "brief", self._clock(), None)
                 self._workspaces[handle] = workspace
-            elif workspace.preparation and workspace.preparation.state in ("registered", "uploading", "running"):
+            elif workspace.preparation and workspace.preparation.state in ("registered", "uploading", "running", "assessing"):
                 raise PdfFailure("busy")
             if registration is not None and (workspace.document is not None or
                     (workspace.preparation and (workspace.preparation.registration != registration or
@@ -317,6 +323,7 @@ class SessionStore:
             if not workspace or not workspace.preparation or workspace.preparation.request != request:
                 return
             workspace.preparation.candidate = None
+            workspace.preparation.scope = workspace.preparation.pending_scope = None
             workspace.preparation.code = "cancelled"
             workspace.preparation.state = "invalidated"  # before task cancellation
             if workspace.preparation.expiry:
@@ -341,8 +348,29 @@ class SessionStore:
                 preparation.code = preparation.code or "cancelled"
                 if preparation.expiry:
                     preparation.expiry.cancel()
+            if (workspace and workspace.preparation is preparation and preparation.owner_task is task
+                    and preparation.pending_scope is not None):
+                # The owner returned without a result copy. Child/IPC/raw/request
+                # cleanup and all identity/lease/settings checks precede publication.
+                live = self._live(request.session)
+                registration = preparation.registration
+                if (live is workspace and preparation.state == "assessing"
+                        and request not in self._pdf_pending and self._heavy == request
+                        and preparation.transport_released and registration is not None
+                        and (workspace.language, workspace.detail) == (registration.language, registration.detail)
+                        and self._clock() < preparation.deadline):
+                    preparation.scope = preparation.pending_scope
+                    preparation.state = "source-ready"
+                    preparation.completed = True
+                else:
+                    preparation.state = "invalidated"
+                    preparation.code = ("timeout" if preparation.deadline is not None
+                                        and self._clock() >= preparation.deadline else "unavailable")
+                preparation.pending_scope = None
             if preparation.owner_task is task:
                 preparation.owner_task = None
+                if request not in self._pdf_pending and self._heavy == request:
+                    self._heavy = None
             if (workspace and request not in self._pdf_pending
                     and workspace.tasks.get(request.attempt) is task):
                 workspace.tasks.pop(request.attempt, None)
@@ -353,6 +381,7 @@ class SessionStore:
             workspace = self._workspaces.get(request.session)
             if workspace and workspace.preparation and workspace.preparation.request == request:
                 workspace.preparation.candidate = None
+                workspace.preparation.scope = workspace.preparation.pending_scope = None
                 workspace.preparation.state = "invalidated"
                 workspace.preparation.code = workspace.preparation.code or "worker"
 
@@ -381,9 +410,28 @@ class SessionStore:
                 await copy_input(source, directory)
             # Dropping the private original path before parser launch avoids child exposure.
             source = None
+            preparation = self._workspaces[request.session].preparation
+            preparation.deadline = self._clock() + LIFETIME_SECONDS
             result = await extract_pdf(directory, request, invalidate=lambda: self._invalidate_pdf(request))
+            if owned_directory is not None:
+                # Recheck complete current identity at the policy boundary too.
+                result = parse_result(encode(result.payload()), request)
+                async with self._lock:
+                    workspace = self._live(request.session)
+                    if (not workspace or workspace.preparation is not preparation
+                            or preparation.state != "running" or self._heavy != request):
+                        raise PdfFailure("unavailable")
+                    preparation.state = "assessing"
+                async with asyncio.timeout(max(0, preparation.deadline - self._clock())):
+                    outcome = await assess_source(result)
+                if outcome.scope is None:
+                    raise PdfFailure(outcome.code)
+                preparation.pending_scope = outcome.scope
+                outcome = None
         except BaseException as error:
             await self._invalidate_pdf(request)
+            if isinstance(error, TimeoutError):
+                raise PdfFailure("timeout") from None
             if isinstance(error, (PdfFailure, asyncio.CancelledError)):
                 raise
             raise PdfFailure("worker") from None
@@ -399,18 +447,17 @@ class SessionStore:
                     self._changed.set()
                     raise PdfFailure("cleanup") from None
             async with self._lock:
-                if self._heavy == request:
+                if self._heavy == request and owned_directory is None:
                     self._heavy = None
         async with self._lock:
             workspace = self._live(request.session)
             if (not workspace or not workspace.preparation or workspace.preparation.request != request
-                    or workspace.preparation.state != "running"):
+                    or workspace.preparation.state != ("assessing" if owned_directory is not None else "running")):
                 result = None
                 raise PdfFailure("unavailable")
-            if owned_directory is not None:
-                workspace.preparation.candidate = result
-            workspace.preparation.state = "complete"
-            workspace.preparation.completed = True
+            if owned_directory is None:
+                workspace.preparation.state = "complete"
+                workspace.preparation.completed = True
             # Original-page map only. No accepted-source state, demo mutation or AI call.
             return result
 
@@ -434,10 +481,17 @@ class SessionStore:
     def _preparation_status(self, workspace):
         preparation = workspace.preparation
         phase = {"registered": "registered", "uploading": "checking", "running": "extracting",
-                 "complete": "complete", "invalidated": "cancelled" if preparation.code == "cancelled" else "failed"}[preparation.state]
+                 "assessing": "assessing", "source-ready": "source-ready", "complete": "complete", "invalidated": "cancelled" if preparation.code == "cancelled" else "failed"}[preparation.state]
         return PreparationStatus(attemptId=preparation.request.attempt, phase=phase,
             receivedBytes=preparation.received_bytes,
-            pageCount=len(preparation.candidate.pages) if preparation.candidate else None,
+            pageCount=len(preparation.scope.pages) if preparation.scope else len(preparation.candidate.pages) if preparation.candidate else None,
+            notices=[{"code": n.code, "pages": list(n.pages), "text": n.text} for n in preparation.scope.notices] if preparation.scope else [],
+            recovery=({
+                "insufficient-text": "The remaining text contains no usable ordinary source material. ",
+                "unreliable-text": "An unreliable text problem could not be safely isolated. ",
+                "retained-limit": "The retained text exceeds the 100,000 character limit. ",
+                "timeout": "Source preparation exceeded its time limit. ",
+            }.get(preparation.code, "") + "Try again manually, or choose another PDF through New session.") if phase == "failed" else None,
             code=preparation.code if phase in ("failed", "cancelled") else None,
             lease=self._lease(workspace))
 
@@ -571,6 +625,7 @@ class SessionStore:
             preparation.code = code
         finally:
             receive = output = None
+            preparation.transport_released = True
             if not transferred:
                 preparation.expiry.cancel()
                 released = await finish_cleanup(self._release_upload(request, directory))

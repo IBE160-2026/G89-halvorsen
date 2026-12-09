@@ -114,7 +114,7 @@ export type Sources = [AcceptedSource, ...AcceptedSource[]]
 export type Filename = string
 export type Id2 = string
 export type Match = 'exact' | 'normalized'
-export type Originallanguage = 'nb' | 'en'
+export type Originallanguage = 'nb' | 'en' | 'und'
 export type Physicalpage = number
 /**
  * @minItems 1
@@ -755,13 +755,29 @@ export type Code8 =
       | 'cleanup'
       | 'source-mismatch'
       | 'incomplete'
+      | 'insufficient-text'
+      | 'unreliable-text'
+      | 'retained-limit'
     )
   | null
+export type Code9 = 'excluded-text' | 'graphical-material'
+/**
+ * @minItems 1
+ * @maxItems 50
+ */
+export type Pages1 = [number, ...number[]]
+export type Text7 = string
+/**
+ * @maxItems 100
+ */
+export type Notices3 = PreparationNotice[]
 export type Pagecount1 = number | null
-export type Phase = 'registered' | 'checking' | 'extracting' | 'complete' | 'failed' | 'cancelled'
+export type Phase =
+  'registered' | 'checking' | 'extracting' | 'assessing' | 'complete' | 'source-ready' | 'failed' | 'cancelled'
 export type Receivedbytes = number
+export type Recovery = string | null
 export type Status12 = 'preparation'
-export type Code9 =
+export type Code10 =
   | 'invalid-request'
   | 'unavailable'
   | 'busy'
@@ -782,6 +798,9 @@ export type Code9 =
   | 'cleanup'
   | 'source-mismatch'
   | 'incomplete'
+  | 'insufficient-text'
+  | 'unreliable-text'
+  | 'retained-limit'
 export type Status13 = 'failed'
 export type Acknowledged2 = true
 export type Detail4 = 'brief' | 'detailed'
@@ -893,9 +912,9 @@ export type Physicalpage3 = number
 export type Version4 = 1
 export type QuizLoadOutcome = QuizAccepted | QuizUnavailable | QuizInvalid
 export type Status16 = 'accepted'
-export type Code10 = 'saved-unavailable'
+export type Code11 = 'saved-unavailable'
 export type Status17 = 'unavailable'
-export type Code11 = 'saved-invalid'
+export type Code12 = 'saved-invalid'
 export type Status18 = 'invalid'
 export type Documentid8 = string
 export type Pagessha2562 = string
@@ -1494,13 +1513,20 @@ export interface PreparationStatus {
   attemptId: Attemptid1
   code: Code8
   lease: Lease
+  notices: Notices3
   pageCount: Pagecount1
   phase: Phase
   receivedBytes: Receivedbytes
+  recovery: Recovery
   status: Status12
 }
-export interface PreparationFailure {
+export interface PreparationNotice {
   code: Code9
+  pages: Pages1
+  text: Text7
+}
+export interface PreparationFailure {
+  code: Code10
   status: Status13
 }
 export interface PreparationRegistration {
@@ -1544,11 +1570,11 @@ export interface QuizAccepted {
   status: Status16
 }
 export interface QuizUnavailable {
-  code: Code10
+  code: Code11
   status: Status17
 }
 export interface QuizInvalid {
-  code: Code11
+  code: Code12
   status: Status18
 }
 export interface QuizManifest {

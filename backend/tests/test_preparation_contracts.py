@@ -18,7 +18,7 @@ def test_schema_exports_only_safe_preparation_metadata():
     schema = json.loads(schema_text())
     assert {"PreparationRegistration", "PreparationRegistrationOutcome", "PreparationControlOutcome"} <= schema["properties"].keys()
     properties = schema["$defs"]["PreparationStatus"]["properties"]
-    assert set(properties) == {"status", "attemptId", "phase", "receivedBytes", "pageCount", "code", "lease"}
+    assert set(properties) == {"status", "attemptId", "phase", "receivedBytes", "pageCount", "code", "lease", "notices", "recovery"}
     assert "text" not in properties
     with pytest.raises(ValidationError):
         PreparationStatus(attemptId="a" * 43, phase="complete", receivedBytes=10485761, lease={"remainingMs": 100})

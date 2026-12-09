@@ -333,3 +333,23 @@ test('current panel Close at elapsed lease withholds immediately before wake tim
   expect(calls.filter(call => call === 'session')).toHaveLength(2)
   expect(calls.filter(call => call === 'summary')).toHaveLength(1)
 })
+
+
+test('undetermined own-source language preserves original lang and highlights', async ({ page }) => {
+  const content = sourceSummary()
+  content.sources = content.sources.map(source => ({ ...source, originalLanguage: 'und' as const }))
+  await fixture(page, async route => {
+    await route.fulfill({ json: { status: 'active', session: session({ attempt: { id: attempt, status: 'accepted' }, summary: content }) } })
+  })
+  await start(page)
+  await page.getByRole('button', { name: /^View source for explanation \d+$/ }).first().click()
+  const references = panelFor(page).locator('.source-reference')
+  for (const [index, source] of content.sources.entries()) {
+    const reference = references.nth(index)
+    await expect(reference.locator('.source-language')).toHaveText('Original language: Undetermined')
+    await expect(reference.locator('.source-file bdi')).toHaveAttribute('lang', 'und')
+    await expect(reference.locator('blockquote')).toHaveAttribute('lang', 'und')
+    expect(await reference.locator('mark').allTextContents()).toEqual(source.segments.filter(segment => segment.highlighted).map(segment => segment.text))
+    expect((await reference.locator('.source-original-segment').allTextContents()).join('')).toBe(source.segments.map(segment => segment.text).join(''))
+  }
+})

@@ -4,9 +4,10 @@ Only original-location validity is established here. Editorial correctness/suppo
 and human acceptance remain separately recorded review obligations.
 """
 from pydantic import ValidationError
+from backend.app.source_policy import SourceScope
 
 from backend.app.contracts import AcceptedFlashcards, PageSnapshot, FlashcardCandidate, MAX_FLASHCARDS
-from backend.app.summary_validation import SourceResolver, SummaryRejected
+from backend.app.summary_validation import SourceResolver, SummaryRejected, source_snapshot, limited_scope, source_document_id
 
 
 class FlashcardRejected(ValueError):
@@ -23,8 +24,7 @@ def accept_flashcards(candidate: object, snapshot: object, *, file_name: str, la
     try:
         value = FlashcardCandidate.model_validate(
             candidate.model_dump(warnings=False) if isinstance(candidate, FlashcardCandidate) else candidate)
-        pages = PageSnapshot.model_validate(
-            snapshot.model_dump(warnings=False) if isinstance(snapshot, PageSnapshot) else snapshot)
+        pages = source_snapshot(snapshot)
         if value.language != language:
             raise FlashcardRejected("Settings rejected")
         resolver = SourceResolver(pages, file_name)
@@ -42,16 +42,18 @@ def accept_flashcards(candidate: object, snapshot: object, *, file_name: str, la
             {"code": "saved-material", "text": "Prepared saved Flashcards; no live generation or PDF extraction."},
             {"code": "location-not-factual-review", "text": "Source matches locate passages; factual review is recorded separately."},
         ]
-        if any(not p.source_eligible or p.excluded_excerpts for p in pages.pages):
+        if isinstance(pages, SourceScope):
+            notices = [n for n in notices if n["code"] != "saved-material"]
+        if limited_scope(pages):
             notices.append({"code": "limited-source-scope", "text": "Only the declared eligible native text is used; full-PDF coverage is not claimed."})
         if resolver.normalized_match:
             notices.append({"code": "normalized-match", "text": "Some passages match after NFC and whitespace normalization; highlights retain original text."})
         if len(cards) < MAX_FLASHCARDS:
-            notices.append({"code": "reduced-set", "text": f"This saved Flashcards set contains {len(cards)} usable cards; the normal target is ten. No cards were refilled."})
+            notices.append({"code": "reduced-set", "text": f"This {'' if isinstance(pages, SourceScope) else 'saved '}Flashcards set contains {len(cards)} usable cards; the normal target is ten. No cards were refilled."})
         return AcceptedFlashcards.model_validate({
-            "version": 1, "id": f"flashcards-{language}", "documentId": pages.document_id,
+            "version": 1, "id": f"flashcards-{language}", "documentId": source_document_id(pages),
             "language": language, "actualCount": len(cards), "cards": cards,
             "sources": resolver.sources, "notices": notices,
         })
-    except (ValidationError, RecursionError):
+    except (ValidationError, RecursionError, SummaryRejected):
         raise FlashcardRejected("Shape rejected") from None

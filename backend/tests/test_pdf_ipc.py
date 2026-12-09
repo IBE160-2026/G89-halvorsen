@@ -19,7 +19,7 @@ def payload(request_id, texts=("", "  original\n")):
 
 def test_strict_request_roundtrip_and_no_services(request_id):
     assert PdfRequest.parse(encode(request_id.payload())) == request_id
-    for change in ({"version": True}, {"version": 2}, {"session": "x"}, {"path": "private"}):
+    for change in ({"version": True}, {"version": 1}, {"session": "x"}, {"path": "private"}):
         with pytest.raises(PdfFailure):
             PdfRequest.parse(encode(request_id.payload() | change))
 
@@ -42,9 +42,9 @@ def test_bad_messages_reject_entire_result(request_id, case):
     if case == "partial":
         raw = encode(data)[:-1]
     elif case == "duplicate":
-        raw = encode(data).replace(b'"version":1', b'"version":1,"version":1')
+        raw = encode(data).replace(b'"version":2', b'"version":2,"version":2')
     elif case == "nan":
-        raw = encode(data).replace(b'"version":1', b'"version":NaN')
+        raw = encode(data).replace(b'"version":2', b'"version":NaN')
     elif case == "invalid-utf8":
         raw = b'\xff'
     elif case == "oversize":

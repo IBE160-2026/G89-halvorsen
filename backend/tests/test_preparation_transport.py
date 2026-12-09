@@ -22,10 +22,10 @@ def test_streamed_api_immediately_hands_off_and_status_has_no_text(tmp_path):
         assert uploaded.headers["cache-control"] == "no-store"
         for _ in range(100):
             status = client.get(f"/api/study/preparations/{attempt}", headers=headers).json()
-            if status["phase"] == "complete": break
+            if status["phase"] == "source-ready": break
             client.portal.call(asyncio.sleep, .01)
-        assert status["phase"] == "complete" and status["pageCount"] == 1
-        assert set(status) == {"status", "attemptId", "phase", "receivedBytes", "pageCount", "code", "lease"}
+        assert status["phase"] == "source-ready" and status["pageCount"] == 1
+        assert set(status) == {"status", "attemptId", "phase", "receivedBytes", "pageCount", "code", "lease", "notices", "recovery"}
         assert client.post("/api/study/summary", json={}, headers=headers).json()["status"] == "rejected"
         assert client.post(f"/api/study/preparations/{attempt}/cancel", json={}, headers=headers).json()["phase"] == "cancelled"
         assert client.post("/api/study/end", json={}, headers=headers).json()["status"] == "ended"
@@ -214,7 +214,7 @@ def test_native_http_exact_and_over_limit_streams(tmp_path, monkeypatch, excess)
                     assert status["receivedBytes"] == MAX_INPUT_BYTES and calls == []
                 else:
                     assert outcome["phase"] == "extracting"
-                    assert status["phase"] == "complete" and status["pageCount"] == 1
+                    assert status["phase"] == "source-ready" and status["pageCount"] == 1
                     assert status["receivedBytes"] == MAX_INPUT_BYTES and len(calls) == 1
                     assert (await client.put(path + "/pdf", content=b"extra", headers=headers)).json()["code"] == "unavailable"
                     assert len(calls) == 1
@@ -276,7 +276,7 @@ def test_native_http_truncated_length_and_extra_framed_request(tmp_path, monkeyp
                 assert b"200 OK" in first_header and first["phase"] == "extracting"
                 assert b"200 OK" in second_header and second == {"status": "failed", "code": "unavailable"}
                 status = await terminal_http_status(client, path, headers)
-                assert status["phase"] == "complete" and status["receivedBytes"] == len(raw)
+                assert status["phase"] == "source-ready" and status["receivedBytes"] == len(raw)
                 assert len(calls) == 1 and len(store._workspaces) == 1
                 assert store._heavy is None and not store._pdf_pending and not list((tmp_path / "scratch").iterdir())
     asyncio.run(scenario())

@@ -78,7 +78,7 @@ def test_original_text_and_fatal_decode_independent_limits(tmp_path, monkeypatch
     (tmp_path / "input.pdf").write_bytes(b"%PDF-1.7 synthetic owned fake-reader input")
     monkeypatch.chdir(tmp_path)
     class Page:
-        def extract_text(self, *, extraction_mode):
+        def extract_text(self, *, extraction_mode, visitor_operand_before, visitor_operand_after):
             assert extraction_mode == "plain"
             if isinstance(content[0], Exception): raise content[0]
             return content[0]
@@ -115,7 +115,7 @@ from pathlib import Path
 parent=psutil.Process()
 Path('owner.json').write_text(json.dumps({'pid':parent.pid,'created':parent.create_time()}))
 child=subprocess.Popen([sys.executable,'-I','-B',sys.argv[1]],stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-child.stdin.write(json.dumps({'version':1,'session':secrets.token_urlsafe(32),'attempt':secrets.token_urlsafe(32)}).encode())
+child.stdin.write(json.dumps({'version':2,'session':secrets.token_urlsafe(32),'attempt':secrets.token_urlsafe(32)}).encode())
 child.stdin.close()
 print(child.pid,flush=True)
 time.sleep(60)
@@ -240,3 +240,95 @@ print(child.pid,flush=True)
         psutil.Process(child_pid).kill()
         pytest.fail("Worker monitored an adopter")
     assert not (tmp_path / "input.pdf").exists()
+
+
+def test_same_pass_bounded_image_and_control_diagnostics(tmp_path, monkeypatch):
+    from backend.app import pdf_worker as worker
+    import pypdf
+    from backend.app.pdf_ipc import PageDiagnostic
+    (tmp_path / "input.pdf").write_bytes(b"%PDF-1.7 owned fake-reader input")
+    monkeypatch.chdir(tmp_path)
+    calls = []
+    class Page:
+        def extract_text(self, *, extraction_mode, visitor_operand_before, visitor_operand_after):
+            calls.append(extraction_mode)
+            visitor_operand_before(b"INLINE IMAGE", [], [], [])
+            return "Useful text\nunsafe\x00table\nMore text"
+    class Reader:
+        is_encrypted = False
+        pages = [Page()]
+        def __init__(self, source, *, strict): pass
+    monkeypatch.setattr(pypdf, "PdfReader", Reader)
+    request = worker.PdfRequest(secrets.token_urlsafe(32), secrets.token_urlsafe(32))
+    result = parse_result(encode(worker.extract(request)), request)
+    assert calls == ["plain"]  # One admitted extraction, no alternative parser/mode.
+    assert result.pages[0].diagnostics == (PageDiagnostic("image"), PageDiagnostic("unsafe-span", 12, 25))
+
+
+def test_diagnostic_overflow_excludes_exact_whole_page_not_partial_evidence(tmp_path, monkeypatch):
+    from backend.app import pdf_worker as worker
+    import pypdf
+    from backend.app.pdf_ipc import PageDiagnostic
+    (tmp_path / "input.pdf").write_bytes(b"%PDF-1.7 owned fake-reader input")
+    monkeypatch.chdir(tmp_path)
+    content = "unsafe\x00line\n" * 129
+    class Page:
+        def extract_text(self, **kwargs): return content
+    class Reader:
+        is_encrypted = False
+        pages = [Page()]
+        def __init__(self, source, **kwargs): pass
+    monkeypatch.setattr(pypdf, "PdfReader", Reader)
+    request = worker.PdfRequest(secrets.token_urlsafe(32), secrets.token_urlsafe(32))
+    result = parse_result(encode(worker.extract(request)), request)
+    assert result.pages[0].text == content
+    assert result.pages[0].diagnostics == (PageDiagnostic("unsafe-span", 0, len(content)),)
+
+
+def test_real_nested_form_resource_name_collision_never_fabricates_image(tmp_path):
+    from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject, ArrayObject, NumberObject
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=100, height=100)
+    def form(data, resources):
+        obj = DecodedStreamObject()
+        obj.set_data(data)
+        obj.update({NameObject("/Type"): NameObject("/XObject"), NameObject("/Subtype"): NameObject("/Form"),
+                    NameObject("/BBox"): ArrayObject([NumberObject(v) for v in (0, 0, 100, 100)]),
+                    NameObject("/Resources"): resources})
+        return writer._add_object(obj)
+    leaf = form(b"q Q", DictionaryObject())
+    outer = form(b"/Collision Do", DictionaryObject({NameObject("/XObject"): DictionaryObject({NameObject("/Collision"): leaf})}))
+    image = DecodedStreamObject()
+    image.set_data(b"\x00")
+    image.update({NameObject("/Type"): NameObject("/XObject"), NameObject("/Subtype"): NameObject("/Image"),
+                  NameObject("/Width"): NumberObject(1), NameObject("/Height"): NumberObject(1),
+                  NameObject("/ColorSpace"): NameObject("/DeviceGray"), NameObject("/BitsPerComponent"): NumberObject(8)})
+    page[NameObject("/Resources")] = DictionaryObject({NameObject("/XObject"): DictionaryObject({
+        NameObject("/Outer"): outer, NameObject("/Collision"): writer._add_object(image)})})
+    stream = DecodedStreamObject()
+    stream.set_data(b"/Outer Do")
+    page[NameObject("/Contents")] = writer._add_object(stream)
+    with (tmp_path / "input.pdf").open("wb") as output: writer.write(output)
+    assert run(tmp_path).pages[0].diagnostics == ()
+    stream.set_data(b"/Outer Do /Collision Do")
+    with (tmp_path / "input.pdf").open("wb") as output: writer.write(output)
+    assert [d.kind for d in run(tmp_path).pages[0].diagnostics] == ["image"]
+
+
+@pytest.mark.parametrize("control,unsafe", [("\v", False), ("\t", False), ("\x1c", False), ("\x00", True)])
+def test_whitespace_controls_retained_but_nul_excluded(tmp_path, monkeypatch, control, unsafe):
+    from backend.app import pdf_worker as worker
+    import pypdf
+    (tmp_path / "input.pdf").write_bytes(b"%PDF-1.7 owned fake-reader input")
+    monkeypatch.chdir(tmp_path)
+    class Page:
+        def extract_text(self, **kwargs): return "Useful" + control + "text"
+    class Reader:
+        is_encrypted = False
+        pages = [Page()]
+        def __init__(self, source, **kwargs): pass
+    monkeypatch.setattr(pypdf, "PdfReader", Reader)
+    request = worker.PdfRequest(secrets.token_urlsafe(32), secrets.token_urlsafe(32))
+    result = parse_result(encode(worker.extract(request)), request)
+    assert result.pages[0].text == "Useful" + control + "text"
+    assert bool(result.pages[0].diagnostics) is unsafe

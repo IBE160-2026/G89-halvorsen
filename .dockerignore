@@ -86,3 +86,4 @@
 !/backend/app/pdf_jobs.py
 !/backend/app/pdf_scratch.py
 !/backend/app/preparation.py
+!/backend/app/source_policy.py

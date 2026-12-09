@@ -4,6 +4,10 @@ Later saved-content adapters must call accept_summary before publishing anything
 No I/O, environment, logging, repair, fallback, or provider dependency belongs here.
 """
 from unicodedata import combining, normalize
+from hashlib import sha256
+
+from backend.app.source_policy import SourceScope, validate_scope
+from backend.app.pdf_ipc import PdfFailure
 
 from pydantic import ValidationError
 
@@ -84,27 +88,32 @@ def _occurrences(text: str, excerpt: str):
         start = pos + 1
 
 
-def _locate(page, excerpt: str):
+def _locate(page, excerpt: str, eligible_spans=None):
     if not excerpt.strip():
         raise SummaryRejected("Source rejected")
-    excluded = [span for fragment in page.excluded_excerpts for span in _occurrences(page.text, fragment)]
+    excluded = [span for fragment in getattr(page, "excluded_excerpts", ()) for span in _occurrences(page.text, fragment)]
 
     def eligible(start, end):
-        return not any(start < right and end > left for left, right in excluded)
+        return (any(left <= start < end <= right for left, right in eligible_spans)
+                if eligible_spans is not None else
+                not any(start < right and end > left for left, right in excluded))
 
-    for start, end in _occurrences(page.text, excerpt):
-        if eligible(start, end):
-            return start, end, "exact"
-    original, spans = normalized_spans(page.text)
+    regions = eligible_spans if eligible_spans is not None else ((0, len(page.text)),)
+    for left, right in regions:
+        for start, end in _occurrences(page.text[left:right], excerpt):
+            if eligible(left + start, left + end):
+                return left + start, left + end, "exact"
     needle, _ = normalized_spans(excerpt)
     if not needle:
         raise SummaryRejected("Source rejected")
-    for start, end in _occurrences(original, needle):
-        left = min(s[0] for s in spans[start:end])
-        right = max(s[1] for s in spans[start:end])
-        # Never include an unrequested combining character through a partial NFC span.
-        if normalized_spans(page.text[left:right])[0] == needle and eligible(left, right):
-            return left, right, "normalized"
+    for region_start, region_end in regions:
+        original, spans = normalized_spans(page.text[region_start:region_end])
+        for start, end in _occurrences(original, needle):
+            left = region_start + min(s[0] for s in spans[start:end])
+            right = region_start + max(s[1] for s in spans[start:end])
+            # Never include an unrequested combining character through a partial NFC span.
+            if normalized_spans(page.text[left:right])[0] == needle and eligible(left, right):
+                return left, right, "normalized"
     raise SummaryRejected("Source rejected")
 
 
@@ -117,7 +126,7 @@ class SourceResolver:
     """
 
     def __init__(self, pages: PageSnapshot, file_name: str):
-        self.pages = pages
+        self.pages = source_snapshot(pages)
         self.file_name = file_name
         self.sources = []
         self.source_ids = {}
@@ -134,22 +143,30 @@ class SourceResolver:
             if reference.physical_page > len(self.pages.pages):
                 raise SummaryRejected("Source rejected")
             page = self.pages.pages[reference.physical_page - 1]
-            if not page.source_eligible:
+            scope = self.pages if isinstance(self.pages, SourceScope) else None
+            if not scope and not page.source_eligible:
                 raise SummaryRejected("Source rejected")
-            start, end, match = _locate(page, reference.excerpt)
+            eligible = scope.eligible(page) if scope else None
+            start, end, match = _locate(page, reference.excerpt, eligible)
+            if scope:
+                left, right = next((left, right) for left, right in eligible if left <= start < end <= right)
+                left, right = max(left, start - 1000), min(right, end + 1000)
+            else:
+                # Saved snapshots retain the established whole-page presentation.
+                left, right = 0, len(page.text)
             normalized_match = normalized_match or match == "normalized"
             key = (page.physical_page, start, end)
             if key in source_ids:
                 ids.append(source_ids[key])
                 continue
-            context_characters += len(page.text)
+            context_characters += right - left
             if context_characters > MAX_SOURCE_CONTEXT_CHARACTERS:
                 raise SummaryRejected("Source context limit exceeded")
             source_id = f"source-{len(sources) + 1}"
             segments = [
                 {"text": text, "highlighted": highlight}
-                for text, highlight in ((page.text[:start], False), (page.text[start:end], True),
-                                        (page.text[end:], False)) if text
+                for text, highlight in ((page.text[left:start], False), (page.text[start:end], True),
+                                        (page.text[end:right], False)) if text
             ]
             sources.append({"id": source_id, "fileName": self.file_name,
                             "physicalPage": page.physical_page, "originalLanguage": self.pages.original_language,
@@ -162,14 +179,35 @@ class SourceResolver:
         self.normalized_match = normalized_match
         return ids
 
+def source_snapshot(snapshot):
+    if isinstance(snapshot, SourceScope):
+        try:
+            return validate_scope(snapshot)
+        except (ValueError, TypeError, AttributeError, PdfFailure, RecursionError):
+            raise SummaryRejected("Source rejected") from None
+    return PageSnapshot.model_validate(
+        snapshot.model_dump(warnings=False) if isinstance(snapshot, PageSnapshot) else snapshot)
+
+
+def source_document_id(pages):
+    if isinstance(pages, SourceScope):
+        return "own-pdf-" + sha256(pages.original.session.encode("ascii")).hexdigest()
+    return pages.document_id
+
+
+def limited_scope(pages):
+    if isinstance(pages, SourceScope):
+        return bool(pages.notices)
+    return any(not p.source_eligible or p.excluded_excerpts for p in pages.pages)
+
+
 def accept_summary(candidate: object, snapshot: object, *, file_name: str,
                    language: str, detail: str) -> AcceptedSummary:
     """Validate all shape first, then all references; return one atomic accepted result."""
     try:
         value = SummaryCandidate.model_validate(
             candidate.model_dump(warnings=False) if isinstance(candidate, SummaryCandidate) else candidate)
-        pages = PageSnapshot.model_validate(
-            snapshot.model_dump(warnings=False) if isinstance(snapshot, PageSnapshot) else snapshot)
+        pages = source_snapshot(snapshot)
         if (value.language, value.detail) != (language, detail):
             raise SummaryRejected("Settings rejected")
         resolver = SourceResolver(pages, file_name)
@@ -191,12 +229,14 @@ def accept_summary(candidate: object, snapshot: object, *, file_name: str,
             {"code": "saved-material", "text": "Prepared saved summary; no live generation or PDF extraction."},
             {"code": "location-not-factual-review", "text": "Source matches locate passages; factual review is recorded separately."},
         ]
-        if any(not p.source_eligible or p.excluded_excerpts for p in pages.pages):
+        if isinstance(pages, SourceScope):
+            notices = [n for n in notices if n["code"] != "saved-material"]
+        if limited_scope(pages):
             notices.append({"code": "limited-source-scope", "text": "Only the declared eligible native text is used; full-PDF coverage is not claimed."})
         if resolver.normalized_match:
             notices.append({"code": "normalized-match", "text": "Some passages match after NFC and whitespace normalization; highlights retain original text."})
         return AcceptedSummary.model_validate({
-            "id": f"summary-{language}-{detail}", "documentId": pages.document_id,
+            "id": f"summary-{language}-{detail}", "documentId": source_document_id(pages),
             "language": value.language, "detail": value.detail,
             "blocks": blocks, "sources": resolver.sources, "notices": notices,
         })

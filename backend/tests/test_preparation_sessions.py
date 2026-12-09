@@ -13,7 +13,13 @@ from backend.app.sessions import SessionStore, LEASE_SECONDS
 
 def owned_pdf(size=None):
     writer, stream = PdfWriter(), io.BytesIO()
-    writer.add_blank_page(width=100, height=100)
+    from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
+    page = writer.add_blank_page(width=100, height=100)
+    font = DictionaryObject({NameObject("/Type"): NameObject("/Font"), NameObject("/Subtype"): NameObject("/Type1"), NameObject("/BaseFont"): NameObject("/Helvetica")})
+    page[NameObject("/Resources")] = DictionaryObject({NameObject("/Font"): DictionaryObject({NameObject("/F1"): writer._add_object(font)})})
+    content = DecodedStreamObject()
+    content.set_data(b"BT /F1 12 Tf 10 60 Td (Owned useful text.) Tj ET")
+    page[NameObject("/Contents")] = writer._add_object(content)
     writer.write(stream)
     raw = stream.getvalue()
     return raw + b"\n" * (size - len(raw)) if size else raw
@@ -54,10 +60,11 @@ def test_owned_copy_handoff_private_candidate_and_request_teardown(tmp_path, siz
             assert outcome.phase == "extracting"
             await settle(store, ticket.session_handle)
             workspace = store._workspaces[ticket.session_handle]
-            assert workspace.preparation.candidate.pages == (PhysicalPage(1, ""),)
+            assert workspace.preparation.candidate is None
+            assert workspace.preparation.scope.pages[0].text == "Owned useful text."
             assert store._heavy is None and not store._pdf_pending and not list((tmp_path / "scratch").iterdir())
             status = await store.preparation_status(ticket.session_handle, ticket.attempt_id)
-            assert status.phase == "complete" and status.page_count == 1
+            assert status.phase == "source-ready" and status.page_count == 1
             assert "pages" not in status.model_dump() and "text" not in str(status.model_dump())
             assert (await store.read(ticket.session_handle)).status == "rejected"
             assert (await store.start_summary(ticket.session_handle)).status == "rejected"
@@ -505,9 +512,9 @@ def test_complete_candidate_metadata_publish_together_after_cleanup(tmp_path, mo
             await store.upload_preparation(ticket.session_handle, ticket.attempt_id, [], receiver(raw))
             await settle(store, ticket.session_handle)
             preparation = store._workspaces[ticket.session_handle].preparation
-            assert observed == [("running", None, preparation.request)]
+            assert observed == [("assessing", None, preparation.request)]
             status = await store.preparation_status(ticket.session_handle, ticket.attempt_id)
-            assert status.phase == "complete" and status.page_count == len(preparation.candidate.pages) == 1
+            assert status.phase == "source-ready" and status.page_count == len(preparation.scope.pages) == 1
             assert status.received_bytes == len(raw) and status.code is None
             assert store._heavy is None and not store._pdf_pending
         finally: await store.shutdown()
@@ -528,7 +535,7 @@ def test_request_cancel_after_handoff_preserves_independent_parent(tmp_path, mon
         async def extraction(directory, request, *, invalidate):
             parent_entered.set()
             await parent_release.wait()
-            return PdfResult(request.session, request.attempt, (PhysicalPage(1, ""),))
+            return PdfResult(request.session, request.attempt, (PhysicalPage(1, "Useful text"),))
         monkeypatch.setattr(store, "_receive_preparation", delayed_return)
         monkeypatch.setattr(sessions, "extract_pdf", extraction)
         try:
@@ -553,7 +560,7 @@ def test_request_cancel_after_handoff_preserves_independent_parent(tmp_path, mon
             request_return.set()
             parent_release.set()
             await settle(store, ticket.session_handle)
-            assert preparation.candidate is not None and preparation.state == "complete"
+            assert preparation.scope is not None and preparation.state == "source-ready"
         finally:
             request_return.set()
             parent_release.set()
@@ -596,7 +603,7 @@ def test_coalesced_receipt_complete_metadata_and_admission_deadline(tmp_path, mo
                 assert result.code == "timeout" and status.phase == "failed" and status.code == "timeout"
                 assert 0 < status.received_bytes < len(raw)
             else:
-                assert result.phase == "extracting" and status.phase == "complete"
+                assert result.phase == "extracting" and status.phase == "source-ready"
                 assert status.received_bytes == len(raw) and status.page_count == 1
             assert store._heavy is None and not store._pdf_pending
         finally: await store.shutdown()

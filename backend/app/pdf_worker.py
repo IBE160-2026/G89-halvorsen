@@ -10,7 +10,7 @@ import time
 
 # -I deliberately excludes cwd/PYTHONPATH. Add only this app-owned code directory.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pdf_ipc import (PdfFailure, PdfRequest, PdfResult, PhysicalPage, MAX_INPUT_BYTES,
+from pdf_ipc import (PdfFailure, PdfRequest, PdfResult, PhysicalPage, PageDiagnostic, MAX_INPUT_BYTES,
                      MAX_PAGES, MAX_CODEPOINTS, LIFETIME_SECONDS, encode, error_payload, decode, validate_owner)
 
 
@@ -61,7 +61,35 @@ def extract(request):
                 raise PdfFailure("page-limit")
             pages, total = [], 0
             for index, page in enumerate(reader.pages, 1):
-                text = page.extract_text(extraction_mode="plain")
+                # Inspect only operators delivered by this same extraction pass.
+                image_seen = False
+                form_depth = 0
+                def observe(operator, operands, cm, tm):
+                    nonlocal image_seen, form_depth
+                    if form_depth:
+                        if operator == b"Do":
+                            form_depth += 1
+                        return
+                    if operator == b"INLINE IMAGE":
+                        image_seen = True
+                    elif operator == b"Do" and operands:
+                        resources = page.get("/Resources", {})
+                        resources = resources.get_object() if hasattr(resources, "get_object") else resources
+                        objects = resources.get("/XObject", {}).get_object() if "/XObject" in resources else {}
+                        obj = objects.get(operands[0])
+                        if obj is not None:
+                            subtype = obj.get_object().get("/Subtype")
+                            if subtype == "/Image":
+                                image_seen = True
+                            elif subtype == "/Form":
+                                form_depth = 1
+                def after(operator, operands, cm, tm):
+                    nonlocal form_depth
+                    # pypdf invokes after for the outer Do only after returning
+                    # from recursive Form extraction. Nested Do names are ignored.
+                    if operator == b"Do" and form_depth:
+                        form_depth -= 1
+                text = page.extract_text(extraction_mode="plain", visitor_operand_before=observe, visitor_operand_after=after)
                 if type(text) is not str:
                     raise PdfFailure("decode")
                 try:
@@ -71,7 +99,20 @@ def extract(request):
                 total += len(text)
                 if total > MAX_CODEPOINTS:
                     raise PdfFailure("text-limit")
-                pages.append(PhysicalPage(index, text))
+                diagnostics = [PageDiagnostic("image")] if image_seen else []
+                # A NUL/control in an extracted line is concretely unreadable;
+                # exclude that entire located line, never infer word repair/order.
+                offset, overflow = 0, False
+                for line in text.splitlines(keepends=True):
+                    if any(ord(c) < 32 and not c.isspace() for c in line):
+                        if len(diagnostics) < 128:
+                            diagnostics.append(PageDiagnostic("unsafe-span", offset, offset + len(line)))
+                        else:
+                            overflow = True
+                    offset += len(line)
+                if overflow:
+                    diagnostics = ([PageDiagnostic("image")] if image_seen else []) + [PageDiagnostic("unsafe-span", 0, len(text))]
+                pages.append(PhysicalPage(index, text, tuple(diagnostics)))
             return PdfResult(request.session, request.attempt, tuple(pages)).payload()
     except PdfFailure:
         raise

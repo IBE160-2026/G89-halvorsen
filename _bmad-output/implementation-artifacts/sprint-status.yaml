@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-01-2026 19:51
-last_updated: 12-09-2026 19:31
+last_updated: 12-09-2026 20:03
 project: G89-halvorsen
 project_key: NOKEY
 tracking_system: file-system
@@ -69,7 +69,8 @@ development_status:
   4-1-extract-pdf-text-in-a-supervised-bounded-and-cancellable-chi: review
   # 4.2: transport/mandatory review/native macOS and focused container checks pass; Windows/manual Epic review remain open.
   4-2-register-and-receive-a-bounded-pdf-upload-with-cancellable-p: review
-  4-3-accept-reliable-retained-pdf-text-and-explain-known-omission: backlog
+  # 4.3: source policy/readiness and mandatory review/native/container checks pass; Windows/representative/manual Epic acceptance remain open.
+  4-3-accept-reliable-retained-pdf-text-and-explain-known-omission: review
   4-4-preserve-project-spending-and-pending-reservations-across-re: backlog
   4-5-prepare-complete-study-requests-and-block-unverified-externa: backlog
   4-6-create-source-checked-study-material-with-one-bounded-ai-req: backlog

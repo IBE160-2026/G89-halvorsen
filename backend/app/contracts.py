@@ -164,7 +164,7 @@ class AcceptedSource(Contract):
     id: Identifier
     file_name: ShortText
     physical_page: Annotated[int, Field(ge=1, le=500)]
-    original_language: Language
+    original_language: Literal["nb", "en", "und"]
     match: Literal["exact", "normalized"]
     segments: Annotated[list[SourceSegment], Field(min_length=1, max_length=3)]
 
@@ -621,7 +621,7 @@ class PreparationRegistration(Contract):
         return value
 
 
-PreparationCode = Literal["invalid-request", "unavailable", "busy", "capacity", "input-limit", "unsupported", "protected", "damaged", "decode", "page-limit", "text-limit", "ipc", "timeout", "memory", "monitor", "worker", "cancelled", "cleanup", "source-mismatch", "incomplete"]
+PreparationCode = Literal["invalid-request", "unavailable", "busy", "capacity", "input-limit", "unsupported", "protected", "damaged", "decode", "page-limit", "text-limit", "ipc", "timeout", "memory", "monitor", "worker", "cancelled", "cleanup", "source-mismatch", "incomplete", "insufficient-text", "unreliable-text", "retained-limit"]
 
 
 class PreparationFailure(Contract):
@@ -639,20 +639,30 @@ class PreparationRegistered(Contract):
     lease: Lease
 
 
+class PreparationNotice(Contract):
+    code: Literal["excluded-text", "graphical-material"]
+    pages: Annotated[list[Annotated[int, Field(ge=1, le=50)]], Field(min_length=1, max_length=50)]
+    text: ShortText
+
+
 class PreparationStatus(Contract):
     status: Literal["preparation"] = "preparation"
     attempt_id: OpaqueHandle
-    phase: Literal["registered", "checking", "extracting", "complete", "failed", "cancelled"]
+    phase: Literal["registered", "checking", "extracting", "assessing", "complete", "source-ready", "failed", "cancelled"]
     received_bytes: Annotated[int, Field(ge=0, le=10485760)] = 0
     page_count: Annotated[int | None, Field(ge=1, le=50)] = None
     code: PreparationCode | None = None
     lease: Lease
+    notices: Annotated[list[PreparationNotice], Field(max_length=100)] = []
+    recovery: ShortText | None = None
 
     @model_validator(mode="after")
     def coherent_phase(self):
         terminal_failure = self.phase in ("failed", "cancelled")
+        if self.notices and self.phase != "source-ready":
+            raise ValueError("notices require accepted scope")
         if (terminal_failure != (self.code is not None)
-                or (self.phase == "complete") != (self.page_count is not None)
+                or (self.phase in ("complete", "source-ready")) != (self.page_count is not None)
                 or (self.phase == "cancelled" and self.code != "cancelled")
                 or (self.phase == "failed" and self.code == "cancelled")):
             raise ValueError("inconsistent preparation phase")

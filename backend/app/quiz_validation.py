@@ -4,9 +4,10 @@ Only original-location validity is established here. Editorial correctness/suppo
 and human acceptance remain separately recorded review obligations.
 """
 from pydantic import ValidationError
+from backend.app.source_policy import SourceScope
 
 from backend.app.contracts import AcceptedQuiz, PageSnapshot, QuizCandidate, MAX_QUIZ_QUESTIONS
-from backend.app.summary_validation import SourceResolver, SummaryRejected
+from backend.app.summary_validation import SourceResolver, SummaryRejected, source_snapshot, limited_scope, source_document_id
 
 
 class QuizRejected(ValueError):
@@ -23,8 +24,7 @@ def accept_quiz(candidate: object, snapshot: object, *, file_name: str, language
     try:
         value = QuizCandidate.model_validate(
             candidate.model_dump(warnings=False) if isinstance(candidate, QuizCandidate) else candidate)
-        pages = PageSnapshot.model_validate(
-            snapshot.model_dump(warnings=False) if isinstance(snapshot, PageSnapshot) else snapshot)
+        pages = source_snapshot(snapshot)
         if value.language != language:
             raise QuizRejected("Settings rejected")
         resolver = SourceResolver(pages, file_name)
@@ -43,16 +43,18 @@ def accept_quiz(candidate: object, snapshot: object, *, file_name: str, language
             {"code": "saved-material", "text": "Prepared saved Quiz; no live generation or PDF extraction."},
             {"code": "location-not-factual-review", "text": "Source matches locate passages; factual review is recorded separately."},
         ]
-        if any(not p.source_eligible or p.excluded_excerpts for p in pages.pages):
+        if isinstance(pages, SourceScope):
+            notices = [n for n in notices if n["code"] != "saved-material"]
+        if limited_scope(pages):
             notices.append({"code": "limited-source-scope", "text": "Only the declared eligible native text is used; full-PDF coverage is not claimed."})
         if resolver.normalized_match:
             notices.append({"code": "normalized-match", "text": "Some passages match after NFC and whitespace normalization; highlights retain original text."})
         if len(questions) < MAX_QUIZ_QUESTIONS:
-            notices.append({"code": "reduced-set", "text": f"This saved Quiz contains {len(questions)} usable questions; the normal target is ten. No questions were refilled."})
+            notices.append({"code": "reduced-set", "text": f"This {'' if isinstance(pages, SourceScope) else 'saved '}Quiz contains {len(questions)} usable questions; the normal target is ten. No questions were refilled."})
         return AcceptedQuiz.model_validate({
-            "version": 1, "id": f"quiz-{language}", "documentId": pages.document_id,
+            "version": 1, "id": f"quiz-{language}", "documentId": source_document_id(pages),
             "language": language, "actualCount": len(questions), "questions": questions,
             "sources": resolver.sources, "notices": notices,
         })
-    except (ValidationError, RecursionError):
+    except (ValidationError, RecursionError, SummaryRejected):
         raise QuizRejected("Shape rejected") from None

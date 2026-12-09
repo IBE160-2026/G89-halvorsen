@@ -31,7 +31,7 @@ export function SourcePanel({ inspection, onClose }: { inspection: SourceInspect
       {inspection.sources.map((source, index) => <section className="source-reference" key={`${source.id}-${index}`} aria-labelledby={`source-passage-${index}`}>
         <h3 id={`source-passage-${index}`}>Passage {index + 1} of {inspection.sources.length}</h3>
         <p className="source-file"><bdi lang={source.originalLanguage}>{source.fileName}</bdi> · Physical page {source.physicalPage}</p>
-        <p className="source-language">Original language: {source.originalLanguage === 'nb' ? 'Norwegian Bokmål' : 'English'}</p>
+        <p className="source-language">Original language: {source.originalLanguage === 'nb' ? 'Norwegian Bokmål' : source.originalLanguage === 'en' ? 'English' : 'Undetermined'}</p>
         <blockquote lang={source.originalLanguage}>{source.segments.map((segment, segmentIndex) => segment.highlighted
           ? <Fragment key={segmentIndex}><span className="source-boundary visually-hidden" lang="en">Highlighted excerpt begins.</span><mark className="source-original-segment">{segment.text}</mark><span className="source-boundary visually-hidden" lang="en">Highlighted excerpt ends.</span></Fragment>
           : <span className="source-original-segment" key={segmentIndex}>{segment.text}</span>)}</blockquote>

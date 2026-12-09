@@ -377,7 +377,8 @@
         "originalLanguage": {
           "enum": [
             "nb",
-            "en"
+            "en",
+            "und"
           ],
           "title": "Originallanguage",
           "type": "string"
@@ -1306,7 +1307,10 @@
             "cancelled",
             "cleanup",
             "source-mismatch",
-            "incomplete"
+            "incomplete",
+            "insufficient-text",
+            "unreliable-text",
+            "retained-limit"
           ],
           "title": "Code",
           "type": "string"
@@ -1323,6 +1327,43 @@
         "code"
       ],
       "title": "PreparationFailure",
+      "type": "object"
+    },
+    "PreparationNotice": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "excluded-text",
+            "graphical-material"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "pages": {
+          "items": {
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Pages",
+          "type": "array"
+        },
+        "text": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "pages",
+        "text"
+      ],
+      "title": "PreparationNotice",
       "type": "object"
     },
     "PreparationRegistered": {
@@ -1473,7 +1514,10 @@
                 "cancelled",
                 "cleanup",
                 "source-mismatch",
-                "incomplete"
+                "incomplete",
+                "insufficient-text",
+                "unreliable-text",
+                "retained-limit"
               ],
               "type": "string"
             },
@@ -1486,6 +1530,15 @@
         },
         "lease": {
           "$ref": "#/$defs/Lease"
+        },
+        "notices": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PreparationNotice"
+          },
+          "maxItems": 100,
+          "title": "Notices",
+          "type": "array"
         },
         "pageCount": {
           "anyOf": [
@@ -1506,7 +1559,9 @@
             "registered",
             "checking",
             "extracting",
+            "assessing",
             "complete",
+            "source-ready",
             "failed",
             "cancelled"
           ],
@@ -1519,6 +1574,20 @@
           "minimum": 0,
           "title": "Receivedbytes",
           "type": "integer"
+        },
+        "recovery": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recovery"
         },
         "status": {
           "const": "preparation",
@@ -1534,7 +1603,9 @@
         "receivedBytes",
         "pageCount",
         "code",
-        "lease"
+        "lease",
+        "notices",
+        "recovery"
       ],
       "title": "PreparationStatus",
       "type": "object"

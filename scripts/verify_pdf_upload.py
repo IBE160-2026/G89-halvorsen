@@ -1,7 +1,7 @@
 """Fixed owned synthetic native HTTP lifecycle probe; accepts no document argument.
 
 Generated material is test-only: no personal/final-demo source, provider call,
-semantic source acceptance or retained evaluation evidence is authorized here.
+representative-document quality or learning evidence is claimed here.
 """
 import asyncio
 import hashlib
@@ -15,19 +15,41 @@ import tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import httpx2 as httpx
 from pypdf import PdfWriter
+from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject, NumberObject
 import uvicorn
 from backend.app.main import create_app, SHUTDOWN_DRAIN_SECONDS
 from backend.app.sessions import SessionStore
 
 
-async def verify():
+def synthetic_pdf():
+    stream, writer = io.BytesIO(), PdfWriter()
+    for index in range(3):
+        page = writer.add_blank_page(width=100, height=100)
+        font = DictionaryObject({NameObject('/Type'): NameObject('/Font'),
+            NameObject('/Subtype'): NameObject('/Type1'), NameObject('/BaseFont'): NameObject('/Helvetica')})
+        resources = DictionaryObject({NameObject('/Font'): DictionaryObject({NameObject('/F1'): writer._add_object(font)})})
+        operations = b'BT /F1 10 Tf 5 50 Td (Cells use ATP for energy.) Tj ET' if index == 0 else b''
+        if index != 1:
+            image = DecodedStreamObject()
+            image.set_data(bytes([0, 0, 0]))
+            image.update({NameObject('/Type'): NameObject('/XObject'), NameObject('/Subtype'): NameObject('/Image'),
+                NameObject('/Width'): NumberObject(1), NameObject('/Height'): NumberObject(1),
+                NameObject('/ColorSpace'): NameObject('/DeviceRGB'), NameObject('/BitsPerComponent'): NumberObject(8)})
+            resources[NameObject('/XObject')] = DictionaryObject({NameObject('/Im'): writer._add_object(image)})
+            operations += b' q 1 0 0 1 5 5 cm /Im Do Q'
+        page[NameObject('/Resources')] = resources
+        content = DecodedStreamObject()
+        content.set_data(operations)
+        page[NameObject('/Contents')] = writer._add_object(content)
+    writer.write(stream)
+    return stream.getvalue()
+
+
+async def verify(raw=None):
     with tempfile.TemporaryDirectory(prefix="study-buddy-upload-harness-") as temporary:
         owned = Path(temporary)
-        stream, writer = io.BytesIO(), PdfWriter()
-        writer.add_blank_page(width=100, height=100)
-        writer.add_blank_page(width=100, height=100)
-        writer.write(stream)
-        raw = stream.getvalue()
+        synthetic = raw is None
+        raw = synthetic_pdf() if synthetic else raw
         source = owned / "owned-synthetic.pdf"
         source.write_bytes(raw)
         store = SessionStore(pdf_scratch=owned / "scratch")
@@ -56,16 +78,23 @@ async def verify():
                 async with asyncio.timeout(10):
                     while True:
                         status = (await client.get(path, headers=headers)).json()
-                        if status["phase"] != "extracting": break
+                        if status["phase"] not in {"extracting", "assessing"}: break
                         await asyncio.sleep(.01)
-                assert status["phase"] == "complete" and status["pageCount"] == 2
+                assert status["phase"] == "source-ready", status
+                assert not any(key in status for key in ("text", "pages", "source", "scope"))
                 assert source.read_bytes() == raw
                 assert store._heavy is None and not store._pdf_pending and not list((owned / "scratch").iterdir())
-                candidate = store._workspaces[registered["sessionHandle"]].preparation.candidate
-                assert [p.physical_page for p in candidate.pages] == [1, 2]
-                assert [p.text for p in candidate.pages] == ["", ""]
+                scope = store._workspaces[registered["sessionHandle"]].preparation.scope
+                assert scope is not None
+                if synthetic:
+                    assert status["pageCount"] == 3
+                    assert [p.physical_page for p in scope.original.pages] == [1, 2, 3]
+                    assert [p.text for p in scope.original.pages] == ["Cells use ATP for energy.\n", "", ""]
+                    assert [(n.code, n.pages) for n in scope.notices] == [("graphical-material", (1,)), ("graphical-material", (3,))]
+                evidence = {"pageCount": len(scope.original.pages), "retainedCodepoints": scope.retained_codepoints,
+                    "notices": [{"code": n.code, "pages": list(n.pages)} for n in scope.notices]}
                 assert (await client.post(path + "/cancel", headers=headers, json={})).json()["phase"] == "cancelled"
-                assert store._workspaces[registered["sessionHandle"]].preparation.candidate is None
+                assert store._workspaces[registered["sessionHandle"]].preparation.scope is None
                 assert (await client.post("/api/study/end", headers=headers, json={})).json()["status"] == "ended"
                 assert (await client.get(path, headers=headers)).json()["code"] == "unavailable"
         finally:
@@ -73,8 +102,8 @@ async def verify():
             await server_task
             sock.close()
         assert not store._workspaces and not list((owned / "scratch").iterdir())
-    return {"status": "pass", "fixture": "owned-synthetic-two-empty-pages", "transport": "native-http-chunked",
-            "platform": sys.platform, "loop": type(asyncio.get_running_loop()).__name__, "semanticAcceptance": False}
+    return {"status": "pass", "fixture": "owned-synthetic-prose-graphics-empty-slots" if synthetic else "exact-approved-demo", "transport": "native-http-chunked",
+            "platform": sys.platform, "loop": type(asyncio.get_running_loop()).__name__, "learningQualityClaim": False, **evidence}
 
 
 if __name__ == "__main__":

@@ -847,9 +847,9 @@ includes the gap before the body; actual bytes have an inclusive 10 MiB bound,
 with a separate 8192-byte/64-header metadata bound. The SHA-256 binds the complete
 body to the frozen source; it grants no permission. A complete body immediately
 passes the same owned scratch copy and reservation to the parent extraction task,
-whose child has its separate 30-second clock. Completed request teardown leaves
+whose extraction and source assessment share a separate 30-second clock. Completed request teardown leaves
 that parent task running. The private bounded candidate is cleared by cancellation,
-ending or expiry; polling exposes no text, SourceReady or AI continuation.
+ending or expiry. Story 4.3 extends this to an atomic internal SourceReady snapshot; polling exposes no text or AI continuation.
 Another source/settings or a successfully completed document requires New session.
 
 Run the fixed synthetic real-HTTP probe with:
@@ -858,14 +858,52 @@ Run the fixed synthetic real-HTTP probe with:
 uv run --locked python scripts/verify_pdf_upload.py
 ```
 
-It uses an ephemeral loopback port, chunked receipt and generated blank pages;
+It uses an ephemeral loopback port, chunked receipt, short generated text, direct images and empty physical slots;
 local sandbox socket permission may be needed. It proves transport/extraction
 mechanics, not document suitability or learning quality. Native Windows behavior
 and owner manual Epic review remain separate evidence requirements.
 
-After a controlled local build tagged `ai-study-buddy-demo:story-4.2`, run
+After a controlled local build tagged `ai-study-buddy-demo:story-4.3`, run
 `uv run --locked python scripts/verify_pdf_upload_container.py` for the focused
 linux/arm64 HTTP/non-root/tmpfs/shutdown/parent-loss/restart check. It mounts no
 project files and uses no provider. The server limits graceful drain to one second
 before invalidating and releasing owned work. Verified pending startup orphans
 retain workspace/heavy capacity until deletion; they cannot admit another upload.
+
+### Bounded retained source policy (Story 4.3)
+
+Own-PDF preparation now reaches `assessing`, then `source-ready` or a typed stop.
+All physical original pages and offsets remain immutable. Only the exact eligible
+spans feed citation validation; references cannot cross an excluded gap. NFC and
+collapsed whitespace are the only matching relaxations. Saved playback retains its
+existing snapshot and exclusion rules. Own sources use an undetermined original
+language until evidence establishes one.
+
+The version-2 worker result carries bounded diagnostics from the same plain-text
+extraction pass. Direct observed image operators produce a graphical-material
+notice on their physical pages. Nested Form image operators are deliberately not
+classified: their resource names cannot be resolved against outer page resources.
+Non-whitespace C0 controls exclude their exact
+line; excessive such diagnostics exclude the whole page. Unlocated evidence of
+unsafe text stops preparation. No OCR, alternate extraction, text repair, universal
+table/order detector, or claim of complete visual coverage is provided. The absence
+of a notice does not prove that a PDF contains no graphics or layout problems.
+
+A source needs useful retained text, with no minimum length. Labels, empty pages
+and symbol noise alone are insufficient; short ordinary text and simple meaningful
+arithmetic can qualify. The inclusive retained bound is 100,000 Unicode code points,
+including whitespace, independently of the original-text and IPC limits. Text is
+never truncated to fit. A stop offers concise English recovery on existing surfaces.
+
+Assessment is cooperative within the remaining preparation deadline. The shared
+admission remains held until policy, raw-copy cleanup and task release finish.
+SourceReady and its safe notices are published together only for the current live
+session/attempt/settings. Cancellation, ending and expiry clear them. Neither
+receipt, polling nor readiness starts AI work, transfers data or grants spending.
+
+Run `uv run --locked python scripts/verify_source_policy.py` for fixed synthetic
+native HTTP evidence. `--approved-demo` checks only the exact already-authorized
+demo derivative, without changing demo selection/assets or printing source text.
+It establishes a bounded policy outcome, not visual, semantic or learning quality.
+Native Windows, wider representative documents and collective owner acceptance
+remain open; see the [dated Story 4.3 verification record](_bmad-output/implementation-artifacts/story-4-3-verification-2026-12-09.md).
