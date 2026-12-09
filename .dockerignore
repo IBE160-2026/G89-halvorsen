@@ -85,3 +85,4 @@
 !/backend/app/pdf_worker.py
 !/backend/app/pdf_jobs.py
 !/backend/app/pdf_scratch.py
+!/backend/app/preparation.py

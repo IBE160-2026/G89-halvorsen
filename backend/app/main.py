@@ -13,6 +13,7 @@ from starlette.exceptions import HTTPException
 import uvicorn
 
 from backend.app.contracts import (
+    PreparationRegistration, PreparationRegistrationOutcome, PreparationControlOutcome, PreparationFailure,
     CreateSessionOutcome, CreateSessionRequest, EmptySessionRequest,
     EndSessionOutcome, HealthResponse, HeartbeatOutcome, OpaqueHandle,
     ReadSessionOutcome, SessionFailure, SummaryAttemptOutcome, QuizAttemptOutcome, FlashcardAttemptOutcome,
@@ -22,6 +23,14 @@ from backend.app.sessions import SessionStore
 BUILD = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 ASSET = re.compile(r"[A-Za-z0-9_-]+\.(?:js|css|svg)")
 MAX_STUDY_BODY_BYTES = 4096
+# Bound server drain before lifespan can invalidate/stop owned work on shutdown.
+SHUTDOWN_DRAIN_SECONDS = 1
+RAW_UPLOAD = re.compile(r"/api/study/preparations/[A-Za-z0-9_-]{43}/pdf\Z")
+
+
+def control_failure(path, code):
+    failure = PreparationFailure if path == "/api/study/preparations" or path.startswith("/api/study/preparations/") else SessionFailure
+    return failure(code=code).model_dump()
 
 
 class StudyBodyLimit:
@@ -32,15 +41,17 @@ class StudyBodyLimit:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or not scope["path"].startswith("/api/study/"):
             return await self.app(scope, receive, send)
+        if scope.get("method") == "PUT" and RAW_UPLOAD.fullmatch(scope["path"]):
+            return await self.app(scope, receive, send)
         lengths = [value for key, value in scope["headers"] if key.lower() == b"content-length"]
         try:
             if len(lengths) > 1 or (lengths and int(lengths[0]) < 0):
                 raise ValueError
             too_large = bool(lengths and int(lengths[0]) > MAX_STUDY_BODY_BYTES)
         except ValueError:
-            return await JSONResponse(SessionFailure(code="invalid-request").model_dump(), status_code=400)(scope, receive, send)
+            return await JSONResponse(control_failure(scope["path"], "invalid-request"), status_code=400)(scope, receive, send)
         if too_large:
-            return await JSONResponse(SessionFailure(code="invalid-request").model_dump(), status_code=413)(scope, receive, send)
+            return await JSONResponse(control_failure(scope["path"], "invalid-request"), status_code=413)(scope, receive, send)
         chunks, size = [], 0
         while True:
             message = await receive()
@@ -49,7 +60,7 @@ class StudyBodyLimit:
             chunk = message.get("body", b"")
             size += len(chunk)
             if size > MAX_STUDY_BODY_BYTES:
-                return await JSONResponse(SessionFailure(code="invalid-request").model_dump(), status_code=413)(scope, receive, send)
+                return await JSONResponse(control_failure(scope["path"], "invalid-request"), status_code=413)(scope, receive, send)
             chunks.append(chunk)
             if not message.get("more_body", False):
                 break
@@ -98,12 +109,12 @@ def create_app(build: Path = BUILD, *, development: bool = False, port: int = 80
             origins.add("http://127.0.0.1:5173")
         study = request.url.path.startswith("/api/study/")
         if request.headers.get("origin") not in (None, *origins):
-            response = JSONResponse(SessionFailure(code="invalid-request").model_dump() if study else {"detail": "Forbidden"}, status_code=403)
+            response = JSONResponse(control_failure(request.url.path, "invalid-request") if study else {"detail": "Forbidden"}, status_code=403)
         else:
             try:
                 response = await call_next(request)
             except Exception:
-                response = JSONResponse(SessionFailure(code="unavailable").model_dump() if study else {"detail": "Local request failed"}, status_code=500)
+                response = JSONResponse(control_failure(request.url.path, "unavailable") if study else {"detail": "Local request failed"}, status_code=500)
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
@@ -116,13 +127,13 @@ def create_app(build: Path = BUILD, *, development: bool = False, port: int = 80
     @api.exception_handler(HTTPException)
     async def http_error(request, error):
         if request.url.path.startswith("/api/study/"):
-            return JSONResponse(SessionFailure(code="invalid-request").model_dump(), status_code=error.status_code)
+            return JSONResponse(control_failure(request.url.path, "invalid-request"), status_code=error.status_code)
         return JSONResponse({"detail": "Not found" if error.status_code == 404 else "Request rejected"}, status_code=error.status_code)
 
     @api.exception_handler(RequestValidationError)
-    async def validation_error(_request, _error):
+    async def validation_error(request, _error):
         # FastAPI's default includes raw input, headers and validator details.
-        return JSONResponse(SessionFailure(code="invalid-request").model_dump(), status_code=422)
+        return JSONResponse(control_failure(request.url.path, "invalid-request"), status_code=422)
 
     @api.get("/api/health", response_model=HealthResponse)
     def health() -> HealthResponse:
@@ -157,6 +168,22 @@ def create_app(build: Path = BUILD, *, development: bool = False, port: int = 80
     @api.post("/api/study/flashcards", response_model=FlashcardAttemptOutcome)
     async def flashcards(body: EmptySessionRequest, handle: Handle = None):
         return await api.state.sessions.start_flashcard(handle)
+
+    @api.post("/api/study/preparations", response_model=PreparationRegistrationOutcome)
+    async def register_preparation(body: PreparationRegistration, handle: Handle = None):
+        return await api.state.sessions.register_preparation(body, handle)
+
+    @api.put("/api/study/preparations/{attempt}/pdf", response_model=PreparationControlOutcome)
+    async def upload_preparation(attempt: OpaqueHandle, request: Request, handle: Handle = None):
+        return await api.state.sessions.upload_preparation(handle, attempt, request.scope["headers"], request.receive)
+
+    @api.get("/api/study/preparations/{attempt}", response_model=PreparationControlOutcome)
+    async def preparation_status(attempt: OpaqueHandle, handle: Handle = None):
+        return await api.state.sessions.preparation_status(handle, attempt)
+
+    @api.post("/api/study/preparations/{attempt}/cancel", response_model=PreparationControlOutcome)
+    async def cancel_preparation(attempt: OpaqueHandle, body: EmptySessionRequest, handle: Handle = None):
+        return await api.state.sessions.preparation_status(handle, attempt, cancel=True)
 
     @api.get("/")
     @api.get("/home")
@@ -203,7 +230,7 @@ def main() -> int:
         print(f"Cannot open local port {args.port}. Stop the process using it or choose --port with an unused port.")
         return 1
     try:
-        config = uvicorn.Config(create_app(BUILD, development=args.dev, port=args.port), host=bind, port=args.port, workers=1, loop="asyncio", reload=False, access_log=False, log_level="warning")
+        config = uvicorn.Config(create_app(BUILD, development=args.dev, port=args.port), host=bind, port=args.port, workers=1, loop="asyncio", reload=False, access_log=False, log_level="warning", timeout_graceful_shutdown=SHUTDOWN_DRAIN_SECONDS)
         print(f"AI Study Buddy: http://127.0.0.1:{args.port} (Ctrl+C to stop)", flush=True)
         try:
             uvicorn.Server(config).run(sockets=[server_socket])

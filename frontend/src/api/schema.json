@@ -1264,6 +1264,281 @@
       "title": "PageSnapshot",
       "type": "object"
     },
+    "PreparationControlOutcome": {
+      "discriminator": {
+        "mapping": {
+          "failed": "#/$defs/PreparationFailure",
+          "preparation": "#/$defs/PreparationStatus"
+        },
+        "propertyName": "status"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PreparationStatus"
+        },
+        {
+          "$ref": "#/$defs/PreparationFailure"
+        }
+      ],
+      "title": "PreparationControlOutcome"
+    },
+    "PreparationFailure": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid-request",
+            "unavailable",
+            "busy",
+            "capacity",
+            "input-limit",
+            "unsupported",
+            "protected",
+            "damaged",
+            "decode",
+            "page-limit",
+            "text-limit",
+            "ipc",
+            "timeout",
+            "memory",
+            "monitor",
+            "worker",
+            "cancelled",
+            "cleanup",
+            "source-mismatch",
+            "incomplete"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "status": {
+          "const": "failed",
+          "default": "failed",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "code"
+      ],
+      "title": "PreparationFailure",
+      "type": "object"
+    },
+    "PreparationRegistered": {
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Attemptid",
+          "type": "string"
+        },
+        "documentInstanceId": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Documentinstanceid",
+          "type": "string"
+        },
+        "lease": {
+          "$ref": "#/$defs/Lease"
+        },
+        "sessionHandle": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Sessionhandle",
+          "type": "string"
+        },
+        "status": {
+          "const": "registered",
+          "default": "registered",
+          "title": "Status",
+          "type": "string"
+        },
+        "uploadLimitBytes": {
+          "const": 10485760,
+          "default": 10485760,
+          "title": "Uploadlimitbytes",
+          "type": "integer"
+        },
+        "uploadRemainingMs": {
+          "maximum": 30000,
+          "minimum": 0,
+          "title": "Uploadremainingms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "status",
+        "sessionHandle",
+        "attemptId",
+        "documentInstanceId",
+        "uploadLimitBytes",
+        "uploadRemainingMs",
+        "lease"
+      ],
+      "title": "PreparationRegistered",
+      "type": "object"
+    },
+    "PreparationRegistration": {
+      "additionalProperties": false,
+      "properties": {
+        "acknowledged": {
+          "const": true,
+          "title": "Acknowledged",
+          "type": "boolean"
+        },
+        "detail": {
+          "enum": [
+            "brief",
+            "detailed"
+          ],
+          "title": "Detail",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "nb",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "sourceSha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sourcesha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sourceSha256",
+        "language",
+        "detail",
+        "acknowledged"
+      ],
+      "title": "PreparationRegistration",
+      "type": "object"
+    },
+    "PreparationRegistrationOutcome": {
+      "discriminator": {
+        "mapping": {
+          "failed": "#/$defs/PreparationFailure",
+          "registered": "#/$defs/PreparationRegistered"
+        },
+        "propertyName": "status"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PreparationRegistered"
+        },
+        {
+          "$ref": "#/$defs/PreparationFailure"
+        }
+      ],
+      "title": "PreparationRegistrationOutcome"
+    },
+    "PreparationStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Attemptid",
+          "type": "string"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "enum": [
+                "invalid-request",
+                "unavailable",
+                "busy",
+                "capacity",
+                "input-limit",
+                "unsupported",
+                "protected",
+                "damaged",
+                "decode",
+                "page-limit",
+                "text-limit",
+                "ipc",
+                "timeout",
+                "memory",
+                "monitor",
+                "worker",
+                "cancelled",
+                "cleanup",
+                "source-mismatch",
+                "incomplete"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "lease": {
+          "$ref": "#/$defs/Lease"
+        },
+        "pageCount": {
+          "anyOf": [
+            {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pagecount"
+        },
+        "phase": {
+          "enum": [
+            "registered",
+            "checking",
+            "extracting",
+            "complete",
+            "failed",
+            "cancelled"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "receivedBytes": {
+          "default": 0,
+          "maximum": 10485760,
+          "minimum": 0,
+          "title": "Receivedbytes",
+          "type": "integer"
+        },
+        "status": {
+          "const": "preparation",
+          "default": "preparation",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "attemptId",
+        "phase",
+        "receivedBytes",
+        "pageCount",
+        "code",
+        "lease"
+      ],
+      "title": "PreparationStatus",
+      "type": "object"
+    },
     "QuizAccepted": {
       "additionalProperties": false,
       "properties": {
@@ -2188,6 +2463,15 @@
     "PageSnapshot": {
       "$ref": "#/$defs/PageSnapshot"
     },
+    "PreparationControlOutcome": {
+      "$ref": "#/$defs/PreparationControlOutcome"
+    },
+    "PreparationRegistration": {
+      "$ref": "#/$defs/PreparationRegistration"
+    },
+    "PreparationRegistrationOutcome": {
+      "$ref": "#/$defs/PreparationRegistrationOutcome"
+    },
     "QuizAttemptOutcome": {
       "$ref": "#/$defs/QuizAttemptOutcome"
     },
@@ -2211,6 +2495,9 @@
     }
   },
   "required": [
+    "PreparationRegistration",
+    "PreparationRegistrationOutcome",
+    "PreparationControlOutcome",
     "FlashcardAttemptOutcome",
     "FlashcardCandidate",
     "FlashcardManifest",

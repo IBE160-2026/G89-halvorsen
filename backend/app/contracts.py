@@ -604,3 +604,64 @@ class FlashcardAttemptOutcome(RootModel[Annotated[FlashcardStarted | SessionFail
 
 
 SessionView.model_rebuild()
+
+# Internal own-PDF protocol. Time units are milliseconds; sizes count actual bytes.
+# These contracts deliberately contain no extraction text or SourceReady authority.
+class PreparationRegistration(Contract):
+    source_sha256: Digest
+    language: Language
+    detail: Detail
+    acknowledged: Literal[True]
+
+    @field_validator("acknowledged", mode="before")
+    @classmethod
+    def explicit_acknowledgement(cls, value):
+        if value is not True:
+            raise ValueError("explicit acknowledgement required")
+        return value
+
+
+PreparationCode = Literal["invalid-request", "unavailable", "busy", "capacity", "input-limit", "unsupported", "protected", "damaged", "decode", "page-limit", "text-limit", "ipc", "timeout", "memory", "monitor", "worker", "cancelled", "cleanup", "source-mismatch", "incomplete"]
+
+
+class PreparationFailure(Contract):
+    status: Literal["failed"] = "failed"
+    code: PreparationCode
+
+
+class PreparationRegistered(Contract):
+    status: Literal["registered"] = "registered"
+    session_handle: OpaqueHandle
+    attempt_id: OpaqueHandle
+    document_instance_id: OpaqueHandle
+    upload_limit_bytes: Literal[10485760] = 10485760
+    upload_remaining_ms: Annotated[int, Field(ge=0, le=30000)]
+    lease: Lease
+
+
+class PreparationStatus(Contract):
+    status: Literal["preparation"] = "preparation"
+    attempt_id: OpaqueHandle
+    phase: Literal["registered", "checking", "extracting", "complete", "failed", "cancelled"]
+    received_bytes: Annotated[int, Field(ge=0, le=10485760)] = 0
+    page_count: Annotated[int | None, Field(ge=1, le=50)] = None
+    code: PreparationCode | None = None
+    lease: Lease
+
+    @model_validator(mode="after")
+    def coherent_phase(self):
+        terminal_failure = self.phase in ("failed", "cancelled")
+        if (terminal_failure != (self.code is not None)
+                or (self.phase == "complete") != (self.page_count is not None)
+                or (self.phase == "cancelled" and self.code != "cancelled")
+                or (self.phase == "failed" and self.code == "cancelled")):
+            raise ValueError("inconsistent preparation phase")
+        return self
+
+
+class PreparationRegistrationOutcome(RootModel[Annotated[PreparationRegistered | PreparationFailure, Field(discriminator="status")]]):
+    pass
+
+
+class PreparationControlOutcome(RootModel[Annotated[PreparationStatus | PreparationFailure, Field(discriminator="status")]]):
+    pass

@@ -826,3 +826,46 @@ and forced-restart tmpfs deletion. Reproduce them after the allowlisted local bu
 Native Windows Proactor execution remains unverified. Existing container limits establish neither
 a hard child RSS ceiling nor native parity. Story acceptance remains open;
 see [dated extraction evidence](_bmad-output/implementation-artifacts/story-4-1-verification-2026-12-09.md).
+
+### Internal own-PDF transport (Story 4.2)
+
+The saved demonstration stays unchanged. The local internal protocol is available
+for owned synthetic fixtures without browser integration or provider access:
+
+1. `POST /api/study/preparations` with bounded JSON
+   `{ "sourceSha256": "<64 lowercase hex>", "language": "nb", "detail": "brief", "acknowledged": true }`.
+   Use `en`/`detailed` when needed. Omit `X-Study-Session` for a new workspace;
+   provide the returned handle only for an explicit same-source/settings retry.
+2. `PUT /api/study/preparations/{attemptId}/pdf` with the raw PDF body and
+   `X-Study-Session`. No multipart, filename or client path is accepted.
+3. `GET /api/study/preparations/{attemptId}` reads safe phase/byte/page metadata.
+   `POST /api/study/preparations/{attemptId}/cancel` with `{}` cancels this attempt;
+   the existing `POST /api/study/end` with `{}` ends the workspace.
+
+Registration reserves the shared slot before receipt. Its 30-second upload clock
+includes the gap before the body; actual bytes have an inclusive 10 MiB bound,
+with a separate 8192-byte/64-header metadata bound. The SHA-256 binds the complete
+body to the frozen source; it grants no permission. A complete body immediately
+passes the same owned scratch copy and reservation to the parent extraction task,
+whose child has its separate 30-second clock. Completed request teardown leaves
+that parent task running. The private bounded candidate is cleared by cancellation,
+ending or expiry; polling exposes no text, SourceReady or AI continuation.
+Another source/settings or a successfully completed document requires New session.
+
+Run the fixed synthetic real-HTTP probe with:
+
+```sh
+uv run --locked python scripts/verify_pdf_upload.py
+```
+
+It uses an ephemeral loopback port, chunked receipt and generated blank pages;
+local sandbox socket permission may be needed. It proves transport/extraction
+mechanics, not document suitability or learning quality. Native Windows behavior
+and owner manual Epic review remain separate evidence requirements.
+
+After a controlled local build tagged `ai-study-buddy-demo:story-4.2`, run
+`uv run --locked python scripts/verify_pdf_upload_container.py` for the focused
+linux/arm64 HTTP/non-root/tmpfs/shutdown/parent-loss/restart check. It mounts no
+project files and uses no provider. The server limits graceful drain to one second
+before invalidating and releasing owned work. Verified pending startup orphans
+retain workspace/heavy capacity until deletion; they cannot admit another upload.

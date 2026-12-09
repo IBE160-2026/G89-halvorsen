@@ -731,10 +731,73 @@ export type Physicalpage2 = number
 export type Sourceeligible = boolean
 export type Text6 = string
 export type Pdfsha2562 = string
-export type QuizAttemptOutcome = QuizStarted | SessionFailure
+export type PreparationControlOutcome = PreparationStatus | PreparationFailure
 export type Attemptid1 = string
-export type Status12 = 'loading'
+export type Code8 =
+  | (
+      | 'invalid-request'
+      | 'unavailable'
+      | 'busy'
+      | 'capacity'
+      | 'input-limit'
+      | 'unsupported'
+      | 'protected'
+      | 'damaged'
+      | 'decode'
+      | 'page-limit'
+      | 'text-limit'
+      | 'ipc'
+      | 'timeout'
+      | 'memory'
+      | 'monitor'
+      | 'worker'
+      | 'cancelled'
+      | 'cleanup'
+      | 'source-mismatch'
+      | 'incomplete'
+    )
+  | null
+export type Pagecount1 = number | null
+export type Phase = 'registered' | 'checking' | 'extracting' | 'complete' | 'failed' | 'cancelled'
+export type Receivedbytes = number
+export type Status12 = 'preparation'
+export type Code9 =
+  | 'invalid-request'
+  | 'unavailable'
+  | 'busy'
+  | 'capacity'
+  | 'input-limit'
+  | 'unsupported'
+  | 'protected'
+  | 'damaged'
+  | 'decode'
+  | 'page-limit'
+  | 'text-limit'
+  | 'ipc'
+  | 'timeout'
+  | 'memory'
+  | 'monitor'
+  | 'worker'
+  | 'cancelled'
+  | 'cleanup'
+  | 'source-mismatch'
+  | 'incomplete'
+export type Status13 = 'failed'
+export type Acknowledged2 = true
+export type Detail4 = 'brief' | 'detailed'
 export type Language8 = 'nb' | 'en'
+export type Sourcesha256 = string
+export type PreparationRegistrationOutcome = PreparationRegistered | PreparationFailure
+export type Attemptid2 = string
+export type Documentinstanceid1 = string
+export type Sessionhandle1 = string
+export type Status14 = 'registered'
+export type Uploadlimitbytes = 10485760
+export type Uploadremainingms = number
+export type QuizAttemptOutcome = QuizStarted | SessionFailure
+export type Attemptid3 = string
+export type Status15 = 'loading'
+export type Language9 = 'nb' | 'en'
 /**
  * @minItems 1
  * @maxItems 10
@@ -829,11 +892,11 @@ export type Excerpt1 = string
 export type Physicalpage3 = number
 export type Version4 = 1
 export type QuizLoadOutcome = QuizAccepted | QuizUnavailable | QuizInvalid
-export type Status13 = 'accepted'
-export type Code8 = 'saved-unavailable'
-export type Status14 = 'unavailable'
-export type Code9 = 'saved-invalid'
-export type Status15 = 'invalid'
+export type Status16 = 'accepted'
+export type Code10 = 'saved-unavailable'
+export type Status17 = 'unavailable'
+export type Code11 = 'saved-invalid'
+export type Status18 = 'invalid'
 export type Documentid8 = string
 export type Pagessha2562 = string
 export type Pdfsha2563 = string
@@ -842,14 +905,14 @@ export type Pdfsha2563 = string
  * @maxItems 2
  */
 export type Variants2 = [QuizVariantRecord, QuizVariantRecord]
-export type Language9 = 'nb' | 'en'
+export type Language10 = 'nb' | 'en'
 export type Sha2562 = string
 export type Version5 = 1
 export type ReadSessionOutcome = SessionActive | SessionFailure
-export type Status16 = 'active'
+export type Status19 = 'active'
 export type SummaryAttemptOutcome = SummaryStarted | SessionFailure
-export type Attemptid2 = string
-export type Status17 = 'loading'
+export type Attemptid4 = string
+export type Status20 = 'loading'
 /**
  * @minItems 1
  * @maxItems 60
@@ -1174,8 +1237,8 @@ export type References3 =
       CandidateReference
     ]
 export type Type4 = 'list'
-export type Detail4 = 'brief' | 'detailed'
-export type Language10 = 'nb' | 'en'
+export type Detail5 = 'brief' | 'detailed'
+export type Language11 = 'nb' | 'en'
 
 export interface Contracts {
   AcceptedFlashcards: AcceptedFlashcards
@@ -1193,6 +1256,9 @@ export interface Contracts {
   HealthResponse: HealthResponse
   HeartbeatOutcome: HeartbeatOutcome
   PageSnapshot: PageSnapshot
+  PreparationControlOutcome: PreparationControlOutcome
+  PreparationRegistration: PreparationRegistration
+  PreparationRegistrationOutcome: PreparationRegistrationOutcome
   QuizAttemptOutcome: QuizAttemptOutcome
   QuizCandidate: QuizCandidate
   QuizLoadOutcome: QuizLoadOutcome
@@ -1424,13 +1490,41 @@ export interface SnapshotPage {
   sourceEligible: Sourceeligible
   text: Text6
 }
-export interface QuizStarted {
+export interface PreparationStatus {
   attemptId: Attemptid1
+  code: Code8
   lease: Lease
+  pageCount: Pagecount1
+  phase: Phase
+  receivedBytes: Receivedbytes
   status: Status12
 }
-export interface QuizCandidate {
+export interface PreparationFailure {
+  code: Code9
+  status: Status13
+}
+export interface PreparationRegistration {
+  acknowledged: Acknowledged2
+  detail: Detail4
   language: Language8
+  sourceSha256: Sourcesha256
+}
+export interface PreparationRegistered {
+  attemptId: Attemptid2
+  documentInstanceId: Documentinstanceid1
+  lease: Lease
+  sessionHandle: Sessionhandle1
+  status: Status14
+  uploadLimitBytes: Uploadlimitbytes
+  uploadRemainingMs: Uploadremainingms
+}
+export interface QuizStarted {
+  attemptId: Attemptid3
+  lease: Lease
+  status: Status15
+}
+export interface QuizCandidate {
+  language: Language9
   questions: Questions1
   version: Version4
 }
@@ -1447,15 +1541,15 @@ export interface QuizReference {
 }
 export interface QuizAccepted {
   quiz: AcceptedQuiz
-  status: Status13
+  status: Status16
 }
 export interface QuizUnavailable {
-  code: Code8
-  status: Status14
+  code: Code10
+  status: Status17
 }
 export interface QuizInvalid {
-  code: Code9
-  status: Status15
+  code: Code11
+  status: Status18
 }
 export interface QuizManifest {
   documentId: Documentid8
@@ -1465,22 +1559,22 @@ export interface QuizManifest {
   version: Version5
 }
 export interface QuizVariantRecord {
-  language: Language9
+  language: Language10
   sha256: Sha2562
 }
 export interface SessionActive {
   session: SessionView
-  status: Status16
+  status: Status19
 }
 export interface SummaryStarted {
-  attemptId: Attemptid2
+  attemptId: Attemptid4
   lease: Lease
-  status: Status17
+  status: Status20
 }
 export interface SummaryCandidate {
   blocks: Blocks1
-  detail: Detail4
-  language: Language10
+  detail: Detail5
+  language: Language11
 }
 export interface CandidateProse {
   content: Content3

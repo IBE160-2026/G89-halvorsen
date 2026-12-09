@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pydantic.json_schema import models_json_schema
 from backend.app.contracts import (
+    PreparationRegistration, PreparationRegistrationOutcome, PreparationControlOutcome,
     AcceptedSummary, CreateSessionOutcome, CreateSessionRequest, DemoManifest,
     EmptySessionRequest, EndSessionOutcome, HealthResponse, HeartbeatOutcome,
     PageSnapshot, ReadSessionOutcome, SummaryAttemptOutcome, SummaryCandidate,
@@ -16,10 +17,10 @@ from backend.app.contracts import (
 
 
 def schema_text() -> str:
-    models = [FlashcardAttemptOutcome, FlashcardCandidate, FlashcardManifest, AcceptedFlashcards, FlashcardLoadOutcome, QuizAttemptOutcome, QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome, HealthResponse, SummaryCandidate, PageSnapshot, DemoManifest, AcceptedSummary,
+    models = [PreparationRegistration, PreparationRegistrationOutcome, PreparationControlOutcome, FlashcardAttemptOutcome, FlashcardCandidate, FlashcardManifest, AcceptedFlashcards, FlashcardLoadOutcome, QuizAttemptOutcome, QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome, HealthResponse, SummaryCandidate, PageSnapshot, DemoManifest, AcceptedSummary,
               CreateSessionRequest, EmptySessionRequest, CreateSessionOutcome,
               ReadSessionOutcome, HeartbeatOutcome, EndSessionOutcome, SummaryAttemptOutcome]
-    inputs = {FlashcardCandidate, FlashcardManifest, QuizCandidate, QuizManifest, SummaryCandidate, PageSnapshot, DemoManifest, CreateSessionRequest, EmptySessionRequest}
+    inputs = {PreparationRegistration, FlashcardCandidate, FlashcardManifest, QuizCandidate, QuizManifest, SummaryCandidate, PageSnapshot, DemoManifest, CreateSessionRequest, EmptySessionRequest}
     modes = {m: "validation" if m in inputs else "serialization" for m in models}
     refs, schema = models_json_schema([(m, modes[m]) for m in models], ref_template="#/$defs/{model}")
     schema.update({"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Contracts", "type": "object",
