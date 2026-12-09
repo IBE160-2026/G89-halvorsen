@@ -81,6 +81,7 @@ class _Workspace:
     flashcards: AcceptedFlashcards | None = None
     preparation: _Preparation | None = None
     tasks: dict[str, asyncio.Task] = field(default_factory=dict)
+    study_plan: tuple | None = field(default=None, repr=False)
 
 
 class SessionStore:
@@ -120,6 +121,7 @@ class SessionStore:
 
     def _invalidate(self, workspace: _Workspace):
         workspace.active = False  # first: no completion can publish after this point
+        workspace.study_plan = None
         if workspace.preparation:
             workspace.preparation.candidate = None
             workspace.preparation.scope = workspace.preparation.pending_scope = None
@@ -152,6 +154,19 @@ class SessionStore:
         if workspace is None or not workspace.active or self._closing:
             return None
         now = self._clock()
+        if workspace.study_plan is not None:
+            # Keep saved paths independent of preflight/accounting imports. Only
+            # primitive slot expiry metadata is needed for observed cleanup.
+            try:
+                slot = workspace.study_plan
+                deadline, valid_until = slot[1].deadline, slot[5]
+                if (type(slot) is not tuple or len(slot) != 6
+                        or any(type(t) not in (int, float) or not math.isfinite(t)
+                               for t in (deadline, valid_until))
+                        or now >= min(deadline, valid_until)):
+                    workspace.study_plan = None
+            except (AttributeError, IndexError, TypeError, ValueError, OverflowError):
+                workspace.study_plan = None
         if now >= workspace.last_contact + LEASE_SECONDS:
             self._invalidate(workspace)
             self._changed.set()
@@ -260,6 +275,7 @@ class SessionStore:
                                                workspace.preparation.completed))):
                 raise PdfFailure("unavailable")
             request = PdfRequest(handle, secrets.token_urlsafe(32))
+            workspace.study_plan = None
             workspace.preparation = _Preparation(request, registered_at=self._clock(), registration=registration)
             workspace.preparation.expiry = asyncio.create_task(self._expire_pdf_registration(request))
             self._heavy = request
@@ -322,6 +338,7 @@ class SessionStore:
             workspace = self._workspaces.get(request.session)
             if not workspace or not workspace.preparation or workspace.preparation.request != request:
                 return
+            workspace.study_plan = None
             workspace.preparation.candidate = None
             workspace.preparation.scope = workspace.preparation.pending_scope = None
             workspace.preparation.code = "cancelled"
@@ -380,6 +397,7 @@ class SessionStore:
         async with self._lock:
             workspace = self._workspaces.get(request.session)
             if workspace and workspace.preparation and workspace.preparation.request == request:
+                workspace.study_plan = None
                 workspace.preparation.candidate = None
                 workspace.preparation.scope = workspace.preparation.pending_scope = None
                 workspace.preparation.state = "invalidated"
@@ -460,6 +478,120 @@ class SessionStore:
                 workspace.preparation.completed = True
             # Original-page map only. No accepted-source state, demo mutation or AI call.
             return result
+
+    def _study_source(self, handle, attempt):
+        """Lock-held current-upload acknowledgement and immutable scope check."""
+        workspace = self._live(handle)  # local work never renews the lease
+        preparation = workspace.preparation if workspace else None
+        if not preparation or preparation.request.attempt != attempt:
+            return None  # stale callers cannot discard current owned work
+        if (preparation.state != "source-ready" or not preparation.completed
+                or preparation.scope is None or preparation.registration is None
+                or preparation.registration.acknowledged is not True
+                or preparation.scope.original.session != handle
+                or preparation.scope.original.attempt != attempt
+                or (workspace.language, workspace.detail) !=
+                   (preparation.registration.language, preparation.registration.detail)):
+            if workspace:
+                workspace.study_plan = None
+            return None
+        return workspace
+
+    async def prepare_study_request(self, handle, attempt, function, configuration=None,
+                                    evidence=None, *, admitted_at, deadline):
+        """Internal local-only owner operation. No HTTP route or generation admission.
+
+        The later generation owner supplies its original admission/deadline. The
+        opaque ticket has no request content and can only recheck this owner slot.
+        """
+        from dataclasses import asdict
+        from backend.app.preflight import Configuration, Outcome, build, check, canonical, digest, valid_evidence
+        async with self._lock:
+            workspace = self._study_source(handle, attempt)
+            if workspace is None:
+                return Outcome("stale")
+            workspace.study_plan = None  # supersede even when this check fails
+            configuration = configuration if configuration is not None else Configuration()
+            preparation = workspace.preparation
+            try:
+                plan = build(preparation.scope, function, workspace.language, workspace.detail,
+                             configuration, admitted_at=admitted_at, deadline=deadline)
+                if not valid_evidence(evidence):
+                    return Outcome("setup-required")
+                evidence_hash = digest(canonical(asdict(evidence)))
+                acknowledgement = preparation.registration.model_dump_json()
+                result = check(plan, configuration, evidence, now=self._clock())
+                if result.code != "eligible":
+                    return result
+                # Expensive construction, validation, serialization and hashing
+                # precede the final current-owner and time sample.
+                if (self._study_source(handle, attempt) is not workspace
+                        or workspace.preparation is not preparation or workspace.study_plan is not None):
+                    return Outcome("stale")
+                now = self._clock()
+                if now >= workspace.last_contact + LEASE_SECONDS:
+                    self._invalidate(workspace)
+                    return Outcome("stale")
+                if not plan.admitted_at <= now < min(plan.deadline, evidence.valid_until):
+                    return Outcome("stale")
+                ticket = object()
+                workspace.study_plan = (ticket, plan, evidence_hash, preparation.scope,
+                                        acknowledgement, evidence.valid_until)
+                return Outcome("eligible", ticket=ticket, bound=result.bound, synthetic=result.synthetic)
+            except (ValueError, TypeError, AttributeError, OverflowError, PdfFailure, RecursionError):
+                return Outcome("setup-required")
+
+    async def recheck_study_request(self, handle, attempt, ticket, configuration, evidence):
+        """Necessary later-owner recheck; still grants no transfer or reservation.
+
+        Later transport must hold the shared admission lock and atomically reserve
+        numeric funds immediately before sending the exact retained body. No such
+        transport or accounting operation is implemented here.
+        """
+        from dataclasses import asdict
+        from backend.app.preflight import Outcome, build, check, canonical, digest, valid_evidence
+        async with self._lock:
+            workspace = self._study_source(handle, attempt)
+            if workspace is None or workspace.study_plan is None:
+                return Outcome("stale")
+            owned_slot = workspace.study_plan
+            owned_ticket, plan, evidence_hash, scope, acknowledgement, valid_until = owned_slot
+            if ticket is not owned_ticket:
+                return Outcome("stale")
+            try:
+                if (not valid_evidence(evidence) or scope is not workspace.preparation.scope
+                        or acknowledgement != workspace.preparation.registration.model_dump_json()
+                        or evidence_hash != digest(canonical(asdict(evidence)))
+                        or plan != build(scope, plan.function, workspace.language, workspace.detail,
+                                         configuration, admitted_at=plan.admitted_at, deadline=plan.deadline)):
+                    if workspace.study_plan is owned_slot:
+                        workspace.study_plan = None
+                    return Outcome("stale")
+                result = check(plan, configuration, evidence, now=self._clock())
+                if self._study_source(handle, attempt) is not workspace:
+                    return Outcome("stale")
+                now = self._clock()
+                if now >= workspace.last_contact + LEASE_SECONDS:
+                    self._invalidate(workspace)
+                    return Outcome("stale")
+                if (workspace.study_plan is not owned_slot
+                        or not plan.admitted_at <= now < min(plan.deadline, evidence.valid_until)):
+                    if workspace.study_plan is owned_slot:
+                        workspace.study_plan = None
+                    return Outcome("stale")
+                if result.code != "eligible":
+                    workspace.study_plan = None
+                return result
+            except (ValueError, TypeError, AttributeError, OverflowError, PdfFailure, RecursionError):
+                if workspace.study_plan is owned_slot:
+                    workspace.study_plan = None
+                return Outcome("stale")
+
+    async def invalidate_study_requests(self):
+        """Called by the server configuration owner before applying revisions."""
+        async with self._lock:
+            for workspace in self._workspaces.values():
+                workspace.study_plan = None
 
     async def register_preparation(self, registration, handle=None):
         try:

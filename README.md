@@ -983,3 +983,56 @@ POSIX macOS and mounted Linux container evidence must be measured separately;
 Windows ownership/filesystem behavior remains unverified and the service blocks it.
 See the [dated Story 4.4 verification record](_bmad-output/implementation-artifacts/story-4-4-verification-2026-12-09.md)
 for actual evidence and remaining gates.
+
+### Local complete-request checks (Story 4.5)
+
+`backend.app.preflight` builds immutable request bytes from the current accepted
+original-page scope and the existing candidate schemas. Its internal session owner
+returns a content-free ticket and a safe local outcome. This creates no reservation,
+transfer permission, generated material or browser continuation. Saved study flows
+never import the module or initialise accounting. The default server configuration
+is disabled and unverified; an environment key cannot change this.
+
+Before any later live integration, the operator must supply separately authorised,
+current evidence for the exact service, `google/gemini-3.5-flash-lite`, explicit
+`google-vertex/global` endpoint and account/policy/parameter revisions:
+
+- Confirm permitted material use, retention, training/sharing, deletion,
+  region/access and payment conditions for that configuration. Keep unsupported
+  claims unknown/blocked; local deletion proves no provider deletion.
+- Confirm required parameters, fixed routing, no fallback, tools, retries or
+  repair/refill, and the actual meaning of `max_tokens=8192` for visible output,
+  reasoning, context and billing. Endpoint availability and learning quality
+  remain separate verification/evaluation gates.
+- Supply a documented verified exact count or conservative complete-protocol
+  bound for the exact serialized body and schema hashes, including instructions,
+  physical-page/span boundaries, schema/protocol overhead and every reasoning
+  dimension. Check separate input/output and combined limits. The independent
+  100,000 retained-code-point bound, character ratios and unverified tokenizers
+  establish no context fit. Never cut content or call an external token checker.
+- Verify all charge semantics and maximum rates (at most US$0.30 input and
+  US$2.50 output per million tokens), any reasoning/additional charges and the
+  conditional US$0.35 seed. Supply current provider lifetime/no-reset US$5 limit,
+  usage/held allowance, settlement-delay facts and local accounting availability.
+  Expired observations block; observations never replace atomic admission.
+
+Every numeric rate, additional-charge bound, provider lifetime limit and
+provider/local known-and-held observation is mandatory; none defaults to zero or
+the adopted ceilings. Evidence records contain immutable confirmed/unknown/blocked
+facts and references, revision bindings and an explicit validity deadline. Matching
+confirmed operator attestations are trusted inputs to this pure module; it does
+not independently verify their truth or consult the service, account or ledger.
+Evidence records contain no credentials or private material. Any relevant configuration change first discards owned plans via
+`invalidate_study_requests`; the later owner must recheck the exact ticket, accepted
+scope/current-upload acknowledgement, body, settings and evidence immediately before
+its atomic numeric Story 4.4 reservation and single transfer. Local construction and
+checks consume that owner's original single 120-second deadline. No such transfer
+or reservation is implemented by preflight. Ending, cancellation, replacement and
+expiry release owner-held content; local failure preserves current accepted work.
+
+The `test_preflight*` fixtures are synthetic owned text, arbitrary protocol counts,
+policy/account facts and rates. `Outcome.synthetic` identifies their local eligibility.
+They establish no real service availability, terms/account verification, context or
+cost proof, authority to spend/transfer, or learning-quality result. Real verification,
+transport/source validation/settlement/publication, one-shot browser integration,
+native platform evidence and the grouped manual Epic 4 review remain required.

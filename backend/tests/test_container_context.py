@@ -476,3 +476,38 @@ def test_accounting_directory_and_all_sidecars_excluded_before_transfer():
     lines = (ROOT / '.dockerignore').read_text().splitlines()
     assert '/.local/' in lines and '/.local/**' in lines
     sentinel_preflight(files)
+
+
+def test_staged_preflight_has_no_network_or_ledger_permission():
+    """Exact delivered sources run locally; no image/real verification is implied."""
+    import subprocess
+    import sys
+    code = r'''
+import sys
+sys.path.insert(0, sys.argv[1])
+def denied(event, args):
+    if event.startswith('socket.'):
+        raise AssertionError('Network forbidden in local request harness')
+    if event == 'open' and args and 'ai-study-buddy-costs' in str(args[0]):
+        raise AssertionError('Ledger forbidden in local request harness')
+sys.addaudithook(denied)
+from backend.app.main import create_app
+assert 'backend.app.preflight' not in sys.modules
+assert 'backend.app.budget' not in sys.modules
+from backend.app.preflight import Configuration, build, check
+from backend.app.source_policy import SourceScope, EligibleSpan
+from backend.app.pdf_ipc import PdfResult, PhysicalPage
+text='Owned synthetic source.'
+scope=SourceScope(PdfResult('a'*43,'b'*43,(PhysicalPage(1,text),)),
+    (EligibleSpan(1,0,len(text)),),(),len(text))
+plan=build(scope,'summary','nb','brief',Configuration(),admitted_at=0,deadline=120)
+assert check(plan,Configuration(),None,now=1).code=='setup-required'
+assert b'Owned synthetic source.' in plan.body
+assert b'a'*43 not in plan.body
+print('PASS: staged request builder; real defaults blocked; no network or ledger')
+'''
+    with staged_context() as stage:
+        result = subprocess.run([sys.executable, '-I', '-B', '-c', code, str(stage)],
+                                cwd=stage, capture_output=True, text=True, timeout=10)
+        assert result.returncode == 0, result.stderr
+        assert result.stdout == 'PASS: staged request builder; real defaults blocked; no network or ledger\n'

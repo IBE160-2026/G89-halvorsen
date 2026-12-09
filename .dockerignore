@@ -92,3 +92,4 @@
 # Runtime accounting DIRECTORY and every atomic/ownership sidecar stay outside images.
 /.local/
 /.local/**
+!/backend/app/preflight.py

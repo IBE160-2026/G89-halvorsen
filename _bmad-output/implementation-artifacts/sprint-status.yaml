@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-01-2026 19:51
-last_updated: 12-09-2026 20:28
+last_updated: 12-09-2026 20:55
 project: G89-halvorsen
 project_key: NOKEY
 tracking_system: file-system
@@ -73,7 +73,8 @@ development_status:
   4-3-accept-reliable-retained-pdf-text-and-explain-known-omission: review
   # 4.4: numeric durability/mandatory review/native and mounted-container checks pass; Windows blocked and manual Epic review open.
   4-4-preserve-project-spending-and-pending-reservations-across-re: review
-  4-5-prepare-complete-study-requests-and-block-unverified-externa: backlog
+  # 4.5: local request/gate tests and mandatory review pass; real verification/transport and manual Epic acceptance remain blocked/open.
+  4-5-prepare-complete-study-requests-and-block-unverified-externa: review
   4-6-create-source-checked-study-material-with-one-bounded-ai-req: backlog
   4-7-start-from-my-pdf-and-continue-through-the-same-temporary-st: backlog
   4-8-pilot-live-study-evaluation-and-freeze-the-original-source-r: backlog

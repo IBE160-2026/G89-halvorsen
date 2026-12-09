@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "purpose": "Owned exact local builder inputs; refresh hashes only after source review. No workspace root context.",
   "files": {
-    ".dockerignore": "1312f50ec9c3aa17ad17297fe19127c9962b4be04e82b404a5bbb31a5acd8eac",
+    ".dockerignore": "47810e97da4616dd58dd5bf0699cede741500944b7b49d943acb53184f9e1502",
     "Dockerfile": "a0f8a099e13f6df44adda32f9d8d478837a0881170946bb1be793bb51fb6a233",
     "backend/app/__init__.py": "4a8dc3131945eec9b02d4e465235c8209e5c29f3a67f0d243cbfde33f68f707c",
     "backend/app/container_entry.py": "cd5d3a840dc4908579e4d680d4f39136bf63149315efb635cdfd482612c52c42",
@@ -18,7 +18,7 @@
     "backend/app/preparation.py": "f7b63137538958ecc7cf57bf85f5fbff90eba3d5d0d463655c99ff4f62efc1c1",
     "backend/app/quiz_assets.py": "a049a3ddfb761927c011c95cae8e950cf99e15f28c520c10409beecc6a5421af",
     "backend/app/quiz_validation.py": "abe7c73620b511c47f075f2bf159ee40e322b165d391770b03849fe85e69c527",
-    "backend/app/sessions.py": "702a8779ed35987d73e7b61d4f10e4271b8e26b1bae0602e2ac160709047dd99",
+    "backend/app/sessions.py": "ef0917e25b2cadb39e7bfb8e68eceb9defe204c3cc776f1b74fdd61784a8b723",
     "backend/app/summary_validation.py": "ce03560c20f3845abb280b97e2bfada287c9625a8217bd5bd03e22a8ce4b842f",
     "demo/assets/flashcard-manifest.json": "ccce91d0478570dcd214b512c8e71855fa21ec8c3d59225a54a35b8be9749a45",
     "demo/assets/flashcards/en.json": "a598cf2a81e44516ee4e87b6a8087b1cdf3a611a2f7369aa7147836799a50deb",
@@ -62,6 +62,7 @@
     "pyproject.toml": "abc52e1ed034939178915b9ee140caae9d57904ddcef5742dbdc8fcd869e1848",
     "uv.lock": "e8d71be178661bab42a5c738c0b9743ae5401b1e3422709019a7480df5ab9b0c",
     "backend/app/source_policy.py": "fdec6e677331b6198a0ef9f5bb19aeaa827c650ba091d293427a6c204231856c",
-    "backend/app/budget.py": "9e850de4fc6c1c1a83979df5c66e81cedf2610229779b0a8e8cb65e170d59b12"
+    "backend/app/budget.py": "9e850de4fc6c1c1a83979df5c66e81cedf2610229779b0a8e8cb65e170d59b12",
+    "backend/app/preflight.py": "07c665f400810ae94ddd2f99b0465ad5938e29659beb7ce455546fe654e07763"
   }
 }
