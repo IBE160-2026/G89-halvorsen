@@ -1,6 +1,6 @@
 # Åpne punkter
 
-- [ ] 2026-12-11 [OpenRouter – lokal nøkkellagring](955-2026-12-11-15-13-55-openrouter-lokal-nokkellagring.md) — Tom ekstern000-nøkkelfil er klar for Camillas skjulte manuelle innlegging i egen Terminal. Ingen automatisk backendtilkobling; senere eksplisitt nøkkelinnlesing/lesetilgang må håndteres før livebruk under eksisterende Story4.8-porter. Samme macOS-bruker kan endre filrettighetene; dette gir ikke full Codex-isolasjon.
+- [ ] 2026-12-11 [OpenRouter – lokal nøkkellagring](955-2026-12-11-15-13-55-openrouter-lokal-nokkellagring.md) — Etter brukerens nye valg er prosjektrotens `.env` klar med tom `OPENROUTER_API_KEY=`,0600 og kontrollert Git-ignorering. Camilla legger inn manuelt; senere backendinnlesing er ikke koblet til og krever eksisterende Story4.8-porter. Eldre ekstern fil er urørt og behøver ikke brukes.
 
 - [ ] 2026-12-11 [AI Study Buddy – historie 4.8](956-2026-12-11-14-31-21-ai-study-buddy-historie-4-8.md) — Godkjent dokumentasjonsleveranse, obligatorisk trelagsreview og offline sluttkontroll ferdig; ingen nye utsatte feil. Kanonisk Story4.8 er ikke fullført: faktisk T1-pilot og kalibrert originalkilde-/item-/referanse-/SM-6-frys mangler. Camilla må separat godkjenne konkrete API-kall/kostnader og material-/evidensbruk etter verifiserte liveporter; dokumentasjon gir ingen slik myndighet. Samlet manuell Epic 4-gjennomgang og tidligere plattform-/kvalitets-/oppryddingsbevis videreføres.
 
