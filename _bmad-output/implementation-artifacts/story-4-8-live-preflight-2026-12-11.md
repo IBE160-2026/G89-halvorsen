@@ -160,3 +160,25 @@ finish charge/settlement evidence, reconcile accounting and compose/review the r
 service. This is a technical blocker, not a missing owner permission. No further
 owner account action is requested now. The pilot remains unperformed/unfrozen;
 1/4 calls used,0 generations,3 left. No PDF transfer or push.
+
+
+## Revised owner authority: original model, estimates and US$1.50
+
+The owner now keeps google/gemini-3.5-flash-lite, authorises a conservative estimate
+instead of exact counting, and raises only the T1 pilot ceiling to US$1.50.
+At most three further API sends remain, without retries. Earlier US$1.05 and exact
+counting requirements above are historical and superseded only within this exact
+approved pilot scope; other security/source/routing gates remain active.
+
+Concrete implementation/admission revision is in
+[the pilot execution draft](spec-4-8-run-authorised-estimated-token-pilot.md).
+The existing US$0.35 reservation need not rise: full model input plus8192 output at
+standard capped rates is US$0.3350528/request, US$1.0051584 for three. Add enforced
+provider rate/request-price filters and retain unknown-charge holds; do not assume
+an unverified billing dimension is zero. No extra account/token-control API needed.
+The engineering estimate is explicitly not an exact count or a proven upper bound.
+Existing private draft estimates leave ample context headroom; rebuild final bodies
+before admission. Production/live composition is not yet implemented or authorised
+by the draft itself. BMAD dispatch Checkpoint1 is required for the concrete revision
+because implementation includes irreversible external sends; no new API call has
+been made. All earlier owner material/account/privacy confirmations stand.
