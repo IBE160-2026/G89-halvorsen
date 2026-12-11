@@ -1,6 +1,6 @@
 # AI Study Buddy – historie 4.8
 
-## 2026-12-11 kl. 23:00 — Camilla Halvorsen
+## 2026-12-11 kl. 23:06 — Camilla Halvorsen
 
 ### Oppgave
 Starte `/bmad-build` Story 4.8 med eksisterende PRD, arkitektur, kode og tester. Beholde nødvendige BMAD-/sikkerhetskontroller, én lokal Story-commit og samlet manuell Epic 4-gjennomgang; ingen push.
@@ -49,6 +49,11 @@ Offentlig SDK-/modell-/tokeniseringsinformasjon og alternative lokale referanser
 
 Preflight/readiness og privat bekreftelsesregister oppdatert. Teknisk utviklingsblokkering gjenstår før faktisk pilot: verifisert teller/komplett protokoll-/kontekst-/all-charge-/settlementbevis, avstemt accounting og real servicekomposisjon. Betinget modellmaks-prisramme er ikke erstatning for dette. Kallstatus fortsatt1/4 kontrollkall,0 genereringer/3 igjen, US$1.05 uendret; ingen PDF-overføring eller push.
 
+Fortsettelse23:06: Brukeren ba om raskeste sikre løsning, først offisiell teller/dokumentert fullforespørselsgrense for valgt modell, ellers rimelig kompatibel kandidat. Kun offentlig dokumentasjon/kode lest; ingen API-kall, PDF-/keylesing, pakkeinstallasjon eller modellendring. Offisiell ekstern CountTokens støtter3.5 Flash-Lite, men krever Google-autentisering og ekstra autoriserte kall; passer ikke uendret1+3-opplegg. Ingen dokumentert lokal komplett forespørselsgrense funnet; kapasitet/kostmaks er ikke kontekstbevis.
+
+Anbefaler lokal validering av `google/gemini-3.1-flash-lite` som kandidat før eventuelt modellbytte. Offisiell Google-loader har eksplisitt Gemma4-mapping; lokal teller håndterer content/systeminstruksjoner/typed response schema. Hele OpenRouter→Vertex-konverteringen/protokolldekningen må fortsatt verifiseres og ukjente felt avvises uten kildelogging; modellmapping er ikke ferdig fullforespørselsbevis. Google bekrefter strukturert output/1,048,576 kontekst/65,536 maxoutput og Vertex standardUS$0.25/US$1.50 per million. Decimal-kontroll av modellmaksinput+8192output ga betinget US$0.274432 per kall/US$0.823296 for tre. Ingen kvalitets-/fakturagaranti. Samme mottaker og lavere rater gir færre policy-/budsjettendringer enn et leverandørbytte. Modell/protokollprofil trenger eksplisitt godkjenning og relevant BMAD-implementering/review før faktisk bruk; gjeldende hardkodede3.5-port er ikke endret.1/4 kall brukt,0 genereringer/3 igjen, US$1.05 uendret. Kilder/anbefaling lagret i eksisterende preflight; ingen nye runtime-tester for dokumentasjonsarbeidet. Ingen push.
+
 ### Åpne punkter
+- Forslag under vurdering: lokal validering av3.1 Flash-Lite med offisiell lokal teller; ingen modellbytte-/ny-kallgodkjenning er utledet. Hele konverteringen/schema/protokollen må dekkes før kandidat kan tas i bruk.
 - Teknisk blokkering: utvikler/operator må etablere verifisert eksaktmodell/fullprotokoll token-/kontekst-/all-charge-/settlementbevis og avstemt accounting/livekomposisjon før pilot. Kontobekreftelser/materialsamtykke/global-/retensjonsaksept/kostramme er avklart for den valgte filen og skal ikke spørres om igjen uten ny grunn.1/4 kall brukt,0 genereringer/3 igjen; ikke øk ramme eller bytt modell/rute.
 - Faktisk pilot, kalibrering/frys og separat original-T1/T2/T3-kart-/brukstillatelse for fullmatrisen mangler; samlet Epic4-review og tidligere plattform-/oppryddingsbevis videreføres.

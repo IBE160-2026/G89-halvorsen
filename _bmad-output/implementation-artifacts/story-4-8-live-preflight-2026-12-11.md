@@ -85,6 +85,33 @@ Retention, and automatic top-up off. Recorded as owner confirmations; no additio
 account API was used. No repeat of these questions is needed without new evidence.
 Scope remains the exact pilot file,4 calls total/US$1.05, no automatic retries.
 
+## Fastest-safe-path recommendation — research only
+
+- Current3.5 Flash-Lite: official [remote CountTokens](https://docs.cloud.google.com/gemini/platform/models/capabilities/get-token-count)
+  supports the model, but needs Google API authentication and additional authorised
+  requests carrying countable input. It does not fit the existing1 control+3
+  generation call envelope without revising that plan. None was executed.
+- No documented complete-request local token upper bound was found for3.5. Its
+  context maximum bounds capacity/cost, not this exact request's token count/fit.
+- Recommend **evaluating google/gemini-3.1-flash-lite through the same Vertex
+  recipient locally first**. Google's [official loader](https://raw.githubusercontent.com/googleapis/python-genai/main/google/genai/_local_tokenizer_loader.py)
+  maps this exact model to Gemma4; the [local counter](https://raw.githubusercontent.com/googleapis/python-genai/main/google/genai/local_tokenizer.py)
+  handles contents, system instructions and typed response schemas. The exact
+  request conversion/protocol coverage must still be demonstrated before admission;
+  model-name support alone is not full-proof acceptance.
+- [Google model card](https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-flash-lite)
+  confirms structured output,1,048,576 context and65,536 maximum output.
+  [Vertex standard prices](https://openrouter.ai/google/gemini-3.1-flash-lite):
+  US$0.25 input/US$1.50 output per million, below current rate ceilings. Keeping8192
+  output gives a conditional maximum-input token-price envelope US$0.274432 per
+  request/US$0.823296 for three, not a live bill guarantee or quality result.
+- No dependencies/model/profile changed, no PDF/key read, no model/count API called.
+  First local validation must pin SDK/tokenizer assets, count all supplied fields,
+  reject unsupported coverage without logging source, and preserve existing gates.
+  A successful local check would support requesting approval for a model/protocol
+  revision with focused BMAD review; existing code deliberately accepts only3.5.
+  No silent fallback or increase of4-call/US$1.05 authority.
+
 ## Remaining technical gate
 
 The exact model/full-request token/context proof and complete charge/settlement
