@@ -189,7 +189,7 @@ AcceptedBlock = Annotated[HeadingBlock | AcceptedProse | AcceptedList, Field(dis
 
 
 class SummaryNotice(Contract):
-    code: Literal["saved-material", "location-not-factual-review", "limited-source-scope", "normalized-match"]
+    code: Literal["saved-material", "location-not-factual-review", "limited-source-scope", "normalized-match", "excluded-text", "graphical-material"]
     text: ShortText
 
 
@@ -228,6 +228,12 @@ class CreateSessionRequest(Contract):
         return value
 
 
+class GenerationIntent(Contract):
+    """Current server-issued intent binds one function to its retained source."""
+    source_attempt_id: OpaqueHandle
+    intent_id: OpaqueHandle
+
+
 class EmptySessionRequest(Contract):
     """Text-free control intent; no settings, timestamps or completion payload."""
 
@@ -238,13 +244,18 @@ class Lease(Contract):
     heartbeat_interval_ms: Literal[60000] = 60000
 
 
+GenerationCode = Literal["setup-required", "context-limit", "cost-limit", "accounting", "service-failed", "timeout", "invalid-result", "stale", "cancelled"]
+
+
 class AttemptState(Contract):
     id: OpaqueHandle
     status: Literal["loading", "accepted", "rejected"]
+    code: GenerationCode | None = None
 
 
 class SessionView(Contract):
-    document_id: DemoDocument
+    document_id: Identifier
+    generation_intents: dict[Literal["summary", "quiz", "flashcards"], OpaqueHandle] = {}
     document_instance_id: OpaqueHandle
     language: Language
     detail: Detail
@@ -260,7 +271,7 @@ class SessionView(Contract):
 
 class SessionFailure(Contract):
     status: Literal["rejected"] = "rejected"
-    code: Literal["invalid-request", "unavailable", "capacity", "saved-unavailable"]
+    code: Literal["invalid-request", "unavailable", "capacity", "saved-unavailable", "busy", "setup-required"]
 
 
 class SessionCreated(Contract):
@@ -401,7 +412,7 @@ class AcceptedQuizQuestion(Contract):
 
 
 class QuizNotice(Contract):
-    code: Literal["saved-material", "location-not-factual-review", "limited-source-scope", "normalized-match", "reduced-set"]
+    code: Literal["saved-material", "location-not-factual-review", "limited-source-scope", "normalized-match", "excluded-text", "graphical-material", "reduced-set"]
     text: ShortText
 
 
@@ -454,7 +465,7 @@ class QuizLoadOutcome(RootModel[Annotated[QuizAccepted | QuizUnavailable | QuizI
 class QuizAttemptState(Contract):
     id: OpaqueHandle
     status: Literal["loading", "accepted", "rejected"]
-    code: Literal["saved-unavailable", "saved-invalid", "operation-failed"] | None = None
+    code: Literal["saved-unavailable", "saved-invalid", "operation-failed"] | GenerationCode | None = None
 
 
 class QuizStarted(Contract):
@@ -541,7 +552,7 @@ class AcceptedFlashcard(Contract):
 
 
 class FlashcardNotice(Contract):
-    code: Literal["saved-material", "location-not-factual-review", "limited-source-scope", "normalized-match", "reduced-set"]
+    code: Literal["saved-material", "location-not-factual-review", "limited-source-scope", "normalized-match", "excluded-text", "graphical-material", "reduced-set"]
     text: ShortText
 
 

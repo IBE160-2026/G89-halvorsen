@@ -104,7 +104,13 @@ export type Notices =
       FlashcardNotice
     ]
 export type Code =
-  'saved-material' | 'location-not-factual-review' | 'limited-source-scope' | 'normalized-match' | 'reduced-set'
+  | 'saved-material'
+  | 'location-not-factual-review'
+  | 'limited-source-scope'
+  | 'normalized-match'
+  | 'excluded-text'
+  | 'graphical-material'
+  | 'reduced-set'
 export type Text1 = string
 /**
  * @minItems 1
@@ -142,7 +148,13 @@ export type Notices1 =
   | [QuizNotice, QuizNotice, QuizNotice, QuizNotice, QuizNotice, QuizNotice, QuizNotice]
   | [QuizNotice, QuizNotice, QuizNotice, QuizNotice, QuizNotice, QuizNotice, QuizNotice, QuizNotice]
 export type Code1 =
-  'saved-material' | 'location-not-factual-review' | 'limited-source-scope' | 'normalized-match' | 'reduced-set'
+  | 'saved-material'
+  | 'location-not-factual-review'
+  | 'limited-source-scope'
+  | 'normalized-match'
+  | 'excluded-text'
+  | 'graphical-material'
+  | 'reduced-set'
 export type Text3 = string
 /**
  * @minItems 1
@@ -538,7 +550,13 @@ export type Notices2 =
       SummaryNotice,
       SummaryNotice
     ]
-export type Code2 = 'saved-material' | 'location-not-factual-review' | 'limited-source-scope' | 'normalized-match'
+export type Code2 =
+  | 'saved-material'
+  | 'location-not-factual-review'
+  | 'limited-source-scope'
+  | 'normalized-match'
+  | 'excluded-text'
+  | 'graphical-material'
 export type Text5 = string
 /**
  * @minItems 1
@@ -547,23 +565,62 @@ export type Text5 = string
 export type Sources2 = [AcceptedSource, ...AcceptedSource[]]
 export type CreateSessionOutcome = SessionCreated | SessionFailure
 export type Acknowledged = true
+export type Code3 =
+  | (
+      | 'setup-required'
+      | 'context-limit'
+      | 'cost-limit'
+      | 'accounting'
+      | 'service-failed'
+      | 'timeout'
+      | 'invalid-result'
+      | 'stale'
+      | 'cancelled'
+    )
+  | null
 export type Id6 = string
 export type Status = 'loading' | 'accepted' | 'rejected'
 export type Detail1 = 'brief' | 'detailed'
-export type Documentid3 = 'strategisk-ledelse-v2'
+export type Documentid3 = string
 export type Documentinstanceid = string
-export type Code3 = ('saved-unavailable' | 'saved-invalid' | 'operation-failed') | null
+export type Code4 =
+  | ('saved-unavailable' | 'saved-invalid' | 'operation-failed')
+  | (
+      | 'setup-required'
+      | 'context-limit'
+      | 'cost-limit'
+      | 'accounting'
+      | 'service-failed'
+      | 'timeout'
+      | 'invalid-result'
+      | 'stale'
+      | 'cancelled'
+    )
+  | null
 export type Id7 = string
 export type Status1 = 'loading' | 'accepted' | 'rejected'
 export type Language3 = 'nb' | 'en'
 export type Heartbeatintervalms = 60000
 export type Remainingms = number
-export type Code4 = ('saved-unavailable' | 'saved-invalid' | 'operation-failed') | null
+export type Code5 =
+  | ('saved-unavailable' | 'saved-invalid' | 'operation-failed')
+  | (
+      | 'setup-required'
+      | 'context-limit'
+      | 'cost-limit'
+      | 'accounting'
+      | 'service-failed'
+      | 'timeout'
+      | 'invalid-result'
+      | 'stale'
+      | 'cancelled'
+    )
+  | null
 export type Id8 = string
 export type Status2 = 'loading' | 'accepted' | 'rejected'
 export type Sessionhandle = string
 export type Status3 = 'created'
-export type Code5 = 'invalid-request' | 'unavailable' | 'capacity' | 'saved-unavailable'
+export type Code6 = 'invalid-request' | 'unavailable' | 'capacity' | 'saved-unavailable' | 'busy' | 'setup-required'
 export type Status4 = 'rejected'
 export type Acknowledged1 = true
 export type Detail2 = 'brief' | 'detailed'
@@ -698,9 +755,9 @@ export type Language6 = 'nb' | 'en'
 export type Version2 = 1
 export type FlashcardLoadOutcome = FlashcardAccepted | FlashcardUnavailable | FlashcardInvalid
 export type Status7 = 'accepted'
-export type Code6 = 'saved-unavailable'
+export type Code7 = 'saved-unavailable'
 export type Status8 = 'unavailable'
-export type Code7 = 'saved-invalid'
+export type Code8 = 'saved-invalid'
 export type Status9 = 'invalid'
 export type Documentid6 = string
 export type Pagessha2561 = string
@@ -713,6 +770,8 @@ export type Variants1 = [FlashcardVariantRecord, FlashcardVariantRecord]
 export type Language7 = 'nb' | 'en'
 export type Sha2561 = string
 export type Version3 = 1
+export type Intentid = string
+export type Sourceattemptid = string
 export type Status10 = 'ok'
 export type HeartbeatOutcome = SessionRenewed | SessionFailure
 export type Status11 = 'renewed'
@@ -733,7 +792,7 @@ export type Text6 = string
 export type Pdfsha2562 = string
 export type PreparationControlOutcome = PreparationStatus | PreparationFailure
 export type Attemptid1 = string
-export type Code8 =
+export type Code9 =
   | (
       | 'invalid-request'
       | 'unavailable'
@@ -760,7 +819,7 @@ export type Code8 =
       | 'retained-limit'
     )
   | null
-export type Code9 = 'excluded-text' | 'graphical-material'
+export type Code10 = 'excluded-text' | 'graphical-material'
 /**
  * @minItems 1
  * @maxItems 50
@@ -777,7 +836,7 @@ export type Phase =
 export type Receivedbytes = number
 export type Recovery = string | null
 export type Status12 = 'preparation'
-export type Code10 =
+export type Code11 =
   | 'invalid-request'
   | 'unavailable'
   | 'busy'
@@ -912,9 +971,9 @@ export type Physicalpage3 = number
 export type Version4 = 1
 export type QuizLoadOutcome = QuizAccepted | QuizUnavailable | QuizInvalid
 export type Status16 = 'accepted'
-export type Code11 = 'saved-unavailable'
+export type Code12 = 'saved-unavailable'
 export type Status17 = 'unavailable'
-export type Code12 = 'saved-invalid'
+export type Code13 = 'saved-invalid'
 export type Status18 = 'invalid'
 export type Documentid8 = string
 export type Pagessha2562 = string
@@ -1272,6 +1331,7 @@ export interface Contracts {
   FlashcardCandidate: FlashcardCandidate
   FlashcardLoadOutcome: FlashcardLoadOutcome
   FlashcardManifest: FlashcardManifest
+  GenerationIntent: GenerationIntent
   HealthResponse: HealthResponse
   HeartbeatOutcome: HeartbeatOutcome
   PageSnapshot: PageSnapshot
@@ -1391,6 +1451,7 @@ export interface SessionView {
   documentInstanceId: Documentinstanceid
   flashcardAttempt: FlashcardAttemptState | null
   flashcards: AcceptedFlashcards | null
+  generationIntents: Generationintents
   language: Language3
   lease: Lease
   quiz: AcceptedQuiz | null
@@ -1398,13 +1459,17 @@ export interface SessionView {
   summary: AcceptedSummary | null
 }
 export interface AttemptState {
+  code: Code3
   id: Id6
   status: Status
 }
 export interface FlashcardAttemptState {
-  code: Code3
+  code: Code4
   id: Id7
   status: Status1
+}
+export interface Generationintents {
+  [k: string]: string
 }
 /**
  * Server-monotonic remaining duration at response construction, in milliseconds.
@@ -1414,12 +1479,12 @@ export interface Lease {
   remainingMs: Remainingms
 }
 export interface QuizAttemptState {
-  code: Code4
+  code: Code5
   id: Id8
   status: Status2
 }
 export interface SessionFailure {
-  code: Code5
+  code: Code6
   status: Status4
 }
 export interface CreateSessionRequest {
@@ -1472,11 +1537,11 @@ export interface FlashcardAccepted {
   status: Status7
 }
 export interface FlashcardUnavailable {
-  code: Code6
+  code: Code7
   status: Status8
 }
 export interface FlashcardInvalid {
-  code: Code7
+  code: Code8
   status: Status9
 }
 export interface FlashcardManifest {
@@ -1489,6 +1554,13 @@ export interface FlashcardManifest {
 export interface FlashcardVariantRecord {
   language: Language7
   sha256: Sha2561
+}
+/**
+ * Current server-issued intent binds one function to its retained source.
+ */
+export interface GenerationIntent {
+  intentId: Intentid
+  sourceAttemptId: Sourceattemptid
 }
 export interface HealthResponse {
   status: Status10
@@ -1511,7 +1583,7 @@ export interface SnapshotPage {
 }
 export interface PreparationStatus {
   attemptId: Attemptid1
-  code: Code8
+  code: Code9
   lease: Lease
   notices: Notices3
   pageCount: Pagecount1
@@ -1521,12 +1593,12 @@ export interface PreparationStatus {
   status: Status12
 }
 export interface PreparationNotice {
-  code: Code9
+  code: Code10
   pages: Pages1
   text: Text7
 }
 export interface PreparationFailure {
-  code: Code10
+  code: Code11
   status: Status13
 }
 export interface PreparationRegistration {
@@ -1570,11 +1642,11 @@ export interface QuizAccepted {
   status: Status16
 }
 export interface QuizUnavailable {
-  code: Code11
+  code: Code12
   status: Status17
 }
 export interface QuizInvalid {
-  code: Code12
+  code: Code13
   status: Status18
 }
 export interface QuizManifest {

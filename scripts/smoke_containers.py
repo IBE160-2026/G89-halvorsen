@@ -177,7 +177,9 @@ def check_configuration(name):
         "print(json.dumps({'uid':os.getuid(),'node':shutil.which('node'),'uv':shutil.which('uv'),"
         "'packages':sorted(d.metadata['Name'].lower() for d in m.distributions())}))"))
     assert result["uid"] == 10001 and result["node"] is None and result["uv"] is None
-    assert not set(result["packages"]) & {"pytest", "httpx2", "pypdf", "pymupdf", "openai"}
+    packages = set(result["packages"])
+    assert {"fastapi", "uvicorn", "pydantic", "pypdf", "psutil", "httpx2"} <= packages
+    assert not packages & {"pytest", "pymupdf", "openai"}
     # Read-only root is actually enforced, not merely an inspect flag.
     execute(name, "from pathlib import Path; import errno;\ntry: Path('/app/forbidden-write').write_text('owned')\nexcept OSError as e: assert e.errno in (errno.EROFS,errno.EACCES)\nelse: raise AssertionError('Writable root')")
     processes = json.loads(execute(name, "from pathlib import Path; import json; "

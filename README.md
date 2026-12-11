@@ -119,7 +119,8 @@ Its coordinated baseline is React/React DOM 19.3.1, TypeScript 7.0.2,
 Vite 8.4.0, React plugin 6.3.0 and Oxlint 1.94.0. Backend runtime pins are
 [FastAPI 0.165.0](https://pypi.org/project/fastapi/0.165.0/) and
 [Uvicorn 0.55.0](https://pypi.org/project/uvicorn/0.55.0/), both supporting Python
-3.14. Test-only tooling is pytest 9.2.0, HTTPX2 2.17.0, Playwright 1.65.1 and
+3.14. HTTPX2 2.17.0 is an exact backend runtime pin for the bounded generation
+adapter. Test-only tooling is pytest 9.2.0, Playwright 1.65.1 and
 axe-core/Playwright 4.14.1. `uv.lock` and `frontend/package-lock.json` are the
 canonical resolved dependency records; direct versions are exact pins. npm is
 the only frontend package manager. Optional npm install-script notices for
@@ -1034,5 +1035,61 @@ The `test_preflight*` fixtures are synthetic owned text, arbitrary protocol coun
 policy/account facts and rates. `Outcome.synthetic` identifies their local eligibility.
 They establish no real service availability, terms/account verification, context or
 cost proof, authority to spend/transfer, or learning-quality result. Real verification,
-transport/source validation/settlement/publication, one-shot browser integration,
-native platform evidence and the grouped manual Epic 4 review remain required.
+real transport/account validation, one-shot browser integration, native platform
+evidence and the grouped manual Epic 4 review remain required. The offline
+backend dispatch/validation/settlement/publication chain is described below.
+
+
+### One bounded generation attempt (Story 4.6)
+
+`backend.app.generation.Service` connects the session owner, complete-request
+preflight, durable numeric budget, one HTTPX2 dispatch and the existing shape/source
+validators. Default `SessionStore()` leaves this service absent: saved startup,
+health and study remain independent of generation, keys, preflight and cost storage.
+No environment key enables live operation. No browser continuation or new UI is
+introduced in this increment.
+
+The server-owned SourceReady session read exposes three `generationIntents`.
+An explicit existing function POST can supply `{sourceAttemptId, intentId}`;
+empty `{}` keeps the saved behavior. Admission binds the current source,
+acknowledgement, language/detail and function to a fresh attempt and the existing
+shared heavy reservation. The server rotates the next intent. Replaying the last
+admitted intent returns its existing attempt identity without another transfer;
+a manual retry uses the new intent. Busy does not queue or discard ready/accepted
+material. Reading status, heartbeats, source inspection and practice cannot send.
+
+One monotonic 120-second deadline covers admission through atomic publication.
+The service rechecks the exact retained body/configuration/evidence after durable
+reservation, then dispatches the same bytes once to the fixed verified route.
+HTTPX follows no redirects and enables no retries, model/provider fallback, tools,
+repair or refill. Raw response JSON has its own inclusive 1 MiB cap; only identity
+content encoding is accepted, so compressed response expansion is unavailable.
+Only complete strict envelopes and canonical candidates proceed to source checks.
+Summary rejects any bad reference; structurally valid cards/Quiz remove whole bad
+items and require a nonempty set with actual counts. Observed omission notices and
+original-language source segments are attached without factual/quality claims.
+
+Numeric fsync and validation work run outside the session lock and are joined
+before local ownership is released. Ending/expiry/configuration invalidation
+removes relevance before cancellation and immediately clears pending study results;
+cleanup keeps the heavy reservation until local request/task resources close.
+Potential billing continues to be uncertain after a local cancellation: this code
+promises no provider cancellation, deletion or stopped billing. Documented numeric
+`usage.cost` settles even rejected/stale/ended attempts. Unknown usage keeps its
+hold; verified unsent work releases zero actual charge. Accounting failures and
+above-reservation charges remain held/blocked for safe reconciliation. Numeric
+accounting receives no prompt, source, model response or study object.
+
+Offline tests use owned text, isolated numeric directories and exact HTTPX
+`MockTransport`, with outbound sockets/DNS denied. Synthetic configuration can
+only use this in-process transport. The real adapter path additionally requires
+explicit non-synthetic server authority, an injected backend credential and all
+current real preflight/account/budget proofs; this work supplies none and performs
+no real request or ledger setup. Fixtures establish no actual rates, costs, terms,
+context/quality proof or T1–T3 evaluation. Native Windows, separately authorised
+provider/account verification, the one-shot browser journey and grouped owner
+manual review remain separate evidence obligations.
+
+```text
+.venv/bin/python -m pytest backend/tests/test_generation*.py -q
+```

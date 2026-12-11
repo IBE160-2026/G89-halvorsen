@@ -93,3 +93,4 @@
 /.local/
 /.local/**
 !/backend/app/preflight.py
+!/backend/app/generation.py

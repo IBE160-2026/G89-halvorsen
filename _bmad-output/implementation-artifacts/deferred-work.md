@@ -5,3 +5,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-extract-pdf-text-in-a-supervised-bounded-and-cancellable-child-process.md`
   summary: Native Windows extraction execution remains a medium-severity unverified acceptance gate.
   evidence: This macOS host cannot establish Windows Proactor subprocess/pipe/RSS/parent-loss/filesystem behavior. Settle with the committed harness and PDF/session tests on an actual supported Windows installation; loop-factory inspection and Linux container results do not establish native parity.
+
+- source_spec: `spec-4-6-create-source-checked-study-material-with-one-bounded-ai-request.md`
+  summary: Medium/unverified — establish the five-second local release target and 31-minute orphan bound under actual native HTTPX-close or filesystem-stall faults.
+  evidence: Synthetic held-close tests establish retained ownership and immediate invalidation, not a real production hang; native fault injection and unscaled elapsed/resource evidence would settle whether joined OS cleanup can violate those bounds. Do not free permits before real resources terminate.

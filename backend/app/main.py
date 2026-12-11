@@ -14,7 +14,7 @@ import uvicorn
 
 from backend.app.contracts import (
     PreparationRegistration, PreparationRegistrationOutcome, PreparationControlOutcome, PreparationFailure,
-    CreateSessionOutcome, CreateSessionRequest, EmptySessionRequest,
+    CreateSessionOutcome, CreateSessionRequest, EmptySessionRequest, GenerationIntent,
     EndSessionOutcome, HealthResponse, HeartbeatOutcome, OpaqueHandle,
     ReadSessionOutcome, SessionFailure, SummaryAttemptOutcome, QuizAttemptOutcome, FlashcardAttemptOutcome,
 )
@@ -158,16 +158,16 @@ def create_app(build: Path = BUILD, *, development: bool = False, port: int = 80
         return await api.state.sessions.end(handle)
 
     @api.post("/api/study/summary", response_model=SummaryAttemptOutcome)
-    async def summary(body: EmptySessionRequest, handle: Handle = None):
-        return await api.state.sessions.start_summary(handle)
+    async def summary(body: EmptySessionRequest | GenerationIntent, handle: Handle = None):
+        return await api.state.sessions.start_summary(handle, intent=body if isinstance(body, GenerationIntent) else None)
 
     @api.post("/api/study/quiz", response_model=QuizAttemptOutcome)
-    async def quiz(body: EmptySessionRequest, handle: Handle = None):
-        return await api.state.sessions.start_quiz(handle)
+    async def quiz(body: EmptySessionRequest | GenerationIntent, handle: Handle = None):
+        return await api.state.sessions.start_quiz(handle, intent=body if isinstance(body, GenerationIntent) else None)
 
     @api.post("/api/study/flashcards", response_model=FlashcardAttemptOutcome)
-    async def flashcards(body: EmptySessionRequest, handle: Handle = None):
-        return await api.state.sessions.start_flashcard(handle)
+    async def flashcards(body: EmptySessionRequest | GenerationIntent, handle: Handle = None):
+        return await api.state.sessions.start_flashcard(handle, intent=body if isinstance(body, GenerationIntent) else None)
 
     @api.post("/api/study/preparations", response_model=PreparationRegistrationOutcome)
     async def register_preparation(body: PreparationRegistration, handle: Handle = None):

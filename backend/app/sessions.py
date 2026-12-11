@@ -8,6 +8,7 @@ import asyncio
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 import math
+from hashlib import sha256
 import secrets
 import time
 from pathlib import Path
@@ -17,7 +18,7 @@ from backend.app.source_policy import assess_source, SourceScope
 from backend.app.pdf_jobs import extract_pdf, finish_cleanup
 from backend.app.pdf_scratch import PdfScratch, copy_input
 from backend.app.preparation import UploadRejected, content_length, receive_pdf
-from backend.app.contracts import (PreparationRegistration, PreparationRegistered, PreparationStatus, PreparationFailure)
+from backend.app.contracts import (PreparationRegistration, PreparationRegistered, PreparationStatus, PreparationFailure, GenerationIntent)
 
 from backend.app.contracts import (
     AcceptedSummary, AttemptState, CreateSessionRequest, Lease, SessionActive,
@@ -82,6 +83,9 @@ class _Workspace:
     preparation: _Preparation | None = None
     tasks: dict[str, asyncio.Task] = field(default_factory=dict)
     study_plan: tuple | None = field(default=None, repr=False)
+    generation_intents: dict = field(default_factory=dict)
+    generation_runs: dict = field(default_factory=dict)
+    pending_generation: dict = field(default_factory=dict, repr=False)
 
 
 class SessionStore:
@@ -90,7 +94,8 @@ class SessionStore:
                  candidate_loader: Callable[[str, str], Awaitable[object]] | None = None,
                  quiz_candidate_loader: Callable[[str, str], Awaitable[object]] | None = None,
                  flashcard_candidate_loader: Callable[[str, str], Awaitable[object]] | None = None,
-                 pdf_scratch: Path | None = None):
+                 pdf_scratch: Path | None = None, generation_service=None):
+        self._generation_service = generation_service
         self._clock = clock
         self._document_loader = document_loader
         self._candidate_loader = candidate_loader
@@ -121,6 +126,7 @@ class SessionStore:
 
     def _invalidate(self, workspace: _Workspace):
         workspace.active = False  # first: no completion can publish after this point
+        workspace.pending_generation.clear()
         workspace.study_plan = None
         if workspace.preparation:
             workspace.preparation.candidate = None
@@ -181,7 +187,8 @@ class SessionStore:
 
     def _view(self, workspace: _Workspace) -> SessionView:
         return SessionView(
-            documentId="strategisk-ledelse-v2", documentInstanceId=workspace.document_instance,
+            documentId=("strategisk-ledelse-v2" if workspace.document else "own-pdf-" + sha256(workspace.preparation.scope.original.session.encode("ascii")).hexdigest()),
+            generationIntents=workspace.generation_intents, documentInstanceId=workspace.document_instance,
             language=workspace.language, detail=workspace.detail, acknowledged=True,
             lease=self._lease(workspace),
             attempt=workspace.attempt.model_copy(deep=True) if workspace.attempt else None,
@@ -228,7 +235,10 @@ class SessionStore:
     async def read(self, handle: str | None):
         async with self._lock:
             workspace = self._live(handle, renew=True)
-            return SessionActive(session=self._view(workspace)) if workspace and workspace.document is not None else SessionFailure(code="unavailable")
+            if workspace and workspace.document is None and workspace.preparation and workspace.preparation.state == "source-ready":
+                for function in ("summary", "quiz", "flashcards"):
+                    workspace.generation_intents.setdefault(function, secrets.token_urlsafe(32))
+            return SessionActive(session=self._view(workspace)) if workspace and (workspace.document is not None or (workspace.preparation and workspace.preparation.state == "source-ready")) else SessionFailure(code="unavailable")
 
     async def heartbeat(self, handle: str | None):
         async with self._lock:
@@ -339,6 +349,11 @@ class SessionStore:
             if not workspace or not workspace.preparation or workspace.preparation.request != request:
                 return
             workspace.study_plan = None
+            workspace.pending_generation.clear()
+            for _, generation_attempt in workspace.generation_runs.values():
+                generation_task = workspace.tasks.get(generation_attempt)
+                if generation_task and not generation_task.done():
+                    generation_task.cancel()
             workspace.preparation.candidate = None
             workspace.preparation.scope = workspace.preparation.pending_scope = None
             workspace.preparation.code = "cancelled"
@@ -498,7 +513,7 @@ class SessionStore:
         return workspace
 
     async def prepare_study_request(self, handle, attempt, function, configuration=None,
-                                    evidence=None, *, admitted_at, deadline):
+                                    evidence=None, *, admitted_at, deadline, generation_attempt=None):
         """Internal local-only owner operation. No HTTP route or generation admission.
 
         The later generation owner supplies its original admission/deadline. The
@@ -515,7 +530,7 @@ class SessionStore:
             preparation = workspace.preparation
             try:
                 plan = build(preparation.scope, function, workspace.language, workspace.detail,
-                             configuration, admitted_at=admitted_at, deadline=deadline)
+                             configuration, admitted_at=admitted_at, deadline=deadline, generation_attempt=generation_attempt)
                 if not valid_evidence(evidence):
                     return Outcome("setup-required")
                 evidence_hash = digest(canonical(asdict(evidence)))
@@ -563,7 +578,7 @@ class SessionStore:
                         or acknowledgement != workspace.preparation.registration.model_dump_json()
                         or evidence_hash != digest(canonical(asdict(evidence)))
                         or plan != build(scope, plan.function, workspace.language, workspace.detail,
-                                         configuration, admitted_at=plan.admitted_at, deadline=plan.deadline)):
+                                         configuration, admitted_at=plan.admitted_at, deadline=plan.deadline, generation_attempt=plan.generation_attempt)):
                     if workspace.study_plan is owned_slot:
                         workspace.study_plan = None
                     return Outcome("stale")
@@ -592,6 +607,11 @@ class SessionStore:
         async with self._lock:
             for workspace in self._workspaces.values():
                 workspace.study_plan = None
+                workspace.pending_generation.clear()
+                for _, attempt in workspace.generation_runs.values():
+                    task = workspace.tasks.get(attempt)
+                    if task and not task.done():
+                        task.cancel()
 
     async def register_preparation(self, registration, handle=None):
         try:
@@ -777,7 +797,182 @@ class SessionStore:
         finally:
             result = directory = None
 
-    async def start_summary(self, handle: str | None):
+    async def start_generation(self, handle, function, intent):
+        """Atomic current source/intent/function admission to the existing slot."""
+        try:
+            intent = GenerationIntent.model_validate(intent.model_dump())
+        except (ValueError, AttributeError):
+            return SessionFailure(code="invalid-request")
+        states = {"summary": ("attempt", AttemptState, SummaryStarted),
+                  "quiz": ("quiz_attempt", QuizAttemptState, QuizStarted),
+                  "flashcards": ("flashcard_attempt", FlashcardAttemptState, FlashcardStarted)}
+        if function not in states:
+            return SessionFailure(code="invalid-request")
+        attribute, state_type, started = states[function]
+        async with self._lock:
+            self._reap()
+            workspace = self._study_source(handle, intent.source_attempt_id)
+            if workspace is None or workspace.document is not None:
+                return SessionFailure(code="unavailable")
+            previous = workspace.generation_runs.get(function)
+            if previous and previous[0] == intent.intent_id:
+                # Status-only replay never dispatches again, including after failure.
+                return started(attemptId=previous[1], lease=self._lease(workspace))
+            if workspace.generation_intents.get(function) != intent.intent_id:
+                return SessionFailure(code="invalid-request")
+            if self._heavy_blocked() or len(workspace.tasks) >= MAX_OWNED_ATTEMPTS:
+                return SessionFailure(code="busy")
+            service = self._generation_service
+            if service is None or service.accounting_blocked:
+                return SessionFailure(code="setup-required")
+            attempt = secrets.token_urlsafe(32)
+            admitted = self._clock()
+            request = PdfRequest(handle, attempt)
+            self._heavy = request
+            workspace.last_contact = admitted
+            workspace.generation_runs[function] = (intent.intent_id, attempt)
+            workspace.generation_intents[function] = secrets.token_urlsafe(32)
+            setattr(workspace, attribute, state_type(id=attempt, status="loading"))
+            task = asyncio.create_task(self._run_generation(request, intent.source_attempt_id,
+                function, attribute, state_type, service, admitted, admitted + 120))
+            workspace.tasks[attempt] = task
+            task.add_done_callback(lambda done: asyncio.create_task(self._generation_done(request, done)))
+            return started(attemptId=attempt, lease=self._lease(workspace))
+
+    async def _generation_done(self, request, task):
+        # Includes tasks cancelled before entering their first instruction.
+        async with self._lock:
+            if task.done() and self._heavy == request:
+                self._heavy = None
+            workspace = self._live(request.session)
+            if workspace and task.cancelled():
+                for attribute, state_type in (("attempt", AttemptState), ("quiz_attempt", QuizAttemptState),
+                                               ("flashcard_attempt", FlashcardAttemptState)):
+                    state = getattr(workspace, attribute)
+                    if state and state.id == request.attempt and state.status == "loading":
+                        setattr(workspace, attribute, state_type(id=request.attempt, status="rejected", code="cancelled"))
+            self._changed.set()
+
+    async def _run_generation(self, request, source_attempt, function, attribute,
+                              state_type, service, admitted, deadline):
+        from backend.app import preflight
+        from backend.app.generation import GenerationFailure, Receipt, owned_thread
+        from backend.app.budget import BudgetError, CONDITIONAL_SEED
+        from dataclasses import replace
+        receipt, reservation, accepted, plan, scope, candidate = Receipt(), None, None, None, None, None
+        code, ticket, evidence = "stale", None, None
+        configuration = service.configuration
+        try:
+            async with asyncio.timeout(max(0, deadline - self._clock())):
+                async with self._lock:
+                    workspace = self._study_source(request.session, source_attempt)
+                    if workspace is None:
+                        raise GenerationFailure("stale")
+                    scope = workspace.preparation.scope
+                    language, detail = workspace.language, workspace.detail
+                plan = await owned_thread(preflight.build, scope, function, language, detail,
+                    configuration, admitted_at=admitted, deadline=deadline, generation_attempt=request.attempt)
+                if service.budget is None or not service.adapter.available(configuration) or not callable(service.evidence):
+                    raise GenerationFailure("setup-required")
+                evidence = await owned_thread(service.evidence, plan)
+                outcome = await self.prepare_study_request(request.session, source_attempt,
+                    function, configuration, evidence, admitted_at=admitted, deadline=deadline, generation_attempt=request.attempt)
+                if outcome.code != "eligible":
+                    raise GenerationFailure(outcome.code)
+                ticket = outcome.ticket
+                # Numeric work is outside the session lock and joined on cancellation.
+                # Preserve returned capability even when cancellation lands during fsync.
+                reserve_task = asyncio.create_task(asyncio.to_thread(service.budget.reserve, outcome.bound))
+                try:
+                    reservation = await asyncio.shield(reserve_task)
+                except asyncio.CancelledError:
+                    await finish_cleanup(asyncio.gather(reserve_task, return_exceptions=True))
+                    if not reserve_task.cancelled() and reserve_task.exception() is None:
+                        reservation = reserve_task.result()
+                    raise
+                outcome = await self.recheck_study_request(request.session, source_attempt,
+                    ticket, service.configuration, evidence)
+                if outcome.code != "eligible" or service.configuration != configuration:
+                    raise GenerationFailure("stale")
+                # Final recheck and dispatch entry have no intervening await. A
+                # control task cannot invalidate between permission and first send.
+                candidate = await service.adapter.dispatch(plan, configuration, receipt, clock=self._clock)
+                validator = {"summary": accept_summary, "quiz": accept_quiz, "flashcards": accept_flashcards}[function]
+                kwargs = {"file_name": "Uploaded PDF", "language": language}
+                if function == "summary":
+                    kwargs["detail"] = detail
+                try:
+                    accepted = await owned_thread(validator, candidate, scope, **kwargs)
+                except (ValueError, TypeError):
+                    raise GenerationFailure("invalid-result") from None
+                if self._clock() >= deadline:
+                    raise GenerationFailure("timeout")
+                code = None
+        except asyncio.CancelledError:
+            code = "cancelled"
+        except TimeoutError:
+            code = "timeout"
+        except GenerationFailure as error:
+            code = error.code if error.code in ("setup-required", "context-limit", "cost-limit", "stale", "timeout", "invalid-result", "service-failed") else "service-failed"
+        except BudgetError:
+            service.accounting_blocked = True
+            code = "accounting"
+        except Exception:
+            code = "service-failed"
+        finally:
+            # Drop untrusted/request copies before numeric reconciliation. The
+            # current workspace alone owns a pending validated result so ending
+            # can erase it immediately even while a numeric fsync is in flight.
+            candidate = plan = scope = evidence = None
+            async with self._lock:
+                workspace = self._study_source(request.session, source_attempt)
+                state = getattr(workspace, attribute) if workspace else None
+                if workspace and workspace.study_plan is not None and workspace.study_plan[0] is ticket:
+                    workspace.study_plan = None
+                if (code is None and accepted is not None and workspace and state
+                        and state.id == request.attempt and state.status == "loading"
+                        and self._clock() < deadline and service.configuration == configuration):
+                    workspace.pending_generation[request.attempt] = accepted
+                accepted = workspace = state = ticket = None
+            # Settlement is numeric only, including ended/stale/invalid results.
+            # Unknown potentially billed usage keeps its durable hold.
+            if reservation is not None:
+                try:
+                    actual = receipt.actual if receipt.sent else 0
+                    await finish_cleanup(owned_thread(service.budget.settle, reservation, actual,
+                                                       verified=actual is not None))
+                    if actual is not None and actual > CONDITIONAL_SEED:
+                        service.accounting_blocked = True
+                        code = "accounting"
+                except Exception:
+                    service.accounting_blocked = True
+                    code = "accounting"
+            candidate = plan = scope = evidence = ticket = reservation = None
+            async with self._lock:
+                workspace = self._study_source(request.session, source_attempt)
+                state = getattr(workspace, attribute) if workspace else None
+                accepted = workspace.pending_generation.pop(request.attempt, None) if workspace else None
+                if workspace and state and state.id == request.attempt and state.status == "loading":
+                    if self._clock() >= deadline and code is None:
+                        code = "timeout"
+                    if service.configuration != configuration and code is None:
+                        code = "stale"
+                    if code is None and accepted is None:
+                        code = "stale"
+                    if code is None and accepted is not None:
+                        setattr(workspace, {"summary": "summary", "quiz": "quiz", "flashcards": "flashcards"}[function], accepted)
+                        setattr(workspace, attribute, state_type(id=request.attempt, status="accepted"))
+                    else:
+                        setattr(workspace, attribute, state_type(id=request.attempt, status="rejected", code=code or "invalid-result"))
+                    workspace.study_plan = None
+                accepted = workspace = state = None
+                if self._heavy == request:
+                    self._heavy = None
+                self._changed.set()
+
+    async def start_summary(self, handle: str | None, *, intent=None):
+        if intent is not None:
+            return await self.start_generation(handle, "summary", intent)
         async with self._lock:
             self._reap()
             if self._heavy_blocked():
@@ -845,7 +1040,9 @@ class SessionStore:
             workspace.attempt = AttemptState(id=attempt_id, status="accepted")
             return True
 
-    async def start_quiz(self, handle: str | None):
+    async def start_quiz(self, handle: str | None, *, intent=None):
+        if intent is not None:
+            return await self.start_generation(handle, "quiz", intent)
         async with self._lock:
             self._reap()
             workspace = self._live(handle)
@@ -922,7 +1119,9 @@ class SessionStore:
             workspace.quiz_attempt = QuizAttemptState(id=attempt_id, status="accepted")
             return True
 
-    async def start_flashcard(self, handle: str | None):
+    async def start_flashcard(self, handle: str | None, *, intent=None):
+        if intent is not None:
+            return await self.start_generation(handle, "flashcards", intent)
         async with self._lock:
             self._reap()
             workspace = self._live(handle)

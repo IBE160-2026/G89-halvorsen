@@ -4,7 +4,7 @@ import schema from './schema.json'
 // This deliberately supports only the keywords emitted by contracts.py today.
 type Rule = { $ref?: string; type?: string; const?: unknown; enum?: unknown[];
   oneOf?: Rule[]; anyOf?: Rule[]; required?: string[]; properties?: Record<string, Rule>;
-  additionalProperties?: boolean; items?: Rule; minItems?: number; maxItems?: number;
+  additionalProperties?: boolean | Rule; propertyNames?: Rule; items?: Rule; minItems?: number; maxItems?: number;
   minLength?: number; maxLength?: number; pattern?: string; minimum?: number; maximum?: number }
 const definitions = schema.$defs as Record<string, Rule>
 function matches(value: unknown, rule: Rule): boolean {
@@ -36,8 +36,10 @@ function matches(value: unknown, rule: Rule): boolean {
     const object = value as Record<string, unknown>
     if (rule.required?.some(key => !Object.hasOwn(object, key))) return false
     for (const key of Object.keys(object)) {
+      if (rule.propertyNames && !matches(key, rule.propertyNames)) return false
       const property = rule.properties && Object.hasOwn(rule.properties, key) ? rule.properties[key] : undefined
       if (property ? !matches(object[key], property) : rule.additionalProperties === false) return false
+      if (!property && typeof rule.additionalProperties === 'object' && !matches(object[key], rule.additionalProperties)) return false
     }
   }
   return true

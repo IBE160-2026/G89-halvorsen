@@ -500,6 +500,29 @@
     "AttemptState": {
       "additionalProperties": false,
       "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "enum": [
+                "setup-required",
+                "context-limit",
+                "cost-limit",
+                "accounting",
+                "service-failed",
+                "timeout",
+                "invalid-result",
+                "stale",
+                "cancelled"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
         "id": {
           "maxLength": 43,
           "minLength": 43,
@@ -519,7 +542,8 @@
       },
       "required": [
         "id",
-        "status"
+        "status",
+        "code"
       ],
       "title": "AttemptState",
       "type": "object"
@@ -821,6 +845,20 @@
               "type": "string"
             },
             {
+              "enum": [
+                "setup-required",
+                "context-limit",
+                "cost-limit",
+                "accounting",
+                "service-failed",
+                "timeout",
+                "invalid-result",
+                "stale",
+                "cancelled"
+              ],
+              "type": "string"
+            },
+            {
               "type": "null"
             }
           ],
@@ -1018,6 +1056,8 @@
             "location-not-factual-review",
             "limited-source-scope",
             "normalized-match",
+            "excluded-text",
+            "graphical-material",
             "reduced-set"
           ],
           "title": "Code",
@@ -1132,6 +1172,32 @@
         "sha256"
       ],
       "title": "FlashcardVariantRecord",
+      "type": "object"
+    },
+    "GenerationIntent": {
+      "additionalProperties": false,
+      "description": "Current server-issued intent binds one function to its retained source.",
+      "properties": {
+        "intentId": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Intentid",
+          "type": "string"
+        },
+        "sourceAttemptId": {
+          "maxLength": 43,
+          "minLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Sourceattemptid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sourceAttemptId",
+        "intentId"
+      ],
+      "title": "GenerationIntent",
       "type": "object"
     },
     "HeadingBlock": {
@@ -1662,6 +1728,20 @@
               "type": "string"
             },
             {
+              "enum": [
+                "setup-required",
+                "context-limit",
+                "cost-limit",
+                "accounting",
+                "service-failed",
+                "timeout",
+                "invalid-result",
+                "stale",
+                "cancelled"
+              ],
+              "type": "string"
+            },
+            {
               "type": "null"
             }
           ],
@@ -1824,6 +1904,8 @@
             "location-not-factual-review",
             "limited-source-scope",
             "normalized-match",
+            "excluded-text",
+            "graphical-material",
             "reduced-set"
           ],
           "title": "Code",
@@ -2083,7 +2165,9 @@
             "invalid-request",
             "unavailable",
             "capacity",
-            "saved-unavailable"
+            "saved-unavailable",
+            "busy",
+            "setup-required"
           ],
           "title": "Code",
           "type": "string"
@@ -2149,7 +2233,7 @@
           "type": "string"
         },
         "documentId": {
-          "const": "strategisk-ledelse-v2",
+          "pattern": "^[a-z][a-z0-9-]{0,79}$",
           "title": "Documentid",
           "type": "string"
         },
@@ -2179,6 +2263,24 @@
               "type": "null"
             }
           ]
+        },
+        "generationIntents": {
+          "additionalProperties": {
+            "maxLength": 43,
+            "minLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "type": "string"
+          },
+          "default": {},
+          "propertyNames": {
+            "enum": [
+              "summary",
+              "quiz",
+              "flashcards"
+            ]
+          },
+          "title": "Generationintents",
+          "type": "object"
         },
         "language": {
           "enum": [
@@ -2224,6 +2326,7 @@
       },
       "required": [
         "documentId",
+        "generationIntents",
         "documentInstanceId",
         "language",
         "detail",
@@ -2379,7 +2482,9 @@
             "saved-material",
             "location-not-factual-review",
             "limited-source-scope",
-            "normalized-match"
+            "normalized-match",
+            "excluded-text",
+            "graphical-material"
           ],
           "title": "Code",
           "type": "string"
@@ -2525,6 +2630,9 @@
     "FlashcardManifest": {
       "$ref": "#/$defs/FlashcardManifest"
     },
+    "GenerationIntent": {
+      "$ref": "#/$defs/GenerationIntent"
+    },
     "HealthResponse": {
       "$ref": "#/$defs/HealthResponse"
     },
@@ -2566,6 +2674,7 @@
     }
   },
   "required": [
+    "GenerationIntent",
     "PreparationRegistration",
     "PreparationRegistrationOutcome",
     "PreparationControlOutcome",

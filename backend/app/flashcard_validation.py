@@ -44,6 +44,7 @@ def accept_flashcards(candidate: object, snapshot: object, *, file_name: str, la
         ]
         if isinstance(pages, SourceScope):
             notices = [n for n in notices if n["code"] != "saved-material"]
+            notices.extend({"code": n.code, "text": n.text} for n in pages.notices)
         if limited_scope(pages):
             notices.append({"code": "limited-source-scope", "text": "Only the declared eligible native text is used; full-PDF coverage is not claimed."})
         if resolver.normalized_match:

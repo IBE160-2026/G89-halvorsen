@@ -220,7 +220,7 @@ for (const negative of ['missing', 'invalid-reference', 'malformed', 'wrong-docu
     await synthetic(page, async route => {
       const accepted = summary()
       const view = session({ summary: accepted, attempt: { id: attempt, status: 'accepted' } })
-      if (negative === 'missing') view.attempt = { id: attempt, status: 'rejected' }
+      if (negative === 'missing') view.attempt = { id: attempt, status: 'rejected', code: null }
       if (negative === 'invalid-reference') accepted.blocks.push({ type: 'prose', content: [{ text: 'Must never publish partial content', emphasis: 'plain' }], sourceIds: ['missing-source'] })
       if (negative === 'wrong-document') accepted.documentId = 'other-document'
       if (negative === 'wrong-variant') accepted.detail = 'detailed'

@@ -93,6 +93,7 @@ class Plan:
     scope_sha256: str = field(repr=False)
     admitted_at: float
     deadline: float
+    generation_attempt: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)
@@ -126,6 +127,7 @@ def valid_plan(value):
         and _strings(value, ("schema_sha256", "configuration_sha256", "function", "language", "session", "attempt", "scope_sha256"))
         and value.function in ("summary", "quiz", "flashcards") and value.language in ("nb", "en")
         and (type(value.detail) is str and value.detail in ("brief", "detailed") if value.function == "summary" else value.detail is None)
+        and (value.generation_attempt is None or type(value.generation_attempt) is str and bool(value.generation_attempt))
         and _time(value.admitted_at) and _time(value.deadline) and 0 < value.deadline - value.admitted_at <= 120)
 
 
@@ -148,7 +150,7 @@ def scope_digest(scope):
         "policy": scope.policy_version}))
 
 
-def build(scope, function, language, detail, configuration, *, admitted_at, deadline):
+def build(scope, function, language, detail, configuration, *, admitted_at, deadline, generation_attempt=None):
     validate_scope(scope)
     if (not valid_configuration(configuration) or type(function) is not str or function not in ("summary", "flashcards", "quiz")
             or type(language) is not str or language not in ("nb", "en") or type(detail) is not str or detail not in ("brief", "detailed")
@@ -180,7 +182,7 @@ def build(scope, function, language, detail, configuration, *, admitted_at, dead
         "response_format": {"type": "json_schema", "json_schema": {"name": function, "strict": True, "schema": schema}}})
     return Plan(body, digest(canonical(schema)), configuration.fingerprint, function, language,
         detail if function == "summary" else None, scope.original.session, scope.original.attempt,
-        scope_digest(scope), admitted_at, deadline)
+        scope_digest(scope), admitted_at, deadline, generation_attempt)
 
 
 def check(plan, configuration, evidence, *, now):

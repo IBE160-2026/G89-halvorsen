@@ -66,7 +66,9 @@ def test_owned_copy_handoff_private_candidate_and_request_teardown(tmp_path, siz
             status = await store.preparation_status(ticket.session_handle, ticket.attempt_id)
             assert status.phase == "source-ready" and status.page_count == 1
             assert "pages" not in status.model_dump() and "text" not in str(status.model_dump())
-            assert (await store.read(ticket.session_handle)).status == "rejected"
+            assert (await store.read(ticket.session_handle)).status == "active"
+            # SourceReady observation exposes intents but cannot dispatch by itself.
+            assert workspace.attempt is None and workspace.summary is None
             assert (await store.start_summary(ticket.session_handle)).status == "rejected"
             assert (await store.start_flashcard(ticket.session_handle)).status == "rejected"
             assert (await store.upload_preparation(ticket.session_handle, ticket.attempt_id, [], receiver(raw))).code == "unavailable"

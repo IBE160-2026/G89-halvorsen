@@ -13,9 +13,13 @@ export function summary(language: 'nb' | 'en' = 'en', detail: 'brief' | 'detaile
     sources: [{ id: 'synthetic-source', fileName: hostile, physicalPage: 1, originalLanguage: 'nb', match: 'exact', segments: [{ text: hostile, highlighted: true }] }],
     notices: [{ code: 'saved-material', text: 'Synthetic hostile boundary test. Not approved study material.' }] }
 }
-export function session(overrides: Partial<SessionView> = {}): SessionView {
-  return { documentId: 'strategisk-ledelse-v2', documentInstanceId: instance, acknowledged: true,
-    language: 'en', detail: 'brief', lease: { ...lease }, attempt: null, summary: null, quizAttempt: null, quiz: null, flashcardAttempt: null, flashcards: null, ...overrides }
+type SessionFixtureOverrides = Omit<Partial<SessionView>, 'attempt'> & {
+  attempt?: (Omit<NonNullable<SessionView['attempt']>, 'code'> & { code?: NonNullable<SessionView['attempt']>['code'] }) | null
+}
+export function session(overrides: SessionFixtureOverrides = {}): SessionView {
+  return { documentId: 'strategisk-ledelse-v2', documentInstanceId: instance, acknowledged: true, generationIntents: {},
+    language: 'en', detail: 'brief', lease: { ...lease }, summary: null, quizAttempt: null, quiz: null, flashcardAttempt: null, flashcards: null, ...overrides,
+    attempt: overrides.attempt ? { code: null, ...overrides.attempt } : null }
 }
 
 // Ordered multi-page/Unicode/empty-context and long inert original text controls.
