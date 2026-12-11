@@ -31,6 +31,7 @@
 !/backend/app/contracts.py
 !/backend/app/demo_assets.py
 !/backend/app/main.py
+!/backend/app/provider_config.py
 !/backend/app/sessions.py
 !/backend/app/summary_validation.py
 !/demo/assets/manifest.json

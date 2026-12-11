@@ -211,9 +211,20 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="AI Study Buddy: local key-free server")
     parser.add_argument("--dev", action="store_true", help="Allow the explicit Vite development origin; no frontend build required")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--check-provider-config", nargs="?", const=str(BUILD.parent.parent / ".env"),
+                        metavar="ENV_FILE", help="Offline backend configuration check only; no API call or server")
     parser.add_argument("--container-bind", action="store_true",
                         help="Container only: bind internally to 0.0.0.0; publish host loopback only")
     args = parser.parse_args()
+    if args.check_provider_config is not None:
+        from backend.app.provider_config import ProviderConfigurationError, service_from_env_file
+        try:
+            service_from_env_file(args.check_provider_config)
+        except ProviderConfigurationError:
+            print("Provider configuration unavailable. Check the private .env file locally.")
+            return 1
+        print("Backend credential configured. Live access disabled; no API request performed.")
+        return 0
     if args.container_bind and args.dev:
         parser.error("Container binding requires the built demonstration, without --dev.")
     bind = "0.0.0.0" if args.container_bind else "127.0.0.1"

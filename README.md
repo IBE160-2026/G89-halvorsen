@@ -1136,6 +1136,24 @@ build fails visibly; rebuild the reviewed image and native frontend before retry
 
 ### Pilot and original-source review handoff (Story 4.8)
 
+Backend-only credential configuration can be checked locally, without any API
+request or server startup:
+
+```sh
+.venv/bin/python -m backend.app.main --check-provider-config
+```
+
+This explicit command reads `OPENROUTER_API_KEY` from the project-root private
+`.env` (mode0600); plain or single/double quoted single-line values are supported.
+It prints only a fixed status, never the value. It verifies local configuration,
+not provider authentication. `--check-provider-config /path/to/private.env` selects
+an explicit file. No shell evaluation, interpolation or environment fallback is
+used. Ordinary saved startup does not read `.env`. The backend factory
+`provider_config.service_from_env_file()` injects the credential into a disabled
+generation Service: it grants no live authority, creates no budget and bypasses
+none of the existing proof/permission/cost gates. Agent tests use synthetic files
+only. Real account checks and the T1 pilot remain separately gated below.
+
 The [pilot plan](evaluation/epic-4/pilot-plan.md),
 [draft original-source protocol](evaluation/epic-4/protocol.md),
 [24-case manifest](evaluation/epic-4/cases.json) and
