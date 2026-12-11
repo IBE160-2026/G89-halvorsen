@@ -1,7 +1,11 @@
-# T1 pilot plan — draft v0.2, 11 December 2026
+# T1 pilot plan — draft v0.3, 11 December 2026
 
 Status: **blocked; not performed**. Owner and permission/spending decision maker:
-Camilla Halvorsen. This is a reviewable handoff, not execution approval or a
+Camilla Halvorsen. The conditional authorisation and1/4 control-call result are
+recorded in [live preflight](../../_bmad-output/implementation-artifacts/story-4-8-live-preflight-2026-12-11.md).
+Earlier unapproved wording below records the original draft; it is superseded only
+for the exact separately identified pilot file and4-call/US$1.05 envelope. No
+generation has occurred. This handoff is not a
 post-pilot freeze. [Readiness and evidence](readiness.md), [draft protocol](protocol.md)
 and [future full cases](cases.json) bind together with the
 [seven canonical acceptance blocks](../../_bmad-output/planning-artifacts/epics-drafts/story-4-8.md).

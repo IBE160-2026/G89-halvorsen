@@ -1,6 +1,6 @@
 # Story 4.8 readiness and evidence — 11 December 2026
 
-Owner: Camilla Halvorsen. Package revision: draft v0.2. **Pilot: blocked/not
+Owner: Camilla Halvorsen. Package revision: draft v0.3. **Pilot: blocked/not
 performed. Protocol freeze: blocked/not frozen. Full evaluation readiness: blocked.
 Final candidate adoption: unverified.** Documentation completion is not Story 4.8
 execution completion. No source points, paid costs or observed live UX are claimed.
@@ -13,6 +13,19 @@ and [implementation specification](../../_bmad-output/implementation-artifacts/s
 Statuses mean: pass = direct evidence satisfies that obligation; fail = observed
 violation; blocked = a prerequisite prevents execution/freeze; unverified = no
 observation. Draft rules can be reviewable without becoming observed passes.
+
+## Authorised preflight update — 11 December 2026
+
+See [observed preflight](../../_bmad-output/implementation-artifacts/story-4-8-live-preflight-2026-12-11.md):
+exact six-page pilot material inspected/accepted with no obvious sensitive content;
+all four named PDFs ignored/untracked. Conditional file-specific external/private
+permission and4-call/US$1.05 authority are now granted. One metadata GET succeeded,
+with key cap5/no periodic reset, reported usage0 and available5. No study material
+was sent;0 generations,3 calls left. Account settings, complete exact-request
+count/context/charge proof, reconciled local accounting and real app composition
+still block generation. Original full-matrix PDFs remain unapproved; no freeze.
+The earlier status records below remain historical/full-case constraints and must
+not be read as withdrawing the owner's new, narrowly scoped pilot authority.
 
 ## Local readiness update — 11 December 2026
 
