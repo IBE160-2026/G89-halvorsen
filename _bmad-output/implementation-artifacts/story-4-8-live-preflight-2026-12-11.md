@@ -76,30 +76,31 @@ lacks the exact model entry. Full system/source/schema/protocol token/context an
 all-charge/settlement evidence remains unresolved; no neighbouring-model tokenizer,
 arbitrary overhead allowance or remote token probe was used.
 
-## Remaining gates and exact actions
+## Owner confirmations complete for this pilot
 
-1. Camilla: in Settings → Observability, check **Input & Output Logging**. Turn it
-   off or explicitly exclude the project key. Check Broadcast destinations too:
-   no active destination may export these requests outside the approved recipients.
-   Report the resulting status without secrets. Training/sharing toggles are
-   separate from these content-log controls.
-   [Exact logging controls](https://openrouter.ai/docs/guides/features/input-output-logging).
-2. Camilla: inspect any account/workspace region guardrails and confirm whether
-   they allow the approved global route, and whether global processing without an
-   EU guarantee is acceptable for this file. If no region controls exist, state
-   that. An EU-only requirement needs a separate route/rate review, not an upgrade
-   or silent endpoint change.
-3. Camilla: in Credits/Billing, check usable account credits cover at leastUS$1.05
-   and turn off automatic credit top-up for this pilot (or confirm it is already
-   off). The observed key limit_remainingUS$5 is not a verified account cash balance.
-   No credit purchase/upgrade is authorised. [Billing rules](https://openrouter.ai/pricing).
-4. Developer/operator: verify complete exact-request token/context/all-charge proof,
-   reconcile project accounting from recorded evidence/owner history and compose
-   the real app service before generation. The request-body admission guard cannot
-   be bypassed with the conditional model-wide cost calculation. This technical
-   blocker is not something an account toggle or broader spending approval fixes.
+Camilla now confirms US$5 usable account balance, Input & Output Logging off,
+no known active external log destinations, training/sharing off, global processing
+without EU guarantee approved for the exact pilot PDF including Google Safety
+Retention, and automatic top-up off. Recorded as owner confirmations; no additional
+account API was used. No repeat of these questions is needed without new evidence.
+Scope remains the exact pilot file,4 calls total/US$1.05, no automatic retries.
 
-Generation remains blocked. Total usage stays1 of4 authorised calls,0 generations,
-3 calls left, US$1.05 cap unchanged. No PDF content transferred or new runtime code.
-Full scoring/timing, original T1–T3 maps, post-pilot freeze and grouped Epic4 review
-remain incomplete; existing BMAD gates/reviews are preserved.
+## Remaining technical gate
+
+The exact model/full-request token/context proof and complete charge/settlement
+proof are still not established. The published token-price envelope does not
+replace those prerequisites. Public research checked the exact-model SDK mapping
+again and alternative local-tokenization references without finding verified exact
+support; no neighbouring-model estimate or external counting service was used.
+
+A pure local admission check rebuilt all three private drafts with outbound denied:
+with missing evidence, both disabled and enabled candidate configurations returned
+`setup-required` for every function (six checks). This created no Service/transport,
+credential access, real budget or external request. No production code changed.
+Existing BMAD gates stay active; unsupported proof is not recorded as confirmed.
+
+Developer/operator must establish the supported full-protocol counting/bound method,
+finish charge/settlement evidence, reconcile accounting and compose/review the real
+service. This is a technical blocker, not a missing owner permission. No further
+owner account action is requested now. The pilot remains unperformed/unfrozen;
+1/4 calls used,0 generations,3 left. No PDF transfer or push.

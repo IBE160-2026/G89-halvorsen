@@ -1,6 +1,6 @@
 # Story 4.8 readiness and evidence — 11 December 2026
 
-Owner: Camilla Halvorsen. Package revision: draft v0.4. **Pilot: blocked/not
+Owner: Camilla Halvorsen. Package revision: draft v0.5. **Pilot: blocked/not
 performed. Protocol freeze: blocked/not frozen. Full evaluation readiness: blocked.
 Final candidate adoption: unverified.** Documentation completion is not Story 4.8
 execution completion. No source points, paid costs or observed live UX are claimed.
@@ -13,6 +13,17 @@ and [implementation specification](../../_bmad-output/implementation-artifacts/s
 Statuses mean: pass = direct evidence satisfies that obligation; fail = observed
 violation; blocked = a prerequisite prevents execution/freeze; unverified = no
 observation. Draft rules can be reviewable without becoming observed passes.
+
+## Owner confirmations closed — 11 December 2026
+
+Camilla confirms available balanceUS$5, content logging off, no known active external
+log destinations, training/sharing off, global processing/Google Safety Retention
+approved for the pilot file and automatic top-up off. No further owner confirmation
+is requested. Remaining blocker belongs to development: verified complete exact-model
+request token/context/all-charge/settlement proof and real service/accounting setup.
+Six local fail-closed checks passed without network or credential access. No new
+API call:1/4 used,0 generations,3 remain; original4-call/US$1.05 envelope unchanged.
+Historical requests below are superseded for the selected pilot only.
 
 ## Public limits and owner clarification — 11 December 2026
 

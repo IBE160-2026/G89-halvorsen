@@ -1,6 +1,6 @@
 # AI Study Buddy – historie 4.8
 
-## 2026-12-11 kl. 22:44 — Camilla Halvorsen
+## 2026-12-11 kl. 23:00 — Camilla Halvorsen
 
 ### Oppgave
 Starte `/bmad-build` Story 4.8 med eksisterende PRD, arkitektur, kode og tester. Beholde nødvendige BMAD-/sikkerhetskontroller, én lokal Story-commit og samlet manuell Epic 4-gjennomgang; ingen push.
@@ -43,7 +43,12 @@ Kun offentlig dokumentasjon og lokal aritmetikk brukt; ingen flere API-kall, ny 
 
 Eksisterende requestbygger ble kjørt privat med nettverkssperre og disabled Configuration: Summary15228, Quiz14040, Flashcards13740 byte med eksakte body-/schemahasher. Ingen admission/utsending og ingen byte→token-anslag. Offisiell local-tokenizer-loader har fortsatt ikke eksaktmodelloppføring; full protokoll-/kontekst-/all-charge-/settlementkontroll er utviklerens restpunkt, ikke noe eieren kan løse ved mer generell samtykke eller et kontovalg. Datert preflight/readiness oppdatert med nøyaktige eierhandlinger: Settings→Observability Input&OutputLogging av eller prosjektnøkkel ekskludert, ingen uautorisert Broadcast, og sjekk/aksept av global regionregel, samt faktisk brukbar kontokreditt≥US$1.05 og automatisk påfyll av under piloten (ingen kjøp er autorisert). Nøkkelens observerte limit_remainingUS$5 er ikke bevis for faktisk kontosaldo. Ingen nye runtimeendringer/underagenter eller bred testkjøring; obligatoriske eksisterende BMAD-porter beholdt.1/4 kall brukt,0 genereringer,3 igjen, US$1.05 uendret. Ingen push.
 
+Fortsettelse23:00: Brukeren fullførte avklaringene: global behandling uten EU-garanti og Google Safety Retention godkjent bare for pilotfilen; automatisk påfyll av. Sammen med forrige melding er disponibel saldoUS$5, Input&OutputLogging av, ingen kjente aktive eksterne logger og trening/deling av dokumentert som eierbekreftelser. Ingen flere kontobekreftelser etterspørres uten ny grunn; eldre sjekklister i historikken er overstyrt for den valgte piloten.
+
+Offentlig SDK-/modell-/tokeniseringsinformasjon og alternative lokale referanser ble undersøkt, men fortsatt intet verifisert eksaktmodell/fullprotokoll token-/kontekstbevis. Ingen tilnærmet nabomodell/byteanslag brukt som bekreftet bevis. Seks rene lokale opptakskontroller med nettverkssperre bestod: alle tre private kladder avvises setup-required når evidens mangler, både med konfigurasjon av/på. Ingen Service/transport tilkoblet, credentiallest, faktisk hovedbok opprettet eller API-kall utført i fortsettelsen. Ingen produksjonskode/nytt BMAD-implementeringsløp eller brede testgjentakelser; eksisterende obligatoriske porter/review beholdt.
+
+Preflight/readiness og privat bekreftelsesregister oppdatert. Teknisk utviklingsblokkering gjenstår før faktisk pilot: verifisert teller/komplett protokoll-/kontekst-/all-charge-/settlementbevis, avstemt accounting og real servicekomposisjon. Betinget modellmaks-prisramme er ikke erstatning for dette. Kallstatus fortsatt1/4 kontrollkall,0 genereringer/3 igjen, US$1.05 uendret; ingen PDF-overføring eller push.
+
 ### Åpne punkter
-- Eieren må verifisere særskilt innholdslogging/Broadcast, kontoens regionregler/global behandlingsaksept og brukbar kontokreditt/automatisk påfyll av under piloten. Dedikert nøkkel, trening/deling av og Safety Retention-aksept er nå bekreftet; disse skal ikke spørres om på nytt uten ny grunn.
-- Utvikler/operator må etablere verifisert eksaktmodell/fullprotokoll token-/kontekst-/all-charge-/settlementbevis, avstemt regnskapsbaseline og livekomposisjon før3 gjenværende genereringer. Modellmaksimum-beregningen er bare en betinget prisramme, ingen erstatning for opptaksbevis. Ikke øk kall/budsjett eller bytt modell/rute.
+- Teknisk blokkering: utvikler/operator må etablere verifisert eksaktmodell/fullprotokoll token-/kontekst-/all-charge-/settlementbevis og avstemt accounting/livekomposisjon før pilot. Kontobekreftelser/materialsamtykke/global-/retensjonsaksept/kostramme er avklart for den valgte filen og skal ikke spørres om igjen uten ny grunn.1/4 kall brukt,0 genereringer/3 igjen; ikke øk ramme eller bytt modell/rute.
 - Faktisk pilot, kalibrering/frys og separat original-T1/T2/T3-kart-/brukstillatelse for fullmatrisen mangler; samlet Epic4-review og tidligere plattform-/oppryddingsbevis videreføres.
