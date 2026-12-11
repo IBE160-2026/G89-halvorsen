@@ -1,4 +1,4 @@
-# T1 pilot plan — draft v0.1, 11 December 2026
+# T1 pilot plan — draft v0.2, 11 December 2026
 
 Status: **blocked; not performed**. Owner and permission/spending decision maker:
 Camilla Halvorsen. This is a reviewable handoff, not execution approval or a
@@ -45,6 +45,30 @@ not actual costs or automatic approval; the pilot's three-attempt approval never
 authorizes full-case or prerequisite Summary calls. Those need separately scoped
 approval naming case/attempt IDs and exact verified bounds. Do not multiply the
 seed to claim affordability or reset/increase either lifetime limit.
+
+## Pending four-call approval envelope — 11 December 2026
+
+Owner requests a fresh approval before any real API call, with at most four calls
+and US$1.05 total. Proposed pilot envelope: one authenticated GET `/api/v1/key`
+without study material, followed only after all gates pass by the three explicit
+T1 nb/brief generation attempts above. Count the control request in the four-call
+limit; no extra endpoint/token probes, retries or manual retests are included.
+A failed control/gate stops the sequence. Model/upstream remain the fixed
+`google/gemini-3.5-flash-lite` / `google-vertex/global`; no substitutions.
+
+Verify that the control request is uncharged, every generation's complete billed
+bound fits US$0.35 and the aggregate fits US$1.05 plus the remaining original
+US$5 project/provider allowance including prior charges/holds. Unknown charging,
+insufficient allowance or unavailable proof blocks execution. No fees, reset or
+limit increase is implied. The envelope is a proposal, not execution approval or
+proof of provider billing behavior. Exact T1 identity/revision and separate local,
+external-processing and private evidence permissions still need Camilla's answer.
+The existing saved-demo approval grants no external-processing permission.
+
+Local check completed with backend-only credential loading and outbound denied:
+configuration loaded successfully, live authority remained disabled. This is
+neither API authentication nor a reviewed live app composition. No PDF, account or
+real ledger was opened, and zero real API calls were made.
 
 ## Gates before any real transfer
 

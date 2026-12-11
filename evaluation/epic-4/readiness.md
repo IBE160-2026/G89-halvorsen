@@ -1,6 +1,6 @@
 # Story 4.8 readiness and evidence — 11 December 2026
 
-Owner: Camilla Halvorsen. Package revision: draft v0.1. **Pilot: blocked/not
+Owner: Camilla Halvorsen. Package revision: draft v0.2. **Pilot: blocked/not
 performed. Protocol freeze: blocked/not frozen. Full evaluation readiness: blocked.
 Final candidate adoption: unverified.** Documentation completion is not Story 4.8
 execution completion. No source points, paid costs or observed live UX are claimed.
@@ -13,6 +13,25 @@ and [implementation specification](../../_bmad-output/implementation-artifacts/s
 Statuses mean: pass = direct evidence satisfies that obligation; fail = observed
 violation; blocked = a prerequisite prevents execution/freeze; unverified = no
 observation. Draft rules can be reviewable without becoming observed passes.
+
+## Local readiness update — 11 December 2026
+
+PASS for local configuration only: the explicit backend CLI check loaded the
+private credential in backend memory with the outbound boundary installed before
+application import. Only fixed status was emitted; no credential value was exposed.
+The Service stayed disabled. Provider authentication, real service composition,
+account/settings, exact request/context/charge proofs and ledger allowance remain
+unverified/blocked. Default startup remains the saved demo.
+
+Offline package check passed for24 unique cases (12+6+6),36 scoped initial attempts,
+56 Markdown links and24 JSON timing links. All64 delivery hashes passed; `.env`
+remains0600, Git ignored/untracked and excluded from delivery. No PDF was inspected
+and no API request was sent. Prior runtime tests/reviews are reused, not repeated.
+
+The proposed approval scope is one account GET plus three explicit generations,
+at most four real calls and US$1.05 total, subject to verified gates. Approval of
+backend configuration does not approve these calls. Exact T1 material and separate
+local/API/private-evidence permissions remain missing. See the updated pilot plan.
 
 ## Seven canonical blocks
 
@@ -41,7 +60,7 @@ bounds. Pilot approval never authorizes the full matrix or prerequisite calls.
 | ID | Evidence/status | Owner and concrete next action |
 | --- | --- | --- |
 | E-LOCAL | Blocked: original T1–T3 inspection authority and exact revisions missing | Camilla grants document-specific local review use; reviewer records exact bytes/hash and physical original-PDF map |
-| E-API | Blocked: separate pilot/full-case external-use and attempt approvals unresolved | Camilla approves exact recipient/material/configuration, scope, case/attempt IDs and verified bounds; pilot scope covers only its three attempts, never 36 full-case/prerequisite attempts or retests |
+| E-API | Blocked: separate pilot/full-case external-use and attempt approvals unresolved | Camilla approves exact recipient/material/configuration, scope, case/attempt IDs and verified bounds; pilot scope covers only its three generation attempts plus the separately approved control request, never 36 full-case/prerequisite attempts or retests |
 | E-POLICY | Unverified: no current actual policies/settings reviewed | Authorized operator verifies retention, training/sharing, deletion, region/access, payment, all endpoint/capability/no-fallback/no-tool/no-retry/no-repair facts |
 | E-REQUEST | Unverified: no exact real request/context/charge proof | Operator binds exact serialized body/schema/configuration and complete input count/output/reasoning limits; no token-service call without its own authority |
 | E-BUDGET | Blocked: spending authority and remaining known/held allowance not evidenced | Camilla/operator verifies same US$5 local/provider lifetime-no-reset limits, previous charges/holds, all billed dimensions and conditional US$0.35 reservation; no real ledger read/create in preparation |
