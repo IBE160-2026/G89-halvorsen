@@ -114,6 +114,35 @@ Scope remains the exact pilot file,4 calls total/US$1.05, no automatic retries.
 
 ## Remaining technical gate
 
+### Conditional3.1 model approval: local validation failed
+
+The owner conditionally approved3.1 if all app/source/token/cost requirements are
+confirmed. Isolated google-genai3.7.0 initialized the exact official local tokenizer,
+but the offline synthetic diagnostic found incomplete schema coverage: each actual
+Summary/Quiz/Flashcard native JSON schema counted7 tokens, identical to text/system
+alone. Enlarging a typed direct description changed8→1508; descriptions under
+any_of stayed7→7 and defs/ref stayed8→8. Strict native-schema conversion also failed
+for all three contracts. No schema fields were discarded to force acceptance.
+
+Reproducer: isolated `python evaluation/epic-4/check_model_tokenizer.py --cache-dir <populated-cache>`
+using isolated google-genai3.7.0/transformers5.27.1/tokenizers0.23.3. It denies outbound
+connections and uses only synthetic text/public contracts; expected exit1 reports
+coverage failure. Its output can never certify full request coverage. The installed
+[official counter](https://raw.githubusercontent.com/googleapis/python-genai/main/google/genai/local_tokenizer.py)
+ignores response_json_schema and does not traverse these typed union/reference fields.
+The upstream main link is background; tested SDK3.7.0 counter SHA256 is
+`f7cf0985af5b1630b45e1ae151720c13976b8b832f9d482e6f885c3cc60cd1ef`, tokenizer
+snapshot `4ecc2ba63bcac23ba4a767fc87025b1450f84c9c`. The diagnostic reports public
+asset hashes, dependency versions, safe failure stages and strict conversion results.
+
+Therefore the conditional approval is not satisfied: no runtime model switch,
+quality/source-citation claim or generation. Published structured-output capability
+and the conditional US$0.823296 three-request token-price envelope remain candidate
+facts, not full admission/billing proof. A verified full-schema/protocol counting
+method is required; remote counts would require a separately approved call plan.
+No new provider calls, key/PDF reads, production dependencies or app changes.
+Existing owner permissions and4-call/US$1.05 limits remain;1 used,0 generations.
+
 The exact model/full-request token/context proof and complete charge/settlement
 proof are still not established. The published token-price envelope does not
 replace those prerequisites. Public research checked the exact-model SDK mapping
