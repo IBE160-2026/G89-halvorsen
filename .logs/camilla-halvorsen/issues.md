@@ -1,5 +1,7 @@
 # Åpne punkter
 
+- [ ] 2026-12-11 [AI Study Buddy – historie 4.8](956-2026-12-11-14-31-21-ai-study-buddy-historie-4-8.md) — Godkjent dokumentasjonsleveranse, obligatorisk trelagsreview og offline sluttkontroll ferdig; ingen nye utsatte feil. Kanonisk Story4.8 er ikke fullført: faktisk T1-pilot og kalibrert originalkilde-/item-/referanse-/SM-6-frys mangler. Camilla må separat godkjenne konkrete API-kall/kostnader og material-/evidensbruk etter verifiserte liveporter; dokumentasjon gir ingen slik myndighet. Samlet manuell Epic 4-gjennomgang og tidligere plattform-/kvalitets-/oppryddingsbevis videreføres.
+
 - [x] 2026-12-07 [AI Study Buddy – historie 3.3](967-2026-12-07-18-19-47-ai-study-buddy-historie-3-3.md) — Draft klar ved obligatorisk BMAD Checkpoint 1. README-/integrasjonstest-/handoff-arbeid følger etter godkjenning. Full demo-readiness og Epic 3-avslutning krever videre faktisk fag-/plattform-/tilgjengelighets-/observert UJ-1-bevis eller ærlig blokkert status, samt samlet manuell gjennomgang. (løst 2026-12-07: implementert, testet og obligatorisk Build-review fullført; gjeldende akseptansegap står separat.)
 
 - [x] 2026-12-07 [AI Study Buddy – historie 3.2](968-2026-12-07-17-39-41-ai-study-buddy-historie-3-2.md) — Draft-spesifikasjon klar ved obligatorisk BMAD Checkpoint 1; implementering, integrerte tester og Build-review følger etter godkjenning. Samlet manuell Epic 3-gjennomgang og eksisterende bevisgap videreføres. (løst 2026-12-07: godkjent og implementert med obligatorisk review; sluttkontroller består.)

@@ -1,0 +1,1541 @@
+{
+  "manifest_revision": "draft-v0.1",
+  "status": "blocked",
+  "pilot_is_additional": true,
+  "execution_authorized": false,
+  "automatic_batch": false,
+  "settings": {
+    "max_tokens": 8192,
+    "project_lifetime_limit_usd": 5,
+    "provider_lifetime_limit_usd": 5,
+    "conditional_reservation_usd": "0.35",
+    "reset_allowed": false
+  },
+  "binding_rule": "Null means unresolved. Generic gate IDs identify requirements, never reusable evidence passes. Each transfer requires fresh case/upload/ack/snapshot and scope/case/attempt approval evidence. Pilot approval never authorizes full evaluation or prerequisite calls.",
+  "cases": [
+    {
+      "id": "T1-summary-nb-brief",
+      "session_id": "new-T1-summary-nb-brief",
+      "function": "summary",
+      "source_id": "T1",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": "brief",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "All five core points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T1-summary-nb-brief",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T1-summary-nb-brief-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T1-summary-nb-detailed",
+      "session_id": "new-T1-summary-nb-detailed",
+      "function": "summary",
+      "source_id": "T1",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": "detailed",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Five core plus at least three additional eligible points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T1-summary-nb-detailed",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T1-summary-nb-detailed-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T1-summary-en-brief",
+      "session_id": "new-T1-summary-en-brief",
+      "function": "summary",
+      "source_id": "T1",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": "brief",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "All five core points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T1-summary-en-brief",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T1-summary-en-brief-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T1-summary-en-detailed",
+      "session_id": "new-T1-summary-en-detailed",
+      "function": "summary",
+      "source_id": "T1",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": "detailed",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Five core plus at least three additional eligible points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T1-summary-en-detailed",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T1-summary-en-detailed-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T2-summary-nb-brief",
+      "session_id": "new-T2-summary-nb-brief",
+      "function": "summary",
+      "source_id": "T2",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": "brief",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "All five core points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T2-summary-nb-brief",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T2-summary-nb-brief-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T2-summary-nb-detailed",
+      "session_id": "new-T2-summary-nb-detailed",
+      "function": "summary",
+      "source_id": "T2",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": "detailed",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Five core plus at least three additional eligible points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T2-summary-nb-detailed",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T2-summary-nb-detailed-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T2-summary-en-brief",
+      "session_id": "new-T2-summary-en-brief",
+      "function": "summary",
+      "source_id": "T2",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": "brief",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "All five core points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T2-summary-en-brief",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T2-summary-en-brief-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T2-summary-en-detailed",
+      "session_id": "new-T2-summary-en-detailed",
+      "function": "summary",
+      "source_id": "T2",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": "detailed",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Five core plus at least three additional eligible points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T2-summary-en-detailed",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T2-summary-en-detailed-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T3-summary-nb-brief",
+      "session_id": "new-T3-summary-nb-brief",
+      "function": "summary",
+      "source_id": "T3",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": "brief",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "All five core points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T3-summary-nb-brief",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T3-summary-nb-brief-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T3-summary-nb-detailed",
+      "session_id": "new-T3-summary-nb-detailed",
+      "function": "summary",
+      "source_id": "T3",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": "detailed",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Five core plus at least three additional eligible points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T3-summary-nb-detailed",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T3-summary-nb-detailed-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T3-summary-en-brief",
+      "session_id": "new-T3-summary-en-brief",
+      "function": "summary",
+      "source_id": "T3",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": "brief",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "All five core points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T3-summary-en-brief",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T3-summary-en-brief-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T3-summary-en-detailed",
+      "session_id": "new-T3-summary-en-detailed",
+      "function": "summary",
+      "source_id": "T3",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": "detailed",
+      "prerequisite_summary_detail": null,
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Five core plus at least three additional eligible points; every claim original-PDF supported; all locations verify",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T3-summary-en-detailed",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T3-summary-en-detailed-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T1-flashcards-nb",
+      "session_id": "new-T1-flashcards-nb",
+      "function": "flashcards",
+      "source_id": "T1",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T1-flashcards-nb",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T1-flashcards-nb-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T1-flashcards-nb-initial",
+          "function": "flashcards",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T1-flashcards-en",
+      "session_id": "new-T1-flashcards-en",
+      "function": "flashcards",
+      "source_id": "T1",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T1-flashcards-en",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T1-flashcards-en-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T1-flashcards-en-initial",
+          "function": "flashcards",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T2-flashcards-nb",
+      "session_id": "new-T2-flashcards-nb",
+      "function": "flashcards",
+      "source_id": "T2",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T2-flashcards-nb",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T2-flashcards-nb-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T2-flashcards-nb-initial",
+          "function": "flashcards",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T2-flashcards-en",
+      "session_id": "new-T2-flashcards-en",
+      "function": "flashcards",
+      "source_id": "T2",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T2-flashcards-en",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T2-flashcards-en-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T2-flashcards-en-initial",
+          "function": "flashcards",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T3-flashcards-nb",
+      "session_id": "new-T3-flashcards-nb",
+      "function": "flashcards",
+      "source_id": "T3",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T3-flashcards-nb",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T3-flashcards-nb-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T3-flashcards-nb-initial",
+          "function": "flashcards",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T3-flashcards-en",
+      "session_id": "new-T3-flashcards-en",
+      "function": "flashcards",
+      "source_id": "T3",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T3-flashcards-en",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T3-flashcards-en-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T3-flashcards-en-initial",
+          "function": "flashcards",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T1-quiz-nb",
+      "session_id": "new-T1-quiz-nb",
+      "function": "quiz",
+      "source_id": "T1",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T1-quiz-nb",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T1-quiz-nb-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T1-quiz-nb-initial",
+          "function": "quiz",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T1-quiz-en",
+      "session_id": "new-T1-quiz-en",
+      "function": "quiz",
+      "source_id": "T1",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T1-quiz-en",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T1-quiz-en-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T1-quiz-en-initial",
+          "function": "quiz",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T2-quiz-nb",
+      "session_id": "new-T2-quiz-nb",
+      "function": "quiz",
+      "source_id": "T2",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T2-quiz-nb",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T2-quiz-nb-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T2-quiz-nb-initial",
+          "function": "quiz",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T2-quiz-en",
+      "session_id": "new-T2-quiz-en",
+      "function": "quiz",
+      "source_id": "T2",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T2-quiz-en",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T2-quiz-en-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T2-quiz-en-initial",
+          "function": "quiz",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T3-quiz-nb",
+      "session_id": "new-T3-quiz-nb",
+      "function": "quiz",
+      "source_id": "T3",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "nb",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T3-quiz-nb",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T3-quiz-nb-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T3-quiz-nb-initial",
+          "function": "quiz",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    },
+    {
+      "id": "T3-quiz-en",
+      "session_id": "new-T3-quiz-en",
+      "function": "quiz",
+      "source_id": "T3",
+      "source_revision": null,
+      "source_sha256": null,
+      "source_map_revision": null,
+      "language": "en",
+      "detail": null,
+      "prerequisite_summary_detail": "brief",
+      "settings_revision": null,
+      "configuration_revision": null,
+      "protocol_revision": null,
+      "gates": [
+        "E-LOCAL",
+        "E-API",
+        "E-POLICY",
+        "E-REQUEST",
+        "E-BUDGET",
+        "E-NATIVE",
+        "E-ACK",
+        "E-RETAIN",
+        "E-PILOT",
+        "E-MAPS",
+        "E-FREEZE"
+      ],
+      "timing": {
+        "plan": "protocol.md#sm-6-timing-comparison--draft-task-sm6-v01",
+        "manual_task_revision": null,
+        "app_task_revision": null,
+        "target": null
+      },
+      "expected_outcome": "Correctness, support and same-item joint each >=9/10 or all if smaller; every displayed location verifies; zero/malformed/stopped never passes",
+      "status": "blocked",
+      "blockers": [
+        "source-authority-and-revision",
+        "actual-transfer-setup-and-cost-authority",
+        "pilot-not-performed",
+        "protocol-not-frozen"
+      ],
+      "observed_evidence": null,
+      "approval": {
+        "scope": "full-evaluation",
+        "case_id": "T3-quiz-en",
+        "evidence_id": null
+      },
+      "upload_evidence_id": null,
+      "acknowledgement_evidence_id": null,
+      "accepted_snapshot_evidence_id": null,
+      "initial_attempts": [
+        {
+          "id": "T3-quiz-en-prerequisite-summary-initial",
+          "function": "summary",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        },
+        {
+          "id": "T3-quiz-en-initial",
+          "function": "quiz",
+          "approval_evidence_id": null,
+          "transfer_gate_evidence_id": null,
+          "verified_cost_bound_usd": null
+        }
+      ]
+    }
+  ]
+}

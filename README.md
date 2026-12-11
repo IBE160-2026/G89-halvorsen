@@ -1133,3 +1133,31 @@ browser cases, it verifies the current exact delivery manifest, compares the
 image's runtime sources and frontend bytes with the current native build, and
 captures and launches the immutable image ID. A stale tag or mismatched native
 build fails visibly; rebuild the reviewed image and native frontend before retry.
+
+### Pilot and original-source review handoff (Story 4.8)
+
+The [pilot plan](evaluation/epic-4/pilot-plan.md),
+[draft original-source protocol](evaluation/epic-4/protocol.md),
+[24-case manifest](evaluation/epic-4/cases.json) and
+[readiness/evidence register](evaluation/epic-4/readiness.md) prepare the bounded
+T1 Bokmål/Brief pilot and later 12 Summary + six Flashcards + six Quiz cases.
+The pilot is **blocked/not performed** and the protocol **blocked/not frozen**:
+source revisions/authority, actual account/request/context/charge/native setup
+proof and Camilla's concrete API/cost approval remain missing. No live startup
+command or spending authority is supplied; the ordinary CLI remains saved demo.
+
+The rationale is to calibrate one bounded session before fixing original-PDF
+expectations, item/reference counting and equivalent manual/app timing tasks,
+then freeze them before viewing full outputs. Draft five/ten point slots carry no
+invented source content. Brief five/Detailed five-plus-three coverage, per-case
+9/10-or-all correctness/support/joint, every displayed location and original-PDF
+factual review remain binding. Story 4.7 offline evidence is reused without reruns;
+fixtures are no substitute for actual UX, source quality, rates or costs.
+
+Documentation completion establishes neither Story completion nor full-evaluation
+readiness/final candidate adoption. Actual pilot/calibration/freeze, full matrix
+and timing comparison, affected regressions, real platform/accessibility/UJ-1
+evidence, grouped owner Epic 4 review and final delivery/coverage review remain.
+No preparation savings, learning gains, assignment/deadline verification or final
+delivery are claimed. Saved demo permissions and the personal final-PDF approval
+requirement remain unchanged.
