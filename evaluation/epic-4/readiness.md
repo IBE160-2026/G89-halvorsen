@@ -1,6 +1,6 @@
 # Story 4.8 readiness and evidence — 11 December 2026
 
-Owner: Camilla Halvorsen. Package revision: draft v0.3. **Pilot: blocked/not
+Owner: Camilla Halvorsen. Package revision: draft v0.4. **Pilot: blocked/not
 performed. Protocol freeze: blocked/not frozen. Full evaluation readiness: blocked.
 Final candidate adoption: unverified.** Documentation completion is not Story 4.8
 execution completion. No source points, paid costs or observed live UX are claimed.
@@ -13,6 +13,20 @@ and [implementation specification](../../_bmad-output/implementation-artifacts/s
 Statuses mean: pass = direct evidence satisfies that obligation; fail = observed
 violation; blocked = a prerequisite prevents execution/freeze; unverified = no
 observation. Draft rules can be reviewable without becoming observed passes.
+
+## Public limits and owner clarification — 11 December 2026
+
+Owner confirms dedicated project key/US$5, no known prior other-key project charges,
+training/sharing off and acceptance of Google Safety Retention; Google ZDR remains
+off. Content logging and account region guardrails are still unverified. Public
+limits/prices and conditional model-wide token-price envelope are now documented
+in the linked preflight: US$0.3350528 per request/US$1.0051584 for three at standard
+rates and8192 output including thinking. This does not establish actual request
+context fit or complete billing proof. Private exact-body drafts were built with
+outbound denied; no new API call. Developer still owns token/context/charge evidence;
+owner actions are precisely Observability logging/Broadcast, region verification
+and account credits/automatic top-up inspection (key allowance is not account balance).
+Total remains1/4 control calls used,0 generations; no additional approval is inferred.
 
 ## Authorised preflight update — 11 December 2026
 
