@@ -20,8 +20,9 @@ async function fixture(page: Page, count: number) {
     const path = new URL(route.request().url()).pathname.split('/').pop()!
     calls.push(path)
     if (path === 'sessions') admissions.push(route.request().postDataJSON())
-    else sessionHandles.push(route.request().headers()['x-study-session'])
-    if (path === 'sessions') await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } })
+    else if (path !== 'capability') sessionHandles.push(route.request().headers()['x-study-session'])
+    if (path === 'capability') await route.fulfill({ json: { startup: 'saved' } })
+    else if (path === 'sessions') await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } })
     else if (path === 'summary') await route.fulfill({ json: { status: 'loading', attemptId: attempt, lease } })
     else if (path === 'quiz') { requested = true; await route.fulfill({ json: { status: 'loading', attemptId: quizAttempt, lease } }) }
     else if (path === 'session') await route.fulfill({ json: expired ? { status: 'rejected', code: 'unavailable' } : {

@@ -686,3 +686,8 @@ class PreparationRegistrationOutcome(RootModel[Annotated[PreparationRegistered |
 
 class PreparationControlOutcome(RootModel[Annotated[PreparationStatus | PreparationFailure, Field(discriminator="status")]]):
     pass
+
+
+class StartupCapability(Contract):
+    """Advisory UI selection only; grants no admission or transfer authority."""
+    startup: Literal["saved", "own-pdf"]

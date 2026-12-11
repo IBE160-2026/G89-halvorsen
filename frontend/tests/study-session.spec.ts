@@ -37,7 +37,8 @@ async function synthetic(page: Page, read?: (route: Route, count: number) => Pro
   const calls = { create: 0, start: 0, read: 0, heartbeat: 0, end: 0 }
   await page.route('**/api/study/**', async route => {
     const path = new URL(route.request().url()).pathname.split('/').pop()
-    if (path === 'sessions') { calls.create += 1; await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } }) }
+    if (path === 'capability') await route.fulfill({ json: { startup: 'saved' } })
+    else if (path === 'sessions') { calls.create += 1; await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } }) }
     else if (path === 'summary') { calls.start += 1; await route.fulfill({ json: { status: 'loading', attemptId: attempt, lease } }) }
     else if (path === 'session') {
       calls.read += 1

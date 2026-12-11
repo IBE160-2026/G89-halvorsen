@@ -9,7 +9,8 @@ async function fixture(page: Page, read?: (route: Route, count: number) => Promi
   await page.route('**/api/study/**', async route => {
     const path = new URL(route.request().url()).pathname.split('/').pop()!
     calls.push(path)
-    if (path === 'sessions') await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } })
+    if (path === 'capability') await route.fulfill({ json: { startup: 'saved' } })
+    else if (path === 'sessions') await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } })
     else if (path === 'summary') await route.fulfill({ json: { status: 'loading', attemptId: attempt, lease } })
     else if (path === 'session') {
       if (read) await read(route, calls.filter(call => call === 'session').length)

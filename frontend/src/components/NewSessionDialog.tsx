@@ -12,7 +12,7 @@ export function NewSessionDialog({ onCancel, onConfirm }: { onCancel: () => void
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
     }}>
     <h2 id="new-session-title">Start a new session?</h2>
-    <p id="new-session-description">Your current study material, settings and progress will be lost. Your original device file is preserved. You will choose the demo PDF and acknowledge it again.</p>
+    <p id="new-session-description">Your current study material, settings and progress will be lost. Your original device file is preserved. You will select a PDF and acknowledge it again.</p>
     <div className="session-actions"><button type="button" autoFocus onClick={onCancel}>Cancel</button>
       <button className="primary" type="button" onClick={onConfirm}>Start new session</button></div>
   </dialog>

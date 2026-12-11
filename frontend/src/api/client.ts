@@ -2,6 +2,7 @@ import type {
   CreateSessionOutcome, CreateSessionRequest, EndSessionOutcome, HealthResponse,
   HeartbeatOutcome, ReadSessionOutcome, SummaryAttemptOutcome, QuizAttemptOutcome, FlashcardAttemptOutcome,
 } from './types'
+import type { StartupCapability, PreparationRegistration, PreparationRegistrationOutcome, PreparationControlOutcome, GenerationIntent } from './types'
 import { validContract } from './validate'
 
 export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
@@ -75,3 +76,21 @@ export function startSavedQuiz(handle: string, signal?: AbortSignal): Promise<Qu
 export function startSavedFlashcards(handle: string, signal?: AbortSignal): Promise<FlashcardAttemptOutcome> {
   return studyRequest('flashcards', 'POST', 'loading', handle, {}, signal, 'FlashcardAttemptOutcome')
 }
+
+// These single-shot controls never replay an upload or a generation intent.
+async function ownRequest<T>(path: string, method: 'GET' | 'POST' | 'PUT', contract: string,
+  handle?: string, body?: PreparationRegistration | GenerationIntent | File | Record<string, never>, signal?: AbortSignal): Promise<T> {
+  const raw = body instanceof File
+  const response = await fetch(`/api/study/${path}`, { method, signal, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+    headers: { ...(handle ? { 'X-Study-Session': handle } : {}), ...(body ? { 'Content-Type': raw ? 'application/pdf' : 'application/json' } : {}) },
+    ...(body ? { body: raw ? body : JSON.stringify(body) } : {}) })
+  const value: unknown = await response.json().catch(() => null)
+  if (!validContract(value, contract) || (!response.ok && !['failed', 'rejected'].includes((value as { status?: string }).status ?? ''))) throw new Error('Unexpected local study response')
+  return value as T
+}
+export const readStartupCapability = (signal?: AbortSignal) => ownRequest<StartupCapability>('capability', 'GET', 'StartupCapability', undefined, undefined, signal)
+export const registerPreparation = (body: PreparationRegistration) => ownRequest<PreparationRegistrationOutcome>('preparations', 'POST', 'PreparationRegistrationOutcome', undefined, body)
+export const uploadPreparation = (handle: string, attempt: string, file: File, signal: AbortSignal) => ownRequest<PreparationControlOutcome>(`preparations/${attempt}/pdf`, 'PUT', 'PreparationControlOutcome', handle, file, signal)
+export const readPreparation = (handle: string, attempt: string, signal: AbortSignal) => ownRequest<PreparationControlOutcome>(`preparations/${attempt}`, 'GET', 'PreparationControlOutcome', handle, undefined, signal)
+export const cancelPreparation = (handle: string, attempt: string, signal: AbortSignal) => ownRequest<PreparationControlOutcome>(`preparations/${attempt}/cancel`, 'POST', 'PreparationControlOutcome', handle, {}, signal)
+export const startOwnFunction = (handle: string, kind: 'summary' | 'quiz' | 'flashcards', intent: GenerationIntent, signal: AbortSignal) => ownRequest<SummaryAttemptOutcome>(kind, 'POST', 'SummaryAttemptOutcome', handle, intent, signal)

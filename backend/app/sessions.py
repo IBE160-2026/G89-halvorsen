@@ -110,6 +110,10 @@ class SessionStore:
         self._pdf_scratch = PdfScratch(pdf_scratch)
         self._pdf_pending: dict[PdfRequest, Path] = {}
 
+    def startup_capability(self):
+        # Explicit composition only. Never inspect environment, keys or accounting.
+        return {"startup": "own-pdf" if self._generation_service is not None else "saved"}
+
     async def start(self):
         if self._maintenance is None and not self._closing:
             self._pdf_scratch.start()

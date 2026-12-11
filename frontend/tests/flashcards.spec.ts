@@ -118,7 +118,7 @@ for (const language of ['nb', 'en']) for (const detail of ['brief', 'detailed'])
     let interacting = false
     page.on('request', req => {
       const url = new URL(req.url())
-      const allowed = ['/api/health', '/api/study/sessions', '/api/study/summary', '/api/study/quiz', '/api/study/flashcards', '/api/study/session', '/api/study/heartbeat', '/api/study/end']
+      const allowed = ['/api/study/capability', '/api/health', '/api/study/sessions', '/api/study/summary', '/api/study/quiz', '/api/study/flashcards', '/api/study/session', '/api/study/heartbeat', '/api/study/end']
       if (interacting && !allowed.includes(url.pathname)) nonControlRequests.push(`${req.method()} ${url.pathname}`)
       if (interacting && url.origin !== new URL(page.url()).origin && !['about:', 'data:'].includes(url.protocol)) nonControlRequests.push('nonlocal-request')
     })
@@ -233,7 +233,7 @@ for (const count of [1, 2]) test(`synthetic ${count}-card hostile text mobile ke
   let loaded = false
   await page.route('**/api/study/**', async route => {
     const path = new URL(route.request().url()).pathname.split('/').pop()
-    const json = path === 'sessions' ? { status: 'created', sessionHandle: handle, session: session() }
+    const json = path === 'capability' ? { startup: 'saved' } : path === 'sessions' ? { status: 'created', sessionHandle: handle, session: session() }
       : path === 'summary' ? { status: 'loading', attemptId: attempt, lease }
       : path === 'flashcards' ? (loaded = true, { status: 'loading', attemptId: 'f'.repeat(43), lease })
       : path === 'session' ? { status: 'active', session: session({ attempt: { id: attempt, status: 'accepted' }, summary: summary(), ...(loaded ? { flashcardAttempt: { id: 'f'.repeat(43), status: 'accepted', code: null }, flashcards: cards } : {}) }) }
@@ -275,7 +275,8 @@ async function cardFixture(page: import('@playwright/test').Page, read?: (route:
   const calls = { cards: 0, ends: 0 }
   await page.route('**/api/study/**', async route => {
     const path = new URL(route.request().url()).pathname.split('/').pop()
-    if (path === 'sessions') await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } })
+    if (path === 'capability') await route.fulfill({ json: { startup: 'saved' } })
+    else if (path === 'sessions') await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } })
     else if (path === 'summary') await route.fulfill({ json: { status: 'loading', attemptId: attempt, lease } })
     else if (path === 'flashcards') {
       requested = true; calls.cards++
@@ -411,7 +412,8 @@ test('synthetic concurrent Quiz and cards completion preserves Quiz source inspe
     notices: [{ code: 'reduced-set', text: 'Owned one-question fixture' }] }
   await page.route('**/api/study/**', async route => {
     const path = new URL(route.request().url()).pathname.split('/').pop()
-    if (path === 'sessions') await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } })
+    if (path === 'capability') await route.fulfill({ json: { startup: 'saved' } })
+    else if (path === 'sessions') await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } })
     else if (path === 'summary') await route.fulfill({ json: { status: 'loading', attemptId: attempt, lease } })
     else if (path === 'flashcards') { cardsRequested = true; await route.fulfill({ json: { status: 'loading', attemptId: cardAttempt, lease } }) }
     else if (path === 'quiz') { quizRequested = true; await route.fulfill({ json: { status: 'loading', attemptId: 'q'.repeat(43), lease } }) }

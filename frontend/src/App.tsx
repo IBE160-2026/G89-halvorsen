@@ -63,7 +63,7 @@ function App() {
           <div className="intro">
             <h1>Make studying easier</h1>
             <p>Your study space for summaries, flashcards and quizzes.</p>
-            <p className="demo-label">Saved-content demo · Local preview</p>
+            <p className="demo-label">{state.startup === 'own-pdf' ? 'Own PDF · Temporary study session' : 'Saved-content demo · Local preview'}</p>
           </div>
           <div className="home-scene">
             <div className="pdf-decoration" aria-hidden="true">
@@ -93,7 +93,7 @@ function App() {
           </div>
         </div>
         {state.active?.summary && !state.uncertain && <div hidden={!showSummary}>
-          <Summary summary={state.active.summary} onNewSession={openNewSession}
+          <Summary fileName={state.active.fileName} own={state.active.own} summary={state.active.summary} onNewSession={openNewSession}
             onQuiz={() => study.navigate('quiz')} onSource={(explanation, trigger) => study.openSource(state.active!.summary!, explanation, trigger)} />
           {showSummary && <StudyStatus study={study} />}
         </div>}

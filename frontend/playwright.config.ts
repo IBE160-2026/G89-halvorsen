@@ -2,9 +2,13 @@ import { defineConfig, devices } from '@playwright/test'
 
 // External built native/container servers are owned by the caller; never spawn Vite/API.
 const external = process.env.PLAYWRIGHT_EXTERNAL_SERVER === '1'
+const ownFixture = process.env.PLAYWRIGHT_OWN_PDF_FIXTURE === '1'
+if (ownFixture && !external) throw new Error('Own-PDF fixture tests require an explicitly started external fixture server')
 
 export default defineConfig({
   testDir: './tests',
+  testMatch: ownFixture ? '**/own-pdf.spec.ts' : '**/*.spec.ts',
+  testIgnore: ownFixture ? [] : ['**/own-pdf.spec.ts'],
   fullyParallel: false,
   workers: 1,
   reporter: 'list',

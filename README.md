@@ -1093,3 +1093,43 @@ manual review remain separate evidence obligations.
 ```text
 .venv/bin/python -m pytest backend/tests/test_generation*.py -q
 ```
+
+### Own-PDF browser journey (Story 4.7)
+
+The existing browser controller now supports registration → one bounded upload →
+read-only preparation status → one guarded initial Summary request. Quiz and
+Flashcards require their explicit request buttons and reuse the same accepted
+snapshot. Source inspection, practice, navigation and same-set restart never
+request generation. New session clears browser state before contacting the API;
+changing/reselecting a PDF requires fresh acknowledgement. File objects are
+released after accepted extraction, terminal failure or ending.
+
+`GET /api/study/capability` is an advisory startup-form contract derived only from
+explicit server composition. It grants no transfer permission. The ordinary CLI
+and optional Docker remain the saved demo; a host key changes neither capability
+nor the mandatory provider/context/policy/cost gates. This work supplies no real
+credential, provider/account proofs or spending authority.
+
+The test-only `backend.tests.own_pdf_server` uses owned PDF bytes, real local
+preparation, synthetic preflight records, isolated temporary numeric storage and
+exact HTTPX MockTransport. Its CLI denies outbound sockets before app import.
+It is excluded from delivery inputs. `scripts/verify_own_pdf_container.py` runs
+selected built Playwright cases against the reviewed local image, without mounts
+or shipping fixture code in a layer. These are local integration/UX checks, not
+provider, cost, quality or observed-user proof. See the dated Story 4.7 evidence;
+manual Epic review and unavailable platform/device evidence remain open.
+
+
+Own-PDF browser cases are explicitly selected for the test-only fixture server;
+ordinary `npm --prefix frontend run test:e2e` excludes them. With an owned fixture
+server already running, use:
+
+```sh
+PLAYWRIGHT_EXTERNAL_SERVER=1 PLAYWRIGHT_OWN_PDF_FIXTURE=1 PLAYWRIGHT_BASE_URL=http://127.0.0.1:8017 npm --prefix frontend run test:e2e -- tests/own-pdf.spec.ts
+```
+
+The container fixture harness sets this test-selection variable itself. Before
+browser cases, it verifies the current exact delivery manifest, compares the
+image's runtime sources and frontend bytes with the current native build, and
+captures and launches the immutable image ID. A stale tag or mismatched native
+build fails visibly; rebuild the reviewed image and native frontend before retry.

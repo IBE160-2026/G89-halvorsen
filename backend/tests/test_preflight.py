@@ -251,3 +251,22 @@ def test_included_reasoning_uses_higher_rate_for_whole_output_reservation():
     assert result.bound == 20_780_000
     assert p.check(request, configuration(), replace(proof,
         other_charge_bound=p.CONDITIONAL_SEED - result.bound + 1), now=1).code == 'cost-limit'
+
+
+def test_absolute_generation_deadline_across_float_exponent_boundary():
+    import math
+    # A real monotonic timestamp across an exponent boundary can round its
+    # fixed deadline so subtraction becomes fractionally larger than 120.
+    admitted = math.nextafter(float(2**18 - 120), math.inf, steps=3)
+    deadline = admitted + 120
+    assert deadline - admitted > 120
+    request = p.build(source(), 'summary', 'en', 'brief', configuration(),
+                      admitted_at=admitted, deadline=deadline)
+    assert p.valid_plan(request)
+    assert p.check(request, configuration(), evidence(request, valid_until=deadline), now=admitted).code == 'eligible'
+    beyond = math.nextafter(deadline, math.inf)
+    with pytest.raises(ValueError):
+        p.build(source(), 'summary', 'en', 'brief', configuration(),
+                admitted_at=admitted, deadline=beyond)
+    assert not p.valid_plan(replace(request, deadline=beyond))
+    assert not p.valid_plan(replace(request, deadline=admitted))

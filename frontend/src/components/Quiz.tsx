@@ -35,13 +35,13 @@ export function Quiz({ study, onNewSession }: { study: StudyController; onNewSes
       </div>
   return <section className="quiz-card" aria-labelledby="quiz-title">
     <header><h1 id="quiz-title" tabIndex={-1}>Quiz</h1>
-      <DocumentInfo language={active.language} detail={active.detail} />
+      <DocumentInfo fileName={active.fileName} own={active.own} language={active.language} detail={active.detail} />
       <button className="new-session" type="button" onClick={onNewSession}>New session</button>
-      <p className="saved-notice">Saved demo material · No PDF extraction or live AI generation runs here.</p></header>
+      <p className="saved-notice">{active.own ? 'Generated from accepted PDF text · Inspect original passages with View source.' : 'Saved demo material · No PDF extraction or live AI generation runs here.'}</p></header>
     {!quiz || !practice || !question ? <div className="quiz-request">
-      <h2>Check your understanding</h2><p>Request the reviewed saved questions for your study language.</p>
+      <h2>Check your understanding</h2><p>{active.own ? 'Request questions from the same accepted PDF text.' : 'Request the reviewed saved questions for your study language.'}</p>
       <button className="primary" type="button" disabled={state.phase === 'loading-quiz' || state.uncertain ||
-        (state.retryFunction === 'quiz' && !!state.message)} onClick={() => void study.requestQuiz()}>Load saved Quiz</button>
+        (state.retryFunction === 'quiz' && !!state.message)} onClick={() => void study.requestQuiz()}>{active.own ? 'Generate Quiz' : 'Load saved Quiz'}</button>
     </div> : practice.mode === 'results' && result ? <section className="quiz-results" aria-labelledby="quiz-result-title">
       <h2 id="quiz-result-title" tabIndex={-1} aria-describedby="quiz-score">Quiz results</h2>
       <p id="quiz-score" className="quiz-score" role="status">{result.correct}/{result.total} correct · {Math.round(100 * result.correct / result.total)}%</p>

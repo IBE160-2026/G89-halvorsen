@@ -262,6 +262,7 @@ button.primary:disabled { background: #e1e5e9; border-color: #737e8b; color: #59
 .card-notices { margin-top: 28px; font-size: .9rem; line-height: 1.6; }
 @media (max-width: 540px) {
   .flashcards-page { padding: 24px 16px; text-align: center; }
+  .flashcards-page .document-info { text-align: center; }
   .flashcard-face { padding: 24px 16px; }
   .flashcards-canvas .study-status { text-align: center; }
 }
@@ -275,3 +276,7 @@ button.primary:disabled { background: #e1e5e9; border-color: #737e8b; color: #59
 @media (max-width: 540px) {
   .flashcards-page .source-link { margin-inline: auto; text-align: center; }
 }
+
+.startup-fields input[type="file"] { width: 100%; min-width: 0; min-height: 44px; font: inherit; padding: 8px 0; }
+.startup-fields input[type="file"]::file-selector-button { min-height: 44px; font: inherit; border: 1px solid #737e8b; border-radius: 8px; padding: 8px 12px; margin-right: 8px; }
+.selected-file, .document-info dd { overflow-wrap: anywhere; }

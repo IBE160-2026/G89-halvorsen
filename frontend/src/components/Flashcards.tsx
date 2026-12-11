@@ -9,12 +9,12 @@ export function Flashcards({ study, onNewSession }: { study: StudyController; on
   }
   return <section className="flashcards-page" aria-labelledby="flashcards-title">
     <header><h1 id="flashcards-title" tabIndex={-1}>Flashcards</h1>
-      <DocumentInfo language={active.language} detail={active.detail} />
+      <DocumentInfo fileName={active.fileName} own={active.own} language={active.language} detail={active.detail} />
       <button className="new-session" type="button" onClick={onNewSession}>New session</button>
-      <p className="saved-notice">Saved demo material · No PDF extraction or live AI generation runs here.</p></header>
+      <p className="saved-notice">{active.own ? 'Generated from accepted PDF text · Inspect original passages with View source.' : 'Saved demo material · No PDF extraction or live AI generation runs here.'}</p></header>
     {!cards || !practice || !card ? <section className="flashcard-face">
-      <h2>Practise recall</h2><p>Think of your answer before revealing the back. Request the reviewed saved cards for your study language.</p>
-      <button className="primary" type="button" disabled={state.cardLoading || !!state.cardMessage || state.uncertain} onClick={() => void study.requestCards()}>Load saved Flashcards</button>
+      <h2>Practise recall</h2>{active.own && !active.documentId && <p role="status">Your PDF is still being prepared. Flashcards can be requested after its text is accepted.</p>}<p>Think of your answer before revealing the back. {active.own ? 'Request cards from the same accepted PDF text.' : 'Request the reviewed saved cards for your study language.'}</p>
+      <button className="primary" type="button" disabled={(active.own && !active.documentId) || state.cardLoading || !!state.cardMessage || state.uncertain} onClick={() => void study.requestCards()}>{active.own ? 'Generate Flashcards' : 'Load saved Flashcards'}</button>
     </section> : practice.ended ? <section className="flashcard-face" aria-label="Cards completed">
       <h2 id="card-end" tabIndex={-1}>Set complete</h2><p role="status">You reached the end of {cards.actualCount} cards.</p>
       <div className="card-navigation"><button className="primary" type="button" onClick={() => action('restart')}>Restart the same cards</button>

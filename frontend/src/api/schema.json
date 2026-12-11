@@ -2401,6 +2401,25 @@
       "title": "SourceSegment",
       "type": "object"
     },
+    "StartupCapability": {
+      "additionalProperties": false,
+      "description": "Advisory UI selection only; grants no admission or transfer authority.",
+      "properties": {
+        "startup": {
+          "enum": [
+            "saved",
+            "own-pdf"
+          ],
+          "title": "Startup",
+          "type": "string"
+        }
+      },
+      "required": [
+        "startup"
+      ],
+      "title": "StartupCapability",
+      "type": "object"
+    },
     "SummaryAttemptOutcome": {
       "discriminator": {
         "mapping": {
@@ -2666,6 +2685,9 @@
     "ReadSessionOutcome": {
       "$ref": "#/$defs/ReadSessionOutcome"
     },
+    "StartupCapability": {
+      "$ref": "#/$defs/StartupCapability"
+    },
     "SummaryAttemptOutcome": {
       "$ref": "#/$defs/SummaryAttemptOutcome"
     },
@@ -2674,6 +2696,7 @@
     }
   },
   "required": [
+    "StartupCapability",
     "GenerationIntent",
     "PreparationRegistration",
     "PreparationRegistrationOutcome",

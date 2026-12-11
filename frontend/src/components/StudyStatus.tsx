@@ -1,8 +1,9 @@
 import type { StudyController } from '../study/useStudySession'
 export function StudyStatus({ study }: { study: StudyController }) {
   const { state } = study
-  const cardView = state.view === 'flashcards' && !state.uncertain
-  const text = cardView ? (state.cardLoading ? 'Loading saved Flashcards…' : state.cardMessage) : state.phase === 'loading-quiz' ? 'Loading saved Quiz…' : state.phase === 'loading' ? 'Loading saved summary…' : state.message
+  const cardView = state.view === 'flashcards' && !state.uncertain && !state.recovery && !state.message && state.phase === 'idle'
+  const own = state.active?.own || state.startup === 'own-pdf'
+  const text = state.phase === 'preparing' ? state.preparationMessage : cardView ? (state.cardLoading ? (own ? 'Generating Flashcards…' : 'Loading saved Flashcards…') : state.cardMessage) : state.phase === 'loading-quiz' ? (own ? 'Generating Quiz…' : 'Loading saved Quiz…') : state.phase === 'loading' ? (own ? 'Generating summary…' : 'Loading saved summary…') : state.message
   if (!text) return null
   return <section className="study-status" aria-label="Study status">
     <p role="status">{text}</p>

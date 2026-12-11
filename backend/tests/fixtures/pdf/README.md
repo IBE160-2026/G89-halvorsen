@@ -20,3 +20,14 @@ The local container upload probe uses the same owned blank-page fixtures and an
 owned FIFO/renamed input inside job scratch to hold the actual worker during
 stop/parent-loss tests. Test containers have no project mount or outbound network,
 and are removed after checks; no generated PDF or page text enters image layers.
+
+Story 4.7's test-only `backend/tests/own_pdf_server.py` generates an owned one-page
+PDF containing “Owned useful text.” It runs the real upload/extraction/source
+acceptance with synthetic evidence, an in-process fake transport and a separately
+selected temporary numeric directory. Browser tests may inspect its inert original
+passage and retain labelled screenshots/traces as local review evidence. Only the
+local test runner and contributors may access them; review/delete those artifacts
+at the grouped Epic review. Stop the fixture server after verification and delete
+its owned temporary directory when its evidence is no longer needed. This grants
+no real provider/account/ledger access or permission for final-demo/private PDFs.
+The fixture server is excluded from production image inputs.

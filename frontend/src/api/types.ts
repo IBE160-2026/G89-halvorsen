@@ -988,6 +988,7 @@ export type Sha2562 = string
 export type Version5 = 1
 export type ReadSessionOutcome = SessionActive | SessionFailure
 export type Status19 = 'active'
+export type Startup = 'saved' | 'own-pdf'
 export type SummaryAttemptOutcome = SummaryStarted | SessionFailure
 export type Attemptid4 = string
 export type Status20 = 'loading'
@@ -1343,6 +1344,7 @@ export interface Contracts {
   QuizLoadOutcome: QuizLoadOutcome
   QuizManifest: QuizManifest
   ReadSessionOutcome: ReadSessionOutcome
+  StartupCapability: StartupCapability
   SummaryAttemptOutcome: SummaryAttemptOutcome
   SummaryCandidate: SummaryCandidate
 }
@@ -1663,6 +1665,12 @@ export interface QuizVariantRecord {
 export interface SessionActive {
   session: SessionView
   status: Status19
+}
+/**
+ * Advisory UI selection only; grants no admission or transfer authority.
+ */
+export interface StartupCapability {
+  startup: Startup
 }
 export interface SummaryStarted {
   attemptId: Attemptid4

@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pydantic.json_schema import models_json_schema
 from backend.app.contracts import (
-    GenerationIntent, PreparationRegistration, PreparationRegistrationOutcome, PreparationControlOutcome,
+    StartupCapability, GenerationIntent, PreparationRegistration, PreparationRegistrationOutcome, PreparationControlOutcome,
     AcceptedSummary, CreateSessionOutcome, CreateSessionRequest, DemoManifest,
     EmptySessionRequest, EndSessionOutcome, HealthResponse, HeartbeatOutcome,
     PageSnapshot, ReadSessionOutcome, SummaryAttemptOutcome, SummaryCandidate,
@@ -17,7 +17,7 @@ from backend.app.contracts import (
 
 
 def schema_text() -> str:
-    models = [GenerationIntent, PreparationRegistration, PreparationRegistrationOutcome, PreparationControlOutcome, FlashcardAttemptOutcome, FlashcardCandidate, FlashcardManifest, AcceptedFlashcards, FlashcardLoadOutcome, QuizAttemptOutcome, QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome, HealthResponse, SummaryCandidate, PageSnapshot, DemoManifest, AcceptedSummary,
+    models = [StartupCapability, GenerationIntent, PreparationRegistration, PreparationRegistrationOutcome, PreparationControlOutcome, FlashcardAttemptOutcome, FlashcardCandidate, FlashcardManifest, AcceptedFlashcards, FlashcardLoadOutcome, QuizAttemptOutcome, QuizCandidate, QuizManifest, AcceptedQuiz, QuizLoadOutcome, HealthResponse, SummaryCandidate, PageSnapshot, DemoManifest, AcceptedSummary,
               CreateSessionRequest, EmptySessionRequest, CreateSessionOutcome,
               ReadSessionOutcome, HeartbeatOutcome, EndSessionOutcome, SummaryAttemptOutcome]
     inputs = {GenerationIntent, PreparationRegistration, FlashcardCandidate, FlashcardManifest, QuizCandidate, QuizManifest, SummaryCandidate, PageSnapshot, DemoManifest, CreateSessionRequest, EmptySessionRequest}

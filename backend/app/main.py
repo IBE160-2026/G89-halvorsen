@@ -13,7 +13,7 @@ from starlette.exceptions import HTTPException
 import uvicorn
 
 from backend.app.contracts import (
-    PreparationRegistration, PreparationRegistrationOutcome, PreparationControlOutcome, PreparationFailure,
+    StartupCapability, PreparationRegistration, PreparationRegistrationOutcome, PreparationControlOutcome, PreparationFailure,
     CreateSessionOutcome, CreateSessionRequest, EmptySessionRequest, GenerationIntent,
     EndSessionOutcome, HealthResponse, HeartbeatOutcome, OpaqueHandle,
     ReadSessionOutcome, SessionFailure, SummaryAttemptOutcome, QuizAttemptOutcome, FlashcardAttemptOutcome,
@@ -138,6 +138,10 @@ def create_app(build: Path = BUILD, *, development: bool = False, port: int = 80
     @api.get("/api/health", response_model=HealthResponse)
     def health() -> HealthResponse:
         return HealthResponse(status="ok")
+
+    @api.get("/api/study/capability", response_model=StartupCapability)
+    def startup_capability():
+        return api.state.sessions.startup_capability()
 
     Handle = Annotated[OpaqueHandle | None, Header(alias="X-Study-Session")]
 

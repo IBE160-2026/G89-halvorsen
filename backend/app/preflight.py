@@ -128,7 +128,7 @@ def valid_plan(value):
         and value.function in ("summary", "quiz", "flashcards") and value.language in ("nb", "en")
         and (type(value.detail) is str and value.detail in ("brief", "detailed") if value.function == "summary" else value.detail is None)
         and (value.generation_attempt is None or type(value.generation_attempt) is str and bool(value.generation_attempt))
-        and _time(value.admitted_at) and _time(value.deadline) and 0 < value.deadline - value.admitted_at <= 120)
+        and _time(value.admitted_at) and _time(value.deadline) and value.admitted_at < value.deadline <= value.admitted_at + 120)
 
 
 def valid_evidence(value):
@@ -155,7 +155,7 @@ def build(scope, function, language, detail, configuration, *, admitted_at, dead
     if (not valid_configuration(configuration) or type(function) is not str or function not in ("summary", "flashcards", "quiz")
             or type(language) is not str or language not in ("nb", "en") or type(detail) is not str or detail not in ("brief", "detailed")
             or not all(_time(t) for t in (admitted_at, deadline))
-            or not 0 < deadline - admitted_at <= 120):
+            or not admitted_at < deadline <= admitted_at + 120):
         raise ValueError("Request rejected")
     schema = {"summary": SummaryCandidate, "flashcards": FlashcardCandidate, "quiz": QuizCandidate}[function].model_json_schema()
     instructions = (

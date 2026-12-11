@@ -27,7 +27,8 @@ async function fixture(page: Page, readQuiz?: (route: Route) => Promise<void>) {
   const calls = { quiz: 0, admissions: 0, read: 0, end: 0 }
   await page.route('**/api/study/**', async route => {
     const path = new URL(route.request().url()).pathname.split('/').pop()
-    if (path === 'sessions') await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } })
+    if (path === 'capability') await route.fulfill({ json: { startup: 'saved' } })
+    else if (path === 'sessions') await route.fulfill({ json: { status: 'created', sessionHandle: handle, session: session() } })
     else if (path === 'summary') await route.fulfill({ json: { status: 'loading', attemptId: attempt, lease } })
     else if (path === 'quiz') { calls.quiz++; if (!requested) calls.admissions++; requested = true; await route.fulfill({ json: { status: 'loading', attemptId: quizAttempt, lease } }) }
     else if (path === 'session') {
