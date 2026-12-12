@@ -71,7 +71,7 @@ Konkret avgrenset [kjøringsspec](../../../_bmad-output/implementation-artifacts
 - Faktisk pilot, kalibrering/frys og separat original-T1/T2/T3-kart-/brukstillatelse for fullmatrisen mangler; samlet Epic4-review og tidligere plattform-/oppryddingsbevis videreføres.
 
 
-## 2026-12-12 kl. 00:02 — Camilla Halvorsen
+## 2026-12-12 kl. 09:13 — Camilla Halvorsen
 
 ### Oppgave
 Implementere godkjent kjøringsspec og forsøke T1-piloten med opprinnelig modell,
@@ -148,7 +148,53 @@ Audit-/implementeringsspec done betyr avsluttet avgrenset implementering/forsøk
 ikke fullført Story4.8; sprint review og samlet manuell Epic4-review beholdes.
 Én lokal commit med sesjonslogg for denne fortsettelsen; ingen push.
 
+Fortsettelse09:13: Brukeren ba om lokal prioritering av400-feilen, retting/test før
+separat godkjent nytt forsøk, og Activity-kostkontroll hvis mulig. BMAD rendret én
+gang for denne aktiveringen; ren main, eksisterende Epic4-cache/kode/testkontinuitet
+og tidligere feilbevis gjenbrukt. Valgt begrenset oneshot for reversibel wire-retting,
+ingen intensjonsgap/irreversible tiltak, kun påkrevd blind reviewer.
+
+Hele eksisterende redigerte feilresponsen er gjennomgått: bare generisk400
+INVALID_ARGUMENT, ingen fieldViolations eller navngitt parameter. Dermed ingen
+påstått sikker identifikasjon av serverens første avviste argument. Offisiell
+native Schema/structured-output-dokumentasjon og isolert google-genai3.7.0 gir
+reproduserbare lokale feil: Summary oneOf/discriminator/$defs, praksis const/$ref/
+$defs og numerisk enum[2,3] som native forventer string-elementer for. Eksakt
+OpenRouter-intern konvertering er ikke observert og tilskrives ikke bevist årsak.
+
+Ny privat wire-projeksjon inliner lokale definisjoner, konverterer konstanter til
+singleton stringenum/eksakte tallgrenser og sammenhengende heltallsenum til eksakt
+intervall. Bare objektgrener med påkrevd, entydig disjoint type-tag oversettes fra
+oneOf til anyOf; redundant discriminator-metadata fjernes etter bevis. Alle øvrige
+validerings-/kilde-/lengde-/antalls-/pattern-/additionalProperties-regler beholdes,
+appens kanoniske modeller og strenge validatorer er urørt. Ukjent/ikke-ekvivalent
+konvertering avvises. Gamle kode-/body-/schema-bevis blir ugyldige; tidligere
+forsøk, private autorisasjoner og deres feilbevis endres ikke. Modell, rate-, token-
+og pengeporter samt deaktivert standardoppstart er beholdt; ingen ny avhengighet.
+
+243 målrettede tester bestod på2.06s. Blind review ga4 funn, alle kontrollert/rettet:
+objekttype må inngå i disjoint-bevis, enum-container/type avvises strengt, lagret
+SDK-probe kreves og hele wire-skjemaets nested constraints må ha regresjonsvern.
+Etter retting bestod bare de berørte provider_schema/preflight-testene:152 på0.30s.
+Retained `evaluation/epic-4/check_vertex_schema.py` krever isolert SDK3.7.0, sperrer
+utgående sockets, reproduserer3 opprinnelige native-avvisninger + numerisk-enum-
+avvisning og bekrefter3 native-/3 strict-conversion-PASS. Ingen Client/API-/key-/
+privatfilbruk i proben. Fullt gjennomgåtte wire-hasher er låst i requestregresjonene.
+Ingen utsatte reviewfunn; ingen bred browser-/container-suite eller image påstått.
+Alle64 Docker-allowlist-hasher stemmer etter én oppdatering, nye diagnostikk-/test-
+filer er ikke Docker-input. Pakkeintegritet bestod24caser/36forsøk/59 Markdown+
+24 JSON-lenker. Lokale korrigerte kladdestimater190112/177424/174928 er innen grenser,
+men verken eksakte tokenbevis eller serveraksept. [Rettelsesspec](../../_bmad-output/implementation-artifacts/spec-4-8-fix-vertex-response-schema.md)
+og eksisterende preflight/readiness lagrer presis diagnose og begrensninger.
+
+Activity kunne ikke kontrolleres: browser inventory rapporterte utilgjengelig
+access host og native Chrome ga Computer Use permissions are not granted. Ingen
+Activity-side lastet, konto-/billing-/genererings-API kalt, nøkkelverdi lest eller
+vist, ledger/hold/kallmarkør endret. Eksisterende claims01/02 og holdUS$0.35 er
+kontrollert uendret; faktisk kostnad fortsatt ukjent. Bare offentlige dokumentsider
+og lokale data ble lest. Ingen push; én lokal commit med denne sesjonsloggen.
+
 ### Åpne punkter
 - Camilla/operator må verifisere faktisk belastning for Summary-forsøket i OpenRouter Activity og avstemme eksisterende US$0.35-hold; ingen ekstra API-kontroll, tidsbasert frigivelse eller sletting av markør.
-- Utvikler må avklare INVALID_ARGUMENT lokalt og klargjøre en gjennomgått retting. Summary-retry + Quiz + Flashcards krever minst3 nye genereringer, men bare2 kall gjenstår; ny konkret kallgodkjenning kreves før en slik komplett runde. Ingen retrygodkjenning er utledet nå.
+- Native-schema-inkompatibilitet er rettet/reviewet/testet lokalt; serverens eksakte første feil og aksept for den nye wire-revisjonen er fortsatt uverifisert. Nytt forsøk krever separat konkret eiergodkjenning og avstemt kostnad; gamle bevis kan ikke gjenbrukes. Summary-retry + Quiz + Flashcards trenger3 kall, men bare2 gjenstår. Ingen retry er autorisert eller utført.
 - Faktisk vellykket pilot, kilde-/kvalitets-/built-UI-praksiskontroll, kalibrering/frys og øvrige original-T1/T2/T3-tillatelser/kart/fullmatrix/SM-6, tidligere plattform-/oppryddingsbevis og samlet manuell Epic4-review gjenstår.

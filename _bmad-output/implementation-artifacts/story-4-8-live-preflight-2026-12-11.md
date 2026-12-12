@@ -214,3 +214,33 @@ needs at least three more generations, exceeding the two remaining slots: a conc
 revised call approval is required before that complete sequence. No such approval
 is requested or inferred before a reviewed fix exists. Full Story4.8/pilot quality/
 practice UX/calibration/freeze remain blocked; no candidate/full-matrix pass.
+
+
+## Offline schema compatibility repair —12 December 2026
+
+The full retained error has no fieldViolations or named argument: exact remote
+attribution cannot be recovered from this response. Local official google-genai3.7.0
+Schema validation rejects Summary `properties.blocks.items.discriminator`/`oneOf`
+and `$defs`, practice `version.const`, `$ref`/`$defs`; native integer enum `[2,3]`
+also fails its string-enum representation. These are reproducible native-profile
+incompatibilities, not proof of OpenRouter's internal conversion or the first
+remote validation failure. Google's native Schema reference documents anyOf,
+string enum elements and numeric bounds; complex schemas can also cause400.
+
+A constraint-equivalent wire projection now inlines local definitions, converts
+constants to singleton enum/exact bounds, contiguous integer enums to exact ranges,
+and only proven disjoint object/tag unions to anyOf. Canonical application models,
+strict source validators, additionalProperties=false and other constraints remain.
+Unsupported transformations fail closed. All3 corrected schemas pass native and
+strict conversion in the retained [offline SDK probe](../../evaluation/epic-4/check_vertex_schema.py).
+243 initial targeted tests passed;152 affected post-review tests passed, with all
+four review findings fixed and complete reviewed wire hashes pinned in regression
+checks. No runtime SDK dependency, actual API call, key read or ledger change.
+
+[Repair spec](spec-4-8-fix-vertex-response-schema.md) records evidence and limits.
+Changed wire/body/code hashes invalidate old proof; previous attempt/authority
+artifacts stay immutable. Cost could not be checked: browser host unavailable and
+native Computer Use permission denied. No Activity page loaded or billing API
+queried. Actual cost remains unknown, US$0.35 stays held and2/4 calls remain used.
+A new attempt is not performed or authorised by this repair; provider acceptance
+and exact remote root cause require a separately approved, reconciled retest.

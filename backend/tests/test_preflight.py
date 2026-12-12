@@ -57,9 +57,14 @@ def evidence(request, config=None, **changes):
 def test_all_eight_variants_schema_and_instructions(function, language, detail):
     request = plan(function=function, language=language, detail=detail)
     body = json.loads(request.body)
-    assert body['response_format']['json_schema']['schema'] == {
+    canonical_schema = {
         'summary': p.SummaryCandidate, 'flashcards': p.FlashcardCandidate, 'quiz': p.QuizCandidate
     }[function].model_json_schema()
+    wire = body['response_format']['json_schema']['schema']
+    assert set(wire['properties']) == set(canonical_schema['properties'])
+    assert wire['required'] == canonical_schema['required']
+    assert wire['additionalProperties'] is False
+    assert request.schema_sha256 == p.digest(p.canonical(wire))
     assert language in body['messages'][0]['content']
     assert p.check(request, configuration(), evidence(request), now=1).code == 'eligible'
     assert body['provider'] == {'only': ['google-vertex/global'], 'allow_fallbacks': False, 'require_parameters': True, 'max_price': {'prompt': 0.3, 'completion': 2.5, 'request': 0}}

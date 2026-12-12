@@ -13,6 +13,19 @@ Statuses mean: pass = direct evidence satisfies that obligation; fail = observed
 violation; blocked = a prerequisite prevents execution/freeze; unverified = no
 observation. Draft rules can be reviewable without becoming observed passes.
 
+## Offline repair update —12 December 2026
+
+The [native-schema repair](../../_bmad-output/implementation-artifacts/spec-4-8-fix-vertex-response-schema.md)
+now passes243 initial targeted tests,152 affected post-review tests, and all three
+native/strict official SDK checks with outbound denied. Canonical strict app/source
+validation is unchanged; no runtime dependency or model/rate change. The generic
+remote error still does not identify a parameter; native compatibility defects are
+locally reproduced and corrected, while remote acceptance remains unverified.
+Existing body/schema/code authority is stale. No new API call/key read or hold reset.
+Activity could not be accessed because browser/Computer Use access is unavailable;
+US$0.35 remains held and two call slots remain. A retest still needs separate owner
+approval and actual charge reconciliation; the pilot/freeze are not completed.
+
 ## Current result — 12 December 2026
 
 Owner approved the original3.5 model, conservative estimated token admission and
@@ -36,7 +49,7 @@ this is an engineering estimate, never an exact count/proven tokenizer bound.
 held; actual attempt cost is unknown.** Known ledger0 is not evidence of a free
 failed call. Do not delete claims, reset the numeric ledger or release the hold
 on elapsed time. Camilla/operator must verify the actual Activity charge and
-reconcile the existing hold; developer must diagnose INVALID_ARGUMENT locally.
+reconcile the existing hold; native-schema incompatibilities are now repaired locally, while the exact remote attribution remains unverified.
 No further API attempt is automatic. Completing all three after a Summary retry
 would exceed the current remaining call allowance and needs a concrete revised
 approval after the request defect is resolved.
