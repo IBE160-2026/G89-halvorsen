@@ -10,14 +10,11 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 
 ## AI Study Buddy — saved Summary, Quiz and Flashcards demo
 
-This increment provides the English **saved-content demo**: choose the approved
-`Strategisk ledelse - demoutgave 2.pdf`, Norwegian Bokmål or English, and Brief or
-Detailed Summary; acknowledge the selected document, then open its matching saved
-Summary and inspect its original supporting passages. Open Quiz to answer the matching
-saved questions with explicit confirmation, feedback and original sources. Flashcards offer front-first recall, original sources and same-set restart. Quiz also supports completed results, answer review and restarting the same set.
-The saved journey performs no PDF extraction or AI generation and has no provider integration or persisted user study
-content. Story 4.1 adds an internal supervised extraction harness, separate from this journey. No API key, paid account, cost file, database or other service is needed.
-An unrelated key in your host environment cannot enable a live mode.
+The default native and optional Docker entry provides the English **key-free saved-content demo** with the approved PDF, four Summary variants and Quiz/Flashcards in both study languages. No API key, paid account or cost file is needed; a host key cannot activate live generation.
+
+Story 4.7 also implements an own-PDF browser journey through bounded local preparation and explicitly requested source-checked functions. Its observed integration uses owned fixtures and a mocked provider. Real live evaluation remains incomplete after the Story 4.8 Summary HTTP400 failure; fresh generation requires separate operator composition, verified transfer/context/accounting gates and concrete approval. Default startup remains saved playback.
+
+Use the [local examiner handoff](delivery/README.md) for exact source/configuration identities, all 116 active requirement records, seven canonical acceptance blocks, reflection evidence and remaining owner/actions. Overall readiness remains **blocked-by-missing-evidence**, including native Windows, actual device/screen-reader/observed use, authoritative assignment/rubric/deadline and live quality/effort results. Historical dated records below retain their original scope.
 
 ### Examiner journey and acceptance
 
@@ -41,10 +38,10 @@ such controls. See the [dated closure and evidence limits](_bmad-output/implemen
 
 ### Reading and ending a temporary session
 
-On Home, choose the demo PDF, study language and detail explicitly, then acknowledge
+In the default saved composition, choose the demo PDF, study language and detail explicitly on Home, then acknowledge
 the current document selection. **Generate Summary** loads pre-saved material; it
 does not extract a PDF or generate new AI text. **Use my own PDF** only explains
-the demo limitation and never opens, uploads or reads a device file. Fresh processing
+the saved-demo limitation and never opens, uploads or reads a device file in this composition. The separately composed [implemented own-PDF journey](#own-pdf-browser-journey-story-47) does read the selected file for bounded local preparation. Fresh processing
 requires separately configured live operation, which sends extracted text externally;
 sensitive, confidential and non-permitted material must not be used.
 
