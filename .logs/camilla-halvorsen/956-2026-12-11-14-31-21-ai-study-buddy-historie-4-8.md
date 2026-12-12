@@ -69,3 +69,86 @@ Konkret avgrenset [kjøringsspec](../../../_bmad-output/implementation-artifacts
 - Ny kjøringsspec venter på påkrevd BMAD Checkpoint1. Opprinnelig3.5 beholdes; konservativt estimat ogUS$1.50 er godkjent av eieren. Deretter implementer/review hashbundet estimat, prisfiltre, varige kall-/kostporter og kjør inntil3 forsøk hvis alle porter består.
 - Utvikler/operator må ferdigstille godkjent estimatmetode, øvrige kost-/settlementbevis og avstemt accounting/livekomposisjon før pilot. Kontobekreftelser/materialsamtykke/global-/retensjonsaksept/kostramme er avklart for den valgte filen og skal ikke spørres om igjen uten ny grunn.1/4 kall brukt,0 genereringer/3 igjen;US$1.50, opprinnelig modell/rute.
 - Faktisk pilot, kalibrering/frys og separat original-T1/T2/T3-kart-/brukstillatelse for fullmatrisen mangler; samlet Epic4-review og tidligere plattform-/oppryddingsbevis videreføres.
+
+
+## 2026-12-12 kl. 00:02 — Camilla Halvorsen
+
+### Oppgave
+Implementere godkjent kjøringsspec og forsøke T1-piloten med opprinnelig modell,
+høyst3 nye API-kall/US$1.50 og ingen automatiske gjentakelser. Beholde alle øvrige
+sikkerhets-/BMAD-kontroller, private data utenfor Git, og ingen push.
+
+### Plan
+- Gjenbruke [godkjent kjøringsspec](../../_bmad-output/implementation-artifacts/spec-4-8-run-authorised-estimated-token-pilot.md), eksisterende kode/tillatelser og frosne kvalitetskrav; ingen ny produktplanlegging.
+- Implementere/teste lokalt, utføre obligatorisk trelagsreview, verifisere privat autorisasjon og avstemt accounting før backendens nøkkelinnlesing.
+- Kjøre seriale forsøk med varige kall-/kostmarkører og lokal innholds-/kildekontroll etter hvert akseptert resultat; stoppe ved feil/ukjent kostnad.
+
+### Resultat
+BMAD rendret én gang for aktiveringen; on-disk spesifikasjon godkjent, baseline
+`917f824b19f9765405ed9c13376dbb2542bc0cc9`. Kun påkrevd implementeringsagent og
+blind/edge/verifikasjonsreview brukt. Opprinnelig3.5 beholdt; ingen nye avhengigheter.
+Hashbundet estimat er eksplisitt estimert (8×full UTF-8-body+65536), aldri fremstilt
+som eksakt/proven token-grense. Maks250000 estimert input/1048576 kontekst/8192 output,
+håndhevede rate-/request-pristak, eksisterende US$0.35-reservasjon/US$5-livstidsgrense,
+backend-only nøkkelinnlesing og deaktivert normal live-start beholdt.
+
+Runner gjenbruker ekte PDF-forberedelse/session-/kilde-/validator-/transport-/budget-
+bane. Autorisasjon binder godkjent kilde, frozen intent, gjennomgått originalt pilotkart,
+appkode/låsfiler/runtime,22 separate faktabevis og metadata-only nøkkelkontinuitet.
+Både mtime/ctime for .env predaterte tidligere autentiserte kall; ingen nøkkelverdi
+lest av agent, skrevet i chat/logger/frontend/Git eller lagt i kommandoargumenter.
+Kallmarkører og regnskapsreservasjoner fsynces før send; normal CLI er offline.
+
+Alle13 reviewfunn og2 nye root-funn er vurdert/rettet uten utsettelse: komplett
+vurderingsenhetsdekning, faktisk P01–P05-kart og eksplisitt kvalitetsrubrikk,
+immutable vurderingssnapshots, typed Decimal-evidens, privat begrenset responsfangst
+med nøkkelredigering, låste avhengigheter/runtime, rotnivåledger, nøkkelmetadata-
+kontinuitet og ekte syntetisk komposisjon. En innledende redigeringsregex kunne
+backtracke på lange nesten-treff; erstattet med deterministisk begrenset algoritme.
+Credential-bearing modelltekst avvises før validator/publisering. Ingen feil er
+skjult som PASS, og normal adapter logger/lagrer ikke rårespons.
+
+Verifikasjon gjenbrukt/fokusert:252 innledende målrettede tester bestod; agentens
+98 patchtester bestod på1.70s; roots berørte sluttkjøring `pytest test_t1_pilot.py
+ test_preflight.py test_generation_transport.py -q` bestod224 tester på1.85s.
+Ekte lokal runtime-lock-kontroll bestod uten nøkkeltilgang. Alle64 eksakte Docker-
+allowlist-hasher stemmer etter to kildehashoppdateringer; runner/private data er
+utenfor Docker. Ingen bred app-/browser-/container-suite gjentatt eller nytt image
+påstått. Offline pakkeintegritet bestod24 caser/12+6+6,36 åpne initialforsøk,
+58 Markdown-/24 JSON-timinglenker. Alle fire navngitte PDF-er samt .env og privat
+evidens er fortsatt ignorert/ikke sporet. Pilotfilen er nå0600; andre PDF-er uåpnet.
+
+Den gjennomgåtte seks-siders pilotforventningen med5 core/10 eligible ble bevart
+før generering, adskilt fra opprinnelig full-case T1. Lokal autorisasjon for22
+fakta og avstemt known0/held0 bestod fra observerte dedikerte nøkkeldata, eierens
+bekreftelser, ingen genereringsmarkører og full lokal ledger-inventering; fravær
+alene ble ikke brukt som nullbevis eller uavhengig revisjon av ukjent historikk.
+
+**Ekte forsøk:**11 desember kl.23:58:12 Europe/Oslo startet én godkjent Summary-
+forespørsel etter fersk godkjent6-siders forberedelse, cleanup og alle tre request-
+prechecks. Estimert input187808, inkl8192output196000; komplett bodyhash
+`97d7f4134f93027684af501b1caacd28893e09d241e27d5d300229d07032c39f`.
+Tillatt beholdt studietekst/schema/instruksjoner ble overført til avtalt tjeneste;
+ingen annen PDF eller rå PDF-fil ble sendt. Google svarte HTTP400 INVALID_ARGUMENT
+med «Request contains an invalid argument.» uten å identifisere argumentet eller
+gi usage.cost. Ikke mer spesifikk årsak er bekreftet. Første begrensede, redigerte
+respons og øvrig forsøks-/kilde-/regnskapsevidens er bevart privat med0700/0600.
+
+Summary ble avvist service-failed; accounting-unresolved stoppet videre kjøring.
+Quiz/Flashcards og automatiske/manuelle gjentakelser ble ikke utført. Total2/4 kall
+brukt (tidligere metadata-GET + dette genereringsforsøket), to gjenstår. Ledger
+known0/held350000000 nanodollar: faktisk belastning ukjent, aldri rapportert gratis.
+US$0.35 hold/kall02-markør beholdes; ingen tidbasert frigivelse/nullstilling. Session,
+arbeider/scratch og eierressurser er ryddet, scratch har0 filer. Monetær ledger må
+bevares uavhengig av sletting av disponible evalueringskopier. Ingen aksepterte
+liveutdata, kilde-/kvalitets-/praksis-UX-pass eller post-pilotfrys er hevdet.
+
+README, readiness/pilotplan og preflight dokumenterer nå forsøket/ukjent kostnad.
+Audit-/implementeringsspec done betyr avsluttet avgrenset implementering/forsøk,
+ikke fullført Story4.8; sprint review og samlet manuell Epic4-review beholdes.
+Én lokal commit med sesjonslogg for denne fortsettelsen; ingen push.
+
+### Åpne punkter
+- Camilla/operator må verifisere faktisk belastning for Summary-forsøket i OpenRouter Activity og avstemme eksisterende US$0.35-hold; ingen ekstra API-kontroll, tidsbasert frigivelse eller sletting av markør.
+- Utvikler må avklare INVALID_ARGUMENT lokalt og klargjøre en gjennomgått retting. Summary-retry + Quiz + Flashcards krever minst3 nye genereringer, men bare2 kall gjenstår; ny konkret kallgodkjenning kreves før en slik komplett runde. Ingen retrygodkjenning er utledet nå.
+- Faktisk vellykket pilot, kilde-/kvalitets-/built-UI-praksiskontroll, kalibrering/frys og øvrige original-T1/T2/T3-tillatelser/kart/fullmatrix/SM-6, tidligere plattform-/oppryddingsbevis og samlet manuell Epic4-review gjenstår.

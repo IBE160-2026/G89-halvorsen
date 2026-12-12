@@ -1,0 +1,544 @@
+#!/usr/bin/env python3
+"""Narrow operator composition. Offline by default; never imported by app startup.
+
+Private reviewed evidence is required before credential loading. No authentication,
+count, polling, repair or retry API is used. Local rubric assessment waits retain
+this process's session and exclusive durable owner. A crash leaves claims intact.
+"""
+import base64
+from decimal import Decimal
+import importlib.metadata
+import platform
+import tomllib
+
+import argparse
+import asyncio
+from dataclasses import asdict
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from backend.app import preflight as p
+from backend.app.budget import Budget, BudgetError, CONDITIONAL_SEED, PROJECT_ALLOWANCE
+from backend.app.contracts import GenerationIntent, PreparationRegistration
+from backend.app.generation import GenerationFailure, HTTPXAdapter, Service, strict_json
+from backend.app.provider_config import service_from_env_file
+from backend.app.sessions import SessionStore
+
+APPROVAL = ROOT / '_bmad-output/implementation-artifacts/spec-4-8-run-authorised-estimated-token-pilot.md'
+APPROVAL_SHA256 = '0ec2d2574024390faed92a87d26b9550b5e587e2e9439b5f5adade3aae75f0c1'
+MATERIAL_SHA256 = '60e8e03ef19f8f325c0c99aa268ed7de3666e22bf6ac08a2ad5d0ae59e2da363'
+PRIVATE = ROOT / 'private/evaluation/t1-live-pilot-2026-12-11'
+FUNCTIONS = ('summary', 'quiz', 'flashcards')
+RUBRIC = ROOT / 'evaluation/epic-4/protocol.md'
+REVIEW_SECONDS = 600
+
+
+class PilotBlocked(ValueError):
+    """Safe fixed reason codes only; never include paths or external exceptions."""
+
+
+def private_path(path, *, directory=False):
+    path = Path(path).absolute()
+    if any(part.is_symlink() for part in (path, *path.parents)):
+        raise PilotBlocked('private-storage')
+    info = path.stat()
+    if (info.st_uid != os.getuid() or info.st_mode & 0o077
+            or not (stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode))):
+        raise PilotBlocked('private-storage')
+    return path
+
+
+def read_private(path):
+    path = private_path(path)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        info = os.fstat(fd)
+        if info.st_size > 4_000_000 or not stat.S_ISREG(info.st_mode) or info.st_mode & 0o077:
+            raise PilotBlocked('private-storage')
+        with os.fdopen(fd, 'rb', closefd=False) as stream:
+            return stream.read(4_000_001)
+    finally:
+        os.close(fd)
+
+
+def evidence_value(value):
+    """Tagged tree preserves strict_json types without ambiguous object sentinels."""
+    if type(value) is Decimal:
+        return ['decimal', str(value)]
+    if type(value) is dict:
+        return ['object', [[key, evidence_value(item)] for key, item in value.items()]]
+    if type(value) is list:
+        return ['array', [evidence_value(item) for item in value]]
+    return [type(value).__name__, value]
+
+
+def redact_value(value, adapter):
+    if type(value) is str:
+        return adapter.redact(value.encode()).decode('utf-8')
+    if type(value) is dict:
+        return {adapter.redact(k.encode()).decode('utf-8'): redact_value(v, adapter) for k, v in value.items()}
+    if type(value) is list:
+        return [redact_value(v, adapter) for v in value]
+    return value
+
+
+def record(directory, name, value):
+    return record_raw(directory, name, p.canonical(value))
+
+
+def record_raw(directory, name, raw):
+    """Exclusive immutable file + directory fsync. A partial file blocks reuse."""
+    directory = private_path(directory, directory=True)
+    fd = os.open(directory / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        with os.fdopen(fd, 'wb', closefd=False) as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(fd)
+        dirfd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            os.fsync(dirfd)
+        finally:
+            os.close(dirfd)
+    finally:
+        os.close(fd)
+    return p.digest(raw)
+
+
+def inventory(root):
+    """Inspect all project numeric ledgers, excluding dependency/VCS trees."""
+    found = {}
+    for current, directories, files in os.walk(root, followlinks=False):
+        directories[:] = [d for d in directories if d not in ('.git', '.venv', 'node_modules', '.next', '__pycache__')]
+        if 'budget.json' in files:
+            path = Path(current) / 'budget.json'
+            found[str(path.relative_to(root))] = p.digest(read_private(path))
+    return found
+
+
+def generation_claims(private):
+    return [path for path in private.glob('api-call-*.claim') if path.name != 'api-call-01.claim']
+
+
+def reference(private, value):
+    if type(value) is not dict or set(value) != {'path', 'sha256'}:
+        raise PilotBlocked('evidence-reference')
+    path = (private / value['path']).resolve()
+    if not path.is_relative_to(private) or p.digest(read_private(path)) != value['sha256']:
+        raise PilotBlocked('evidence-reference')
+    return value['sha256']
+
+
+def approval_digest(raw):
+    """Mutable status/review notes carry no authority; frozen owner intent does."""
+    start = raw.index(b'<frozen-after-approval')
+    end = raw.index(b'</frozen-after-approval>', start) + len(b'</frozen-after-approval>')
+    block = raw[start:end]
+    if raw.count(b'<frozen-after-approval') != 1 or raw.count(b'</frozen-after-approval>') != 1:
+        raise PilotBlocked('approval')
+    return p.digest(block)
+
+
+def load_authority(path, *, root=ROOT, private=PRIVATE, material=None):
+    """All evidence checks are local and occur before the backend loader."""
+    private = private_path(private, directory=True)
+    raw = read_private(path)
+    value = strict_json(raw)
+    if (type(value) is not dict or value.get('approval_sha256') != APPROVAL_SHA256
+            or approval_digest(APPROVAL.read_bytes()) != APPROVAL_SHA256
+            or value.get('material_sha256') != MATERIAL_SHA256
+            or value.get('pilot_ceiling_nanodollars') != 1_500_000_000
+            or value.get('billing_dimensions') != ['prompt', 'completion', 'request']):
+        raise PilotBlocked('approval')
+    if material is not None and (Path(material).name != 'T1-live-pilot.pdf'
+            or p.digest(read_private(material)) != MATERIAL_SHA256):
+        raise PilotBlocked('material')
+    # No blanket conversion of unknown evidence to confirmed facts.
+    facts = value.get('facts')
+    if type(facts) is not dict or set(facts) != p.FACTS:
+        raise PilotBlocked('evidence')
+    reviewed = []
+    for name, item in sorted(facts.items()):
+        if type(item) is not dict or item.get('status') != 'confirmed':
+            raise PilotBlocked('evidence')
+        evidence_hash = reference(private, item.get('reference'))
+        reviewed.append((name, 'confirmed', p.PILOT_ESTIMATE_METHOD if name == 'count-method' else evidence_hash))
+    review = value.get('implementation_review')
+    if type(review) is not dict or review.get('status') != 'pass':
+        raise PilotBlocked('implementation-review')
+    reference(private, review.get('reference'))
+    # Bind all runtime code to the reviewed implementation, including validators.
+    expected = value.get('implementation_hashes')
+    actual = {str(path.relative_to(root)): p.digest(path.read_bytes())
+              for path in sorted((root / 'backend/app').glob('*.py'))}
+    actual['evaluation/epic-4/run_t1_pilot.py'] = p.digest(Path(__file__).read_bytes())
+    actual['evaluation/epic-4/protocol.md'] = p.digest(RUBRIC.read_bytes())
+    actual.update({name: p.digest((root / name).read_bytes()) for name in ('pyproject.toml', 'uv.lock')})
+    if expected != actual:
+        raise PilotBlocked('implementation-review')
+    verify_runtime(root)
+    credential_continuity(root / '.env', private / 'api-call-01.claim', value.get('credential_continuity'))
+    account = strict_json(read_private(private / 'account-check-sanitised.json'))
+    owner = strict_json(read_private(private / 'owner-policy-confirmation.json'))
+    if (account.get('call_number') != 1 or account.get('status') != 'completed'
+            or account.get('generation_calls') != 0 or account.get('usage') != 0
+            or account.get('limit') != 5 or account.get('limit_remaining') != 5
+            or account.get('lifetime_no_reset_cap_verified') is not True
+            or owner.get('project_key_dedicated') is not True
+            or owner.get('generation_calls') != 0 or owner.get('calls_already_used') != 1):
+        raise PilotBlocked('account-reconciliation')
+    if not (private / 'api-call-01.claim').is_file() or generation_claims(private):
+        raise PilotBlocked('existing-claim')
+    reconciliation = value.get('reconciliation')
+    if (type(reconciliation) is not dict or reconciliation.get('known') != 0
+            or reconciliation.get('held') != [] or reconciliation.get('inventory') != inventory(root)):
+        raise PilotBlocked('account-reconciliation')
+    reference(private, reconciliation.get('reference'))
+    for relative in reconciliation['inventory']:
+        state = strict_json(read_private(root / relative))
+        if state != {'version': 1, 'known': 0, 'held': []}:
+            raise PilotBlocked('account-reconciliation')
+    pilot_map = value.get('pilot_map')
+    if type(pilot_map) is not dict or pilot_map.get('status') != 'reviewed':
+        raise PilotBlocked('pilot-map')
+    reference(private, pilot_map.get('reference'))
+    map_raw = read_private(private / pilot_map['reference']['path'])
+    if p.digest(map_raw) != pilot_map['reference']['sha256']:
+        raise PilotBlocked('pilot-map')
+    map_value = strict_json(map_raw)
+    core = map_value.get('brief_core_ids')
+    points = map_value.get('points')
+    if (map_value.get('source_sha256') != MATERIAL_SHA256 or type(core) is not list
+            or len(core) != 5 or any(type(item) is not str or not item for item in core)
+            or len(set(core)) != 5 or type(points) is not list
+            or not set(core) <= {item.get('point_id') for item in points if type(item) is dict}):
+        raise PilotBlocked('pilot-map')
+    reference(private, pilot_map.get('review_reference'))
+    config = p.Configuration(revision=APPROVAL_SHA256, account_revision=p.digest(read_private(private / 'account-check-sanitised.json')),
+        policy_revision=p.digest(read_private(private / 'owner-policy-confirmation.json')),
+        parameter_revision=APPROVAL_SHA256, enabled=True)
+    return value, p.digest(raw), config, tuple(reviewed)
+
+
+def credential_metadata(path):
+    info = private_path(path).stat()
+    return {name: getattr(info, 'st_' + name) for name in ('dev', 'ino', 'size', 'mtime_ns', 'ctime_ns')}
+
+
+def credential_continuity(env, claim, expected):
+    current = credential_metadata(env)
+    claimed_at = private_path(claim).stat().st_mtime_ns
+    if expected != current or max(current['mtime_ns'], current['ctime_ns']) >= claimed_at:
+        raise PilotBlocked('credential-continuity')
+    return current
+
+
+def verify_runtime(root):
+    """Offline installed-version checks against reviewed pins and lock closure."""
+    from packaging.requirements import Requirement
+    project = tomllib.loads((root / 'pyproject.toml').read_text())
+    locked = tomllib.loads((root / 'uv.lock').read_text())
+    required_python = project['project']['requires-python']
+    if required_python != locked['requires-python'] or required_python != '==' + platform.python_version():
+        raise PilotBlocked('runtime-lock')
+    versions = {item['name'].lower().replace('_', '-'): item['version'] for item in locked['package']}
+    pending = project['project']['dependencies'] + ['packaging']
+    seen = set()
+    while pending:
+        requirement = Requirement(pending.pop())
+        if requirement.marker is not None and not requirement.marker.evaluate({'extra': ''}):
+            continue
+        name = requirement.name.lower().replace('_', '-')
+        if name in seen:
+            continue
+        seen.add(name)
+        installed = importlib.metadata.version(name)
+        if versions.get(name) != installed or installed not in requirement.specifier:
+            raise PilotBlocked('runtime-lock')
+        pending.extend(importlib.metadata.requires(name) or [])
+
+
+def estimated_evidence(plan, config, facts, snapshot):
+    total = snapshot['known'] + sum(snapshot['held'])
+    return p.Evidence(config.fingerprint, APPROVAL_SHA256, config.synthetic, facts,
+        p.estimated_count(plan, config, APPROVAL_SHA256), plan.deadline,
+        300_000_000, 2_500_000_000, 2_500_000_000, 0, PROJECT_ALLOWANCE, total, total)
+
+
+class ClaimedAdapter:
+    """Wrap the real bounded adapter without adding another transport or retry."""
+    def __init__(self, adapter, directory, approval_hash, run_id):
+        self.adapter, self.directory = adapter, directory
+        self.approval_hash, self.run_id = approval_hash, run_id
+        self.next = 0
+
+    def available(self, configuration):
+        return self.adapter.available(configuration)
+
+    async def dispatch(self, plan, configuration, receipt, *, clock=time.monotonic):
+        if (self.next >= 3 or plan.function != FUNCTIONS[self.next]
+                or plan.language != 'nb' or plan.detail != ('brief' if self.next == 0 else None)):
+            raise GenerationFailure('setup-required')
+        if clock() >= plan.deadline:
+            raise GenerationFailure('timeout')
+        number = self.next + 2
+        binding = {'call_number': number, 'function': plan.function, 'run_id': self.run_id,
+            'approval_sha256': self.approval_hash, 'body_sha256': p.digest(plan.body),
+            'schema_sha256': plan.schema_sha256, 'configuration_sha256': configuration.fingerprint,
+            'estimate': asdict(p.estimated_count(plan, configuration, APPROVAL_SHA256))}
+        try:
+            record(self.directory, f'api-call-0{number}.claim', binding)
+            # The durable claim precedes dispatch and survives all outcomes.
+            self.next += 1
+            record(self.directory, f'{self.run_id}-{plan.function}-request.json',
+                   {'binding': binding, 'body': json.loads(plan.body)})
+        except (OSError, ValueError):
+            raise GenerationFailure('setup-required') from None
+        candidate = None
+        self.adapter._response_evidence_sink = lambda status, raw: record(self.directory,
+            f'{self.run_id}-{plan.function}-response.json', {'status': status,
+                'body_redacted_base64': base64.b64encode(raw).decode('ascii')})
+        try:
+            candidate = await self.adapter.dispatch(plan, configuration, receipt, clock=clock)
+            return candidate
+        finally:
+            # Candidate content remains private, even when the validator rejects it.
+            record(self.directory, f'{self.run_id}-{plan.function}-transport.json',
+                {'sent': receipt.sent, 'actual_nanodollars': receipt.actual, 'candidate_typed': evidence_value(redact_value(candidate, self.adapter))})
+
+
+def review_units(accepted, function):
+    if function == 'summary':
+        return [f'summary:block:{index}' for index in range(len(accepted['blocks']))]
+    return [item['id'] for item in accepted['questions' if function == 'quiz' else 'cards']]
+
+
+async def wait_assessment(directory, run_id, function, artifact_hash, *, timeout=REVIEW_SECONDS, heartbeat=None, expected_units=None, pilot_map=None):
+    """Only local files are inspected; no provider polling or elapsed-time release."""
+    path = directory / f'{run_id}-{function}-assessment.json'
+    until = time.monotonic() + timeout
+    while time.monotonic() < until:
+        if heartbeat is not None:
+            await heartbeat()
+        if path.exists():
+            assessment_raw = read_private(path)
+            value = strict_json(assessment_raw)
+            if (type(value) is not dict or value.get('run_id') != run_id
+                    or value.get('function') != function or value.get('artifact_sha256') != artifact_hash
+                    or value.get('source_sha256') != MATERIAL_SHA256
+                    or value.get('rubric_sha256') != p.digest(RUBRIC.read_bytes())
+                    or value.get('status') != 'pass' or not value.get('reviewer')
+                    or not value.get('claim_judgments') or value.get('unresolved') != []):
+                raise PilotBlocked('rubric-review')
+            judgments = value['claim_judgments']
+            if (not expected_units or type(judgments) is not list
+                    or len(judgments) != len(expected_units)
+                    or {item.get('unit_id') for item in judgments if type(item) is dict} != set(expected_units)
+                    or pilot_map is None or value.get('pilot_map_sha256') != pilot_map['reference']['sha256']):
+                raise PilotBlocked('rubric-review')
+            if any(type(item) is not dict or item.get('status') != 'supported'
+                   or not item.get('claim') or not item.get('physical_pages') or not item.get('source_basis')
+                   for item in value['claim_judgments']):
+                raise PilotBlocked('rubric-review')
+            map_raw = read_private(directory / pilot_map['reference']['path'])
+            if p.digest(map_raw) != pilot_map['reference']['sha256']:
+                raise PilotBlocked('rubric-review')
+            if function == 'summary':
+                mapped = strict_json(map_raw)
+                coverage = value.get('coverage')
+                if (type(coverage) is not dict or coverage.get('missing') != []
+                        or coverage.get('covered') != mapped['brief_core_ids']):
+                    raise PilotBlocked('rubric-review')
+                quality = value.get('quality_judgments')
+                required = {'language', 'readability', 'organisation', 'relevance', 'repetition', 'detail', 'omissions'}
+                if (type(quality) is not dict or set(quality) != required
+                        or any(type(item) is not dict or item.get('status') != 'pass' or not item.get('basis')
+                               for item in quality.values())):
+                    raise PilotBlocked('rubric-review')
+            # Snapshot the exact bytes just judged, exclusively; later edits to
+            # the input assessment cannot alter accepted completion evidence.
+            return record_raw(directory, f'{run_id}-{function}-assessment-accepted.json', assessment_raw)
+        await asyncio.sleep(min(1, max(0, until - time.monotonic())))
+    raise PilotBlocked('rubric-timeout')
+
+
+async def run_session(store, ticket, workspace, directory, run_id, *, reviewer=wait_assessment):
+    """Exactly one serial intent per function; stop on any failed obligation."""
+    assessments = {}
+    for function in FUNCTIONS:
+        if function != 'summary' and workspace.summary is None:
+            raise PilotBlocked('summary-required')
+        intent = GenerationIntent(sourceAttemptId=ticket.attempt_id, intentId=workspace.generation_intents[function])
+        started = await store.start_generation(ticket.session_handle, function, intent)
+        if getattr(started, 'status', None) != 'loading':
+            raise PilotBlocked('generation-admission')
+        task = workspace.tasks[started.attempt_id]
+        await task
+        # Reap completed ownership before the next serial request.
+        await asyncio.sleep(0)
+        state = getattr(workspace, {'summary': 'attempt', 'quiz': 'quiz_attempt', 'flashcards': 'flashcard_attempt'}[function])
+        snapshot = store._generation_service.budget.snapshot
+        result = getattr(workspace, function)
+        artifact = {'run_id': run_id, 'function': function, 'state': state.model_dump(mode='json'),
+                    'accounting': snapshot, 'accepted': result.model_dump(mode='json') if result else None}
+        artifact_hash = record(directory, f'{run_id}-{function}-result.json', artifact)
+        if snapshot['held'] or store._generation_service.accounting_blocked:
+            raise PilotBlocked('accounting-unresolved')
+        if state.status != 'accepted' or result is None:
+            raise PilotBlocked('generation-rejected')
+        print(json.dumps({'status': 'awaiting-private-rubric', 'run_id': run_id, 'function': function,
+                          'artifact_sha256': artifact_hash}), flush=True)
+        assessment_hash = await reviewer(directory, run_id, function, artifact_hash,
+                       heartbeat=lambda: store.heartbeat(ticket.session_handle))
+        assessments[function] = assessment_hash
+        record(directory, f'{run_id}-{function}-review-binding.json',
+            {'artifact_sha256': artifact_hash, 'assessment_snapshot_sha256': assessment_hash})
+    return {'status': 'pilot-attempts-complete', 'generation_calls': 3,
+            'known_nanodollars': store._generation_service.budget.snapshot['known'],
+            'assessment_snapshot_sha256': assessments,
+            'manual_acceptance': 'not-asserted', 'full_matrix': 'not-performed'}
+
+
+async def compose(material, private, manifest, config, facts, authority_hash, *, live=False):
+    # A durable owner is intentionally never removed automatically after a crash.
+    owner = private / 'pilot.owner'
+    os.mkdir(owner, 0o700)
+    dirfd = os.open(private, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(dirfd)
+    finally:
+        os.close(dirfd)
+    budget = store = None
+    run_id = f't1-{time.time_ns()}'
+    try:
+        if generation_claims(private):
+            raise PilotBlocked('existing-claim')
+        if manifest['reconciliation']['inventory'] != inventory(ROOT):
+            raise PilotBlocked('account-reconciliation')
+        # Existing ledgers are opened, never replaced. Zero creation requires the
+        # independently reviewed full inventory and dedicated-key reconciliation.
+        ledgers = manifest['reconciliation']['inventory']
+        if len(ledgers) > 1:
+            raise PilotBlocked('multiple-ledgers')
+        if ledgers:
+            budget = Budget((ROOT / next(iter(ledgers))).parent)
+        else:
+            directory = private / 'ledger'
+            directory.mkdir(mode=0o700)
+            budget = Budget(directory, initial_known=0, initial_held=[], verified=True)
+        if not live:
+            raise PilotBlocked('offline-no-transport')
+        service = Service(configuration=config, budget=budget)
+        service.evidence = lambda plan: estimated_evidence(plan, config, facts, budget.snapshot)
+        store = SessionStore(pdf_scratch=private / 'scratch', generation_service=service)
+        await store.start()
+        raw = read_private(material)
+        ticket = await store.register_preparation(PreparationRegistration(sourceSha256=MATERIAL_SHA256,
+            language='nb', detail='brief', acknowledged=True))
+        sent = False
+        async def receive():
+            nonlocal sent
+            if sent:
+                return {'type': 'http.disconnect'}
+            sent = True
+            return {'type': 'http.request', 'body': raw, 'more_body': False}
+        outcome = await store.upload_preparation(ticket.session_handle, ticket.attempt_id, [], receive)
+        workspace = store._workspaces[ticket.session_handle]
+        await asyncio.gather(*list(workspace.tasks.values()))
+        await asyncio.sleep(0)
+        status = await store.preparation_status(ticket.session_handle, ticket.attempt_id)
+        if getattr(status, 'phase', None) != 'source-ready' or status.page_count != 6:
+            raise PilotBlocked('source-validation')
+        await store.read(ticket.session_handle)
+        scope = workspace.preparation.scope
+        record(private, f'{run_id}-retained-source.json', {'source_sha256': MATERIAL_SHA256,
+            'pages': [{'physical_page': page.physical_page, 'text': page.text} for page in scope.pages],
+            'spans': [asdict(span) for span in scope.spans]})
+        # Prebuild and check all three complete current bodies before the first send.
+        now = time.monotonic()
+        for function in FUNCTIONS:
+            plan = p.build(scope, function, 'nb', 'brief', config, admitted_at=now, deadline=now + 120)
+            evidence = estimated_evidence(plan, config, facts, budget.snapshot)
+            if p.check(plan, config, evidence, now=time.monotonic()).code != 'eligible':
+                raise PilotBlocked('preflight')
+        # Only after every material/body/context/price/evidence gate has passed
+        # may the existing backend loader touch credentials in memory.
+        verify_runtime(ROOT)
+        continuity = manifest['credential_continuity']
+        credential_continuity(ROOT / '.env', private / 'api-call-01.claim', continuity)
+        loaded = service_from_env_file()
+        credential_continuity(ROOT / '.env', private / 'api-call-01.claim', continuity)
+        loaded.adapter._live_authorized = True
+        service.adapter = ClaimedAdapter(loaded.adapter, private, authority_hash, run_id)
+        async def reviewer(directory, current_run, function, artifact_hash, **kwargs):
+            result_raw = read_private(directory / f'{current_run}-{function}-result.json')
+            if p.digest(result_raw) != artifact_hash:
+                raise PilotBlocked('rubric-review')
+            result = strict_json(result_raw)
+            accepted = result['accepted']
+            units = review_units(accepted, function)
+            return await wait_assessment(directory, current_run, function, artifact_hash,
+                expected_units=units, pilot_map=manifest['pilot_map'], **kwargs)
+        result = await run_session(store, ticket, workspace, private, run_id, reviewer=reviewer)
+        record(private, f'{run_id}-completion.json', result)
+        return result
+    except BaseException as error:
+        # Fixed private status only: never stringify source, credentials or errors.
+        record(private, f'{run_id}-stopped.json', {'status': 'stopped', 'retry': 'forbidden',
+            'reason': error.args[0] if type(error) is PilotBlocked else 'operator-failure',
+            'accounting': budget.snapshot if budget else None})
+        raise
+    finally:
+        if store is not None:
+            await store.shutdown()
+        if budget is not None:
+            budget.close()
+        # Only orderly completion releases the owner; call claims are permanent.
+        os.rmdir(owner)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--material', type=Path)
+    parser.add_argument('--authority', type=Path, default=PRIVATE / 'reviewed-authority.json')
+    parser.add_argument('--live-approved', action='store_true')
+    parser.add_argument('--review-sha256')
+    args = parser.parse_args(argv)
+    try:
+        if not args.live_approved:
+            # The default performs no private reads, credential loading or sends.
+            print(json.dumps({'status': 'offline', 'generation_calls': 0, 'live_enabled': False}))
+            return 0
+        if args.material is None:
+            raise PilotBlocked('material')
+        authority, digest, config, facts = load_authority(args.authority, material=args.material)
+        if args.review_sha256 != digest:
+            raise PilotBlocked('implementation-review')
+        # Both storage and secrets are ignored by Git; Docker is default deny.
+        for path in (PRIVATE, args.material, ROOT / '.env'):
+            checked = subprocess.run(['git', 'check-ignore', '-q', str(path)], cwd=ROOT,
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if checked.returncode != 0:
+                raise PilotBlocked('private-exclusion')
+        result = asyncio.run(compose(args.material, PRIVATE, authority, config, facts, digest, live=True))
+        print(json.dumps(result))
+        return 0
+    except (Exception, KeyboardInterrupt) as error:
+        print(json.dumps({'status': 'blocked-or-stopped',
+                          'reason': error.args[0] if type(error) is PilotBlocked else 'operator-failure',
+                          'generation_calls': 'inspect-private-claims',
+                          'retry': 'forbidden-with-existing-claim'}))
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -182,3 +182,35 @@ before admission. Production/live composition is not yet implemented or authoris
 by the draft itself. BMAD dispatch Checkpoint1 is required for the concrete revision
 because implementation includes irreversible external sends; no new API call has
 been made. All earlier owner material/account/privacy confirmations stand.
+
+
+## Executed pilot attempt — recorded12 December 2026
+
+Reviewed local composition and22 individually referenced gates passed, including
+original3.5/Vertex global profile, supported runtime lock, exact file/approval/code/
+map hashes, metadata-only credential continuity, explicit estimated input187808,
+8192 output, enforced price caps, same US$0.35 reservation and US$5 protection.
+A fresh six-page preparation passed before backend credential loading. Only the
+approved retained study text/schema/instructions were sent in one real Summary POST.
+
+At11 December23:58:12 Europe/Oslo the run began; Google returned HTTP400,
+INVALID_ARGUMENT: Request contains an invalid argument. No argument detail or
+usage.cost was supplied. Summary was rejected service-failed, then accounting-
+unresolved stopped the runner. The first bounded redacted response, typed candidate
+record, request bindings, source snapshot and failure/accounting records are private.
+No credential value was read into chat/logs/frontend/Git; no further API call/retry.
+
+Total2/4 calls used: account GET + one generation attempt. No accepted Summary,
+Quiz or Flashcards; two slots remain. Ledger known0/held350000000 nanodollars:
+actual failed-attempt charge is unknown, never inferred zero. Preserve ledger/claim
+history independently of disposable evaluation copies. Process/session/child/scratch
+cleanup completed; numeric hold and call02 claim persist. Existing private owner/
+review/delete conditions remain, with monetary accounting explicitly non-disposable.
+
+Next actions: verify actual charge in OpenRouter Activity and reconcile existing
+hold; diagnose request INVALID_ARGUMENT locally. Its precise cause is unverified;
+no unsupported-parameter theory is labelled proven. One retry plus Quiz/Flashcards
+needs at least three more generations, exceeding the two remaining slots: a concrete
+revised call approval is required before that complete sequence. No such approval
+is requested or inferred before a reviewed fix exists. Full Story4.8/pilot quality/
+practice UX/calibration/freeze remain blocked; no candidate/full-matrix pass.

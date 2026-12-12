@@ -1,9 +1,8 @@
-# Story 4.8 readiness and evidence — 11 December 2026
+# Story 4.8 readiness and evidence — 12 December 2026
 
-Owner: Camilla Halvorsen. Package revision: draft v0.5. **Pilot: blocked/not
-performed. Protocol freeze: blocked/not frozen. Full evaluation readiness: blocked.
-Final candidate adoption: unverified.** Documentation completion is not Story 4.8
-execution completion. No source points, paid costs or observed live UX are claimed.
+Owner: Camilla Halvorsen. Package revision: draft v0.6. **Pilot: attempted; stopped after rejected Summary.
+Protocol freeze: blocked/not frozen. Full evaluation readiness: blocked.
+Final candidate adoption: unverified.** No accepted live output or quality pass.
 Collective manual Epic 4 review remains pending.
 
 Start with the [pilot plan](pilot-plan.md), [protocol](protocol.md) and
@@ -13,6 +12,39 @@ and [implementation specification](../../_bmad-output/implementation-artifacts/s
 Statuses mean: pass = direct evidence satisfies that obligation; fail = observed
 violation; blocked = a prerequisite prevents execution/freeze; unverified = no
 observation. Draft rules can be reviewable without becoming observed passes.
+
+## Current result — 12 December 2026
+
+Owner approved the original3.5 model, conservative estimated token admission and
+US$1.50 for the exact six-page pilot, with three new calls/no retries. Implementation
+and all three mandatory reviews completed;252 initial targeted tests and224 final
+focused checks passed. Existing US$0.35 reservations/US$5 lifetime guards remain.
+The [operator runner](t1-pilot-operator.md) defaults offline; ordinary startup stays
+saved/key-free. Full runtime versions, source/code/approval/map/evidence hashes,
+credential-file continuity and request price ceilings were checked locally.
+
+One real Summary attempt ran at23:58:12 Europe/Oslo on11 December. Google returned
+HTTP400 / INVALID_ARGUMENT, without specifying the offending argument and without
+usage.cost. No accepted Summary exists. No Quiz/Flashcards request or automatic
+retry followed. Source preparation passed for the approved six-page material;
+approved retained text was transferred, with private first-response/failure evidence.
+Estimated input187808 plus8192 output remained below the approved context ceiling;
+this is an engineering estimate, never an exact count/proven tokenizer bound.
+
+**2/4 total provider calls used** (one earlier account GET and this failed generation),
+**two remain**, but cannot complete three fresh successful functions. **US$0.35 remains
+held; actual attempt cost is unknown.** Known ledger0 is not evidence of a free
+failed call. Do not delete claims, reset the numeric ledger or release the hold
+on elapsed time. Camilla/operator must verify the actual Activity charge and
+reconcile the existing hold; developer must diagnose INVALID_ARGUMENT locally.
+No further API attempt is automatic. Completing all three after a Summary retry
+would exceed the current remaining call allowance and needs a concrete revised
+approval after the request defect is resolved.
+
+No live quality/source-support/practice UX pass, post-pilot calibration, full-source
+maps or freeze is asserted. The separate six-page pilot map was fixed before this
+attempt; original full-case T1/T2/T3 permissions/maps remain unresolved. The historical
+sections below are superseded by this current result only for the authorised pilot.
 
 ## Owner confirmations closed — 11 December 2026
 

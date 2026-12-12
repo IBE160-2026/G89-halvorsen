@@ -1,14 +1,16 @@
-# T1 pilot plan — draft v0.3, 11 December 2026
+# T1 pilot plan — draft v0.4, updated 12 December 2026
 
-Status: **blocked; not performed**. Owner and permission/spending decision maker:
-Camilla Halvorsen. The conditional authorisation and1/4 control-call result are
-recorded in [live preflight](../../_bmad-output/implementation-artifacts/story-4-8-live-preflight-2026-12-11.md).
-Earlier unapproved wording below records the original draft; it is superseded only
-for the exact separately identified pilot file and4-call/US$1.05 envelope. No
-generation has occurred. This handoff is not a
-post-pilot freeze. [Readiness and evidence](readiness.md), [draft protocol](protocol.md)
-and [future full cases](cases.json) bind together with the
-[seven canonical acceptance blocks](../../_bmad-output/planning-artifacts/epics-drafts/story-4-8.md).
+Status: **attempted; stopped after Summary HTTP400 INVALID_ARGUMENT**.
+The owner-approved [execution revision](../../_bmad-output/implementation-artifacts/spec-4-8-run-authorised-estimated-token-pilot.md)
+keeps the original model, permits the explicitly labelled conservative estimate and
+US$1.50, with no retries. See [current evidence](readiness.md#current-result--12-december-2026).
+One failed generation plus the earlier account GET used2/4 calls; two remain.
+US$0.35 is held pending actual charge verification, not reported as spent/free.
+Quiz/Flashcards did not run; no accepted output, completed pilot or post-pilot freeze.
+The unchanged [protocol](protocol.md), [24 cases](cases.json) and canonical story
+remain binding. Earlier scope/approval requests below are historical drafts;
+existing exact-pilot owner permissions are already granted and must not be asked
+again without a new reason. No full-case authority or new call is inferred.
 
 ## Fixed scope and request for concrete approval
 

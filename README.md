@@ -1159,10 +1159,13 @@ The [pilot plan](evaluation/epic-4/pilot-plan.md),
 [24-case manifest](evaluation/epic-4/cases.json) and
 [readiness/evidence register](evaluation/epic-4/readiness.md) prepare the bounded
 T1 Bokmål/Brief pilot and later 12 Summary + six Flashcards + six Quiz cases.
-The pilot is **blocked/not performed** and the protocol **blocked/not frozen**:
-source revisions/authority, actual account/request/context/charge/native setup
-proof and Camilla's concrete API/cost approval remain missing. No live startup
-command or spending authority is supplied; the ordinary CLI remains saved demo.
+The authorised six-page pilot was **attempted and stopped**: Google rejected its
+first Summary request with HTTP400 INVALID_ARGUMENT and supplied no charge data.
+Quiz/Flashcards were not sent; US$0.35 remains held pending verification. Two of
+four provider calls are used, including the earlier account check. See the current
+readiness record for the exact failure, unknown cost and further-call constraints.
+The protocol remains **blocked/not frozen**. The separately reviewed operator
+runner defaults offline; ordinary startup remains the key-free saved demo.
 
 The rationale is to calibrate one bounded session before fixing original-PDF
 expectations, item/reference counting and equivalent manual/app timing tasks,

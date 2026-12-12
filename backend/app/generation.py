@@ -7,6 +7,7 @@ import asyncio
 from dataclasses import dataclass, field
 from decimal import Decimal
 import json
+from array import array
 import time
 
 import httpx2 as httpx
@@ -60,10 +61,73 @@ class HTTPXAdapter:
     is constructed only for explicit non-synthetic live authority supplied by the
     server owner, after service preflight and durable accounting have passed.
     """
-    def __init__(self, transport=None, *, credential=None, live_authorized=False):
+    def __init__(self, transport=None, *, credential=None, live_authorized=False, response_evidence_sink=None):
         self._transport = transport
         self._credential = credential
         self._live_authorized = live_authorized
+        self._response_evidence_sink = response_evidence_sink
+
+    def redact(self, raw):
+        """Redact literal and JSON-escaped credential bytes before private evidence."""
+        if not self._credential:
+            return bytes(raw)
+        original = bytes(raw)
+        current = original
+        starts = array('I', range(len(original)))
+        ends = array('I', range(1, len(original) + 1))
+        credential = self._credential.encode('utf-8')
+        matches = []
+        escapes = {ord('"'): b'"', ord('\\'): b'\\', ord('/'): b'/',
+                   ord('b'): b'\b', ord('f'): b'\f', ord('n'): b'\n', ord('r'): b'\r', ord('t'): b'\t'}
+        # Deterministic escape decoding plus byte substring search avoids regex
+        # backtracking. At most 32 bounded passes; excessive nesting is withheld.
+        for _ in range(32):
+            offset = 0
+            while (found := current.find(credential, offset)) >= 0:
+                matches.append((starts[found], ends[found + len(credential) - 1]))
+                offset = found + len(credential)
+            if b'\\' not in current:
+                break
+            decoded, next_starts, next_ends = bytearray(), array('I'), array('I')
+            index, changed = 0, False
+            while index < len(current):
+                width, replacement = 1, current[index:index + 1]
+                if current[index] == 92 and index + 1 < len(current):
+                    following = current[index + 1]
+                    if following in escapes:
+                        width, replacement = 2, escapes[following]
+                    elif following == ord('u') and index + 6 <= len(current):
+                        try:
+                            code = int(current[index + 2:index + 6], 16)
+                            if code <= 127:
+                                width, replacement = 6, bytes([code])
+                        except ValueError:
+                            pass
+                changed |= width != 1
+                decoded.extend(replacement)
+                next_starts.append(starts[index])
+                next_ends.append(ends[index + width - 1])
+                index += width
+            if not changed:
+                break
+            current, starts, ends = bytes(decoded), next_starts, next_ends
+        else:
+            return b'[REDACTED: excessive JSON escaping]'
+        if not matches:
+            return original
+        merged = []
+        for start, end in sorted(matches):
+            if merged and start <= merged[-1][1]:
+                merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+            else:
+                merged.append((start, end))
+        output, cursor = bytearray(), 0
+        for start, end in merged:
+            output.extend(original[cursor:start])
+            output.extend(b'[REDACTED]')
+            cursor = end
+        output.extend(original[cursor:])
+        return bytes(output)
 
     def available(self, configuration):
         if (not preflight.valid_configuration(configuration) or not configuration.enabled
@@ -133,13 +197,21 @@ class HTTPXAdapter:
                                 or type(message.get('tool_calls')) is list and not message['tool_calls'])
                         or type(message.get('content')) is not str):
                     raise GenerationFailure('service-failed')
+                content_bytes = message['content'].encode('utf-8')
+                if self._credential and self.redact(content_bytes) != content_bytes:
+                    raise GenerationFailure('service-failed')
                 return strict_json(message['content'])
         except (ValueError, UnicodeError, RecursionError, httpx.HTTPError):
             raise GenerationFailure('service-failed') from None
         finally:
             if response is not None:
                 await finish_cleanup(response.aclose())
-            raw.clear()
+            try:
+                if self._response_evidence_sink is not None:
+                    self._response_evidence_sink(response.status_code if response is not None else None,
+                                                 self.redact(raw))
+            finally:
+                raw.clear()
             response = request = envelope = choices = message = headers = transport = None
 
 

@@ -62,7 +62,7 @@ def test_all_eight_variants_schema_and_instructions(function, language, detail):
     }[function].model_json_schema()
     assert language in body['messages'][0]['content']
     assert p.check(request, configuration(), evidence(request), now=1).code == 'eligible'
-    assert body['provider'] == {'only': ['google-vertex/global'], 'allow_fallbacks': False, 'require_parameters': True}
+    assert body['provider'] == {'only': ['google-vertex/global'], 'allow_fallbacks': False, 'require_parameters': True, 'max_price': {'prompt': 0.3, 'completion': 2.5, 'request': 0}}
     assert body['max_tokens'] == 8192
     if function != 'summary':
         assert request.detail is None

@@ -191,3 +191,61 @@ def test_non_synthetic_transport_construction_is_verified_and_offline(monkeypatc
         assert observed['client']['trust_env'] is False and observed['client']['follow_redirects'] is False
         assert observed['send'] == {'stream': True, 'follow_redirects': False}
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize('malformed', [False, True, 'nested'])
+def test_explicit_private_response_sink_redacts_literal_and_json_escaped_credentials(malformed):
+    credential = 'synthetic/key"only'
+    escaped = ''.join('\\u%04x' % ord(char) for char in credential)
+    raw = (b'{broken ' + credential.encode()) if malformed is True else json.dumps({'error': credential}).encode() + escaped.encode()
+    if malformed == 'nested': raw = json.dumps({'error': json.dumps({'echo': credential})}).encode()
+    captured = []
+    stream = Stream([raw])
+    adapter = HTTPXAdapter(httpx.MockTransport(lambda _: httpx.Response(401, stream=stream)),
+                           credential=credential, response_evidence_sink=lambda status, body: captured.append((status, body)))
+    # Synthetic credential is for redaction coverage only; no live transport.
+    adapter.available = lambda _: True
+    request_plan = plan()
+    async def scenario():
+        receipt = Receipt()
+        with pytest.raises(GenerationFailure):
+            await adapter.dispatch(request_plan, configuration(), receipt, clock=lambda: 1)
+        assert receipt.sent and receipt.actual is None and stream.closed
+    asyncio.run(scenario())
+    assert captured[0][0] == 401
+    assert credential.encode() not in captured[0][1]
+    assert escaped.encode() not in captured[0][1]
+    assert b'[REDACTED]' in captured[0][1]
+    assert b'Authorization' not in captured[0][1]
+
+
+def test_default_adapter_has_no_response_sink():
+    adapter = HTTPXAdapter()
+    assert adapter._response_evidence_sink is None
+
+
+def test_redactor_long_almost_matching_prefix_is_bounded():
+    credential = 'a' * 96 + 'z'
+    raw = (b'a' * 96 + b'x') * 3000
+    adapter = HTTPXAdapter(credential=credential)
+    assert adapter.redact(raw) == raw
+    assert adapter.redact(raw + credential.encode()).endswith(b'[REDACTED]')
+
+
+def test_credential_echo_never_reaches_candidate_or_publication():
+    credential = 'synthetic-credential-never-live'
+    value = candidate()
+    value['blocks'][1]['content'][0]['text'] = credential
+    raw = json.dumps(envelope(value)).encode()
+    captured = []
+    adapter = HTTPXAdapter(httpx.MockTransport(lambda _: httpx.Response(200, stream=Stream([raw]))),
+        credential=credential, response_evidence_sink=lambda status, body: captured.append(body))
+    adapter.available = lambda _: True
+    request_plan = plan()
+    async def scenario():
+        receipt = Receipt()
+        with pytest.raises(GenerationFailure, match='service-failed'):
+            await adapter.dispatch(request_plan, configuration(), receipt, clock=lambda: 1)
+        assert receipt.actual == 1_000_000
+    asyncio.run(scenario())
+    assert credential.encode() not in captured[0] and b'[REDACTED]' in captured[0]

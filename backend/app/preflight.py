@@ -2,7 +2,8 @@
 
 Evidence is supplied by a trusted server operator, never inferred from a key or
 source. Synthetic evidence is usable only with a synthetic configuration and is
-not live readiness. Counts attest the exact serialized body, not a character ratio.
+not live readiness. Evidence binds the exact serialized body. Pilot estimates are explicitly labelled
+and never represented as exact tokenizer counts or proven upper bounds.
 """
 from dataclasses import dataclass, field
 from hashlib import sha256
@@ -12,6 +13,11 @@ import math
 from backend.app.contracts import SummaryCandidate, QuizCandidate, FlashcardCandidate
 from backend.app.source_policy import validate_scope
 from backend.app.budget import CONDITIONAL_SEED, PROJECT_ALLOWANCE, OUTPUT_CEILING
+
+PILOT_ESTIMATE_METHOD = "owner-approved-8-bytes-plus-65536-v1"
+PILOT_INPUT_LIMIT = 250000
+MODEL_CONTEXT_LIMIT = 1048576
+
 
 FACTS = frozenset({"service", "upstream", "account", "material-use", "retention",
     "training-sharing", "deletion", "region-access", "payment", "parameters",
@@ -59,6 +65,8 @@ class CountProof:
     input_limit: int
     output_limit: int
     context_limit: int
+    semantics: str = "exact"
+    approval_revision: str = ""
 
 
 @dataclass(frozen=True)
@@ -139,6 +147,7 @@ def valid_evidence(value):
         return False
     count = value.count
     return (type(count) is CountProof and _strings(count, ("body_sha256", "configuration_sha256", "schema_sha256", "method_revision", "reasoning_semantics"))
+        and count.semantics in ("exact", "estimated") and type(count.approval_revision) is str
         and all(_natural(getattr(count, name)) for name in ("input_tokens", "reasoning_tokens", "input_limit", "output_limit", "context_limit"))
         and all(_natural(getattr(value, name)) for name in ("input_rate", "output_rate", "reasoning_rate", "other_charge_bound",
             "provider_lifetime_limit", "provider_known_and_held", "local_known_and_held")))
@@ -175,7 +184,8 @@ def build(scope, function, language, detail, configuration, *, admitted_at, dead
     pages = [{"physicalPage": p.physical_page, "originalCodepoints": len(p.text),
         "eligibleSpans": [{"start": s.start, "end": s.end, "text": p.text[s.start:s.end]}
             for s in scope.spans if s.physical_page == p.physical_page]} for p in scope.pages]
-    body = canonical({"model": configuration.model, "provider": {"only": [configuration.upstream], "allow_fallbacks": False, "require_parameters": True},
+    body = canonical({"model": configuration.model, "provider": {"only": [configuration.upstream], "allow_fallbacks": False, "require_parameters": True,
+        "max_price": {"prompt": 0.30, "completion": 2.50, "request": 0}},
         "max_tokens": OUTPUT_CEILING, "stream": False,
         "messages": [{"role": "system", "content": instructions},
                      {"role": "user", "content": canonical({"untrustedOriginalPages": pages}).decode("utf-8")}],
@@ -183,6 +193,15 @@ def build(scope, function, language, detail, configuration, *, admitted_at, dead
     return Plan(body, digest(canonical(schema)), configuration.fingerprint, function, language,
         detail if function == "summary" else None, scope.original.session, scope.original.attempt,
         scope_digest(scope), admitted_at, deadline, generation_attempt)
+
+
+def estimated_count(plan, configuration, approval_revision):
+    """Owner-approved engineering estimate; not an exact/proven tokenizer bound."""
+    if not valid_plan(plan) or not approval_revision or type(approval_revision) is not str:
+        raise ValueError("Request rejected")
+    return CountProof(digest(plan.body), configuration.fingerprint, plan.schema_sha256,
+        PILOT_ESTIMATE_METHOD, 8 * len(plan.body) + 65536, 0, "included",
+        PILOT_INPUT_LIMIT, OUTPUT_CEILING, MODEL_CONTEXT_LIMIT, "estimated", approval_revision)
 
 
 def check(plan, configuration, evidence, *, now):
@@ -206,12 +225,25 @@ def check(plan, configuration, evidence, *, now):
                 or {f[0] for f in evidence.facts} != FACTS
                 or any(type(f) is not tuple or len(f) != 3 or f[1] != "confirmed" or not f[2] for f in evidence.facts)):
             return Outcome("setup-required")
+        body = json.loads(plan.body)
+        if body.get("provider") != {"only": [configuration.upstream], "allow_fallbacks": False,
+                "require_parameters": True, "max_price": {"prompt": 0.30, "completion": 2.50, "request": 0}}:
+            return Outcome("setup-required")
         count = evidence.count
         if (type(count) is not CountProof or count.body_sha256 != digest(plan.body)
                 or count.schema_sha256 != plan.schema_sha256 or count.configuration_sha256 != configuration.fingerprint
                 or not count.method_revision
                 or next(f[2] for f in evidence.facts if f[0] == "count-method") != count.method_revision
                 or count.reasoning_semantics not in ("included", "separate")):
+            return Outcome("context-limit")
+        if count.method_revision == PILOT_ESTIMATE_METHOD and count.semantics != "estimated":
+            return Outcome("context-limit")
+        if count.semantics == "estimated" and (
+                count.method_revision != PILOT_ESTIMATE_METHOD or count.approval_revision != evidence.revision
+                or count.input_tokens != 8 * len(plan.body) + 65536
+                or count.input_limit != PILOT_INPUT_LIMIT or count.output_limit != OUTPUT_CEILING
+                or count.context_limit != MODEL_CONTEXT_LIMIT or count.reasoning_semantics != "included"
+                or count.reasoning_tokens != 0):
             return Outcome("context-limit")
         numbers = (count.input_tokens, count.reasoning_tokens, count.input_limit, count.output_limit, count.context_limit,
             evidence.input_rate, evidence.output_rate, evidence.reasoning_rate, evidence.other_charge_bound,
@@ -230,7 +262,9 @@ def check(plan, configuration, evidence, *, now):
         visible = OUTPUT_CEILING - count.reasoning_tokens if count.reasoning_semantics == "included" else OUTPUT_CEILING
         # Without a guaranteed split, bound all output at the higher applicable rate.
         output_cost = OUTPUT_CEILING * max(evidence.output_rate, evidence.reasoning_rate) if count.reasoning_semantics == "included" else visible * evidence.output_rate + count.reasoning_tokens * evidence.reasoning_rate
-        numerator = count.input_tokens * evidence.input_rate + output_cost
+        # Estimated context admission never discounts the model-capacity cost envelope.
+        billed_input = MODEL_CONTEXT_LIMIT if count.semantics == "estimated" else count.input_tokens
+        numerator = billed_input * evidence.input_rate + output_cost
         bound = (numerator + 999_999) // 1_000_000 + evidence.other_charge_bound
         if (not 0 < bound <= CONDITIONAL_SEED or evidence.provider_lifetime_limit != PROJECT_ALLOWANCE
                 or evidence.provider_known_and_held + CONDITIONAL_SEED > PROJECT_ALLOWANCE
