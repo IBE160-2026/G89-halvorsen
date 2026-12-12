@@ -1182,3 +1182,18 @@ evidence, grouped owner Epic 4 review and final delivery/coverage review remain.
 No preparation savings, learning gains, assignment/deadline verification or final
 delivery are claimed. Saved demo permissions and the personal final-PDF approval
 requirement remain unchanged.
+
+### Full evaluation preparation (Story 4.9)
+
+The [24-cell local handoff](evaluation/epic-4/full-evaluation.md) and
+[versioned result record](evaluation/epic-4/full-evaluation-results.json) prepare
+reporting only. All 24 cases remain blocked with null observations/scores/evidence;
+36 initial attempts include fresh prerequisite Summaries and have no execution
+authority. All seven canonical acceptance blocks remain pending with owners/actions.
+Story 4.8 is incomplete after Summary HTTP400 INVALID_ARGUMENT; offline schema
+repair has no new provider acceptance. Last reported pilot usage is 2/4 calls,
+two remaining, US$0.35 held; actual cost/current allowance are unverified. Pilot
+permission never authorizes full evaluation. Original-source permissions/maps,
+per-transfer bindings, verified maximum costs and completed pilot/calibration/freeze
+remain prerequisites. Static integrity and synthetic regressions prove preparation
+only; no live quality, platform, UX, speedup or learning claim is added.

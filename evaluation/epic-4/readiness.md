@@ -221,3 +221,16 @@ original matrix/settings/blocker checks and also checks unresolved per-case
 approval/upload/acknowledgement/snapshot bindings, the 36 initial attempt IDs and
 JSON timing links. It imports no application code and accesses no private material,
 account, ledger or service. It proves package integrity, never live acceptance.
+
+## Story 4.9 local preparation — 12 December 2026
+
+The [full-evaluation handoff](full-evaluation.md) and
+[result contract](full-evaluation-results.json) preserve all 24 blocked cells,
+36 unresolved initial attempts and seven pending canonical obligations. Local
+metadata preparation is separate from completed evaluation. Story 4.8 remains
+incomplete, with HTTP400 INVALID_ARGUMENT, no new remote acceptance after offline
+repair, two last-reported pilot slots remaining and US$0.35 held; actual cost and
+current allowance remain unverified. No live/test/API-failure history above is
+superseded. Complete pilot/calibration/freeze, original-source permissions and
+case/attempt cost/authority bindings before full execution. Static checks and
+synthetic metadata tests establish integrity only, never new observed PASS.

@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-01-2026 19:51
-last_updated: 12-11-2026 16:41
+last_updated: 12-12-2026 09:51
 project: G89-halvorsen
 project_key: NOKEY
 tracking_system: file-system
@@ -79,8 +79,9 @@ development_status:
   4-6-create-source-checked-study-material-with-one-bounded-ai-req: review
   # 4.7: built own/saved journey, mandatory review and100 backend+50 browser final checks pass; real/platform/manual acceptance remains open.
   4-7-start-from-my-pdf-and-continue-through-the-same-temporary-st: review
-  # 4.8: preparation plus explicit offline backend credential setup/review verified; real auth/T1/cost approval/calibration/freeze blocked, canonical Story not complete.
+  # 4.8: incomplete; pilot Summary HTTP400, offline schema fix only; cost unknown/$0.35 held, retry/Quiz/cards/quality/UX/calibration/freeze still blocked.
   4-8-pilot-live-study-evaluation-and-freeze-the-original-source-r: review
-  4-9-evaluate-every-live-study-case-against-the-frozen-quality-an: backlog
+  # 4.9: local preparation/review complete (122 synthetic checks); canonical execution incomplete; all seven execution blocks pending behind incomplete4.8/authority/freeze.
+  4-9-evaluate-every-live-study-case-against-the-frozen-quality-an: review
   4-10-prepare-a-traceable-examiner-handoff-with-verified-delivery: backlog
   epic-4-retrospective: optional
