@@ -5,17 +5,18 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from backend.app.preflight import _vertex_schema, canonical, digest
+from backend.app.preflight import _vertex_schema, _provider_schema, canonical, digest
 from backend.app.contracts import SummaryCandidate, QuizCandidate, FlashcardCandidate
 from backend.tests.test_generation import candidate, no_network
 from backend.tests.test_preflight import plan
 
 
 # Reviewed complete projections, also checked by the independent official SDK
-# diagnostic. A dropped nested constraint changes these hashes; never recompute
+# diagnostic. Summary intentionally omits only array maxima. Other changes
+# to nested constraints change these hashes; never recompute
 # the expectation dynamically from the converter being tested.
 WIRE_HASHES = {
-    'summary': 'de2329ac0e2bd75aeaa1f87672db558973c25d2f1a2e24bcfb38bcb43afbac49',
+    'summary': 'e58084b697a5ba296c53965aa533568789b4cc1b5207697e9b4d523fb83a2d15',
     'quiz': 'eaf5939a4f23e1e539487f082030e3c6e6caa38fd1b99a4a70b39799ac236824',
     'flashcards': '590a61d42ec3ad0c1adfd25138e5caa710eb0254a511832e246deef746f46030',
 }
@@ -36,6 +37,29 @@ def nodes(schema):
         yield from nodes(schema['items'])
     for value in schema.get('anyOf', []):
         yield from nodes(value)
+
+
+def test_only_summary_wire_omits_exactly_seven_array_maxima():
+    original = SummaryCandidate.model_json_schema()
+    equivalent = _vertex_schema(original)
+    expected = deepcopy(equivalent)
+    arrays = [node for node in nodes(expected) if node.get('type') == 'array']
+    assert len(arrays) == 7
+    assert sorted(node.pop('maxItems') for node in arrays) == [8, 8, 20, 24, 24, 24, 60]
+    actual = json.loads(plan().body)['response_format']['json_schema']['schema']
+    assert actual == expected == _provider_schema('summary')
+    assert all('maxItems' not in node for node in nodes(actual))
+    assert SummaryCandidate.model_json_schema() == original
+    for function, model in [('quiz', QuizCandidate), ('flashcards', FlashcardCandidate)]:
+        assert _provider_schema(function) == _vertex_schema(model.model_json_schema())
+
+
+def test_summary_complete_request_changes_only_the_reviewed_schema_fields():
+    body = json.loads(plan().body)
+    body['response_format']['json_schema']['schema'] = _vertex_schema(SummaryCandidate.model_json_schema())
+    # Reviewed pre-repair synthetic request: guards prompt, roles, source framing,
+    # routing, output ceiling and all non-schema parameters independently of build.
+    assert digest(canonical(body)) == 'd32297abb1779c22eda3d57e8b8b7558e3bca2de3ac3666c6ca1ff70248d1e19'
 
 
 @pytest.mark.parametrize('model', [SummaryCandidate, QuizCandidate, FlashcardCandidate])

@@ -79,7 +79,7 @@ development_status:
   4-6-create-source-checked-study-material-with-one-bounded-ai-req: review
   # 4.7: built own/saved journey, mandatory review and100 backend+50 browser final checks pass; real/platform/manual acceptance remains open.
   4-7-start-from-my-pdf-and-continue-through-the-same-temporary-st: review
-  # 4.8: incomplete;13Dec approved single call03 returned HTTP400 INVALID_ARGUMENT, no Summary/usage.cost;3/4 slots used, new$0.35 hold unknown. No retry/Quiz/cards or live quality/freeze. Prior02 hold was manually reconciled.
+  # 4.8: incomplete;13Dec approved single call03 returned HTTP400 INVALID_ARGUMENT, no Summary/usage.cost;3/4 slots used, new$0.35 hold unknown. No retry/Quiz/cards or live quality/freeze. Prior02 hold was manually reconciled. Summary-only seven-maxItems repair/review/local tests complete; new request binding is a blocked draft, no remote acceptance or execution authority.
   4-8-pilot-live-study-evaluation-and-freeze-the-original-source-r: review
   # 4.9: local preparation/review complete (122 synthetic checks); canonical execution incomplete; all seven execution blocks pending behind incomplete4.8/authority/freeze.
   4-9-evaluate-every-live-study-case-against-the-frozen-quality-an: review

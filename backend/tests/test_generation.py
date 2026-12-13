@@ -124,6 +124,58 @@ def test_eight_complete_chains_exact_body_sources_and_settlement(tmp_path, funct
     assert not caplog.records
 
 
+@pytest.mark.parametrize('kind', ['blocks', 'heading-runs', 'prose-runs', 'list-items', 'list-runs', 'prose-refs', 'list-refs', 'invalid-source', 'list-invalid-source'])
+def test_summary_relaxed_wire_still_rejects_overlimits_and_invalid_sources(tmp_path, kind, caplog, capsys):
+    value = candidate()
+    prose = value['blocks'][1]
+    item = {'content': prose['content'], 'references': prose['references']}
+    if kind == 'blocks':
+        value['blocks'] = [value['blocks'][0]] + [prose] * 60
+    elif kind == 'heading-runs':
+        value['blocks'][0]['content'] *= 25
+    elif kind == 'prose-runs':
+        prose['content'] *= 25
+    elif kind == 'prose-refs':
+        prose['references'] *= 9
+    elif kind.startswith('list-'):
+        value['blocks'][1] = {'type': 'list', 'items': [item]}
+        if kind == 'list-items':
+            value['blocks'][1]['items'] *= 21
+        elif kind == 'list-runs':
+            item['content'] *= 25
+        elif kind == 'list-refs':
+            item['references'] *= 9
+        else:
+            item['references'].append({'physicalPage': 1, 'excerpt': 'Absent from the original source'})
+    else:
+        prose['references'][0]['excerpt'] = 'Absent from the original source'
+    sent = []
+    def handler(request):
+        sent.append(request.content)
+        assert request.url == p.Configuration().service
+        assert request.method == 'POST' and 'authorization' not in request.headers
+        body = json.loads(request.content)
+        assert p.digest(p.canonical(body['response_format']['json_schema']['schema'])) == 'e58084b697a5ba296c53965aa533568789b4cc1b5207697e9b4d523fb83a2d15'
+        return response(envelope(value))
+    async def scenario():
+        store, reg, workspace, budget = await setup(tmp_path, handler)
+        try:
+            await run(store, reg, workspace)
+            assert len(sent) == 1
+            assert workspace.attempt.status == 'rejected'
+            assert workspace.attempt.code == 'invalid-result'
+            assert workspace.summary is None
+            assert workspace.preparation.state == 'source-ready'
+            assert store._heavy is None and workspace.study_plan is None
+            assert budget.snapshot == {'version': 1, 'known': 1_000_000, 'held': []}
+        finally:
+            await store.shutdown()
+            budget.close()
+    asyncio.run(scenario())
+    assert not caplog.records
+    assert capsys.readouterr() == ('', '')
+
+
 @pytest.mark.parametrize('function', ['summary', 'quiz', 'flashcards'])
 @pytest.mark.parametrize('kind', ['shape', 'bad-beside-good', 'zero', 'hostile-field'])
 def test_shape_first_and_whole_item_source_rules(tmp_path, function, kind):

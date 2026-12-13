@@ -24,9 +24,9 @@ def main():
         from google.genai import types
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         from backend.app.contracts import SummaryCandidate, QuizCandidate, FlashcardCandidate
-        from backend.app.preflight import _vertex_schema
+        from backend.app.preflight import _provider_schema
         results = []
-        for model in (SummaryCandidate, QuizCandidate, FlashcardCandidate):
+        for function, model in (('summary', SummaryCandidate), ('quiz', QuizCandidate), ('flashcards', FlashcardCandidate)):
             original = model.model_json_schema()
             try:
                 types.Schema.model_validate(original)
@@ -34,7 +34,7 @@ def main():
                 pass
             else:
                 raise ValueError('Negative control unexpectedly accepted')
-            wire = _vertex_schema(original)
+            wire = _provider_schema(function)
             types.Schema.model_validate(wire)
             types.Schema.from_json_schema(json_schema=types.JSONSchema.model_validate(wire),
                                           api_option='VERTEX_AI', raise_error_on_unsupported_field=True)

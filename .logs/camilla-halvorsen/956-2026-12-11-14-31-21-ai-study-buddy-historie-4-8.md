@@ -200,7 +200,7 @@ og lokale data ble lest. Ingen push; én lokal commit med denne sesjonsloggen.
 - Faktisk vellykket pilot, kilde-/kvalitets-/built-UI-praksiskontroll, kalibrering/frys og øvrige original-T1/T2/T3-tillatelser/kart/fullmatrix/SM-6, tidligere plattform-/oppryddingsbevis og samlet manuell Epic4-review gjenstår.
 
 
-## 2026-12-13 kl. 22:18 — Camilla Halvorsen
+## 2026-12-13 kl. 22:28 — Camilla Halvorsen
 
 ### Oppgave
 Prioritere4.8 med en avgrenset lokal kontroll av gjeldende serialisert Summary-
@@ -464,7 +464,64 @@ Kilder (kun offentlige nettsider, ingen PDF-data sendt):
 - https://docs.cloud.google.com/gemini/platform/models/capabilities/control-generated-output
 - https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite
 
+#### Godkjent Summary-maxItems-rettelse — lokal implementering og binding
+
+Oppgave/plan: brukeren godkjente nøyaktig de7 maxItems-fjerningene kun i Summary-
+provider-skjema, målrettede lokale tester, obligatorisk BMAD-review og nye bindinger.
+BMAD-build renderet én gang; avgrenset oneshot uten intensjonsgap/irreversible
+handlinger. Spesifikasjon spec-4-8-simplify-summary-array-schema.md; kun påkrevd
+blind-reviewagent brukt. Ingen implementerings-/edge-/verification-gap-lag på ruten.
+
+preflight._provider_schema lager nå en Summary-only projeksjon over uendret
+_vertex_schema. Nøyaktig7 arraygrenser utelates; alle andre felter beholdes.
+Kanoniske contracts, kildevalidatorer, generation/budget/provider_config og pilot-
+løper er uendret, også kontrollert mot tidligere private implementeringshash.
+Quiz/cards wire-hasher er identiske. Google-diagnostikken bruker faktisk utgående
+projeksjon. Container-/leveransemetadata følger ny preflight-kildehash; image er
+ikke bygget, og readiness/krav er fortsatt blokkert/uverifisert.
+
+323 målrettede provider_schema/preflight/generation/t1_pilot-tester bestod på6.54s.
+Alle7 overgrensetilfeller avvises gjennom MockTransport, og normale språk-/funksjons-
+kjeder består. Google-genai3.7.0 isolert/native/strict kontroller består for alle3
+uten nettverk.13 delivery-tester/57 subtests og lokal116-krav/64-input-integritet
+bestod. Se spesifikasjonen for eksakte kommandoer og review-triage.
+
+Blind review ga8 individuelle funn.6 ble rettet: uavhengig full-body-golden og
+transport-schemahash, ugyldig listekilde ved siden av gyldig, null logger/stdout/
+stderr, rydding av heavy/study_plan, reproduserbare kommandoer og fjerning av ren
+Unicode-formatstøy i requirements.json.2 low ble avvist med konkrete begrunnelser:
+framtidig schema-drift fanges av eksisterende eksakt7-/goldentester, og uendrede
+appgrenser trenger ikke7 nye speiltester på hver eksakt grense. Ingen nye utsatte
+reviewfunn. Etter review ble kun berørte provider_schema/generation kjørt igjen:
+77 bestod på0.49s. Ingen ny runtime-kodeendring etter første testkjøring.
+
+Etter review ble eksklusivt/fsynced privat0600 request/binding-utkast opprettet i
+allerede ignorert pilotkatalog. Gjenbrukt godkjent retained-source (6 sider), ikke
+PDF-en eller .env/nøkkelen; backend-konstruksjon ble validert mot gammel request03:
+hele forespørselen er identisk bortsett fra de7 maxItems. Ny SDK-konvertering bruker
+kun schema i isolert prosess, nettverk sperret. Lokal klargjøring måtte først bruke
+appens interpreter for psutil og CountProof.output_limit; disse lokale oppsetts-
+feilene skjedde før skriving, kost/claims eller transport. Deretter bestod bindingen.
+Body9449dd3e3d0f22ee32f18b283bdcad795f8ede53b225f48dd23108a311f97003;
+schemae58084b697a5ba296c53965aa533568789b4cc1b5207697e9b4d523fb83a2d15;
+disabled config41df78e2534c4bf97dd813eb10069a9889dc75ebded92fcb9e6c355c73c74892;
+packetcc5bbbc97c25a2b8287aafb44e40605a87f74b1c647423ecfcb49cd0bcf61482.
+Estimate189344 input +8192 output, konservativUSD0.3350528 og USD0.35-reservasjon
+underUSD1.50 beholdt. Ingen eksakt tokenberegning eller remote-aksept påstås.
+
+Status er blocked-preparation-draft/execution_authorizedfalse, account_revision
+unverified; kilde/request/schema/config/kode/lock/protokoll/prior claims/hovedbok er
+bundet. Dette er ikke en execution-ready godkjenning eller ny runner-rute. Eksisterende
+loader stopper fortsatt ved brukt03 og avviser utkastet. Ny kostavstemming for03,
+oppdatert kontobevis, reviewet04-kjøringsvei og særskilt eiergodkjenning gjenstår.
+Claims01/02/03 og ledgerknown0/held[350000000] er hashkontrollert uendret før/etter;
+ingen04/pilot.owner,1 kallplass igjen. Ingen holdfrigivelse, key-read, API-kall eller
+push. Nye private filer er0600/Git-ignorert; .env og alle4 private PDF-er er fortsatt
+usporet. Story4.8/4.9 forblir ufullført. Én samlet lokal implementeringscommit med
+sesjonslogg etter brukerens instrukser; ingen separat loggcommit.
+
 ### Åpne punkter
 - Tidligere02-reservasjon er manuelt avstemt; NY reservasjonUSD0.35 for kall03 står nå uavklart etter HTTP400 uten usage.cost. Camilla/operator må kontrollere ny faktisk belastning i Activity og avstemme eksplisitt; ingen automatisk frigivelse/reset.
+- Lokal7-maxItems-rettelse, tester, BMAD-review og blokkert privat binding er fullført; remote-aksept er fortsatt uverifisert. Eksisterende runner tillater kun brukt03; separat reviewet04-vei og ny eiergodkjenning kreves etter kostavstemming.
 - Summary-only-kall03 er eksplisitt godkjent og utført én gang; HTTP400 INVALID_ARGUMENT og ingen akseptert Summary. Feilen navngir fortsatt ikke en bestemt parameter. Godkjenningen er brukt,03 er permanent og løperen kan ikke gjenta den.
 - Totalt3/4 kallplasser er brukt,1 gjenstår. Eventuell videre kjøring krever konkret ny godkjenning etter lokal feilavklaring og eksplisitt kostavstemming; ingen retry nå. Modellen og samletUSD1.50 er uendret. Ingen liveaksept/kvalitet/frys eller Story4.8-fullføring påstås.
