@@ -1,9 +1,100 @@
-# Authorised T1 operator pilot
+# T1 operator pilot: one prepared Summary retry
 
 `run_t1_pilot.py` defaults to a fixed offline status with zero private reads,
 credential access or sends. Normal application startup remains disabled for live
-generation. This runner is restricted to the approved six-page T1 source, Summary
-nb/brief → Quiz nb → Flashcards nb. No retry or repair is authorised.
+generation. The existing three-function authority cannot be reused after the failed
+Summary and schema repair. The new path prepares only Summary nb/brief on the
+approved six-page source; execution still requires separate concrete owner approval.
+
+The owner-reported last-month Activity (spend 0, requests 0, tokens 0, balance 5)
+was already used in an explicit audited `Budget.reconcile`: known 0 / held 0.35
+became known 0 / held 0. Preserve the private before/after evidence. This is operator
+reconciliation, not provider-reported `usage.cost`; neither HTTP 400 nor missing
+usage releases a hold. Do not repeat reconciliation or reduce known spending.
+
+1. Preserve the original authority, failed request/response/transport evidence and
+   permanent claims 01/02 in their current ignored private directory. Two call
+   slots remain. Do not create another ledger or pilot directory.
+2. Finish mandatory implementation review before creating a fresh exclusive 0600
+   binding packet. Keep `status: prepared-not-execution-authorised`,
+   `execution_authorized: false`, configuration `enabled: false`, call 03,
+   `max_new_calls: 1`, nb/brief, reserve 350000000 and pilot ceiling 1500000000.
+   Refresh the exact source, request/schema, configuration, conservative estimate,
+   implementation/protocol/lock hashes, reviewed map, current ledger inventory,
+   reconciliation reference and original claim hashes. Add immutable
+   `previous_authority_reference` (original reviewed authority supplies individually
+   referenced facts only) and a new passing `implementation_review` reference.
+   Preserve the previous prepared packet; never overwrite reviewed evidence.
+   The final disabled configuration uses `revision: APPROVAL_SHA256` (the exact
+   frozen approved intent hash), `parameter_revision: <current schema_sha256>`,
+   `policy_revision: <SHA256 of the exact existing owner-policy-confirmation.json>`,
+   and `account_revision: <reconciliation_reference.sha256>`. Preserve the approved
+   model/service/upstream and `synthetic: false`. Recompute its fingerprint and
+   prepared estimate with `enabled: false`; the separate execution binding is
+   derived by changing only `enabled` to true.
+
+   `implementation_review.reference` must point to a structured current review
+   record with `status: pass`, `scope: single-summary-retry`, a nonempty `reviewer`,
+   and exact `implementation_hashes`, `material_sha256`, `body_sha256`,
+   `schema_sha256`, `configuration_sha256` matching the final packet (the disabled
+   prepared configuration). Create this record only after mandatory review. A
+   hash-matching arbitrary file or old passing review cannot satisfy this gate.
+
+   Add `reconciliation_intent_reference` and `reconciliation_before_reference`,
+   each the usual private `{path, sha256}` reference. The completed audit must bind
+   those hashes with `intent_sha256`/`before_sha256`, and its `after_sha256` must
+   match the current sole ledger inventory hash. Require completed status
+   `manually-reconciled`, exact zero `after_state`, `claims_unchanged: true`,
+   `new_calls: 0`, `future_calls_authorized: false`. The preserved raw before ledger
+   and intent `before_state` must both be version1/known0/held[350000000]. Intent
+   status is `operator-reconciliation-intent`; it retains nonempty `basis`,
+   `source`, `activity_period`, `scope`, exact original `claims`, `before_sha256`,
+   `requested_after` version1/known0/held[], `total_spend_usd: "0.00"`, `requests: 0`,
+   `token_volume: 0`, `balance_usd: "5.00"`, `not_assumed_from_http_status: true`,
+   `provider_usage_cost_in_failed_response: null`, `future_calls_authorized: false`.
+   These checks consume the existing audit without reconciling again. Activity's
+   requests0 does not change the two consumed permanent call slots.
+
+   The reviewed map must still bind the exact source, five unique nonempty core
+   IDs and point membership. `retained_source_reference` must bind the exact
+   snapshot `{source_sha256, pages: [{physical_page, text}], spans:
+   [{physical_page, start, end}]}`. Both dry preparation and the live preloader
+   reconstruct the source and compare that full snapshot, not merely its hash.
+3. Revalidate the exact private body with the existing offline Google diagnostic.
+   Check locally using `run_t1_pilot.py --summary-retry <private-binding.json>
+   --material <private-T1-live-pilot.pdf>`. This invokes normal PDF/source policy,
+   checks six pages, rebuilds only Summary and checks exact body/schema/estimate,
+   current code/runtime, claim and reconciliation bindings. It reads no credential
+   value, changes no accounting and sends nothing. Success reports prepared,
+   execution disabled, zero calls and two remaining slots.
+4. Obtain a later owner decision on that concrete reviewed packet. A separate
+   private approval must explicitly contain `execution_authorized: true`, `owner`,
+   `current_acknowledgement: true`, `prepared_binding_sha256` of the exact packet,
+   `configuration_sha256` of its configuration with only `enabled` changed to true,
+   `call_number: 3`, `max_new_calls: 1`, and `function: summary`. The packet hash
+   transitively binds exact body, source, code, schema, ledger and predecessors.
+   No earlier approval or CLI flag supplies this decision.
+5. Only after that decision, an owner may choose to invoke the same command with
+   `--live-approved --execution-approval <private-approval.json>`. This documented
+   command is not permission. Missing or mismatching approval fails before the
+   backend credential loader. Source/packet, current acknowledgement, preflight,
+   ledger, runtime and key-file metadata are rechecked before loading.
+
+Future approved execution reserves a fresh US$0.35 under the unchanged US$5
+lifetime cap, 8192 output ceiling and approved price/estimate controls. It creates
+and fsyncs claim03 exclusively before the single Summary dispatch. Any existing03,
+changed binding, unknown hold, failed send, crash or failed rubric stops execution;
+claims survive failure and prohibit replay. Preserve full private output/error
+and accounting evidence. No automatic retry, fallback, Quiz or cards follows.
+Unknown charges retain their hold. After call03 only call04 may remain; no
+permission for call04 is provided here. Successful Summary review reports
+`summary-only-reviewed-pilot-incomplete`, never completion of Story4.8, the full
+pilot or live quality acceptance based on local tests.
+
+## Historical three-function authority format
+
+The following documents the original runner controls. Its authority is retained
+as evidence and cannot pass the legacy guard while claim02 exists.
 
 Before live invocation, complete the mandatory implementation reviews. Keep the
 authority JSON and all referenced evidence in the existing ignored private pilot

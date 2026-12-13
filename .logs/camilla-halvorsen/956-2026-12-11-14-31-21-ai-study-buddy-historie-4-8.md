@@ -200,7 +200,7 @@ og lokale data ble lest. Ingen push; én lokal commit med denne sesjonsloggen.
 - Faktisk vellykket pilot, kilde-/kvalitets-/built-UI-praksiskontroll, kalibrering/frys og øvrige original-T1/T2/T3-tillatelser/kart/fullmatrix/SM-6, tidligere plattform-/oppryddingsbevis og samlet manuell Epic4-review gjenstår.
 
 
-## 2026-12-13 kl. 20:44 — Camilla Halvorsen
+## 2026-12-13 kl. 21:20 — Camilla Halvorsen
 
 ### Oppgave
 Prioritere4.8 med en avgrenset lokal kontroll av gjeldende serialisert Summary-
@@ -243,7 +243,115 @@ private kilde-/resultat-/konto-/nøkkel-/hovedboklesinger, regnskaps-/holdendrin
 providerkall eller push. Kun denne loggen og issues oppdateres; eksisterende
 resultatkontrakter og historiske digester beholdes.
 
+#### Eierobservert Activity-avstemming og ny lokal Summary-binding
+
+Camilla rapporterer OpenRouter Activity siste måned: Total spendUSD0.00,
+Requests0, Token volume0 og fortsattUSD5.00 saldo. Ny instruks gjelder avstemming,
+oppdaterte bindinger og klargjøring av ett Summary-forsøk, ikke faktisk sending.
+Rapporten er lagret som eierobservasjon; ingen ny konto-/usage-API ble kalt.
+
+Kontrollert nøyaktig én prosjekt-hovedbok: version1, known0, held[350000000].
+Ingen pilot.owner fantes; Budget oppnådde eksisterende eksklusive eierskapslås.
+Markørene01/02 fantes. Privat owner-only førkopi og avstemmingsintensjon ble
+fsynced før eksisterende Budget.reconcile(0,[],verified=True) ble brukt. Etterpå
+known0/held[]; privat fullføringskvittering binder før-/etterhash og eiergrunnlag.
+Ingen manuell budgetsletting, nullstilling av kjente kostnader, automatisk
+HTTP400-baserte antakelser eller sletting av claims. Begge claim-hashene er
+uendret. Beløpet er manuelt avstemt fra kontosnapshotet, ikke en påstått
+usage.cost-verdi fra den gamle feilresponsen. Fremtidige beløpsendringer må fortsatt
+avstemmes; ingen automatisk frigivelsesregel er innført. Eksisterende syntetiske
+reconciliation-regresjon bestod1/1 (62 andre tester ble ikke kjørt).
+
+Hashen av den godkjente T1-live-pilot.pdf matcher fast materialbinding. Eksisterende
+private seks-siders retained-source-snapshot er lest lokalt; ny scope har nøyaktig
+samme eligibleSpans. Ny privat Summary nb/brief-kropp er laget med rettet serializer,
+samme modell/rute,8192 output og ny komplett body/schema/config/code/lock/protokoll/
+map/ledger/claim-binding. Kun .env-filmetadata ble sammenlignet med tidligere
+kontinuitetsbinding; selve nøkkelverdien ble ikke åpnet. Konfigurasjonen er disabled,
+execution_authorizedfalse og ingen ny kallmarkør er opprettet.
+
+Ny body-SHA256:e3376c130e1bb5b462d69863f36ef2403518dcaa893a2b2726a853c681caadee.
+Schema-SHA256:de2329ac0e2bd75aeaa1f87672db558973c25d2f1a2e24bcfb38bcb43afbac49.
+Privat draftbinding-SHA256:aac7fe742fd73a32c4e5882740d9da515c824055e5b9b395e5cec5301be268f6.
+Estimat190112 input +8192 output, innenfor250000 input/1048576 kontekst. Uendret
+konservativ kostkonvoluttUSD0.3350528 og planlagt ny reservasjonUSD0.35; samlet
+pilotgrenseUSD1.50 og prosjektetsUSD5-lifetime/no-reset beholdes. Foreslått neste
+kall er03, kun Summary, ett nytt kall uten automatiske gjentakelser.2 kall gjenstår
+før dette; dersom03 sendes, gjenstår bare04. Ingen Quiz/Flashcards er klargjort for
+automatisk videreføring. Eksakt privat body-hash og tilhørende native Google
+GenerateContentConfig/streng VERTEX_AI-konvertering bestod offline. Ingen Client,
+nøkkelverdi, nettverks-/providerforespørsel eller rå PDF-tekst er skrevet i chat/logg.
+Alle fire test-PDF-er, .env og pilot-private katalog er ignorert og ikke Git-sporet.
+
+En konkret programport gjenstår: gammel load_authority/compose avviser enhver
+eksisterende genereringsmarkør, ClaimedAdapter starter på02 og run_session går
+alle tre funksjoner. Disse kontrollene er ikke omgått eller monkeypatched for
+livebruk. Ny [Summary-only retry-spec](../../_bmad-output/implementation-artifacts/spec-4-8-prepare-one-summary-retry.md)
+er draft ved påkrevd BMAD Checkpoint1.1519 tokens talt lokalt med eksisterende
+cache/nettverk sperret; ingen token-API eller modellbytte. Ingen intensjonsgap,
+men ny operatørmyndighet over permanent-kall/accounting/body må implementeres og
+reviewes før endelige kode-/konfigurasjonsbindinger og senere konkret livegodkjenning.
+Dette er ikke et enkelt mekanisk schemafelt og derfor dispatch, ikke oneshot.
+Ingen nye underagenter, omfattende undersøkelser eller produktendringer startet.
+Kun spec/sprint/logg/issues committes; privat regnskaps-/bindingsevidens forblir
+utenfor Git. Ingen push, ekte API-kall eller Story4.8-fullføring.
+
+#### Godkjent implementering og sluttkontroll av Summary-only retry
+
+Camilla godkjente den konkrete spesifikasjonen og ba om fortsettelse. BMAD rendret
+én gang denne fortsettelsen; frossen intensjon re-lest, hash bevart, implementering
+startet på lokalt checkpoint4db7c0010acf03ece654cd4c0551fc84044ff516. Én påkrevd
+implementeringsagent og tre påkrevde reviewlag brukt; ingen utforskende delegasjon.
+
+Ny separat retry-loader bevarer gammel authority og sperrer legacy-pilot med02.
+Default er fortsatt offline uten private lesinger. Eksplisitt retry-drypath validerer
+aktuell kropp, ferskt faktisk PDF-uttrekk/pages/spans, seks-siders map, godkjent
+konfigurasjonsproveniens, aktuelle kode-/lockhashverdier, strukturert review og full
+før-/intent-/etter-avstemmingskjede. Ny faktisk execution_approval må senere bindes
+til endelig pakke, enabled-konfigurasjon, owner/ack, Summary, kall03 og max1.
+Den valideres og hashes fra samme bytebuffer; revalidering skjer før loader.
+Kun denne veien bruker eksklusiv/fsynced03 og stopper etter Summary/review, aldri
+Quiz/cards. Ny ukjent kostnad, avbrudd eller krasj beholder reservasjon/markører.
+
+Alle ti reviewfunn er individuelt triagert og rettet: godkjenningsbuffer, konfigurasjons-
+proveniens, aktuelt implementeringsreview, ekte avstemmingskjede, pilotmap-semantikk,
+faktisk retained-source, komplett CLI-drykjede og krasjgrenser; overlappende funn
+beholdt separat i spec. Ingen utsatt. Frossen intent794d38b64ce8c12a7ab3c17ae757191044eba05ba1300588c17c343dd21081c8 er uendret.
+
+Root sluttkontrollerte274 fokuserte pilot/preflight/provider-schema-tester: bestått
+på6,20s. Eksisterende offisielle Google SDK3.7.0 native/strict-diagnostikk bestod
+alle tre schemaer uten Client/API. Ingen bred app/browser/container-suite gjentatt.
+Negative/positive matriser dekker endrede body/code/konto/prior claims, manglende
+approval, én syntetisk Summary, ingen videreføring, ukjent kostnad og faktisk
+prosesskrasj før/etter03/dispatch med konservative beløp. Testdata er kun eide
+syntetiske materialer/beløp/transporter; ingen ekte konto/nøkkel/hovedbok i tester.
+
+Etter review ble ny privat0600 pakke og aktuelt strukturert review opprettet;
+gamle pakker/authority/feilbevis er bevart. Ny config har enabledfalse, revision fra
+opprinnelig godkjent intent, parameter_revision fra eksakt schema og policy/account
+fra faktiske bevis. Begge nye auditref-feltene er bundet til uendrede før-/etter-
+kvitteringer. Faktisk seks-siders T1-CLI-drykjøring bestod med credential-loader og
+utgående nettverk eksplisitt sperret: prepared-not-execution-authorised, calls0,
+livefalse, remaining2. Den ferske parser-/scope-/kroppslikheten er nå kontrollert,
+ikke antatt fra forrige uttrekk. Nøkkelverdi ble aldri åpnet. Deretter bekreftet root
+uendret faktisk ledgerinventar/claims01/02, known0/held0, ingen03/pilot.owner.
+Ingen ny avstemming eller ekte regnskapsendring i denne implementeringsfortsettelsen.
+
+Endelig privat pakke-SHA256:
+768b49c4f2cd6ad1087b67ff735fd40fd7f6007cb28c788aed933898bb736986.
+Body-SHA256 er fortsatt
+e3376c130e1bb5b462d69863f36ef2403518dcaa893a2b2726a853c681caadee.
+Fremtidig enabled-config-SHA256:
+d7806b084d381b8faeb47b2bb07d10de4ffca9649e061f7fd3eb3c7f702b34ce.
+Eksakt privat body ble validert igjen med native Google GenerateContentConfig og
+streng Vertex-schemakonvertering; samme modell,8192 output og190112 estimert input.
+Ingen execution_approval er opprettet. Ett nytt kall vil fortsatt trenge eksplisitt
+senere eiergodkjenning og ferskUSD0.35-reservasjon innenUS$1.50; nå2 ledige slots,
+etter03 bare04. Ingen eksterne API-kall, modelbytte, ekte kost/reset, produkt-/UI-
+endring, Dockerbygg eller push. Lokal klargjøringsspec er done, kanonisk4.8 ufullført.
+Checkpointet samles med implementering og logg i én lokal commit for dette inkrementet.
+
 ### Åpne punkter
-- Camilla/operator må avstemme faktisk belastning i OpenRouter Activity for det feilede forsøket mot historiskUS$0.35-hold. Ingen automatisk frigivelse/reset eller ny konto-API-kontroll.
-- Før liveforsøk må nye eksakte T1-body/schema/kodebindinger og aktuell autoritet gjenetableres; gamle bevis fra før wire-rettingen er ugyldige. Syntetisk formatkontroll erstatter ikke disse bindingene.
+- Activity-avstemming er manuelt fullført etter Camillas rapport13.desember: knownUSD0/heldUSD0, privat før-/etterbevis og claims01/02 bevart. Dette er ingen automatisk reset/holdfrigivelse for fremtidige forsøk.
+- Summary-only-kjøringsvei er implementert, reviewet og lokalt verifisert med endelig privat binding. Separat konkret eiergodkjenning av faktisk kall03 gjenstår; ingen execution_approval finnes. Eksisterende legacy-authority er bevart og ikke gjenbrukbar.
 - Nytt liveforsøk krever konkret godkjenning.2/4 kall er sist rapportert brukt og2 gjenstår, mens fersk Summary+Quiz+Flashcards trenger3. Modellen og samletUS$1.50-ramme er ikke endret. Ingen liveaksept/kvalitet/frys eller Story4.8-fullføring påstås.

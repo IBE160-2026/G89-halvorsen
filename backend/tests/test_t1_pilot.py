@@ -423,3 +423,385 @@ def test_runtime_version_mismatch_rejected_offline(monkeypatch):
     monkeypatch.setattr(pilot.importlib.metadata, 'version', lambda name: '0.0.0' if name == 'packaging' else original(name))
     with pytest.raises(pilot.PilotBlocked, match='runtime-lock'):
         pilot.verify_runtime(pilot.ROOT)
+
+
+def refresh_retry_review(private, packet):
+    """Owned synthetic review record; never used for real implementation review."""
+    value = {'status':'pass','scope':'single-summary-retry','reviewer':'owned-synthetic-reviewer',
+        'implementation_hashes':packet['implementation_hashes'],'material_sha256':pilot.MATERIAL_SHA256,
+        'body_sha256':packet['request_reference']['sha256'],'schema_sha256':packet['schema_sha256'],
+        'configuration_sha256':packet['configuration_sha256']}
+    name = f'synthetic-review-{len(list(private.glob("synthetic-review-*.json")))}.json'
+    packet['implementation_review'] = {'status':'pass','reference':{'path':name,'sha256':pilot.record(private,name,value)}}
+
+
+def retry_authority(tmp_path, monkeypatch):
+    from backend.app.budget import Budget
+    root, private, authority, manifest = synthetic_authority(tmp_path, monkeypatch)
+    (root / 'evaluation/epic-4').mkdir(parents=True)
+    for name in ('run_t1_pilot.py', 'protocol.md'):
+        (root / 'evaluation/epic-4' / name).write_bytes((pilot.ROOT / 'evaluation/epic-4' / name).read_bytes())
+    material = private / 'T1-live-pilot.pdf'
+    import io
+    from pypdf import PdfReader, PdfWriter
+    from backend.tests.test_preparation_sessions import owned_pdf
+    from backend.app.pdf_ipc import PdfResult, PhysicalPage
+    from backend.app.source_policy import assess_source
+    writer, output = PdfWriter(), io.BytesIO()
+    page = PdfReader(io.BytesIO(owned_pdf())).pages[0]
+    for _ in range(6): writer.add_page(page)
+    writer.write(output)
+    material.write_bytes(output.getvalue()); material.chmod(0o600)
+    scope = asyncio.run(assess_source(PdfResult('a'*43, 'b'*43,
+        tuple(PhysicalPage(i+1, page.extract_text()) for i in range(6))))).scope
+    monkeypatch.setattr(pilot, 'MATERIAL_SHA256', p.digest(material.read_bytes()))
+    manifest['material_sha256'] = pilot.MATERIAL_SHA256
+    map_path = private / manifest['pilot_map']['reference']['path']
+    mapped = json.loads(map_path.read_bytes()); mapped['source_sha256'] = pilot.MATERIAL_SHA256
+    map_path.write_bytes(p.canonical(mapped)); manifest['pilot_map']['reference']['sha256'] = p.digest(map_path.read_bytes())
+    authority.write_bytes(p.canonical(manifest))
+    pilot.record(private, 'api-call-02.claim', {'failed_synthetic_call': True})
+    directory = private / 'numeric'; directory.mkdir(mode=0o700)
+    with Budget(directory, initial_known=0, initial_held=[], verified=True): pass
+    claims = {f'api-call-0{i}.claim': p.digest((private / f'api-call-0{i}.claim').read_bytes()) for i in (1,2)}
+    before_raw = p.canonical({'version':1,'known':0,'held':[350000000]})
+    before = {'path':'audit-before-ledger.json','sha256':pilot.record_raw(private,'audit-before-ledger.json',before_raw)}
+    intent = {'status':'operator-reconciliation-intent','basis':'Owned report','source':'Owned Activity',
+        'activity_period':'Last month','scope':'Owned project','total_spend_usd':'0.00','requests':0,'token_volume':0,'balance_usd':'5.00',
+        'before_sha256':before['sha256'],'before_state':json.loads(before_raw),'claims':claims,
+        'requested_after':{'version':1,'known':0,'held':[]},'not_assumed_from_http_status':True,
+        'provider_usage_cost_in_failed_response':None,'future_calls_authorized':False}
+    intent_ref = {'path':'audit-intent.json','sha256':pilot.record(private,'audit-intent.json',intent)}
+    complete = {'status':'manually-reconciled','intent_sha256':intent_ref['sha256'],'before_sha256':before['sha256'],
+        'after_sha256':next(iter(pilot.inventory(root).values())),'after_state':intent['requested_after'],
+        'claims_unchanged':True,'new_calls':0,'future_calls_authorized':False}
+    rec = {'path':'audit-complete.json','sha256':pilot.record(private,'audit-complete.json',complete)}
+    schema = plan().schema_sha256
+    config = replace(configuration(), enabled=False, synthetic=False, account_revision=rec['sha256'],
+        revision=pilot.APPROVAL_SHA256, parameter_revision=schema,
+        policy_revision=p.digest((private / 'owner-policy-confirmation.json').read_bytes()))
+    request = p.build(scope, 'summary', 'nb', 'brief', config, admitted_at=0, deadline=120)
+    packet = {'status': 'prepared-not-execution-authorised', 'execution_authorized': False,
+        'next_call_number': 3, 'max_new_calls': 1, 'calls_used_before': 2, 'calls_remaining_before': 2,
+        'function': 'summary', 'language': 'nb', 'detail': 'brief', 'material_sha256': pilot.MATERIAL_SHA256,
+        'pilot_ceiling_nanodollars': 1_500_000_000, 'reservation_nanodollars': 350_000_000,
+        'no_automatic_retries': True, 'configuration': config.__dict__, 'configuration_sha256': config.fingerprint,
+        'schema_sha256': request.schema_sha256, 'estimated_count': pilot.asdict(p.estimated_count(request, config, pilot.APPROVAL_SHA256)),
+        'conservative_bound_nanodollars': 335_052_800,
+        'request_reference': {'path': 'request.json', 'sha256': pilot.record_raw(private, 'request.json', request.body)},
+        'retained_source_reference': {'path': 'source.json', 'sha256': pilot.record(private, 'source.json', pilot.source_snapshot(scope))},
+        'previous_authority_reference': {'path': authority.name, 'sha256': p.digest(authority.read_bytes())},
+        'implementation_review': manifest['implementation_review'], 'implementation_hashes': pilot.implementation_hashes(root),
+        'credential_continuity': manifest['credential_continuity'], 'pilot_map': manifest['pilot_map'],
+        'reconciliation_reference': rec, 'reconciliation_intent_reference': intent_ref,
+        'reconciliation_before_reference': before, 'ledger_inventory': pilot.inventory(root),
+        'prior_claims': {f'api-call-0{i}.claim': p.digest((private / f'api-call-0{i}.claim').read_bytes()) for i in (1,2)}}
+    refresh_retry_review(private, packet)
+    path = private / 'retry.json'; pilot.record(private, path.name, packet)
+    return root, private, material, path, packet, replace(config, enabled=True), request
+
+
+@pytest.mark.parametrize('change', ['none','claim','third','ledger','hold','code','previous','request','source','metadata','review','enabled'])
+def test_retry_prepared_packet_is_offline_and_immutable(tmp_path, monkeypatch, change):
+    root, private, material, path, packet, config, request = retry_authority(tmp_path, monkeypatch)
+    monkeypatch.setattr(pilot, 'service_from_env_file', lambda: pytest.fail('loader forbidden'))
+    if change == 'claim': (private / 'api-call-02.claim').write_text('{}')
+    if change == 'third': pilot.record(private, 'api-call-03.claim', {})
+    if change in ('ledger','hold'):
+        ledger = root / next(iter(packet['ledger_inventory']))
+        ledger.write_text(json.dumps({'version':1,'known':1 if change == 'ledger' else 0,'held':[350000000] if change == 'hold' else []}))
+    if change == 'code': (root / 'backend/app/changed.py').write_text('# changed')
+    if change == 'previous': (private / 'authority.json').write_text('{}')
+    if change == 'request': (private / 'request.json').write_text('{}')
+    if change == 'source': material.write_text('Changed owned synthetic material')
+    if change == 'metadata': (root / '.env').write_text('SYNTHETIC_ONLY=changed')
+    if change == 'review': packet['implementation_review'] = {'status':'pending'}; path.write_bytes(p.canonical(packet))
+    if change == 'enabled': packet['configuration']['enabled'] = True; path.write_bytes(p.canonical(packet))
+    if change == 'none':
+        value, digest, enabled, facts = pilot.load_retry_authority(path, root=root, private=private, material=material)
+        assert not value['execution_authorized'] and enabled.enabled
+        assert digest == p.digest(path.read_bytes()) and len(facts) == len(p.FACTS)
+        pilot.check_retry_plan(replace(request, configuration_sha256=enabled.fingerprint), enabled, value)
+    else:
+        with pytest.raises(pilot.PilotBlocked):
+            pilot.load_retry_authority(path, root=root, private=private, material=material)
+
+
+def test_retry_pending_approval_fails_before_loader_and_accounting(tmp_path, monkeypatch):
+    monkeypatch.setattr(pilot, 'service_from_env_file', lambda: pytest.fail('loader forbidden'))
+    with pytest.raises(pilot.PilotBlocked, match='execution-approval-required'):
+        asyncio.run(pilot.compose(None, tmp_path, {}, configuration(), (), 'prepared', live=True, retry_packet={}))
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize('change', ['none','body','schema','estimate','configuration'])
+def test_retry_exact_request_binding(tmp_path, monkeypatch, change):
+    _, _, _, _, packet, config, request = retry_authority(tmp_path, monkeypatch)
+    request = replace(request, configuration_sha256=config.fingerprint)
+    if change == 'body': request = replace(request, body=request.body + b' ')
+    if change == 'schema': request = replace(request, schema_sha256='changed')
+    if change == 'estimate': packet['estimated_count']['input_tokens'] += 1
+    if change == 'configuration': config = replace(config, policy_revision='changed')
+    if change == 'none': pilot.check_retry_plan(request, config, packet)
+    else:
+        with pytest.raises(pilot.PilotBlocked, match='prepared-request'):
+            pilot.check_retry_plan(request, config, packet)
+
+
+@pytest.mark.parametrize('change', ['none','pending','packet','configuration','call','scope','ack'])
+def test_future_retry_approval_is_separate_and_exact(tmp_path, change):
+    config = configuration()
+    value = {'execution_authorized':True,'prepared_binding_sha256':'prepared','configuration_sha256':config.fingerprint,
+        'call_number':3,'max_new_calls':1,'function':'summary','owner':'synthetic-owner','current_acknowledgement':True}
+    if change != 'none':
+        key = {'pending':'execution_authorized','packet':'prepared_binding_sha256','configuration':'configuration_sha256','call':'call_number','scope':'function','ack':'current_acknowledgement'}[change]
+        value[key] = False if change in ('pending','ack') else 'changed'
+    path = tmp_path / 'approval.json'; pilot.record(tmp_path, path.name, value)
+    if change == 'none': assert pilot.require_retry_approval(path, 'prepared', config)
+    else:
+        with pytest.raises(pilot.PilotBlocked, match='execution-approval-required'):
+            pilot.require_retry_approval(path, 'prepared', config)
+
+
+@pytest.mark.parametrize('failure', ['none','unknown-cost','timeout','existing03','rejected'])
+def test_one_summary_retry_keeps_predecessors_and_never_continues(tmp_path, failure):
+    calls = []
+    for i in (1,2): pilot.record(tmp_path, f'api-call-0{i}.claim', {'synthetic_prior':i})
+    old = {i: (tmp_path / f'api-call-0{i}.claim').read_bytes() for i in (1,2)}
+    if failure == 'existing03': pilot.record(tmp_path, 'api-call-03.claim', {'crashed':True})
+    def handler(request):
+        assert (tmp_path / 'api-call-03.claim').is_file()
+        calls.append('summary')
+        if failure == 'timeout': raise httpx.ReadTimeout('owned synthetic timeout')
+        value = candidate()
+        if failure == 'rejected': value['blocks'][1]['references'][0]['excerpt'] = 'Unsupported quotation'
+        return response(envelope(value, None if failure == 'unknown-cost' else '0.001'))
+    async def scenario():
+        store, reg, workspace, budget = await setup(tmp_path, handler)
+        service = store._generation_service
+        service.evidence = lambda request: estimate(request)
+        class BoundRetry(pilot.ClaimedAdapter):
+            async def dispatch(self, request, config, receipt, **kwargs):
+                # Fixture binds to this actual owned source/configuration body.
+                prepared = replace(config, enabled=False)
+                bound = replace(request, configuration_sha256=prepared.fingerprint)
+                self.retry_packet = {'request_reference':{'sha256':p.digest(request.body)}, 'schema_sha256':request.schema_sha256,
+                    'estimated_count':pilot.asdict(p.estimated_count(bound, prepared, pilot.APPROVAL_SHA256))}
+                return await super().dispatch(request, config, receipt, **kwargs)
+        service.adapter = BoundRetry(service.adapter, tmp_path, 'explicit-synthetic-approval', 'retry', retry_packet={})
+        try:
+            if failure == 'none':
+                result = await pilot.run_session(store, reg, workspace, tmp_path, 'retry', reviewer=reviewed, summary_only=True)
+                assert result['generation_calls'] == 1 and result['remaining_call_slots'] == 1
+                assert result['status'] == 'summary-only-reviewed-pilot-incomplete'
+            else:
+                with pytest.raises(pilot.PilotBlocked):
+                    await pilot.run_session(store, reg, workspace, tmp_path, 'retry', reviewer=reviewed, summary_only=True)
+            assert workspace.quiz is workspace.flashcards is None
+            assert calls == ([] if failure == 'existing03' else ['summary'])
+            assert bool(budget.snapshot['held']) == (failure in ('unknown-cost','timeout'))
+            for i in (1,2): assert (tmp_path / f'api-call-0{i}.claim').read_bytes() == old[i]
+            assert not (tmp_path / 'api-call-04.claim').exists()
+        finally:
+            await store.shutdown(); budget.close()
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize('failure', ['none','missing-approval','changed-body','existing03','changed-ledger','retained-source'])
+def test_full_owned_retry_composition_prepares_then_requires_exact_approval(tmp_path, monkeypatch, failure):
+    from backend.app.generation import Service, HTTPXAdapter
+    root, private, material, path, packet, config, prepared_request = retry_authority(tmp_path, monkeypatch)
+    monkeypatch.setattr(pilot, 'ROOT', root)
+    config = replace(config, synthetic=True)
+    facts = tuple((name,'confirmed',p.PILOT_ESTIMATE_METHOD if name == 'count-method' else 'fixture') for name in sorted(p.FACTS))
+    prepared = replace(config, enabled=False)
+    request = replace(prepared_request, configuration_sha256=prepared.fingerprint)
+    packet['configuration'] = prepared.__dict__
+    packet['configuration_sha256'] = prepared.fingerprint
+    packet['estimated_count'] = pilot.asdict(p.estimated_count(request,prepared,pilot.APPROVAL_SHA256))
+    refresh_retry_review(private, packet)
+    monkeypatch.setattr(pilot, 'service_from_env_file', lambda: pytest.fail('dry credential loading forbidden'))
+    asyncio.run(pilot.check_prepared_source(material, private, packet, config, facts))
+    assert not (private / 'api-call-03.claim').exists()
+    if failure == 'changed-body': packet['request_reference']['sha256'] = 'wrong'
+    if failure == 'retained-source':
+        ref = packet['retained_source_reference']; file = private / ref['path']
+        value = json.loads(file.read_bytes()); value['spans'][0]['end'] -= 1
+        file.write_bytes(p.canonical(value)); ref['sha256'] = p.digest(file.read_bytes())
+    path.write_bytes(p.canonical(packet)); digest = p.digest(path.read_bytes())
+    approval = private / 'execution-approval.json'
+    pilot.record(private, approval.name, {'execution_authorized':True,'prepared_binding_sha256':digest,
+        'configuration_sha256':config.fingerprint,'call_number':3,'max_new_calls':1,'function':'summary',
+        'owner':'synthetic-owner','current_acknowledgement':True})
+    if failure == 'existing03': pilot.record(private, 'api-call-03.claim', {'crashed':True})
+    if failure == 'changed-ledger':
+        (root / next(iter(packet['ledger_inventory']))).write_text('{"version":1,"known":0,"held":[350000000]}')
+    calls, loaders = [], []
+    def handler(request):
+        calls.append(json.loads(request.content)['response_format']['json_schema']['name'])
+        assert (private / 'api-call-03.claim').exists()
+        return response(envelope(candidate(refs=[{'physicalPage':1,'excerpt':'Owned useful text.'}])))
+    def loader():
+        loaders.append(True)
+        return Service(adapter=HTTPXAdapter(httpx.MockTransport(handler)))
+    monkeypatch.setattr(pilot, 'service_from_env_file', loader)
+    async def review(directory, run, function, artifact_hash, **kwargs):
+        return pilot.record(directory, f'{run}-synthetic-review.json', {'artifact':artifact_hash})
+    monkeypatch.setattr(pilot, 'wait_assessment', review)
+    manifest = {'reconciliation':{'inventory':packet['ledger_inventory']},'credential_continuity':packet['credential_continuity'],'pilot_map':packet['pilot_map']}
+    async def scenario():
+        kwargs = {'live':True,'retry_packet':packet,'execution_approval':None if failure == 'missing-approval' else approval,'retry_path':path}
+        if failure == 'none':
+            result = await pilot.compose(material,private,manifest,config,facts,digest,**kwargs)
+            assert result['generation_calls'] == 1 and result['status'] == 'summary-only-reviewed-pilot-incomplete'
+            assert calls == ['summary'] and loaders == [True]
+        else:
+            with pytest.raises(pilot.PilotBlocked):
+                await pilot.compose(material,private,manifest,config,facts,digest,**kwargs)
+            assert calls == loaders == []
+    asyncio.run(scenario())
+
+
+def test_execution_approval_hashes_the_one_validated_buffer(tmp_path, monkeypatch):
+    config = configuration()
+    raw = p.canonical({'execution_authorized':True,'prepared_binding_sha256':'prepared',
+        'configuration_sha256':config.fingerprint,'call_number':3,'max_new_calls':1,'function':'summary',
+        'owner':'synthetic-owner','current_acknowledgement':True})
+    reads = []
+    def read(_):
+        reads.append(True)
+        return raw if len(reads) == 1 else b'{}'
+    monkeypatch.setattr(pilot, 'read_private', read)
+    assert pilot.require_retry_approval(tmp_path / 'approval.json', 'prepared', config) == p.digest(raw)
+    assert reads == [True]
+
+
+@pytest.mark.parametrize('field', ['revision','parameter_revision','policy_revision'])
+def test_retry_configuration_rejects_refingerprinted_unapproved_provenance(tmp_path, monkeypatch, field):
+    root, private, material, path, packet, config, request = retry_authority(tmp_path, monkeypatch)
+    prepared = replace(config, enabled=False, **{field:'unapproved'})
+    packet['configuration'] = prepared.__dict__; packet['configuration_sha256'] = prepared.fingerprint
+    packet['estimated_count'] = pilot.asdict(p.estimated_count(replace(request,configuration_sha256=prepared.fingerprint),prepared,pilot.APPROVAL_SHA256))
+    refresh_retry_review(private, packet); path.write_bytes(p.canonical(packet))
+    with pytest.raises(pilot.PilotBlocked, match='configuration'):
+        pilot.load_retry_authority(path, root=root, private=private, material=material)
+
+
+@pytest.mark.parametrize('field', ['implementation_hashes','body_sha256','schema_sha256','configuration_sha256','scope'])
+def test_retry_review_must_describe_this_implementation_and_request(tmp_path, monkeypatch, field):
+    root, private, material, path, packet, *_ = retry_authority(tmp_path, monkeypatch)
+    ref = packet['implementation_review']['reference']; file = private / ref['path']
+    review = json.loads(file.read_bytes()); review[field] = {} if field == 'implementation_hashes' else 'wrong'
+    file.write_bytes(p.canonical(review)); ref['sha256'] = p.digest(file.read_bytes()); path.write_bytes(p.canonical(packet))
+    with pytest.raises(pilot.PilotBlocked, match='implementation-review'):
+        pilot.load_retry_authority(path, root=root, private=private, material=material)
+
+
+@pytest.mark.parametrize('field', ['status','before_state','claims','requested_after','total_spend_usd','requests','token_volume','balance_usd','not_assumed_from_http_status','future_calls_authorized'])
+def test_retry_reconciliation_requires_the_completed_operator_intent(tmp_path, monkeypatch, field):
+    root, private, material, path, packet, *_ = retry_authority(tmp_path, monkeypatch)
+    ref = packet['reconciliation_intent_reference']; file = private / ref['path']
+    intent = json.loads(file.read_bytes()); intent[field] = 'wrong'
+    file.write_bytes(p.canonical(intent)); ref['sha256'] = p.digest(file.read_bytes())
+    complete_ref = packet['reconciliation_reference']; file = private / complete_ref['path']
+    complete = json.loads(file.read_bytes()); complete['intent_sha256'] = ref['sha256']
+    file.write_bytes(p.canonical(complete)); complete_ref['sha256'] = p.digest(file.read_bytes())
+    packet['configuration']['account_revision'] = complete_ref['sha256']
+    config = p.Configuration(**packet['configuration']); packet['configuration_sha256'] = config.fingerprint
+    refresh_retry_review(private, packet); path.write_bytes(p.canonical(packet))
+    with pytest.raises(pilot.PilotBlocked, match='account-reconciliation'):
+        pilot.load_retry_authority(path, root=root, private=private, material=material)
+
+
+@pytest.mark.parametrize('field', ['source_sha256','brief_core_ids','points'])
+def test_retry_map_semantics_cannot_be_replaced_with_hash_matching_invalid_map(tmp_path, monkeypatch, field):
+    root, private, material, path, packet, *_ = retry_authority(tmp_path, monkeypatch)
+    ref = packet['pilot_map']['reference']; file = private / ref['path']
+    value = json.loads(file.read_bytes()); value[field] = ['P01']*5 if field == 'brief_core_ids' else [] if field == 'points' else 'wrong'
+    file.write_bytes(p.canonical(value)); ref['sha256'] = p.digest(file.read_bytes())
+    previous_ref = packet['previous_authority_reference']; file = private / previous_ref['path']
+    previous = json.loads(file.read_bytes()); previous['pilot_map'] = packet['pilot_map']
+    file.write_bytes(p.canonical(previous)); previous_ref['sha256'] = p.digest(file.read_bytes())
+    path.write_bytes(p.canonical(packet))
+    with pytest.raises(pilot.PilotBlocked, match='pilot-map'):
+        pilot.load_retry_authority(path, root=root, private=private, material=material)
+
+
+@pytest.mark.parametrize('mismatch', ['none','body','retained-source'])
+def test_actual_retry_cli_rebuilds_owned_source_without_loading_credentials(tmp_path, monkeypatch, capsys, mismatch):
+    root, private, material, path, packet, config, request = retry_authority(tmp_path, monkeypatch)
+    monkeypatch.setattr(pilot, 'ROOT', root); monkeypatch.setattr(pilot, 'PRIVATE', private)
+    monkeypatch.setattr(pilot, 'service_from_env_file', lambda: pytest.fail('credential loader forbidden'))
+    if mismatch == 'body':
+        # Internally consistent body/reference/count/review, different from rebuilt PDF.
+        body = json.loads(request.body); body['messages'][0]['content'] += ' Changed instruction.'
+        raw = p.canonical(body); (private / 'request.json').write_bytes(raw)
+        packet['request_reference']['sha256'] = p.digest(raw)
+        prepared = replace(config, enabled=False)
+        packet['estimated_count'] = pilot.asdict(p.estimated_count(replace(request,body=raw,configuration_sha256=prepared.fingerprint),prepared,pilot.APPROVAL_SHA256))
+        refresh_retry_review(private, packet)
+    if mismatch == 'retained-source':
+        ref = packet['retained_source_reference']; file = private / ref['path']
+        value = json.loads(file.read_bytes()); value['pages'][0]['text'] = 'Unrelated owned text'
+        file.write_bytes(p.canonical(value)); ref['sha256'] = p.digest(file.read_bytes())
+    path.write_bytes(p.canonical(packet))
+    claims = {name: (private / name).read_bytes() for name in packet['prior_claims']}
+    result = pilot.main(['--summary-retry',str(path),'--material',str(material)])
+    status = json.loads(capsys.readouterr().out)['status']
+    assert result == (0 if mismatch == 'none' else 1)
+    assert status == ('prepared-not-execution-authorised' if mismatch == 'none' else 'blocked-or-stopped')
+    assert not (private / 'api-call-03.claim').exists()
+    assert {name:(private/name).read_bytes() for name in claims} == claims
+
+
+@pytest.mark.parametrize('boundary', ['before-claim','after-claim','after-dispatch'])
+def test_process_crash_preserves_reservation_and_durable_retry_claim(tmp_path, boundary):
+    import subprocess
+    import sys
+    private = tmp_path / 'private'; private.mkdir(mode=0o700)
+    for i in (1,2): pilot.record(private,f'api-call-0{i}.claim',{'owned_prior':i})
+    claims = {f'api-call-0{i}.claim':p.digest((private/f'api-call-0{i}.claim').read_bytes()) for i in (1,2)}
+    script = r'''
+import asyncio, importlib.util, json, os, socket, sys
+from dataclasses import replace, asdict
+from pathlib import Path
+from backend.app.budget import Budget
+from backend.tests.test_preflight import plan, configuration
+spec = importlib.util.spec_from_file_location('owned_pilot', sys.argv[1])
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+private, boundary = Path(sys.argv[2]), sys.argv[3]
+def denied(*args, **kwargs): raise AssertionError('outbound or credentials forbidden')
+socket.socket.connect = denied; socket.create_connection = denied
+m.service_from_env_file = denied
+numeric = private/'numeric'; numeric.mkdir(mode=0o700)
+budget = Budget(numeric, initial_known=0, initial_held=[], verified=True)
+budget.reserve(335052800)
+config, request = configuration(), plan()
+prepared = replace(config, enabled=False)
+packet = {'request_reference':{'sha256':m.p.digest(request.body)},'schema_sha256':request.schema_sha256,
+    'estimated_count':asdict(m.p.estimated_count(replace(request,configuration_sha256=prepared.fingerprint),prepared,m.APPROVAL_SHA256))}
+original = m.record
+def record(directory, name, value):
+    if name == 'api-call-03.claim' and boundary == 'before-claim': os._exit(17)
+    result = original(directory,name,value)
+    if name == 'api-call-03.claim' and boundary == 'after-claim': os._exit(17)
+    return result
+m.record = record
+class Adapter:
+    async def dispatch(self, plan, config, receipt, **kwargs):
+        receipt.sent = True
+        original(private,'owned-dispatch.json',{'sent':True})
+        os._exit(17)
+    def available(self, config): return True
+receipt = type('Receipt',(),{'sent':False,'actual':None})()
+asyncio.run(m.ClaimedAdapter(Adapter(),private,'owned-approval','owned-run',retry_packet=packet).dispatch(request,config,receipt,clock=lambda:1))
+'''
+    result = subprocess.run([sys.executable,'-c',script,str(PATH),str(private),boundary],cwd=pilot.ROOT,capture_output=True)
+    assert result.returncode == 17, result.stderr.decode()
+    assert json.loads((private/'numeric/budget.json').read_bytes()) == {'version':1,'known':0,'held':[350000000]}
+    assert (private/'api-call-03.claim').exists() == (boundary != 'before-claim')
+    assert (private/'owned-dispatch.json').exists() == (boundary == 'after-dispatch')
+    assert {name:p.digest((private/name).read_bytes()) for name in claims} == claims
+    assert not (private/'api-call-04.claim').exists()
+    with pytest.raises(pilot.PilotBlocked, match='account-reconciliation' if boundary == 'before-claim' else 'existing-claim'):
+        pilot.check_retry_state({'prior_claims':claims,'ledger_inventory':pilot.inventory(tmp_path)},root=tmp_path,private=private)
