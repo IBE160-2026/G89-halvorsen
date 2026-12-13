@@ -54,12 +54,26 @@ def test_only_summary_wire_omits_exactly_seven_array_maxima():
         assert _provider_schema(function) == _vertex_schema(model.model_json_schema())
 
 
-def test_summary_complete_request_changes_only_the_reviewed_schema_fields():
-    body = json.loads(plan().body)
-    body['response_format']['json_schema']['schema'] = _vertex_schema(SummaryCandidate.model_json_schema())
-    # Reviewed pre-repair synthetic request: guards prompt, roles, source framing,
-    # routing, output ceiling and all non-schema parameters independently of build.
-    assert digest(canonical(body)) == 'd32297abb1779c22eda3d57e8b8b7558e3bca2de3ac3666c6ca1ff70248d1e19'
+@pytest.mark.parametrize('function,expected', [
+    ('summary', 'a7a91caf8107f79a8eaf39dd6ba90703ec36f93de9251eb5816fdea52bbdd8cf'),
+    ('quiz', 'b3c762c0dd2f35aa5131740b907b988915f97b782e870539eea64269238fd1e0'),
+    ('flashcards', '3d969b4ea97f82ab01fb2611a674d68b9ae4e68dacaae6541e822df6607b7461'),
+])
+def test_complete_requests_keep_reviewed_prompts_and_envelope(function, expected):
+    # Summary explicitly requires verbatim quotes. Quiz/cards retain their prior
+    # complete bytes; all three guard schema, roles, source framing and cost knobs.
+    assert digest(plan(function=function).body) == expected
+
+
+def test_summary_prompt_defines_literal_contiguous_quotes_and_omission_rules():
+    system = json.loads(plan().body)['messages'][0]['content']
+    rules = ('copy one contiguous substring verbatim', 'single eligibleSpans[].text',
+             'stated physicalPage', 'Preserve the original characters',
+             'insert ellipses or join separate passages', 'use separate references',
+             'at most eight references', 'omit the unsupported claim')
+    assert all(rule in system for rule in rules)
+    for function in ('quiz', 'flashcards'):
+        assert 'copy one contiguous substring verbatim' not in json.loads(plan(function=function).body)['messages'][0]['content']
 
 
 @pytest.mark.parametrize('model', [SummaryCandidate, QuizCandidate, FlashcardCandidate])

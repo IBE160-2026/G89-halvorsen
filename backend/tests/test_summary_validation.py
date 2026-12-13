@@ -97,6 +97,36 @@ def test_no_case_punctuation_hyphen_number_fuzzy_or_translation(excerpt):
         accept(value)
 
 
+@pytest.mark.parametrize('excerpts,valid', [
+    (['• The blue cup is here.'], False),
+    (['The blue cup is here. ... The red cup is there.'], False),
+    (['The blue cup is here. … The red cup is there.'], False),
+    (['o The blue cup is here.'], True),
+    (['The blue cup is here.'], True),
+    (['The blue cup is here.', 'The red cup is there.'], True),
+    (['An actual ... marker appears here.'], True),
+    (['• A genuine bullet is present.'], True),
+])
+def test_verbatim_quotes_preserve_markers_and_separate_omitted_passages(excerpts, valid):
+    # Owned text reproduces call04's two error classes, never private PDF content.
+    pages = snapshot('o The blue cup is here. Extra context not quoted. '
+                     'The red cup is there. An actual ... marker appears here. '
+                     '• A genuine bullet is present.')
+    value = candidate()
+    value['blocks'][1]['references'] = [{'physicalPage': 1, 'excerpt': text} for text in excerpts]
+    before = deepcopy(value)
+    if valid:
+        result = accept(value, pages)
+        assert len(result.sources) == len(excerpts)
+        for source, excerpt in zip(result.sources, excerpts):
+            assert source.match == 'exact'
+            assert ''.join(s.text for s in source.segments if s.highlighted) == excerpt
+    else:
+        with pytest.raises(SummaryRejected, match='Source rejected'):
+            accept(value, pages)
+    assert value == before  # No repair or mutation during acceptance/rejection.
+
+
 @pytest.mark.parametrize("page", [2, 3])
 def test_excluded_or_nonexistent_page(page):
     value = candidate()

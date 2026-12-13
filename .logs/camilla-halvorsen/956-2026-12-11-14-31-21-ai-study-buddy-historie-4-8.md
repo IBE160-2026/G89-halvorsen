@@ -200,7 +200,7 @@ og lokale data ble lest. Ingen push; én lokal commit med denne sesjonsloggen.
 - Faktisk vellykket pilot, kilde-/kvalitets-/built-UI-praksiskontroll, kalibrering/frys og øvrige original-T1/T2/T3-tillatelser/kart/fullmatrix/SM-6, tidligere plattform-/oppryddingsbevis og samlet manuell Epic4-review gjenstår.
 
 
-## 2026-12-13 kl. 22:50 — Camilla Halvorsen
+## 2026-12-13 kl. 22:59 — Camilla Halvorsen
 
 ### Oppgave
 Prioritere4.8 med en avgrenset lokal kontroll av gjeldende serialisert Summary-
@@ -626,7 +626,58 @@ er0600, Git-ignorert og usporet. Ingen ny kodeendring/testomkjøring/Dockerbygg/
 Resultat/sprint/issues logges i én lokal commit. Story4.8/4.9, fagkvalitet/praksis/
 frys/fullmatrix forblir ufullført; HTTP200 er ikke godkjent læringsmateriale.
 
+#### Hvorfor de to sitatene feilet — presis lokal promptrettelse
+
+Oppgave/plan: undersøke de2 av8 avviste sitatene fra call04 og finne enkleste trygge
+løsning; ingen nøkkellesing eller svekket kildekontroll. Gjenbrukt privat faktisk
+request/typed-candidate/retained-source, uten PDF-/svartekst i chat/offentlig logg.
+BMAD-build oneshot (render én gang) for liten Summary-only promptendring, uten
+intensjonsgap/irreversible handlinger; spec-4-8-verbatim-summary-citations.md.
+
+Konkrete årsaker, ikke feil sidenummer eller behov for fuzzy matching:
+- Første sitat på148 tegn har én endret karakter: kilde-U+006F (bokstaven o) ble
+  generert som U+2022 (punkttegn). Resten passer et sammenhengende tekstutdrag.
+- Andre sitat er to fragmenter på36 og86 tegn som hver finnes ordrett på oppgitt
+  fysisk side, men Google satte inn ... mellom dem. Det er derfor ikke ett
+  sammenhengende utdrag. Tidligere «ikke lokaliserbart» var korrekt; dette
+  forklarer hvorfor. Ingen påstand om at modellen parafraserte hele utsagnet.
+
+Tidligere prompt sa «original supporting quotations», men definerte ikke eksplisitt
+sammenhengende ordrett kopiering eller forbød punkttegnendring/innskutt ellipse.
+Ny instruksjon gjelder kun Summary: kopier hvert excerpt ordrett fra ett eligible
+tekstspenn på oppgitt physicalPage; bevar tegn; ikke pynt/oversett/parafraser eller
+sett inn ellipser/slå sammen tekst. Bruk separate referanser ved utelatelser,
+maks8 per blokk/listepunkt; velg korte tilstrekkelige utdrag og utelat ustøttede
+påstander framfor å finne på sitater. Kilde-/schema-/app-/normaliserings-/retry-/
+kost-/modellkontroll er uendret. Ingen automatisk sitatreparasjon eller endring
+av det avviste faktiske resultatet. Prompten gir ingen garanti om modelllydighet.
+
+271 fokuserte preflight/provider_schema/generation/summary_validation-tester bestod
+på0.73s. Ett obligatorisk blind-review, øvrige lag ikke påkrevd i oneshot.5 funn
+rettet: eksplisitt8-ref-grense, ekte-kilde-punkttegn positivcase, Unicode-ellipse
+negativcase, assert av exact-match og lesbare promptkrav ved siden av goldenhash.
+Alle5 ferdig/ingen nye utsatte funn. Etter review: kun berørte3 suiter gjentatt,
+148 bestod på0.55s. Testene viser avvisning av begge feiltypene og godkjenning av
+ordrette tegn/korte utdrag/separate referanser/ellipser som faktisk finnes i kilden;
+ingenting muteres. Modellens atferd er ikke live-testet.
+
+Privat etterkontroll rebygde hele6-siders foreslått request lokalt. Bare Summary-
+systeminstruksjonen endres fra faktisk04; schemae58084b6…, øvrige meldinger,
+provider-/pris-/outputparametere og alle kanoniske validatorhash er uendret.
+Ny bodyhasha97b87c3fe51feeb5dbcb5b2f4796e9de1fef5a6a53aafc70e80c7daa2d3905e;
+engineeringestimate196144 input/8192output innenfor250000/kontekst, ikke eksakt
+provider-telling. En første diagnoseassert antok feilaktig bare ett punkttegn i
+sitatet; kontrollert én enkelt erstatning blant markørene bekreftet nøyaktig
+endringen ovenfor, uten endring av kandidat/evidens. Metadatadiagnostikk er0600
+privat; ingen ny execution-ready binding. Gamle pakker kan ikke brukes med ny
+prompt/kode, og4/4 kallplasser er fortsatt brukt. Kjent4546700/held[]/claims er
+hashkontrollert uendret. Ingen .env-/key-read, API-kall, ny reservasjon eller push.
+
+Berørte Docker-/delivery-kildehash er oppdatert; lokal116-krav/64-input-integritet
+består, readiness fortsatt blokkert. Ingen imagebygg eller fulltestomkjøring.
+Lokal rettelse er ferdig;4.8/4.9/live-kvalitet/praksis/frys/fullmatrix ikke bestått.
+
 ### Åpne punkter
-- Summary-kall04 er utført én gang med HTTP200;2 av8 sitater er ikke lokaliserbare, og backend avviser hele Summary. Sikker kildekontroll skal beholdes. Eventuell prompt-/sitatforbedring må gjøres/testes lokalt før nytt live-opplegg.
+- Summary-kall04 er utført én gang med HTTP200;2 av8 sitater er ikke lokaliserbare, og backend avviser hele Summary. Sikker kildekontroll skal beholdes. Summary-prompt er nå rettet og lokalt testet for begge konkrete feiltypene; modellens etterlevelse må fortsatt live-verifiseres etter ny konkret godkjenning.
 - 4/4 kallplasser er brukt,0 igjen. Ingen ytterligere API-kall er tillatt; eventuell ny live-verifisering krever uttrykkelig ny kallramme og konkret eiergodkjenning. Rapportert kostUSD0.0045467 er bokført kjent4546700/held[].
 - Story4.8/4.9 forblir ufullført: akseptert live-Summary/Quiz/Flashcards, kvalitet/praksis/frys/fullmatrix og øvrige eksisterende tillatelser/bevis gjenstår. Ingen unverified krav er markert bestått.
