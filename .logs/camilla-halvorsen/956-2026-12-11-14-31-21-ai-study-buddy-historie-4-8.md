@@ -200,7 +200,7 @@ og lokale data ble lest. Ingen push; én lokal commit med denne sesjonsloggen.
 - Faktisk vellykket pilot, kilde-/kvalitets-/built-UI-praksiskontroll, kalibrering/frys og øvrige original-T1/T2/T3-tillatelser/kart/fullmatrix/SM-6, tidligere plattform-/oppryddingsbevis og samlet manuell Epic4-review gjenstår.
 
 
-## 2026-12-13 kl. 22:28 — Camilla Halvorsen
+## 2026-12-13 kl. 22:44 — Camilla Halvorsen
 
 ### Oppgave
 Prioritere4.8 med en avgrenset lokal kontroll av gjeldende serialisert Summary-
@@ -520,8 +520,66 @@ push. Nye private filer er0600/Git-ignorert; .env og alle4 private PDF-er er for
 usporet. Story4.8/4.9 forblir ufullført. Én samlet lokal implementeringscommit med
 sesjonslogg etter brukerens instrukser; ingen separat loggcommit.
 
+#### Neste forsøk klargjort — kall04, ingen kjøringstillatelse
+
+Oppgave: klargjør nytt forsøk med siste Summary-rettelse. Under arbeidet bekreftet
+Camilla eksplisitt ny OpenRouter-kontroll ETTER kall03: spendUSD0, requests0,
+tokens0 og saldoUSD5, og ba om klargjøring. Dette erstatter den utdaterte før03-
+rapporten som grunnlag for ny manuell kostavstemming; Activity0 nullstiller ikke
+våre3 faktisk brukte kallplasser. Ingen ny API-generering er godkjent nå.
+
+Plan/arbeid: bmad-build renderet én gang, eksisterende kontekst/diagnose/tester
+brukt. Bounded oneshot-retarget av eksisterende retry-vern fra brukt03 til siste04,
+ikke nytt generelt retry-system. Spec-4-8-prepare-final-summary-attempt.md. Ingen
+ny ekstern effekt/nøkkelbruk/intensjonsgap; kun obligatorisk blind-reviewagent.
+Krav om01/02/03-predecessors, next4/used3/remaining1, separat04-godkjenning og fersk
+reconciled_call_number3-audit. Gammel03-pakke/-godkjenning avvises. Etter framtidig04
+rapporteres0 plasser. Ingen app-/schema-/validator-/pris-/token-/budsjettlogikkendring.
+
+Testkommando: .venv/bin/python -m pytest -q backend/tests/test_t1_pilot.py.
+Første120 bestod/2 feilet kun fordi gammel crash-test fortsatt ventet fravær av04
+som nesteplass; rettet til05. Deretter126 bestod på6.18s. Blind review ga4 funn,
+alle rettet: dokumenterte eksakte pakkecountere, konkret før/intent/reconcile/etter-
+sekvens, audit-negative tester for manglende/2/3.0/true callnummer, og full CLI-output
+assert med0 kall/livefalse/1 plass. Endelig130 bestod på6.01s. Ingen nye utsatte
+funn, brede omkjøringer, research, SDK-reinstallasjon eller Dockerbygg.
+
+Etter review ble eksklusiv/fsynced privat0600 before/intent/complete-audit laget.
+På grunnlag av den NYE eierrapporten og klargjøringsinstruksen ble eksisterende
+Budget.reconcile(0,[],verified=True) utført én gang, kjent0/held350000000 til kjent0/
+held0. Ingen automatisk sletting ut fra HTTP400/manglende usage.cost; alle gamle
+avstemminger og mislykkede requests/responses/claims er urørt. Ny audit binder03,
+hele før-/etterhovedboken, rapportert periode/eiergrunnlag og03-predecessors.
+Providerens faktiske usage.cost er fortsatt ikke levert; dette er eierrapportert
+kontoavstemming, ikke direkte provider-usage-bevis.
+
+Ny privat0600 implementeringsreview og endelig binding ble opprettet etter review.
+Packet11e983892539ba2033606fd17cfda1c0e95132f483f6582082c513932036b465;
+body9449dd3e3d0f22ee32f18b283bdcad795f8ede53b225f48dd23108a311f97003;
+schemae58084b697a5ba296c53965aa533568789b4cc1b5207697e9b4d523fb83a2d15;
+disabled configff30ab2fe22473bf1d21bedde8d76d2f25c2eb05f90dae0c961baf440fe5f4c0;
+framtidig enabled-config56ac8cb4c140d386da78b1ec22387a05c2c9fa0211961c1b9b5162bc71590b78.
+Kilde/model/route/prompt/øvrige parametere er uendret. Estimate189344 input/8192output,
+konservativUSD0.3350528, framtidigUSD0.35-hold og samletUSD1.50 beholdt.
+
+Faktisk CLI-tørrkjøring med siste pakke/6-siders T1-live-pilot.pdf bestod normal
+PDF-/kilde-/runtime-/preflight-policy: prepared-not-execution-authorised,0 kall,
+livefalse/1 gjenværende. Socket/DNS og service_from_env_file var sperret. Manglende
+execution-approval avvises før loader. Ingen nøkkelverdier/.env lest; backend-
+kontinuitetskontroll brukte bare filmetadata/stat. Nye private filer0600/ignorerte/
+usporede, .env og alle4 private PDF-er fortsatt usporet. En separat etterkontroll
+måtte bruke prosjektets .venv fordi system-Python manglet tomllib; ingen tilstand
+ble endret av den mislykkede importen. Etterkontrollen med riktig interpreter
+bekreftet alle kode-/ledger-/claimhash. Ingen04/pilot.owner/ny reservasjon eller
+utføringsgodkjenning; claims01/02/03 uendret og kjent0/held0.
+
+Klargjøringsspesifikasjonen er ferdig; kanonisk4.8/4.9, liveaksept/kvalitet/frys
+forblir ufullført. Ett ekte Summary-kall04 kan nå forelegges eier separat med
+maksUSD0.35 innenUSD1.50, originalmodell og nøyaktig pakke ovenfor, uten automatisk
+gjentakelse. Det vil bruke siste eksisterende kallplass og fullfører ikke alene
+Summary+Quiz+Flashcards-evalueringen. Ingen API-kall, nøkkelinnsyn eller push nå.
+
 ### Åpne punkter
-- Tidligere02-reservasjon er manuelt avstemt; NY reservasjonUSD0.35 for kall03 står nå uavklart etter HTTP400 uten usage.cost. Camilla/operator må kontrollere ny faktisk belastning i Activity og avstemme eksplisitt; ingen automatisk frigivelse/reset.
-- Lokal7-maxItems-rettelse, tester, BMAD-review og blokkert privat binding er fullført; remote-aksept er fortsatt uverifisert. Eksisterende runner tillater kun brukt03; separat reviewet04-vei og ny eiergodkjenning kreves etter kostavstemming.
-- Summary-only-kall03 er eksplisitt godkjent og utført én gang; HTTP400 INVALID_ARGUMENT og ingen akseptert Summary. Feilen navngir fortsatt ikke en bestemt parameter. Godkjenningen er brukt,03 er permanent og løperen kan ikke gjenta den.
-- Totalt3/4 kallplasser er brukt,1 gjenstår. Eventuell videre kjøring krever konkret ny godkjenning etter lokal feilavklaring og eksplisitt kostavstemming; ingen retry nå. Modellen og samletUSD1.50 er uendret. Ingen liveaksept/kvalitet/frys eller Story4.8-fullføring påstås.
+- Endelig kall04-Summary-pakke er klargjort og lokalt validert, men execution_authorizedfalse. Ett ekte kall krever separat eiergodkjenning av nøyaktig pakke/kostnad; ingen automatisk gjentakelse.
+- Kall03-hold er nå manuelt avstemt til0 ut fra NY eierrapport etter03, med immutable audit. Claims01/02/03 består;3/4 brukt/1 igjen. Ny faktisk kostnad må håndteres ved framtidig04; ingen reservasjon er opprettet nå.
+- Story4.8/4.9 er fortsatt ufullført: remote-aksept, live-kvalitet/praksis/frys og fullmatrix gjenstår. Ett gjenværende Summary-kall kan ikke alene gi Summary+Quiz+Flashcards-bevis; mer eventuell kjøring trenger ny eksplisitt beslutning om kallgrense og kostnad.

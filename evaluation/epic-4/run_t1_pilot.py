@@ -286,6 +286,7 @@ def check_retry_audit(packet, private):
             or complete.get('after_state') != after or complete.get('claims_unchanged') is not True
             or type(complete.get('new_calls')) is not int or complete.get('new_calls') != 0
             or complete.get('future_calls_authorized') is not False
+            or type(intent.get('reconciled_call_number')) is not int or intent['reconciled_call_number'] != 3
             or before != held or intent.get('before_state') != held
             or intent.get('before_sha256') != before_ref['sha256']
             or intent.get('claims') != packet['prior_claims'] or intent.get('requested_after') != after
@@ -303,7 +304,7 @@ def check_retry_audit(packet, private):
 def check_retry_state(packet, *, root=ROOT, private=PRIVATE):
     """Read-only predecessor/accounting check, repeated immediately before loader."""
     expected = packet.get('prior_claims')
-    if (type(expected) is not dict or set(expected) != {'api-call-01.claim', 'api-call-02.claim'}
+    if (type(expected) is not dict or set(expected) != {'api-call-01.claim', 'api-call-02.claim', 'api-call-03.claim'}
             or {path.name for path in private.glob('api-call-*.claim')} != set(expected)):
         raise PilotBlocked('existing-claim')
     for name, digest in expected.items():
@@ -329,8 +330,8 @@ def load_retry_authority(path, *, root=ROOT, private=PRIVATE, material=None):
     raw = read_private(path)
     packet = strict_json(raw)
     required = {'status': 'prepared-not-execution-authorised', 'execution_authorized': False,
-        'next_call_number': 3, 'max_new_calls': 1, 'calls_used_before': 2,
-        'calls_remaining_before': 2, 'function': 'summary', 'language': 'nb', 'detail': 'brief',
+        'next_call_number': 4, 'max_new_calls': 1, 'calls_used_before': 3,
+        'calls_remaining_before': 1, 'function': 'summary', 'language': 'nb', 'detail': 'brief',
         'material_sha256': MATERIAL_SHA256, 'pilot_ceiling_nanodollars': 1_500_000_000,
         'reservation_nanodollars': CONDITIONAL_SEED, 'no_automatic_retries': True}
     if type(packet) is not dict or any(type(packet.get(k)) is not type(v) or packet.get(k) != v for k, v in required.items()):
@@ -422,7 +423,7 @@ def require_retry_approval(path, packet_hash, config):
     if (type(approval) is not dict or approval.get('execution_authorized') is not True
             or approval.get('prepared_binding_sha256') != packet_hash
             or approval.get('configuration_sha256') != config.fingerprint
-            or type(approval.get('call_number')) is not int or approval.get('call_number') != 3
+            or type(approval.get('call_number')) is not int or approval.get('call_number') != 4
             or type(approval.get('max_new_calls')) is not int or approval.get('max_new_calls') != 1
             or approval.get('function') != 'summary' or type(approval.get('owner')) is not str or not approval.get('owner').strip()
             or approval.get('current_acknowledgement') is not True):
@@ -510,7 +511,7 @@ class ClaimedAdapter:
                 check_retry_plan(plan, configuration, self.retry_packet)
             except PilotBlocked:
                 raise GenerationFailure('setup-required') from None
-        number = 3 if self.retry_packet is not None else self.next + 2
+        number = 4 if self.retry_packet is not None else self.next + 2
         binding = {'call_number': number, 'function': plan.function, 'run_id': self.run_id,
             'approval_sha256': self.approval_hash, 'body_sha256': p.digest(plan.body),
             'schema_sha256': plan.schema_sha256, 'configuration_sha256': configuration.fingerprint,
@@ -626,7 +627,7 @@ async def run_session(store, ticket, workspace, directory, run_id, *, reviewer=w
             {'artifact_sha256': artifact_hash, 'assessment_snapshot_sha256': assessment_hash})
     return {'status': 'summary-only-reviewed-pilot-incomplete' if summary_only else 'pilot-attempts-complete',
             'generation_calls': 1 if summary_only else 3,
-            'remaining_call_slots': 1 if summary_only else 0,
+            'remaining_call_slots': 0,
             'known_nanodollars': store._generation_service.budget.snapshot['known'],
             'assessment_snapshot_sha256': assessments,
             'manual_acceptance': 'not-asserted', 'full_matrix': 'not-performed'}
@@ -766,7 +767,7 @@ def main(argv=None):
             asyncio.run(check_prepared_source(args.material, PRIVATE, packet, config, facts))
             if not args.live_approved:
                 print(json.dumps({'status': 'prepared-not-execution-authorised', 'generation_calls': 0,
-                                  'live_enabled': False, 'remaining_call_slots': 2}))
+                                  'live_enabled': False, 'remaining_call_slots': 1}))
                 return 0
             require_retry_approval(args.execution_approval, digest, config)
             manifest = {'reconciliation': {'inventory': packet['ledger_inventory']},

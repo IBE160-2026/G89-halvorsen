@@ -1,4 +1,4 @@
-# T1 operator pilot: one prepared Summary retry
+# T1 operator pilot: final prepared Summary attempt (call04)
 
 `run_t1_pilot.py` defaults to a fixed offline status with zero private reads,
 credential access or sends. Normal application startup remains disabled for live
@@ -6,22 +6,35 @@ generation. The existing three-function authority cannot be reused after the fai
 Summary and schema repair. The new path prepares only Summary nb/brief on the
 approved six-page source; execution still requires separate concrete owner approval.
 
-The owner-reported last-month Activity (spend 0, requests 0, tokens 0, balance 5)
-was already used in an explicit audited `Budget.reconcile`: known 0 / held 0.35
-became known 0 / held 0. Preserve the private before/after evidence. This is operator
-reconciliation, not provider-reported `usage.cost`; neither HTTP 400 nor missing
-usage releases a hold. Do not repeat reconciliation or reduce known spending.
+The owner now reports Activity **after failed call03**: spendUSD0, requests0,
+tokens0, balanceUSD5. A fresh explicit audited Budget.reconcile has reconciled the
+call03 USD0.35 hold to known0/held[] using that report. This is complete; do not repeat it. Preserve prior call02 audit
+and all failed attempts. This is operator reconciliation, not provider usage.cost;
+HTTP400 or missing usage alone never releases a hold. No automatic reconciliation
+runs in this CLI. Keep the new raw before/intent/complete audit and original claims.
+
+Performed manual reconciliation sequence (operator-only; do not rerun it):
+stop pilot activity and confirm no pilot.owner; hash all claims01/02/03 and inspect
+the sole existing numeric ledger. Exclusively save its exact before bytes and an
+intent binding the fresh owner report, reconciled_call_number3, before hash/state,
+all claim hashes and requested known0/held[]. Only after these records are durable,
+open the existing ledger with `Budget(existing_directory)` and call
+`budget.reconcile(0, [], verified=True)` once. Save a completed immutable audit
+binding the intent/before/after hashes, exact after state and unchanged claims,
+new_calls0/future_calls_authorizedfalse. Stop on any mismatch or partial audit;
+inspect it before resuming, never repeat or overwrite evidence automatically.
 
 1. Preserve the original authority, failed request/response/transport evidence and
-   permanent claims 01/02 in their current ignored private directory. Two call
-   slots remain. Do not create another ledger or pilot directory.
+   permanent claims 01/02/03 in their current ignored private directory. One call
+   slot remains. Do not create another ledger or pilot directory.
 2. Finish mandatory implementation review before creating a fresh exclusive 0600
    binding packet. Keep `status: prepared-not-execution-authorised`,
-   `execution_authorized: false`, configuration `enabled: false`, call 03,
+   `execution_authorized: false`, configuration `enabled: false`, call 04,
+   `next_call_number: 4`, `calls_used_before: 3`, `calls_remaining_before: 1`,
    `max_new_calls: 1`, nb/brief, reserve 350000000 and pilot ceiling 1500000000.
    Refresh the exact source, request/schema, configuration, conservative estimate,
    implementation/protocol/lock hashes, reviewed map, current ledger inventory,
-   reconciliation reference and original claim hashes. Add immutable
+   reconciliation reference and all three prior claim hashes. Add immutable
    `previous_authority_reference` (original reviewed authority supplies individually
    referenced facts only) and a new passing `implementation_review` reference.
    Preserve the previous prepared packet; never overwrite reviewed evidence.
@@ -46,14 +59,15 @@ usage releases a hold. Do not repeat reconciliation or reduce known spending.
    match the current sole ledger inventory hash. Require completed status
    `manually-reconciled`, exact zero `after_state`, `claims_unchanged: true`,
    `new_calls: 0`, `future_calls_authorized: false`. The preserved raw before ledger
-   and intent `before_state` must both be version1/known0/held[350000000]. Intent
+   and intent `before_state` must both be version1/known0/held[350000000]. Intent must include `reconciled_call_number: 3`, covering the latest failed
+   attempt. Intent
    status is `operator-reconciliation-intent`; it retains nonempty `basis`,
    `source`, `activity_period`, `scope`, exact original `claims`, `before_sha256`,
    `requested_after` version1/known0/held[], `total_spend_usd: "0.00"`, `requests: 0`,
    `token_volume: 0`, `balance_usd: "5.00"`, `not_assumed_from_http_status: true`,
    `provider_usage_cost_in_failed_response: null`, `future_calls_authorized: false`.
    These checks consume the existing audit without reconciling again. Activity's
-   requests0 does not change the two consumed permanent call slots.
+   requests0 does not change the three consumed permanent call slots.
 
    The reviewed map must still bind the exact source, five unique nonempty core
    IDs and point membership. `retained_source_reference` must bind the exact
@@ -66,12 +80,12 @@ usage releases a hold. Do not repeat reconciliation or reduce known spending.
    checks six pages, rebuilds only Summary and checks exact body/schema/estimate,
    current code/runtime, claim and reconciliation bindings. It reads no credential
    value, changes no accounting and sends nothing. Success reports prepared,
-   execution disabled, zero calls and two remaining slots.
+   execution disabled, zero calls and one remaining slot.
 4. Obtain a later owner decision on that concrete reviewed packet. A separate
    private approval must explicitly contain `execution_authorized: true`, `owner`,
    `current_acknowledgement: true`, `prepared_binding_sha256` of the exact packet,
    `configuration_sha256` of its configuration with only `enabled` changed to true,
-   `call_number: 3`, `max_new_calls: 1`, and `function: summary`. The packet hash
+   `call_number: 4`, `max_new_calls: 1`, and `function: summary`. The packet hash
    transitively binds exact body, source, code, schema, ledger and predecessors.
    No earlier approval or CLI flag supplies this decision.
 5. Only after that decision, an owner may choose to invoke the same command with
@@ -82,11 +96,11 @@ usage releases a hold. Do not repeat reconciliation or reduce known spending.
 
 Future approved execution reserves a fresh US$0.35 under the unchanged US$5
 lifetime cap, 8192 output ceiling and approved price/estimate controls. It creates
-and fsyncs claim03 exclusively before the single Summary dispatch. Any existing03,
+and fsyncs claim04 exclusively before the single Summary dispatch. Any existing04,
 changed binding, unknown hold, failed send, crash or failed rubric stops execution;
 claims survive failure and prohibit replay. Preserve full private output/error
 and accounting evidence. No automatic retry, fallback, Quiz or cards follows.
-Unknown charges retain their hold. After call03 only call04 may remain; no
+Unknown charges retain their hold. After call04 no call slots remain; no
 permission for call04 is provided here. Successful Summary review reports
 `summary-only-reviewed-pilot-incomplete`, never completion of Story4.8, the full
 pilot or live quality acceptance based on local tests.
