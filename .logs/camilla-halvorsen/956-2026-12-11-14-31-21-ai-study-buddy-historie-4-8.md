@@ -200,7 +200,7 @@ og lokale data ble lest. Ingen push; én lokal commit med denne sesjonsloggen.
 - Faktisk vellykket pilot, kilde-/kvalitets-/built-UI-praksiskontroll, kalibrering/frys og øvrige original-T1/T2/T3-tillatelser/kart/fullmatrix/SM-6, tidligere plattform-/oppryddingsbevis og samlet manuell Epic4-review gjenstår.
 
 
-## 2026-12-13 kl. 22:44 — Camilla Halvorsen
+## 2026-12-13 kl. 22:50 — Camilla Halvorsen
 
 ### Oppgave
 Prioritere4.8 med en avgrenset lokal kontroll av gjeldende serialisert Summary-
@@ -579,7 +579,54 @@ maksUSD0.35 innenUSD1.50, originalmodell og nøyaktig pakke ovenfor, uten automa
 gjentakelse. Det vil bruke siste eksisterende kallplass og fullfører ikke alene
 Summary+Quiz+Flashcards-evalueringen. Ingen API-kall, nøkkelinnsyn eller push nå.
 
+#### Eksplisitt godkjent Summary-kall04 — HTTP200, sikker kildeavvisning
+
+Camilla godkjente eksplisitt ett nytt Summary-forsøk med T1-live-pilot.pdf etter
+konkret forslag om samme modell, maksUSD0.35 innen samletUSD1.50 og ingen gjentakelse.
+Endelig pakke11e98389… ble kontrollert mot current-code/runtime/konto/claims før
+utføring. Eksklusiv0600/fsynced utføringsgodkjenning for call_number4/functionsummary/
+max_new_calls1/current_acknowledgementtrue binder nøyaktig pakke og enabled-config
+56ac8cb4…; approvalhash5a71a193dafeb3cbf7373b15ece085bacdfe31fa52b672d018f28a9bee99e994.
+Ingen eldre godkjenning ble gjenbrukt. Source-/preflight-/kontinuitetsvern bestod
+før eksisterende backend-loader brukte nøkkelen internt. Agenten åpnet/leste aldri
+.env eller nøkkelverdien; ingen nøkkel/headers/PDF-/generert tekst ble skrevet ut.
+
+Godkjent CLI ble startet én gang med nødvendige nettverksrettigheter. Ingen auth-/
+konto-/token-/status-/genereringsprober, fallback eller transportretry. Claim04 ble
+fsynced før én dispatch. Resultat HTTP200/finish_reason stop, ingen Google400 eller
+INVALID_ARGUMENT. Den eksakte Summary-kroppen9449dd3e…/schemae58084b6… er dermed
+remote-akseptert på dette forsøket; tidligere400 er ikke gjenskapt. Dette beviser
+ikke generell kompatibilitet/Quiz/cards eller en bestemt intern Google-rotårsak.
+
+Provider rapporterte usage.cost0.0045467USD (4546700 nanodollar), prompt4789 og
+completion1244, total6033 tokens. Receipt.senttrue/actual4546700. Eksisterende
+Budget-settlement ga kjent4546700/held[], ingen uavklart ny reservasjon. Dette er
+rapportert provider-kostnad, ikke en ny OpenRouter Activity-kontroll eller et
+selvberegnet estimat. Tidligere mislykkede kall beholdes som manuelt avstemt0 på
+eiers Activity-grunnlag; ingen tall eller kallplasser nullstilles nå.
+
+Hele Summary ble IKKE akseptert: result state rejected/invalid-result, acceptednull,
+stopreason generation-rejected. Lokal, nettverksfri inspeksjon av privat typed
+candidate og akkurat retained-source fra04 viser at struktur/settings består:
+6 blokker, nb/brief,8 referanser.6 referanser kan lokaliseres på oppgitte sider.
+To sitater kan ikke lokaliseres i noen godkjent retained-side, heller ikke med den
+allerede tillatte NFC-/whitespace-normaliseringen: block_index3/list item1/ref0
+(claimed physicalPage2) og block_index5/list item0/ref0 (claimed physicalPage5).
+accept_summary gjenskaper Source rejected. Dette er ikke kun feil sidenummer;
+ingen lokalisering på andre eligible sider finnes. Sitater/innhold er ikke trykt,
+kopiert til offentlige filer eller omskrevet. Ingen etterreparasjon, svekket
+kildekontroll eller påstått faktakvalitet. Metadatadiagnostikk er lagret privat0600.
+
+Løperen stoppet korrekt før rubric-review/videre funksjoner. Ingen Summary publisert,
+Quiz/cards, ny kontrollforespørsel eller automatisk gjentakelse. Claim04 og alle
+forgjengere består;4/4 kallplasser brukt,0 igjen, ingen05. Opprydding bestod og
+pilot.owner finnes ikke. Godkjenningen er brukt og siste pakke kan ikke kjøres om.
+Alle nye approval/request/redigerte response/receipt/result/stopp/diagnostikk-filer
+er0600, Git-ignorert og usporet. Ingen ny kodeendring/testomkjøring/Dockerbygg/push.
+Resultat/sprint/issues logges i én lokal commit. Story4.8/4.9, fagkvalitet/praksis/
+frys/fullmatrix forblir ufullført; HTTP200 er ikke godkjent læringsmateriale.
+
 ### Åpne punkter
-- Endelig kall04-Summary-pakke er klargjort og lokalt validert, men execution_authorizedfalse. Ett ekte kall krever separat eiergodkjenning av nøyaktig pakke/kostnad; ingen automatisk gjentakelse.
-- Kall03-hold er nå manuelt avstemt til0 ut fra NY eierrapport etter03, med immutable audit. Claims01/02/03 består;3/4 brukt/1 igjen. Ny faktisk kostnad må håndteres ved framtidig04; ingen reservasjon er opprettet nå.
-- Story4.8/4.9 er fortsatt ufullført: remote-aksept, live-kvalitet/praksis/frys og fullmatrix gjenstår. Ett gjenværende Summary-kall kan ikke alene gi Summary+Quiz+Flashcards-bevis; mer eventuell kjøring trenger ny eksplisitt beslutning om kallgrense og kostnad.
+- Summary-kall04 er utført én gang med HTTP200;2 av8 sitater er ikke lokaliserbare, og backend avviser hele Summary. Sikker kildekontroll skal beholdes. Eventuell prompt-/sitatforbedring må gjøres/testes lokalt før nytt live-opplegg.
+- 4/4 kallplasser er brukt,0 igjen. Ingen ytterligere API-kall er tillatt; eventuell ny live-verifisering krever uttrykkelig ny kallramme og konkret eiergodkjenning. Rapportert kostUSD0.0045467 er bokført kjent4546700/held[].
+- Story4.8/4.9 forblir ufullført: akseptert live-Summary/Quiz/Flashcards, kvalitet/praksis/frys/fullmatrix og øvrige eksisterende tillatelser/bevis gjenstår. Ingen unverified krav er markert bestått.
