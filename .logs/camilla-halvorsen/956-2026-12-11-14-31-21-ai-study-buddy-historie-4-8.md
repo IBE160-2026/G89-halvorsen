@@ -198,3 +198,52 @@ og lokale data ble lest. Ingen push; én lokal commit med denne sesjonsloggen.
 - Camilla/operator må verifisere faktisk belastning for Summary-forsøket i OpenRouter Activity og avstemme eksisterende US$0.35-hold; ingen ekstra API-kontroll, tidsbasert frigivelse eller sletting av markør.
 - Native-schema-inkompatibilitet er rettet/reviewet/testet lokalt; serverens eksakte første feil og aksept for den nye wire-revisjonen er fortsatt uverifisert. Nytt forsøk krever separat konkret eiergodkjenning og avstemt kostnad; gamle bevis kan ikke gjenbrukes. Summary-retry + Quiz + Flashcards trenger3 kall, men bare2 gjenstår. Ingen retry er autorisert eller utført.
 - Faktisk vellykket pilot, kilde-/kvalitets-/built-UI-praksiskontroll, kalibrering/frys og øvrige original-T1/T2/T3-tillatelser/kart/fullmatrix/SM-6, tidligere plattform-/oppryddingsbevis og samlet manuell Epic4-review gjenstår.
+
+
+## 2026-12-13 kl. 20:44 — Camilla Halvorsen
+
+### Oppgave
+Prioritere4.8 med en avgrenset lokal kontroll av gjeldende serialisert Summary-
+forespørsel, parametere og Googles format. Gjenbruke eksisterende schema-/feilbevis;
+ingen ny bred undersøkelse, modellbytte eller ekte API-kall.
+
+### Plan
+Kjøre eksisterende provider_schema/preflight-tester og eksisterende offisielle
+SDK-diagnostikk. Sammenholde med relevante offentlige Google/OpenRouter-sider.
+Kontrollere ferdig serialisert byggekropp med eid syntetisk kildetekst, uten å
+åpne private T1-utdata, .env eller faktisk konto/hovedbok. Rapportere bare konkrete
+porter for videre liveforsøk.
+
+### Resultat
+152 eksisterende provider_schema/preflight-tester bestod på0,29s. Eksisterende
+check_vertex_schema med isolert google-genai3.7.0 bestod native Schema og streng
+VERTEX_AI-konvertering for Summary/Quiz/Flashcards, inkludert negative kontroller
+for gammelt format/numeriske enum. Ingen Client ble opprettet, ingen API-kall.
+
+Gjeldende preflight.build serialiserte en komplett Summary-kropp med eid syntetisk
+kildetekst. Modell google/gemini-3.5-flash-lite og rute google-vertex/global beholdt;
+max_tokens8192, streamfalse, system/user tekstmeldinger og streng json_schema.
+Ingen temperature/top_p/top_k/frequency_penalty/presence_penalty/thinking_budget/
+verktøyfelt sendes. Den tilsvarende native Google-konfigurasjonen med
+max_output_tokens8192, application/json, response_schema og Content/Part bestod
+SDK-validering og streng Vertex-schemakonvertering, med nettverk sperret. Dette er
+kontroll av aktuell serializer/format med syntetisk kilde, ikke et nytt privat
+seks-siders T1-body/hash-/kontoautorisasjonsbevis eller inspeksjon av .env-nøkkel.
+
+Avgrensede dokumentkilder kontrollert:
+- [Googles modellguide](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite): utelat angitte sampling-/penalty-felt; gjeldende kropp sender dem ikke.
+- [Googles strukturerte output](https://docs.cloud.google.com/gemini/platform/models/capabilities/control-generated-output): anyOf og ikke-tomme strengenum støttes; gyldig men komplekst schema kan fortsatt gi400. SDK-aksept er derfor ikke remote aksept.
+- [OpenRouter strukturerte svar](https://openrouter.ai/docs/guides/features/structured-outputs): Chat Completions bruker response_format/json_schema; require_parameters er satt. Native leverandørkonvertering og håndheving varierer per endpoint.
+- [OpenRouter parameterreferanse](https://openrouter.ai/docs/api_reference/parameters): max_tokens er utgangsgrense; utelatte samplingfelt videresendes ikke som eksplisitte appverdier.
+
+Ingen ny konkret lokal parameter-/formatfeil er påvist. Den gamle Google400 var
+og er generisk uten feltdetalj eller usage.cost; vi tilskriver den ikke sikkert en
+bestemt parameter. Ingen nye runtime-/avhengighets-/schema-/modellendringer,
+private kilde-/resultat-/konto-/nøkkel-/hovedboklesinger, regnskaps-/holdendringer,
+providerkall eller push. Kun denne loggen og issues oppdateres; eksisterende
+resultatkontrakter og historiske digester beholdes.
+
+### Åpne punkter
+- Camilla/operator må avstemme faktisk belastning i OpenRouter Activity for det feilede forsøket mot historiskUS$0.35-hold. Ingen automatisk frigivelse/reset eller ny konto-API-kontroll.
+- Før liveforsøk må nye eksakte T1-body/schema/kodebindinger og aktuell autoritet gjenetableres; gamle bevis fra før wire-rettingen er ugyldige. Syntetisk formatkontroll erstatter ikke disse bindingene.
+- Nytt liveforsøk krever konkret godkjenning.2/4 kall er sist rapportert brukt og2 gjenstår, mens fersk Summary+Quiz+Flashcards trenger3. Modellen og samletUS$1.50-ramme er ikke endret. Ingen liveaksept/kvalitet/frys eller Story4.8-fullføring påstås.
