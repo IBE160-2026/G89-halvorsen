@@ -70,7 +70,7 @@ Summary-nivåer. Use my own PDF er kun informasjon i denne standardkomposisjonen
 - De to lokale testserverne skal stoppes når gjennomgangen er ferdig; avslutt aktive økter først. Ikke slett faktisk hovedbok eller originalfiler som del av testopprydding.
 
 
-## 2026-12-13 kl. 11:25 — Camilla Halvorsen
+## 2026-12-13 kl. 20:38 — Camilla Halvorsen
 
 ### Oppgave
 Rette rapporterte feil i upload-ok/passord/skadet/stor PDF og undersøke deaktivert
@@ -135,7 +135,29 @@ Ingen .env/verdi, private originaler/resultater eller faktisk hovedbok er lest;
 ingen eksterne provider-/konto-/tokenkall, faktiske beløpsendringer, imagebygg eller
 push. Alle genereringssvar og numeric-beløp er syntetiske og isolerte.
 
+#### Manuell reaksept — 13. desember 2026
+
+Camilla bekrefter gjennomført manuell PDF-retest på localhost:8017 etter
+rettingen i `b5edd71`. Følgende observerte resultater registreres **bestått**
+på grunnlag av eierens uttrykkelige rapport:
+
+| Testfil | Rapportert observasjon | Manuelt resultat |
+|---|---|---|
+| upload-ok.pdf | Summary, Quiz, Flashcards og View source fungerer med simulerte KI-svar. | Bestått |
+| damaged.pdf | Avvises med tydelig feilmelding. | Bestått |
+| password-required.pdf | Avvises med tydelig feilmelding. | Bestått |
+| too-large.pdf | Avvises med tydelig10MiB-grense; ny fil kan velges. | Bestått |
+
+Dette lukker manuell reaksept for de fire rapporterte filtilfellene. Opplysningene
+er eierobserverte, ikke en ny automatisert testkjøring. Den nye rapporten angir
+ikke en særskilt språk-/nivåmatrise eller browser-/device-konfigurasjon; tidligere
+automatiserte nb/en-kontroller forblir separate. Ingen flere manuelle detaljer,
+rekkefølger, fokus-/skjermleser-/øktoppryddingskontroller eller hele Epic4 er
+utledet som bestått. Simulerte svar beviser ikke ekte API-generering, modellens
+kvalitet/kildestøtte eller faktisk kostoppgjør. Live4.8/4.9 og øvrige åpne bevisgap
+beholder statusen sin. Kun logg/issues endret; ingen nye tester, API-kall eller push.
+
 ### Åpne punkter
-- Camilla må teste den omstartede8017 manuelt og rapportere resultat; opprinnelig rapportert feil er rettet/verifisert automatisk, ikke manuelt reakseptert. Ingen generell Epic4-lukking.
+- De fire PDF-filtilfellene er manuelt reakseptert/bestått13.desember etter Camillas rapport. Øvrige uobserverte deler av samlet Epic4-gjennomgang gjenstår; ingen generell Epic4-lukking.
 - Live4.8/4.9 (HTTP400/remote skjemaaksept, faktisk kvalitet/kost/hold,24-case/SM-6), Docker-image/paritet, Windows/device/screen-reader/UJ-1 og oppgave/rubrikk/frist er fortsatt uverifisert som tidligere. Ingen ny ekstern myndighet gitt.
 - Stopp de to lokale serverne etter manuell gjennomgang; ikke slett ekte hovedbok eller originaler.
