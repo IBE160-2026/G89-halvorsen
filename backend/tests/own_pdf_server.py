@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 
-def owned_pdf():
+def owned_pdf(password=None):
     from pypdf import PdfWriter
     from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
     writer, output = PdfWriter(), io.BytesIO()
@@ -21,6 +21,8 @@ def owned_pdf():
     content = DecodedStreamObject()
     content.set_data(b'BT /F1 12 Tf 10 60 Td (Owned useful text.) Tj ET')
     page[NameObject('/Contents')] = writer._add_object(content)
+    if password is not None:
+        writer.encrypt(password)
     writer.write(output)
     return output.getvalue()
 
@@ -116,7 +118,7 @@ def create_fixture_app(root: Path, port=8017):
     app.state.fixture_counts = counts
 
     @app.get('/__fixture/pdf')
-    def pdf(): return Response(owned_pdf(), media_type='application/pdf')
+    def pdf(kind: str = 'normal'): return Response(owned_pdf('owned-fixture-only' if kind == 'protected' else None), media_type='application/pdf')
 
     @app.get('/__fixture/state')
     def state():

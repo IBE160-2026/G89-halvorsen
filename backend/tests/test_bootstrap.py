@@ -179,3 +179,18 @@ def test_exported_wire_surfaces_are_required_once():
     schema = json.loads(schema_text())
     assert set(schema["required"]) == set(schema["properties"])
     assert len(schema["required"]) == len(set(schema["required"]))
+
+
+def test_localhost_ui_canonicalization_does_not_grant_api_origin(build):
+    with TestClient(create_app(build, port=8027)) as client:
+        for method, path in [('GET', '/'), ('HEAD', '/'), ('GET', '/home'), ('HEAD', '/home')]:
+            response = client.request(method, 'http://localhost:8027' + path, follow_redirects=False)
+            assert response.status_code == 307
+            assert response.headers['location'] == 'http://127.0.0.1:8027' + path
+            assert response.headers['cache-control'] == 'no-store'
+            assert 'frame-ancestors' in response.headers['content-security-policy']
+        assert client.get('http://localhost:8027/', headers={'Origin': 'http://malicious.invalid'}, follow_redirects=False).status_code == 403
+        response = client.post('http://localhost:8027/api/study/preparations', headers={'Origin': 'http://localhost:8027'}, json={}, follow_redirects=False)
+        assert response.status_code == 403
+        assert response.json()['code'] == 'invalid-request'
+        assert client.get('http://malicious.invalid:8027/', follow_redirects=False).status_code != 307

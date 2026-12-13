@@ -541,3 +541,46 @@ test('ended preparation final delay cannot clear a newer File or startup state',
   await expect(page.locator('#summary-title')).toBeVisible()
   expect((await counts(request)).summary).toBe(1)
 })
+
+
+for (const kind of ['protected', 'damaged', 'too-large']) {
+  test(`manual PDF ${kind}: visible actionable failure and no false Continue`, async ({ page, request, baseURL }) => {
+    await page.goto(new URL('/', 'http://localhost:' + new URL(baseURL!).port).href)
+    await expect(page).toHaveURL(/http:\/\/127\.0\.0\.1:/)
+    const raw = kind === 'damaged' ? Buffer.from('%PDF-1.7\nowned damaged fixture')
+      : kind === 'too-large' ? Buffer.alloc(10485761, 32)
+      : await (await request.get('/__fixture/pdf?kind=protected')).body()
+    const chooser = page.waitForEvent('filechooser')
+    await page.locator('#own-document').click()
+    await (await chooser).setFiles({ name: `${kind}.pdf`, mimeType: 'application/pdf', buffer: raw })
+    await page.getByLabel('Study language', { exact: true }).selectOption('nb')
+    await page.getByLabel('Summary detail', { exact: true }).selectOption('brief')
+    if (kind === 'too-large') {
+      await expect(page.getByRole('status').filter({ hasText: '10 MiB' })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Generate Summary', exact: true })).toBeDisabled()
+      expect((await counts(request)).registrations).toBe(0)
+      const replacement = page.waitForEvent('filechooser')
+      await page.locator('#own-document').click()
+      await (await replacement).setFiles({ name: 'upload-ok.pdf', mimeType: 'application/pdf', buffer: await (await request.get('/__fixture/pdf')).body() })
+      await expect(page.getByRole('status').filter({ hasText: '10 MiB' })).toHaveCount(0)
+      await expect(page.getByRole('checkbox')).not.toBeChecked()
+      await expect(page.getByRole('button', { name: 'Generate Summary', exact: true })).toBeDisabled()
+      await page.getByRole('checkbox').check()
+      await page.getByRole('button', { name: 'Generate Summary', exact: true }).click()
+      await expect(page.locator('#summary-title')).toBeVisible()
+      await page.getByRole('button', { name: 'Quiz', exact: true }).click()
+      await page.getByRole('button', { name: 'Generate Quiz', exact: true }).click()
+      await expect(page.locator('#quiz-question')).toHaveText('Owned question?')
+      await page.getByRole('button', { name: 'Flashcards', exact: true }).click()
+      await page.getByRole('button', { name: 'Generate Flashcards', exact: true }).click()
+      await expect(page.locator('#card-prompt')).toHaveText('Owned card?')
+    } else {
+      await page.getByRole('checkbox').check()
+      await page.getByRole('button', { name: 'Generate Summary', exact: true }).click()
+      await expect(page.getByRole('status').filter({ hasText: kind === 'protected' ? 'password' : 'damaged' })).toBeVisible()
+      await expect(page.getByText('No study material is available to continue yet.', { exact: false })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Continue studying', exact: true })).toBeDisabled()
+      expect((await counts(request)).dispatches).toBe(0)
+    }
+  })
+}

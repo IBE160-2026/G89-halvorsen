@@ -187,7 +187,7 @@ export function useStudySession() {
   const ownFailure = (code?: string) => {
     if (code === 'busy' || code === 'capacity') return 'The local study service is busy. Try again manually when it is available.'
     if (['setup-required', 'accounting', 'cost-limit', 'context-limit'].includes(code ?? '')) return 'Own-PDF generation is unavailable with the current setup or limits. Check the local service setup; available study material is preserved.'
-    const reasons: Record<string, string> = { protected: 'This PDF requires a password or is protected.', unsupported: 'This file is not a supported PDF.', damaged: 'This PDF is damaged.', 'insufficient-text': 'This PDF has too little usable text.', 'unreliable-text': 'The PDF text could not be accepted reliably.', 'input-limit': 'The PDF exceeds the 10 MiB limit.', 'page-limit': 'The PDF exceeds the 50-page limit.', 'text-limit': 'The PDF text exceeds the preparation limit.', 'retained-limit': 'The accepted text exceeds the study limit.', timeout: 'The operation reached its time limit.', 'invalid-result': 'The generated material could not be accepted.' }
+    const reasons: Record<string, string> = { protected: 'This PDF requires a password or is protected.', unsupported: 'This file is not a supported PDF.', damaged: 'This PDF is damaged.', 'insufficient-text': 'This PDF has too little usable text.', 'unreliable-text': 'The PDF text could not be accepted reliably.', 'input-limit': 'The PDF exceeds the 10 MiB limit.', 'page-limit': 'The PDF exceeds the 50-page limit.', 'text-limit': 'The PDF text exceeds the preparation limit.', 'retained-limit': 'The accepted text exceeds the study limit.', timeout: 'The operation reached its time limit.', 'invalid-result': 'The generated material could not be accepted.', 'invalid-request': window.location.hostname === 'localhost' ? 'The local service rejected this address. Reopen the app using its http://127.0.0.1 address.' : 'The local service could not accept this request. Review your request and local service setup.' }
     return `${reasons[code ?? ''] ?? 'The own-PDF operation could not be completed safely.'} ${current.current.active?.documentId ? 'Try again manually, or use New session for another PDF.' : 'Use New session to select and acknowledge a PDF again.'}`
   }
   async function preparation(epoch: number, active: Active, first?: PreparationControlOutcome) {
@@ -923,7 +923,7 @@ export function useStudySession() {
   return { state, generate, retry, validate, navigate, openSource, openQuizSource, openCardSource, closeSource, requestQuiz, requestCards, cardAction, practiceAction, resultAction,
     update: (choices: Partial<Pick<StudyState, 'document' | 'language' | 'detail' | 'acknowledged'>>) => {
       if (current.current.active || busy.current) return
-      patch({ ...choices, ...('document' in choices ? { acknowledged: false } : {}), message: '', recovery: null })
+      patch({ ...choices, ...('document' in choices ? { acknowledged: false } : {}), message: current.current.startup === 'own-pdf' && !selectedFile.current ? current.current.message : '', recovery: null })
     },
     beginFileSelection: () => { if (!current.current.active && !busy.current) { pickerEpoch.current = generation.current; selectedFile.current = null; patch({ document: '', acknowledged: false }) } },
     selectFile: (file?: File) => {
@@ -931,6 +931,7 @@ export function useStudySession() {
       pickerEpoch.current = null
       selectedFile.current = null
       if (!file) return
+      if (file.size > 10485760) { patch({ message: 'This PDF exceeds the 10 MiB limit. Choose a smaller PDF.', document: '', acknowledged: false }); return }
       if (!file.name.toLowerCase().endsWith('.pdf') || (file.type && file.type !== 'application/pdf') || file.size === 0 || file.size > 10485760) { patch({ message: 'Select a non-empty PDF up to 10 MiB. The service checks the actual PDF.', document: '', acknowledged: false }); return }
       selectedFile.current = file
       patch({ document: file.name, acknowledged: false, message: '', recovery: null })

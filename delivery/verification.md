@@ -1,5 +1,7 @@
 # Revision-bound local verification — 12 December 2026
 
+Update 13 December 2026: manual PDF error corrections changed three application files. Portable current identity is the per-file SHA-256 map in identity.json, relative to reachable source base commit `fd7e33f10729e3ce580cc4bba31628181bc230cd`, plus today's rebuilt index/assets. `local_source_tree` is only a locally captured diagnostic Git tree; it may be absent from a clone and is not required to verify the recorded file hashes. The 12 December reuse statements below are historical and superseded for changed inputs. Current outcomes and remaining unknowns are in the [Epic 4 manual review](../.logs/camilla-halvorsen/952-2026-12-12-17-35-00-epic-4-manuell-gjennomgang.md). Current Docker image parity remains unverified.
+
 Scope: independently achievable handoff only. Durable unchanged package-source/planning revision `bb5098681fc5f4674db4c1f9f8c471b9d9690b3f`. The frozen specification baseline `6e3310de23e5b01369554b56c4456698ccd38b4c` is a local workflow checkpoint, not a portable execution revision. [identity.json](identity.json) binds 64 package inputs and native/container configuration SHA-256 values. This Story changes README/current handoff, metadata checks and test helpers only. No runtime, dependency, lock, asset, model, route or accounting input changed. No private path, credential, private PDF/output or real ledger was read. App checks ran only inside a disposable explicit public allowlist copy.
 
 ## Reuse and affected-check selection

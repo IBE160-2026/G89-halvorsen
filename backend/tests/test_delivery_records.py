@@ -65,7 +65,7 @@ class DeliveryRecordsTests(unittest.TestCase):
 
     def test_identity_fields_and_exact_disjoint_inventories_required(self):
         variants = []
-        for field in ['source_revision', 'local_workflow_checkpoint', 'spec_baseline_commit', 'planning_revision', 'demo_sha256', 'readiness', 'built_observation']:
+        for field in ['source_base_revision', 'local_source_tree', 'local_workflow_checkpoint', 'spec_baseline_commit', 'planning_revision', 'demo_sha256', 'readiness', 'built_observation']:
             value = copy.deepcopy(self.identity)
             value[field] = 'invented'
             variants.append(value)
@@ -101,7 +101,7 @@ class DeliveryRecordsTests(unittest.TestCase):
             shutil.copyfile(checker.public_path(ROOT, name), destination)
 
     def test_changed_build_source_and_symlink_index_rejected_before_staging(self):
-        for name in ['Dockerfile', 'frontend/dist/index.html', 'frontend/dist/assets/index-BKuBUmNz.js']:
+        for name in ['Dockerfile', 'frontend/dist/index.html', 'frontend/dist/assets/index-Cw0dBJeI.js']:
             with tempfile.TemporaryDirectory() as directory:
                 root = Path(directory).resolve()
                 self.fixture_inputs(root)

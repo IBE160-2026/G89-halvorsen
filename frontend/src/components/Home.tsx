@@ -19,6 +19,7 @@ export function Home({ study, onNewSession }: { study: StudyController; onNewSes
     {active ? <>
       <DocumentInfo fileName={active.fileName} own={active.own} language={active.language} detail={active.detail} />
       <p>These settings are fixed for this temporary session. Start a new session to change them.</p>
+      {own && !active.summary && !active.quiz && !active.flashcards && !loading && <p>No study material is available to continue yet. Follow the message below to recover, or use New session to choose another PDF.</p>}
       <div className="session-actions"><button className="primary" type="button" disabled={state.uncertain || (state.lastLearning !== 'flashcards' && !active.summary)} onClick={() => study.navigate(state.lastLearning)}>Continue studying</button>
         <button className="new-session" type="button" onClick={onNewSession}>New session</button></div>
     </> : <form onSubmit={event => { event.preventDefault(); void study.generate() }}>

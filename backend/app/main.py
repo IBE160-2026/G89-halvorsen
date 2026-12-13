@@ -8,7 +8,7 @@ from typing import Annotated
 
 from fastapi import FastAPI, Header, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from starlette.exceptions import HTTPException
 import uvicorn
 
@@ -107,8 +107,15 @@ def create_app(build: Path = BUILD, *, development: bool = False, port: int = 80
         origins = {f"http://127.0.0.1:{port}"}
         if development:
             origins.add("http://127.0.0.1:5173")
+        # Canonicalize only safe UI navigation; never redirect/replay API mutations
+        # or grant the localhost origin permission to access study state.
+        canonical_navigation = (request.method in ("GET", "HEAD") and request.url.path in ("/", "/home")
+                and request.headers.get("host") == f"localhost:{port}"
+                and request.headers.get("origin") in (None, f"http://127.0.0.1:{port}"))
         study = request.url.path.startswith("/api/study/")
-        if request.headers.get("origin") not in (None, *origins):
+        if canonical_navigation:
+            response = RedirectResponse(f"http://127.0.0.1:{port}{request.url.path}", status_code=307)
+        elif request.headers.get("origin") not in (None, *origins):
             response = JSONResponse(control_failure(request.url.path, "invalid-request") if study else {"detail": "Forbidden"}, status_code=403)
         else:
             try:

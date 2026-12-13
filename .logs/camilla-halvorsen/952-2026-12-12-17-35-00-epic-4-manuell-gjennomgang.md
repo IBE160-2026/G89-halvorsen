@@ -68,3 +68,74 @@ Summary-nivåer. Use my own PDF er kun informasjon i denne standardkomposisjonen
 - Begge lokale Docker-tagger avviker fra dagens pakke. Nytt kontrollert bygg og berørt oppstart/paritet/livssyklus avventer konkret offentlig-avhengighets-/byggesvar; ingen uverifisert image-PASS.
 - Oppgavetekst/full rubrikk/eksakt frist, native Windows, faktisk device/screen-reader/observert UJ-1 og øvrige dokumenterte bevisgap må avklares før komplett beredskap. Eksisterende demo-PDF-godkjenning gjenbrukes.
 - De to lokale testserverne skal stoppes når gjennomgangen er ferdig; avslutt aktive økter først. Ikke slett faktisk hovedbok eller originalfiler som del av testopprydding.
+
+
+## 2026-12-13 kl. 11:25 — Camilla Halvorsen
+
+### Oppgave
+Rette rapporterte feil i upload-ok/passord/skadet/stor PDF og undersøke deaktivert
+Continue. Verifisere hele syntetiske flyten i begge språk, BMAD-review og én lokal
+commit med logg; ingen eksterne API-kall eller push.
+
+### Plan
+Gjenskape i separat lokal fixture8027 uten å tilbakestille eierens økt under
+undersøkelsen; bevare origin-/kilde-/ack-/kostgrenser. Avgrenset BMAD One-Shot
+for små eksisterende kodebaner, fokuserte tester og mekaniske fingeravtrykk;
+[rettingsspec](../../_bmad-output/implementation-artifacts/spec-fix-manual-own-pdf-errors.md).
+
+### Resultat
+Camillas manuelle feilrapport er registrert som faktisk rapportert feil, ikke som
+bestått gjennomgang. Fersk TestClient og Chromium på127.0.0.1 kunne gjenskape
+vellykket forberedelse/generering (syntetisk), protected/damaged-koder og riktige
+meldinger. localhost-origin på registrering gir403 invalid-request, som tidligere
+endte generisk. Det forklarer en bekreftet URL-feil, men er ikke påstått som eksakt
+årsaksbevis for hver eneste opprinnelige feilmelding eller gammel servertilstand.
+
+Rettet backend til trygg GET/HEAD-UI-videresending fra localhost til konfigurert
+127.0.0.1. API-mutasjoner blir aldri videresendt; localhost/ondsinnet Origin er
+fortsatt avvist, og sikkerhetsheadere beholdes. Generell invalid-request på kanonisk
+adresse ber ikke lenger brukeren laste om og miste godkjent arbeid.
+
+Rettet frontend: filfeil forsvant ved språk-/nivåvalg fordi update tømte message.
+For stor PDF viser nå eksplisitt10MiB-beskjed som blir stående; gyldig gjenvalg
+fjerner feilen og krever ny bekreftelse. Etter terminal filavvisning er Continue
+korrekt deaktivert fordi ingen studiemateriale er opprettet; Home forklarer dette.
+FR-41/43 og SR-2/3 krever relevant ny-fil/manuell retry og bevaring av allerede
+godkjent materiale, ikke videreføring til ikke-eksisterende innhold. Passord/skade
+avvises før simulert generering med konkret beskjed og New session for annen PDF.
+
+Faktisk kjørte kontroller:
+-49 bootstrap/journey-tester bestod. Etter utvidede redirect/security-asserts
+bestod berørte bootstrap41/41. Ingen bred backend-suite.
+-Fem endelige bygde Chromium-caser bestod på7,8s: nb/brief og en/brief gjennom
+Summary, Quiz og Flashcards; protected/damaged/too-large med presis feil og ingen
+falsk Continue. Etter too-large prøver testen gyldig upload-ok, ny bekreftelse og
+alle tre funksjoner. Den opprinnelige upload-ok er byte-identisk med browser-fixturen.
+-Tre eksisterende browserregresjoner bestod på5,4s: zero Quiz/Flashcards bevarer
+annet materiale, og manuell retry fra annen visning treffer kun feilet Summary.
+-Frontend build/lint bestod.53 kontekst-/sikkerhetstester består samlet:52 ordinært,
+én loopback-listener-test først stoppet av sandbox og deretter bestått med nødvendig
+lokal socketrettighet. Ingen sikkerhetstest svekket.
+-13 leveranseregresjoner og integritet116 krav/sju blokker/64 inputs/tre bygde
+hashverdier/491 lenker består. Nytt hoved-JS er index-Cw0dBJeI.js. Berørte
+kontekst-/buildhashverdier er oppdatert; historiske12-desemberbevis oppgraderes ikke.
+Portabel kildeidentitet er SHA-256 per fil med nåbar basisfd7e33f; lokalt git-tree
+snapshot er kun diagnostikk og kan mangle fra en klon.
+
+BMADs One-Shot-blindreview ga fem funn; alle vurdert og rettet (adressebetinget
+veiledning, logglenker/resultater, portabel identitet, reseleksjon og sikkerhetens
+negative grener). Ingen nye utsatte reviewfunn. Godkjenningen av manuell Epic4-
+gjennomgang er fortsatt ikke utledet av automatiserte kontroller.
+
+Testserver8027 er stoppet. De tidligere8017/8000-prosessene er stoppet og erstattet
+med rettet kode, renset miljø og outbound-guard.8017 bruker ny separat midlertidig
+fixture-root;8000 er fortsatt nøkkelfri lagret demo. Begge localhost-UI-adresser
+videresendes og svarer200 på127.0.0.1; capability er henholdsvis own-pdf og saved.
+Ingen .env/verdi, private originaler/resultater eller faktisk hovedbok er lest;
+ingen eksterne provider-/konto-/tokenkall, faktiske beløpsendringer, imagebygg eller
+push. Alle genereringssvar og numeric-beløp er syntetiske og isolerte.
+
+### Åpne punkter
+- Camilla må teste den omstartede8017 manuelt og rapportere resultat; opprinnelig rapportert feil er rettet/verifisert automatisk, ikke manuelt reakseptert. Ingen generell Epic4-lukking.
+- Live4.8/4.9 (HTTP400/remote skjemaaksept, faktisk kvalitet/kost/hold,24-case/SM-6), Docker-image/paritet, Windows/device/screen-reader/UJ-1 og oppgave/rubrikk/frist er fortsatt uverifisert som tidligere. Ingen ny ekstern myndighet gitt.
+- Stopp de to lokale serverne etter manuell gjennomgang; ikke slett ekte hovedbok eller originaler.

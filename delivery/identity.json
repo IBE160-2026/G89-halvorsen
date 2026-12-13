@@ -10,7 +10,7 @@
     "backend/app/demo_assets.py": "17084e94d42cf19e7a987730aa1f26104f2cf2659901abfc4b9c3cfe89075c70",
     "backend/app/flashcard_assets.py": "6d2054d3927cf33a5c4e8faa0ca9bdab1cb0366d09bcc0d508d90b6fe6e2b198",
     "backend/app/flashcard_validation.py": "00a08a702906e9edc00cacd8f11911a91b96d7341fb5b0546ab72207134fc9d3",
-    "backend/app/main.py": "c0f9969dd603844db63f0a3edaaf911d98b312e71e3e28084636efdfc6aea03e",
+    "backend/app/main.py": "4fa2ddfa48ed7114f0d6e7787eed5bf333e470187c5d6cada5621be4357e5379",
     "backend/app/pdf_ipc.py": "d480d9c4010a718d2605ab051d1b444bd96653479bca13dcfa26280f73eb34c4",
     "backend/app/pdf_jobs.py": "e14dc4b812879f9b2d47ace1db9bd9d655d5d75a62877cec61ec3623c1426ed7",
     "backend/app/pdf_scratch.py": "fa5de0855f7b15ecfc58566aa86e44ffbbe5dd597d39e1ebccaf52ca6f53a238",
@@ -45,7 +45,7 @@
     "frontend/src/api/validate.ts": "f35b59050dbed0464f928457739a2b761a89a927bc439f7906162f079bc31827",
     "frontend/src/assets/brand.svg": "5ed0eb81a8841a54712f569556456f1631dd87ab30dfb30b0c925ade5d044342",
     "frontend/src/components/Flashcards.tsx": "0138137547930da9e4c63b64efc4a73a329d003879621f1bdc78a89d5710597a",
-    "frontend/src/components/Home.tsx": "d2062aaad6cf10da69a3b8d294d0442b6ac2166f703ad0d4519b00b5677dfe3d",
+    "frontend/src/components/Home.tsx": "7a9a46901816c0601e550b73b33de2dfdc1e52a84873aa4d6d99bf418b0b093e",
     "frontend/src/components/NewSessionDialog.tsx": "1a8cc887f642e1fc52a40248cf52c7d6e9cbe574fe78c140508435aab6f6410c",
     "frontend/src/components/Quiz.tsx": "37bfb65d9285543a89e120ea6746f9bae94e69ac86b156e20a2497b54163a1b1",
     "frontend/src/components/SourcePanel.tsx": "6a308163d365772e90a34733b2943332b64b50a5b5fef0f58b973a67e1c04460",
@@ -54,7 +54,7 @@
     "frontend/src/index.css": "1815cf03afcc1bf6b3e9fe08ce519e6addd233c0732d22e83ecc4a19acb06529",
     "frontend/src/main.tsx": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2",
     "frontend/src/study/demoDocument.ts": "afe3bb5872d702c340fdef39e5cb21eca7c74df0186f8e00bd93731223bb3633",
-    "frontend/src/study/useStudySession.ts": "21014da2686b8d1ef5b12716a2037417a341373ed18e8946fb3c2660769ee123",
+    "frontend/src/study/useStudySession.ts": "9ce8c141dd5c0c6bb33181680e0ca3274cffc38d50e4b0b6db9f8d0baee0c29e",
     "frontend/tsconfig.app.json": "8e5d12ba330e7d86409edec74b95451e0db22ee09b9426c94b5bf817571eddb0",
     "frontend/tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
     "frontend/tsconfig.node.json": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8",
@@ -68,7 +68,7 @@
     "backend/app/provider_config.py": "52fc6062580a2e4cea24b65039b52f1d76dedc268b209cbf7526ec7bd1913b73"
   },
   "configuration": {
-    "deployment/context-files.json": "ac15b9c0ed8dca124d6a60fc9ae250e749367ef741c6348aaacd3ab22f2b479f",
+    "deployment/context-files.json": "f3b3b80ade429fa16273ec020ed0d580536e8554b19937ef07a54c7938ac3f72",
     "deployment/container-baseline.json": "83022d335561492ede36cb58706de0b0578a37ce6c864c978a575f324f957077",
     "compose.yaml": "81e4b2b384fa8cbbc28994d2b832dd5aa31cec184a83aed05e3f014e0bbbb5a0",
     "scripts/docker_demo.py": "afa35bef69478bba4777ca0f0baa1d1ec143ccbf4319ef5bb9d9258f81d25742",
@@ -77,15 +77,14 @@
     "scripts/smoke_bootstrap.py": "47cb2d5152ef4628c0f260c700c69f3d6f7060d8aa7a21e580aeb95e3f878823"
   },
   "demo_sha256": "5022ba76174adabef1b7dfceaa796f27ff78179231db12ec0e2e29faa0171084",
-  "source_revision": "bb5098681fc5f4674db4c1f9f8c471b9d9690b3f",
   "local_workflow_checkpoint": "6e3310de23e5b01369554b56c4456698ccd38b4c",
   "spec_baseline_commit": "6e3310de23e5b01369554b56c4456698ccd38b4c",
   "built_files": {
-    "frontend/dist/assets/index-BKuBUmNz.js": "d22787c818f4f83b92b63b1b86e1b352e4f5ee68d4226c1b20b7b3c48a9a39d3",
+    "frontend/dist/assets/index-Cw0dBJeI.js": "0d67621f6d9eb16ba82b180e647fbfe3be877c883c502fc2fcde2a6061de57ab",
     "frontend/dist/assets/index-DFzIeBAV.css": "589dee0e4479924817224f14128316f2be63ba24b47f13eb6d9b7b21ff3a10a3",
-    "frontend/dist/index.html": "fbb76ecca459756cdc5734259327fa2e58cfffbb83a581000fc71dacfe10ead1"
+    "frontend/dist/index.html": "0d7327063dc10c375538939e4b101a8439f0ce87e3fdb078b10efc848b50c070"
   },
-  "built_observation": "2026-12-12 current local built bytes; no historical build/source equivalence or execution commit inferred",
+  "built_observation": "2026-12-13 current local built bytes; portable source identity is per-file SHA-256; local_source_tree is diagnostic only",
   "evidence_records": {
     "_bmad-output/implementation-artifacts/deferred-work.md": {
       "sha256": "65266c7c5ff54ad5cea24c9f28c2d8675fb7ba2445d34c6f149efaa5aa3e0b6f",
@@ -257,5 +256,7 @@
       "execution_revision": null,
       "execution_identity_note": "Exact execution commit not asserted by this index; original dated baseline/image/file identities remain in the digest-bound public record."
     }
-  }
+  },
+  "source_base_revision": "fd7e33f10729e3ce580cc4bba31628181bc230cd",
+  "local_source_tree": "a85c15971ad8c62640a4efd18ca0a307c14b4371"
 }
