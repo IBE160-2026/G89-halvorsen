@@ -200,7 +200,7 @@ og lokale data ble lest. Ingen push; én lokal commit med denne sesjonsloggen.
 - Faktisk vellykket pilot, kilde-/kvalitets-/built-UI-praksiskontroll, kalibrering/frys og øvrige original-T1/T2/T3-tillatelser/kart/fullmatrix/SM-6, tidligere plattform-/oppryddingsbevis og samlet manuell Epic4-review gjenstår.
 
 
-## 2026-12-13 kl. 21:34 — Camilla Halvorsen
+## 2026-12-13 kl. 22:18 — Camilla Halvorsen
 
 ### Oppgave
 Prioritere4.8 med en avgrenset lokal kontroll av gjeldende serialisert Summary-
@@ -393,6 +393,76 @@ engangsgodkjenningen. Story4.8/kvalitet/praksis/frys og4.9 forblir ufullført.
 
 Kun denne loggen/issues og sprintens presise4.8-kommentar oppdateres etter faktisk
 kjøring. Ingen ny kode-/schema-/modellendring, testomkjøring, Dockerbygg eller push.
+
+#### Målrettet diagnose etter kall03 — ingen ny kjøring
+
+Oppgave/plan utvidet med lesing av eksakt tidligere request/feilrespons og en
+avgrenset kontroll mot offisielle OpenRouter-/Google-dokumenter før endringsforslag.
+Kun request/response for claim02/03 ble lest med eksisterende private_path/read_private;
+meldingsinnhold og råfeil ble ikke skrevet ut. Nøkkelfilen ble aldri åpnet/lest,
+ingen credential-loader/konto-/genereringskall, hovedboksendring eller kodeendring.
+
+Eksakt request02 hash97d7f413… har fortsatt $defs/$ref/oneOf/discriminator; faktisk
+request03 hashe3376c13… har dem ikke, og schemahashde2329ac… samsvarer med dagens
+reviewede skjema. Begge svar har HTTP400, OpenRouter «Provider returned error»,
+metadata provider_name Google og underliggende code400/statusINVALID_ARGUMENT/
+«Request contains an invalid argument.». Google-feilen har kun code/message/status,
+ingen details/feltbrudd. Vi kan ikke bevise nøyaktig avvist felt fra disse svarene.
+
+Transporten sender POST direkte til https://openrouter.ai/api/v1/chat/completions
+(base https://openrouter.ai/api/v1), uten SDK-path-tillegg/redirect/retry. Modell
+ google/gemini-3.5-flash-lite finnes i aktuell offentlig modelloversikt. Begge
+lagrede bodyer bruker bare model/provider/max_tokens/messages/response_format/stream;
+max_tokens8192, streamfalse, system/user, json_schema/name summary/stricttrue.
+provider.only google-vertex/global, allow_fallbacksfalse, require_parameterstrue og
+max_price prompt0.30/completion2.50/request0 følger dokumenterte rutingsformer.
+Ingen temperature/top_p/top_k/penalties/thinking-/verktøyparametere sendes fra appen.
+Et minimalt OpenRouter-eksempel bruker samme response_format-innpakning, men et
+flatt objekt. Det er derfor ikke belegg for å rette Base URL eller bytte modell.
+
+Avgrensning: Dette bekrefter vår OpenRouter-kropp og konfigurert route, ikke de
+faktiske oversatte Google generationConfig-feltene eller intern route hos OpenRouter.
+Den underliggende Google400 peker på upstream-avvisning; en oversettelsesfeil i
+OpenRouter kan ikke utelukkes uten upstream-wire. Ingen bevist lokal serialiserings-
+eller rutingsfeil er funnet i03. Tidligere SDK-aksept er kun lokal syntaksaksept.
+
+Sterkeste konkrete arbeidshypotese: schema-kompilatorens kompleksitetsgrense ved
+response_format.json_schema.schema.properties.blocks, særlig nestede maxItems
+60 blokker ×20 listepunkter ×24 tekstløp og inntil8 referanser. Aktuelt skjema har
+10 objekt-noder,7 begrensede arrays og en3-greners anyOf; ingen tomme enums/egenskapsnavn.
+Google dokumenterer uttrykkelig HTTP400 for gyldige men komplekse skjemaer, inkludert
+lange arraygrenser. anyOf er støttet. additionalProperties/minLength/maxLength er
+ikke i den dokumenterte native støttelisten, men dokumentasjonen sier ukjente felt
+kan ignoreres; de er derfor ikke påvist som avvisningsårsak. Kompleksitet er en
+begrunnet hypotese, ikke et identifisert eksakt feilfelt eller garantert løsning.
+
+Enkleste foreslåtte rettelse (IKKE implementert): fjern kun de7 maxItems i
+Summary-providerprojeksjonen; behold typer/felt/union/tags/minimumskrav og alle
+kanoniske backend-grenser, kildesjekker, svarbyte-/8192-token-/kost-/retryvern.
+Dette gjør providerprojeksjonen svakere enn appkontrakten og må dokumenteres som
+slik; eksisterende tester som krever wire-ekvivalens må oppdateres målrettet.
+Liten nettverkssperret kontroll i minne med google-genai3.7.0: både eksisterende og
+foreslått wire passerer strict VERTEX_AI-konvertering; en gyldig syntetisk kandidat
+aksepteres og61 blokker avvises som too_long av uendret SummaryCandidate. Ingen
+filer eller appkode ble endret av forsøket. Ikke bred testomkjøring/SDK-reinstallasjon.
+
+Bekreftende test foreslås i to trinn: etter implementering, målrettet MockTransport-
+kontroll av eksakt body og avvisning av overgrense/ugyldige kilder; deretter eventuelt
+ett separat godkjent Summary-kall med samme modell/route/materiale/øvrige parametere,
+kun forenklet schema, ingen automatisk gjentakelse. HTTP200 uten400 bekrefter remote
+aksept av den nye kroppen; full kandidat-/kildevalidering kreves før Summary godtas.
+Det isolerer ikke matematisk hver intern Google-årsak. Før et ekte kall må ny
+schema/request/config-binding og eksplisitt kostavstemming/godkjenning foreligge.
+Med kun1 gjenværende kallplass kan hele Summary+Quiz+Flashcards fortsatt ikke
+fullføres under dagens samlede4-kallsgrense. Ingen nye godkjenninger antas.
+
+Kilder (kun offentlige nettsider, ingen PDF-data sendt):
+- https://openrouter.ai/docs/api_reference/overview
+- https://openrouter.ai/docs/guides/features/structured-outputs
+- https://openrouter.ai/docs/guides/routing/provider-selection
+- https://openrouter.ai/google/gemini-3.5-flash-lite
+- https://docs.cloud.google.com/gemini/platform/models/capabilities/control-generated-output
+- https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite
 
 ### Åpne punkter
 - Tidligere02-reservasjon er manuelt avstemt; NY reservasjonUSD0.35 for kall03 står nå uavklart etter HTTP400 uten usage.cost. Camilla/operator må kontrollere ny faktisk belastning i Activity og avstemme eksplisitt; ingen automatisk frigivelse/reset.
