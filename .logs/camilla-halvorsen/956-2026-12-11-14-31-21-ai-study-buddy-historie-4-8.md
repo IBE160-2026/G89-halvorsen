@@ -200,7 +200,7 @@ og lokale data ble lest. Ingen push; én lokal commit med denne sesjonsloggen.
 - Faktisk vellykket pilot, kilde-/kvalitets-/built-UI-praksiskontroll, kalibrering/frys og øvrige original-T1/T2/T3-tillatelser/kart/fullmatrix/SM-6, tidligere plattform-/oppryddingsbevis og samlet manuell Epic4-review gjenstår.
 
 
-## 2026-12-13 kl. 21:20 — Camilla Halvorsen
+## 2026-12-13 kl. 21:34 — Camilla Halvorsen
 
 ### Oppgave
 Prioritere4.8 med en avgrenset lokal kontroll av gjeldende serialisert Summary-
@@ -351,7 +351,50 @@ etter03 bare04. Ingen eksterne API-kall, modelbytte, ekte kost/reset, produkt-/U
 endring, Dockerbygg eller push. Lokal klargjøringsspec er done, kanonisk4.8 ufullført.
 Checkpointet samles med implementering og logg i én lokal commit for dette inkrementet.
 
+#### Ett eksplisitt godkjent ekte Summary-forsøk — kall03
+
+Camilla godkjente uttrykkelig ett ekte Summary-kall med T1-live-pilot.pdf og
+nåværende modell. Ingen godkjenning av Quiz/Flashcards eller automatisk gjentakelse.
+Privat0600 utføringsgodkjenning ble eksklusivt opprettet/fsynced med eierbeslutning,
+gjeldende acknowledgement, nøyaktig endelig pakkehash768b49c4… og enabled-config-
+hashd7806b08…, function summary, call_number3 og max_new_calls1. Kallmarkør03 og
+pilot.owner fantes ikke før start; hele retry-loadvalideringen bestod før nøkkelbruk.
+
+Den reviewede løperen ble startet én gang med --summary-retry, --live-approved og
+den eksakte separate godkjenningen, med nødvendige godkjente nettverksrettigheter.
+Ingen konto-/auth-/tokenprobe eller annen providerforespørsel ble utført. Backend-
+loaderen fikk bruke nøkkelen internt; nøkkelverdien/headers ble aldri lest i chat,
+verktøyutskrift eller sesjonslogg. Vanlige8000/8017 er ikke gjort til live-tjenester.
+
+Kall03 ble fsynced før én transportdispatch; privat receipt bekrefter senttrue.
+Resultat: HTTP400, OpenRouter Provider returned error, underliggende Google
+status INVALID_ARGUMENT / Request contains an invalid argument. Ingen navngitt
+avvist parameter er påvist i den bevarte feilen. Den lokalt godkjente native-
+schema-rettelsen har dermed fortsatt ingen vellykket remote aksept; akkurat denne
+komplette forespørselen er observert avvist. Dette tilskriver ikke sikkert400 til
+selve schemaet eller et bestemt felt.
+
+Ingen Summary ble akseptert (state rejected/service-failed, acceptednull).
+Receipt.actual_nanodollars er null, ikke0. Løperen stoppet som accounting-unresolved
+og forbidden-with-existing-claim før rubric-review/videre funksjoner. Ingen retry,
+Quiz-/Flashcards-artifakter eller ytterligere API-kall fulgte. Eksakt request,
+redigert response, transport, resultat og stoppbevis er bevart i eksisterende
+ignorerte private pilotkatalog; offentlig logg inneholder ingen kilde-/svartekst
+utover de faste generiske feilfrasene. Ingen rå nøkkel-/headers er skrevet ut.
+
+Faktisk numerisk tilstand etter forsøk: version1, known0, held[350000000]. Dette er
+en NYUSD0.35-reservasjon for03; den tidligere02-reservasjonen var korrekt manuelt
+avstemt før forsøket og er ikke gjenopplivet. Faktisk kostnad for03 er ukjent;
+previous Activity-zero gjelder før dette forsøket og beviser ikke at03 er gratis.
+Markørene01/02/03 finnes,04 finnes ikke. Total3/4 kallplasser brukt,1 gjenstår.
+Ingen frigivelse/reset, ny avstemming eller ny hovedbok opprettet. Session cleanup
+avsluttet og pilot.owner er borte. Ingen ny livekjøring er tillatt av denne
+engangsgodkjenningen. Story4.8/kvalitet/praksis/frys og4.9 forblir ufullført.
+
+Kun denne loggen/issues og sprintens presise4.8-kommentar oppdateres etter faktisk
+kjøring. Ingen ny kode-/schema-/modellendring, testomkjøring, Dockerbygg eller push.
+
 ### Åpne punkter
-- Activity-avstemming er manuelt fullført etter Camillas rapport13.desember: knownUSD0/heldUSD0, privat før-/etterbevis og claims01/02 bevart. Dette er ingen automatisk reset/holdfrigivelse for fremtidige forsøk.
-- Summary-only-kjøringsvei er implementert, reviewet og lokalt verifisert med endelig privat binding. Separat konkret eiergodkjenning av faktisk kall03 gjenstår; ingen execution_approval finnes. Eksisterende legacy-authority er bevart og ikke gjenbrukbar.
-- Nytt liveforsøk krever konkret godkjenning.2/4 kall er sist rapportert brukt og2 gjenstår, mens fersk Summary+Quiz+Flashcards trenger3. Modellen og samletUS$1.50-ramme er ikke endret. Ingen liveaksept/kvalitet/frys eller Story4.8-fullføring påstås.
+- Tidligere02-reservasjon er manuelt avstemt; NY reservasjonUSD0.35 for kall03 står nå uavklart etter HTTP400 uten usage.cost. Camilla/operator må kontrollere ny faktisk belastning i Activity og avstemme eksplisitt; ingen automatisk frigivelse/reset.
+- Summary-only-kall03 er eksplisitt godkjent og utført én gang; HTTP400 INVALID_ARGUMENT og ingen akseptert Summary. Feilen navngir fortsatt ikke en bestemt parameter. Godkjenningen er brukt,03 er permanent og løperen kan ikke gjenta den.
+- Totalt3/4 kallplasser er brukt,1 gjenstår. Eventuell videre kjøring krever konkret ny godkjenning etter lokal feilavklaring og eksplisitt kostavstemming; ingen retry nå. Modellen og samletUSD1.50 er uendret. Ingen liveaksept/kvalitet/frys eller Story4.8-fullføring påstås.
