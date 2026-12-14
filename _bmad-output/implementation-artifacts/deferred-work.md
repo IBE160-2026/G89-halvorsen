@@ -14,3 +14,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-8-simplify-quiz-array-schema.md`
   summary: Correct the pre-existing delivery link validator's handling of explicit HTML anchors in README.
   evidence: delivery/check_integrity.py markdown_anchors scans Markdown headings only, so validate_link rejects delivery/README.md's ../README.md#locked-setup-and-native-demonstration although the explicit HTML id exists. The same anchor is present in baseline 998bc3fcd0ada28cf3cc4403e368b9956ce7c715 and README was not edited in the Quiz repair. Source/config/built/evidence checks complete before this link failure; do not report a full integrity PASS or silently loosen path checks.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-8-browser-live-mode.md`
+  summary: Fix the pre-existing HTTP test polling helper so source assessment is treated as nonterminal.
+  evidence: In the final 1581-case backend run, test_native_http_truncated_length_and_extra_framed_request observed phase assessing where source-ready was expected. backend/tests/test_preparation_transport.py terminal_http_status checks registered/checking/extracting only, although assessing is a real intermediate phase; it can return early. The identical test passed alone. This helper and production PDF pipeline were not changed by the live wiring. Preserve actual terminal-state assertions; do not hide the race with retries or timing-only sleeps.

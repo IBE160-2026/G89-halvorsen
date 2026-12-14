@@ -10,7 +10,7 @@
     "backend/app/demo_assets.py": "17084e94d42cf19e7a987730aa1f26104f2cf2659901abfc4b9c3cfe89075c70",
     "backend/app/flashcard_assets.py": "6d2054d3927cf33a5c4e8faa0ca9bdab1cb0366d09bcc0d508d90b6fe6e2b198",
     "backend/app/flashcard_validation.py": "00a08a702906e9edc00cacd8f11911a91b96d7341fb5b0546ab72207134fc9d3",
-    "backend/app/main.py": "4fa2ddfa48ed7114f0d6e7787eed5bf333e470187c5d6cada5621be4357e5379",
+    "backend/app/main.py": "e0ef41f366ebcf26b3323e8788c84ad4b868256a2d7b7ef76d872fd2e36a0de6",
     "backend/app/pdf_ipc.py": "d480d9c4010a718d2605ab051d1b444bd96653479bca13dcfa26280f73eb34c4",
     "backend/app/pdf_jobs.py": "e14dc4b812879f9b2d47ace1db9bd9d655d5d75a62877cec61ec3623c1426ed7",
     "backend/app/pdf_scratch.py": "fa5de0855f7b15ecfc58566aa86e44ffbbe5dd597d39e1ebccaf52ca6f53a238",
@@ -68,7 +68,7 @@
     "backend/app/provider_config.py": "52fc6062580a2e4cea24b65039b52f1d76dedc268b209cbf7526ec7bd1913b73"
   },
   "configuration": {
-    "deployment/context-files.json": "922af7abfe3fdc046cc46ef953b8f34887e94b2da128db9d5366925b25380bf5",
+    "deployment/context-files.json": "5da01eb313344b67c25efd98a7ec12d7f2c694971e161e263c4cd438cc9e73b0",
     "deployment/container-baseline.json": "83022d335561492ede36cb58706de0b0578a37ce6c864c978a575f324f957077",
     "compose.yaml": "81e4b2b384fa8cbbc28994d2b832dd5aa31cec184a83aed05e3f014e0bbbb5a0",
     "scripts/docker_demo.py": "afa35bef69478bba4777ca0f0baa1d1ec143ccbf4319ef5bb9d9258f81d25742",

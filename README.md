@@ -1,4 +1,4 @@
-# G89 - Camilla
+# G89 - AI Study Buddy (Camilla)
 
 Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
 
@@ -93,6 +93,7 @@ La terminalen stå åpen, og åpne **[http://127.0.0.1:8000](http://127.0.0.1:80
 **Ved oppstartsproblemer:** Kontroller mappe og verktøyversjoner. Ved `Frontend build missing`, gjenta byggingen i steg 3. Er port 8000 opptatt, stopp din tidligere demo eller bruk `uv run --locked python -m backend.app.main --port 8001` og åpne **http://127.0.0.1:8001**. Hvis **Check session** vises, kontroller at serveren kjører og klikk knappen. Er økten utløpt, start på nytt fra **Home**.
 
 ## Slik bruker du AI Study Buddy
+
 1. **Home:** Velg **Strategisk ledelse - demoutgave 2.pdf** under **Demo PDF**, deretter **Study language** og **Summary detail**. Prøv **Norwegian Bokmål** og **Brief** først. Kryss av i bekreftelsesboksen, og klikk **Generate Summary**. Knappen henter lagret innhold i denne demoen. **Use my own PDF** viser bare en forklaring om demoens begrensning.
 2. **Summary:** Les sammendraget. **View source** åpner **Source excerpts** med filnavn, **Physical page** (PDF-sider telt fra 1) og originalspråklige utdrag. Lukk med **Close** eller **Escape**. Utdraget viser plasseringen; du vurderer selv om det støtter forklaringen.
 3. **Quiz:** Velg **Go to Quiz** eller **Quiz**, og klikk **Load saved Quiz**. Velg et svar og klikk **Confirm answer** for tilbakemelding. Fortsett med **Next question**, og avslutt med **See results**. **Review all answers** viser svarene; **Restart same Quiz** starter samme sett på nytt.
@@ -103,6 +104,23 @@ Du kan bytte mellom funksjonene uten å miste fremdriften. **Home → Continue s
 ![Home i den lagrede demoen](docs/images/demo-home.png)
 
 *Home med demo-PDF, Norwegian Bokmål og Brief valgt. Bildet er tatt fra den faktiske lagrede demoen i et bredere nettleservindu, uten beskjæring eller forvrengning.*
+
+## Valgfri live-modus for egne PDF-er
+
+Den lagrede demoen er fortsatt standard og anbefales for sensor. **På eierens klargjorte macOS-maskin** kan du starte en egen live-modus fra prosjektmappen etter installasjonen over:
+
+```text
+uv run --locked python -m backend.app.main --check-live
+uv run --locked python -m backend.app.main --live
+```
+
+Åpne **http://127.0.0.1:8000**. Stopp en tidligere server med **Ctrl+C** først. **Home** skal nå vise **Own PDF · Temporary study session**. Velg PDF, **Study language** og **Summary detail**, bekreft tillatelsen til å bruke dokumentet, og klikk **Generate Summary**. Velg deretter **Quiz → Generate Quiz** og **Flashcards → Generate Flashcards**. **View source** og øving fungerer som i demoen.
+
+**Generate** sender dokumenttekst til OpenRouter og kan koste penger. Oppstart, opplasting, kildevisning og øving gjør ingen KI-kall. Modusen bruker det eksisterende kostnadsregisteret: inntil USD 0,35 reserveres per forespørsel, tidligere kostnader teller med i testgrensen på USD 1,50 og prosjektgrensen på USD 5. Ingen automatiske nye forsøk gjøres. Ukjent kostnad eller opptatt register sperrer videre generering; ikke slett eller nullstill registeret.
+
+Live-oppsettet er privat og følger ikke med ved nedlasting fra GitHub. Det krever backendens private `.env`, godkjent leverandørdokumentasjon og `private/live-browser/authority.json`, som peker på det eksisterende registeret. Den lokale tillatelsen er gyldig i sju dager fra klargjøringen 14. desember 2026; endrede forutsetninger krever ny kontroll. `--check-live` sjekker filmetadata, dokumentasjon og bokførte beløp uten å lese nøkkelen eller kontakte leverandøren. Den bekrefter ikke autentisering eller at ingen annen prosess eier registeret. Live-modusen er kun for lokal, ordinær oppstart på macOS; Docker-demoen er uendret.
+
+Koblingen er kontrollert med lokale tester og simulerte svar. Ingen nye betalte kall er gjort for å verifisere nettleserens live-modus; full kvalitets- og funksjonsaksept gjenstår. Start igjen uten `--live` for å bruke den nøkkelfrie demoen.
 
 ## Prosjektstatus
 
@@ -165,7 +183,7 @@ G89-halvorsen/
 ## Kjente begrensninger og videre utvikling
 
 - **Plattform:** Appen er kun testet på macOS som vertsoperativsystem. Det finnes også avgrensede Linux-containerkontroller kjørt på Mac; dette dokumenterer ikke vanlig kjøring på Windows eller Linux. Videre arbeid omfatter plattform- og tilgjengelighetskontroller, blant annet skjermleser og faktiske enheter.
-- **Ekte KI fra egne PDF-er:** Kode for PDF-behandling og KI-forespørsler er implementert, men full flyt og kvalitet er ikke ferdig verifisert. Et Brief-Summary er manuelt akseptert med merknader. Etter skjemarettelsen ga det kontrollerte Quiz07-forsøket HTTP 200, og backend godtok alle ti spørsmål. En [agentkontroll mot PDF-en](evaluation/epic-4/quiz07-quality-review.md) bekrefter alle ti fasiter og kildeplasseringer, men tre forklaringer trenger presisering før full kvalitetsaksept. Eierens faglige godkjenning gjenstår. Ett kontrollert Flashcards-forsøk ga HTTP 200; åtte av ti kort ble godtatt, mens to ble utelatt av kildekontrollen. En [agentkontroll mot PDF-en](evaluation/epic-4/flashcards08-quality-review.md) bekrefter spørsmål, svar og kildestøtte for alle åtte viste kort, med ett valgfritt språklig forbedringspunkt. Dette er ikke fullført pilot eller eierens faglige godkjenning. Den utvidede rammen på åtte kall er brukt opp; se [Story 4.8-loggen](.logs/camilla-halvorsen/956-2026-12-11-14-31-21-ai-study-buddy-historie-4-8.md).
+- **Ekte KI fra egne PDF-er:** Kode for PDF-behandling og KI-forespørsler er implementert, men full flyt og kvalitet er ikke ferdig verifisert. Et Brief-Summary er manuelt akseptert med merknader. Etter skjemarettelsen ga det kontrollerte Quiz07-forsøket HTTP 200, og backend godtok alle ti spørsmål. En [agentkontroll mot PDF-en](evaluation/epic-4/quiz07-quality-review.md) bekrefter alle ti fasiter og kildeplasseringer, men tre forklaringer trenger presisering før full kvalitetsaksept. Eierens faglige godkjenning gjenstår. Ett kontrollert Flashcards-forsøk ga HTTP 200; åtte av ti kort ble godtatt, mens to ble utelatt av kildekontrollen. En [agentkontroll mot PDF-en](evaluation/epic-4/flashcards08-quality-review.md) bekrefter spørsmål, svar og kildestøtte for alle åtte viste kort, med ett valgfritt språklig forbedringspunkt. Dette er ikke fullført pilot eller eierens faglige godkjenning. De åtte tidligere godkjente evalueringskallene er brukt opp. Den separate live-modusen over gjelder nye, brukerutløste forespørsler innenfor de samme samlede kostnadsgrensene; se [Story 4.8-loggen](.logs/camilla-halvorsen/956-2026-12-11-14-31-21-ai-study-buddy-historie-4-8.md).
 - **Evaluering:** Full evaluering av kvalitet, kildestøtte og tidsbruk er ufullført. Verken tidsbesparelse, læringsgevinst eller full PDF-dekning er dokumentert. [Evalueringsplanen](evaluation/epic-4/full-evaluation.md) beskriver gjenstående arbeid.
 - **Midlertidige økter:** Materiale og fremdrift gjenopprettes ikke etter oppdatering, lukking eller utløpt økt. Språk og Summary detail er låst per økt; Quiz og Flashcards har ett lagret sett per språk.
 

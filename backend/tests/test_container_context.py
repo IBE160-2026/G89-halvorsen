@@ -18,6 +18,9 @@ def test_owned_manifest_complete_and_current():
     for folder in ("backend/app", "frontend/src", "demo/assets"):
         expected.update(p.relative_to(ROOT).as_posix() for p in (ROOT / folder).rglob("*")
                         if p.is_file() and "__pycache__" not in p.parts)
+    # Explicit native-only composition is absent from the saved-only image.
+    expected.remove("backend/app/live.py")
+    assert "backend/app/live.py" not in files
     assert set(files) == expected
     assert {"backend/app/quiz_assets.py", "backend/app/quiz_validation.py", "frontend/src/components/Quiz.tsx",
             "demo/assets/quiz-manifest.json", "demo/assets/quizzes/nb.json", "demo/assets/quizzes/en.json"} <= set(files)

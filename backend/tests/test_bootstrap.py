@@ -116,6 +116,8 @@ def test_cli_native_and_explicit_container_binding_preserve_origins(build, monke
             captured["closed"] = True
 
     class Server:
+        started = True
+
         def __init__(self, config):
             captured["config"] = config
 

@@ -215,14 +215,28 @@ def create_app(build: Path = BUILD, *, development: bool = False, port: int = 80
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="AI Study Buddy: local key-free server")
+    parser = argparse.ArgumentParser(description="AI Study Buddy: local saved demo, optional explicit live mode")
     parser.add_argument("--dev", action="store_true", help="Allow the explicit Vite development origin; no frontend build required")
     parser.add_argument("--port", type=int, default=8000)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--live", action="store_true", help="Native only: use private reviewed authority and existing costs for paid browser generations")
+    mode.add_argument("--check-live", action="store_true", help="Offline live metadata/evidence/accounting check; never load the credential or call the provider")
     parser.add_argument("--check-provider-config", nargs="?", const=str(BUILD.parent.parent / ".env"),
                         metavar="ENV_FILE", help="Offline backend configuration check only; no API call or server")
     parser.add_argument("--container-bind", action="store_true",
                         help="Container only: bind internally to 0.0.0.0; publish host loopback only")
     args = parser.parse_args()
+    if (args.live or args.check_live) and (args.container_bind or args.check_provider_config is not None):
+        parser.error("Live mode is native only and cannot be combined with credential checking or container binding.")
+    if args.check_live:
+        from backend.app.live import LiveUnavailable, check_authority
+        try:
+            check_authority()
+        except LiveUnavailable as error:
+            print(str(error))
+            return 1
+        print("Live metadata checked offline. Credential content, authentication and provider availability were not checked.")
+        return 0
     if args.check_provider_config is not None:
         from backend.app.provider_config import ProviderConfigurationError, service_from_env_file
         try:
@@ -252,13 +266,21 @@ def main() -> int:
         print(f"Cannot open local port {args.port}. Stop the process using it or choose --port with an unused port.")
         return 1
     try:
-        config = uvicorn.Config(create_app(BUILD, development=args.dev, port=args.port), host=bind, port=args.port, workers=1, loop="asyncio", reload=False, access_log=False, log_level="warning", timeout_graceful_shutdown=SHUTDOWN_DRAIN_SECONDS)
+        factory = SessionStore
+        if args.live:
+            from backend.app.live import session_factory
+            factory = session_factory()
+            print("LIVE: Generate sends PDF text to OpenRouter. Limits: USD 0.35/request, USD 1.50 cumulative testing, USD 5 project. No automatic retry.", flush=True)
+        config = uvicorn.Config(create_app(BUILD, development=args.dev, port=args.port, session_factory=factory), host=bind, port=args.port, workers=1, loop="asyncio", reload=False, access_log=False, log_level="warning", timeout_graceful_shutdown=SHUTDOWN_DRAIN_SECONDS)
         print(f"AI Study Buddy: http://127.0.0.1:{args.port} (Ctrl+C to stop)", flush=True)
+        server = uvicorn.Server(config)
         try:
-            uvicorn.Server(config).run(sockets=[server_socket])
+            server.run(sockets=[server_socket])
         except KeyboardInterrupt:
             # Uvicorn re-raises Ctrl+C after its shutdown; keep the local CLI quiet.
             pass
+        if not server.started:
+            return 1
     finally:
         server_socket.close()
     return 0
