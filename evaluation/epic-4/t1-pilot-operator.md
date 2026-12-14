@@ -1,109 +1,67 @@
-# T1 operator pilot: final prepared Summary attempt (call04)
+# T1 operator pilot: prepare one Summary call05 (six calls total)
 
-`run_t1_pilot.py` defaults to a fixed offline status with zero private reads,
-credential access or sends. Normal application startup remains disabled for live
-generation. The existing three-function authority cannot be reused after the failed
-Summary and schema repair. The new path prepares only Summary nb/brief on the
-approved six-page source; execution still requires separate concrete owner approval.
+Current owner authorization expands the total pilot count to6. Claims01/02/03/04
+are permanent:4 used,2 slots remain before05. This prepares only one nb/brief
+Summary on approved six-page T1-live-pilot.pdf. Call06 is not automatically allowed.
+Default CLI and normal app startup stay offline; execution needs a separate exact
+owner approval. Retain model google/gemini-3.5-flash-lite, google-vertex/global,
+USD1.50 pilot ceiling, USD0.35 future hold and8192 output. New verbatim-quotation
+prompt is locally checked, not live-verified.
 
-The owner now reports Activity **after failed call03**: spendUSD0, requests0,
-tokens0, balanceUSD5. A fresh explicit audited Budget.reconcile has reconciled the
-call03 USD0.35 hold to known0/held[] using that report. This is complete; do not repeat it. Preserve prior call02 audit
-and all failed attempts. This is operator reconciliation, not provider usage.cost;
-HTTP400 or missing usage alone never releases a hold. No automatic reconciliation
-runs in this CLI. Keep the new raw before/intent/complete audit and original claims.
+Call04 returned HTTP200 but failed source acceptance. Backend-reported cost was
+USD0.0045467, already settled known4546700/held[]. **Do not reconcile or reset it.**
+The historical manual call03-zero audit remains unchanged. Preparation validates
+that audit through the old prepared04 packet, then its exact claim04 and backend
+transport/result settlement. No key-value read or account API is needed.
 
-Performed manual reconciliation sequence (operator-only; do not rerun it):
-stop pilot activity and confirm no pilot.owner; hash all claims01/02/03 and inspect
-the sole existing numeric ledger. Exclusively save its exact before bytes and an
-intent binding the fresh owner report, reconciled_call_number3, before hash/state,
-all claim hashes and requested known0/held[]. Only after these records are durable,
-open the existing ledger with `Budget(existing_directory)` and call
-`budget.reconcile(0, [], verified=True)` once. Save a completed immutable audit
-binding the intent/before/after hashes, exact after state and unchanged claims,
-new_calls0/future_calls_authorizedfalse. Stop on any mismatch or partial audit;
-inspect it before resuming, never repeat or overwrite evidence automatically.
+1. Keep all old evidence/ledgers and four claims in the same ignored private0700
+   directory. No new ledger, overwritten evidence, deleted claim or reservation.
+2. Record owner-only0600 call-limit evidence: owner, total_api_calls6,
+   next_call_number5, max_new_calls1, execution_authorizedfalse,
+   material_sha256 and pilot_ceiling_nanodollars1500000000. This records only
+   preparation/count approval, never execution permission.
+3. Create immutable0600 settlement proof with status provider-settled,
+   call_number4, claim_sha256 matching claim04, exact transport_reference and
+   result_reference from claim04.run_id, current ledger_inventory and accounting
+   version1/known4546700/held[]. Receipt.sent must be true and actual_nanodollars
+   exactly4546700; result must bind the same run/function/accounting. No mutation.
+4. After mandatory review, create a new disabled packet: status
+   prepared-not-execution-authorised, execution_authorizedfalse, next_call_number5,
+   max_new_calls1, calls_used_before4, calls_remaining_before2, total_api_calls6,
+   reservation_nanodollars350000000, conservative_bound_nanodollars335052800,
+   no_automatic_retriestrue, pilot_ceiling_nanodollars1500000000, functionsummary,
+   languagenb, detailbrief and exact material_sha256.
+   Bind previous_retry_reference (exact prepared04), settlement_reference and
+   call_limit_reference, all four prior_claims, current ledger/code/protocol/lock,
+   current exact prompt/body/schema, approved retained source/map and existing
+   individually referenced owner policy facts. Keep historical reconciliation
+   references identical to prepared04. Configuration.account_revision is the new
+   settlement reference hash; parameter_revision is current schema hash, revision
+   is original APPROVAL_SHA256 and policy_revision is existing owner-policy hash.
+   Configuration.enabledfalse/syntheticfalse and recomputed fingerprint/count.
+   New implementation_review must have status pass/scope single-summary-retry,
+   nonempty reviewer and exact implementation/material/body/schema/config hashes.
+5. Validate the exact outgoing schema with the installed isolated official Google
+   SDK native/strict Vertex diagnostic, with network denied and no Client/key.
+   This checks local format only, not OpenRouter translation or remote acceptance.
+   Check offline using the actual CLI with credential loading/network forbidden:
+   `run_t1_pilot.py --summary-retry <private05-binding> --material <approved-PDF>`.
+   Normal six-page extraction/source validation, exact prompt/count/config and
+   current accounting/predecessor/review gates must pass. It reports0 calls,
+   livefalse and2 remaining slots. Old04 packets/approvals reject.
+6. Later obtain separate owner execution approval bound to this exact packet,
+   configuration with only enabledtrue, call_number5/functionsummary/max_new_calls1,
+   owner/current_acknowledgementtrue. Only then may an authorized operator add
+   --live-approved and --execution-approval. This guide is not authorization.
+   Backend loader alone handles the key after all gates; dry checks use only
+   key-file continuity metadata, never values.
 
-1. Preserve the original authority, failed request/response/transport evidence and
-   permanent claims 01/02/03 in their current ignored private directory. One call
-   slot remains. Do not create another ledger or pilot directory.
-2. Finish mandatory implementation review before creating a fresh exclusive 0600
-   binding packet. Keep `status: prepared-not-execution-authorised`,
-   `execution_authorized: false`, configuration `enabled: false`, call 04,
-   `next_call_number: 4`, `calls_used_before: 3`, `calls_remaining_before: 1`,
-   `max_new_calls: 1`, nb/brief, reserve 350000000 and pilot ceiling 1500000000.
-   Refresh the exact source, request/schema, configuration, conservative estimate,
-   implementation/protocol/lock hashes, reviewed map, current ledger inventory,
-   reconciliation reference and all three prior claim hashes. Add immutable
-   `previous_authority_reference` (original reviewed authority supplies individually
-   referenced facts only) and a new passing `implementation_review` reference.
-   Preserve the previous prepared packet; never overwrite reviewed evidence.
-   The final disabled configuration uses `revision: APPROVAL_SHA256` (the exact
-   frozen approved intent hash), `parameter_revision: <current schema_sha256>`,
-   `policy_revision: <SHA256 of the exact existing owner-policy-confirmation.json>`,
-   and `account_revision: <reconciliation_reference.sha256>`. Preserve the approved
-   model/service/upstream and `synthetic: false`. Recompute its fingerprint and
-   prepared estimate with `enabled: false`; the separate execution binding is
-   derived by changing only `enabled` to true.
-
-   `implementation_review.reference` must point to a structured current review
-   record with `status: pass`, `scope: single-summary-retry`, a nonempty `reviewer`,
-   and exact `implementation_hashes`, `material_sha256`, `body_sha256`,
-   `schema_sha256`, `configuration_sha256` matching the final packet (the disabled
-   prepared configuration). Create this record only after mandatory review. A
-   hash-matching arbitrary file or old passing review cannot satisfy this gate.
-
-   Add `reconciliation_intent_reference` and `reconciliation_before_reference`,
-   each the usual private `{path, sha256}` reference. The completed audit must bind
-   those hashes with `intent_sha256`/`before_sha256`, and its `after_sha256` must
-   match the current sole ledger inventory hash. Require completed status
-   `manually-reconciled`, exact zero `after_state`, `claims_unchanged: true`,
-   `new_calls: 0`, `future_calls_authorized: false`. The preserved raw before ledger
-   and intent `before_state` must both be version1/known0/held[350000000]. Intent must include `reconciled_call_number: 3`, covering the latest failed
-   attempt. Intent
-   status is `operator-reconciliation-intent`; it retains nonempty `basis`,
-   `source`, `activity_period`, `scope`, exact original `claims`, `before_sha256`,
-   `requested_after` version1/known0/held[], `total_spend_usd: "0.00"`, `requests: 0`,
-   `token_volume: 0`, `balance_usd: "5.00"`, `not_assumed_from_http_status: true`,
-   `provider_usage_cost_in_failed_response: null`, `future_calls_authorized: false`.
-   These checks consume the existing audit without reconciling again. Activity's
-   requests0 does not change the three consumed permanent call slots.
-
-   The reviewed map must still bind the exact source, five unique nonempty core
-   IDs and point membership. `retained_source_reference` must bind the exact
-   snapshot `{source_sha256, pages: [{physical_page, text}], spans:
-   [{physical_page, start, end}]}`. Both dry preparation and the live preloader
-   reconstruct the source and compare that full snapshot, not merely its hash.
-3. Revalidate the exact private body with the existing offline Google diagnostic.
-   Check locally using `run_t1_pilot.py --summary-retry <private-binding.json>
-   --material <private-T1-live-pilot.pdf>`. This invokes normal PDF/source policy,
-   checks six pages, rebuilds only Summary and checks exact body/schema/estimate,
-   current code/runtime, claim and reconciliation bindings. It reads no credential
-   value, changes no accounting and sends nothing. Success reports prepared,
-   execution disabled, zero calls and one remaining slot.
-4. Obtain a later owner decision on that concrete reviewed packet. A separate
-   private approval must explicitly contain `execution_authorized: true`, `owner`,
-   `current_acknowledgement: true`, `prepared_binding_sha256` of the exact packet,
-   `configuration_sha256` of its configuration with only `enabled` changed to true,
-   `call_number: 4`, `max_new_calls: 1`, and `function: summary`. The packet hash
-   transitively binds exact body, source, code, schema, ledger and predecessors.
-   No earlier approval or CLI flag supplies this decision.
-5. Only after that decision, an owner may choose to invoke the same command with
-   `--live-approved --execution-approval <private-approval.json>`. This documented
-   command is not permission. Missing or mismatching approval fails before the
-   backend credential loader. Source/packet, current acknowledgement, preflight,
-   ledger, runtime and key-file metadata are rechecked before loading.
-
-Future approved execution reserves a fresh US$0.35 under the unchanged US$5
-lifetime cap, 8192 output ceiling and approved price/estimate controls. It creates
-and fsyncs claim04 exclusively before the single Summary dispatch. Any existing04,
-changed binding, unknown hold, failed send, crash or failed rubric stops execution;
-claims survive failure and prohibit replay. Preserve full private output/error
-and accounting evidence. No automatic retry, fallback, Quiz or cards follows.
-Unknown charges retain their hold. After call04 no call slots remain; no
-permission for call04 is provided here. Successful Summary review reports
-`summary-only-reviewed-pilot-incomplete`, never completion of Story4.8, the full
-pilot or live quality acceptance based on local tests.
+Future approved05 exclusively/fsyncs claim05 before one send, with no fallback,
+retry, Quiz/cards or automatic06. Unknown charges keep their fresh hold and stop;
+valid usage.cost settles without reducing prior known charges. Existing05 blocks
+replay before key loading. After05,1 of6 slots remains. Output acceptance does not
+prove factual quality; mandatory private source/rubric checks still apply. Story
+4.8/4.9/quality/freeze remain incomplete. Private PDFs/results/keys never enter Git.
 
 ## Historical three-function authority format
 

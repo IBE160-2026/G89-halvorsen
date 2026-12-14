@@ -681,3 +681,66 @@ Lokal rettelse er ferdig;4.8/4.9/live-kvalitet/praksis/frys/fullmatrix ikke best
 - Summary-kall04 er utført én gang med HTTP200;2 av8 sitater er ikke lokaliserbare, og backend avviser hele Summary. Sikker kildekontroll skal beholdes. Summary-prompt er nå rettet og lokalt testet for begge konkrete feiltypene; modellens etterlevelse må fortsatt live-verifiseres etter ny konkret godkjenning.
 - 4/4 kallplasser er brukt,0 igjen. Ingen ytterligere API-kall er tillatt; eventuell ny live-verifisering krever uttrykkelig ny kallramme og konkret eiergodkjenning. Rapportert kostUSD0.0045467 er bokført kjent4546700/held[].
 - Story4.8/4.9 forblir ufullført: akseptert live-Summary/Quiz/Flashcards, kvalitet/praksis/frys/fullmatrix og øvrige eksisterende tillatelser/bevis gjenstår. Ingen unverified krav er markert bestått.
+
+## 2026-12-14 kl. 10:16 — Camilla Halvorsen
+
+### Oppgave
+Klargjøre ett nytt Summary-forsøk med siste ordrett-sitat-rettelse. Camilla øker
+uttrykkelig totalgrensen til6 API-kall. Dette godkjenner klargjøring og ny totalramme,
+ikke selve05-kallet,06, automatiske gjentakelser eller øktUSD1.50-kostnadstak.
+
+### Plan
+- Gjenbruk siste request/source/schema/prompt og eksisterende en-Summary-løper.
+- Behold alle4 kallbevis og faktisk kjentUSD0.0045467/held0; ingen ny avstemming.
+- Avgrenset BMAD-oneshot, målrettede pilottester/blind-review, så ny privat pakke
+  og faktisk lokal CLI-klargjøring med nøkkellasting/nettverk sperret.
+
+### Resultat
+Spec-4-8-prepare-summary-call05.md er ferdig for lokal klargjøring. Ny fast05-vei
+krever4 eksakte forgjengere, total6/brukte4/gjenstående2, max_new_calls1. Etter05
+vil1 plass gjenstå;06 starter ikke automatisk. Gamle04-pakker/godkjenninger avvises.
+Historisk03-zero-audit beholdes og valideres via gammel04-pakke; faktisk04-claim/
+provider-receipt/resultat bekrefter allerede betalt4546700 nanodollar. Ny privat
+settlement-proof leser dette, uten Budget.reconcile/nullstilling/ny hovedbok.
+Ny eiers6-kallsreferanse er bundet i pakken. Kilde-/schema-/app-/pris-/token-/
+retryvern er uendret. Dry preflight bruker nå faktisk bokført snapshot fremfor0.
+
+Kun eksisterende pilot-suite kjørt;130 gamle tester bestod på6.45s,139 med første
+nye tampertester på6.51s. Obligatorisk blind-review ga6 funn, alle rettet: SDK-format-
+kontroll bevart; faktisk04-pakke-regresjon; koherent body/schema/config/forgjenger-
+tampering; strenge heltall i regnskapsbevis; sikre feil ved ugyldige JSON-recordformer;
+og komplett operatørfeltsjekkliste. Endelig152 tester bestod på6.59s. Ingen nye
+utsatte funn, ingen andre reviewlag påkrevd for oneshot. Ingen brede tester/research.
+
+Eksklusivt/fsynced privat0600 count-approval/settlement/request/review/binding ble
+laget etter review. Faktisk godkjent6-siders T1 og siste promptbody ble validert
+med normal PDF-/source-/runtime-/preflight-policy. Eksisterende isolerte offisielle
+GoogleSDK3.7.0 godtok akkurat utgående schema native/strict og GenerateContentConfig,
+uten nettverk/Client/nøkkel. Dette er lokal formatkontroll, ikke remote-aksept.
+Actual CLI-tørrkjøring med credential-loader/socket/DNS sperret bestod: prepared-
+not-execution-authorised,0 kall/livefalse/2 plasser. Manglende utføringsgodkjenning
+avvises før nøkkellasting. Ingen .env/nøkkelverdier lest; bare filmetadata/stat for
+backend-kontinuitetskontrollen. Ingen eksterne API-/konto-/tokenkall.
+
+Pakke4684df91ff9f6f98aa766f20f0d00a1b7ad89770069fa54eff13494521195a32;
+bodya97b87c3fe51feeb5dbcb5b2f4796e9de1fef5a6a53aafc70e80c7daa2d3905e;
+disabled configc37e9bd8b3b3a34015e72bd12fcb7d01080e6eee18ea82a3e98fbfc43cb4f403;
+framtidig enabled-config70dc95c5b564741e7139755727ba5bc43b72c97e9beab7e8a733ae40fd7504d7.
+Estimate196144 input/8192output, konservativUSD0.3350528 og framtidigUSD0.35-hold
+underUSD1.50 beholdt. Ingen eksakt tokenberegning eller ny live-verifisering.
+
+Etterkontroll bekrefter alle current-code/ledger/claimhash,4 uendrede claims og
+kjent4546700/held[]. Ingen05/pilot.owner/ny reservasjon eller execution-approval.
+Alle nye private filer0600/ignorerte/usporede; .env og alle4 PDF-er fortsatt usporet.
+Ingen Dockerbygg, app-/schemaendring eller GitHub-push. Én lokal commit med kode/
+operatørinstruks/tester/spesifikasjon/sesjonslogg. Story4.8/4.9 ikke markert ferdig.
+
+### Åpne punkter
+- Ett ekte Summary05 med T1-live-pilot.pdf, google/gemini-3.5-flash-lite og ny prompt
+  krever separat eiergodkjenning av denne konkrete pakken: maksUSD0.35 innenUSD1.50,
+  ingen gjentakelse. Klargjøringens execution_authorizedfalse beholdes.
+- Ny totalramme6 er godkjent:4 brukt/2 igjen.05 bruker én plass;06 krever eget nytt
+  opplegg/godkjenning. Ingen reservasjon eller ny API-kostnad påløpt nå.
+- Ordrett-sitat-prompt og akseptert Summary/Quiz/Flashcards, kvalitet/praksis/frys/
+  fullmatrix i4.8/4.9 er fortsatt live-uverifisert; lokal SDK-/testaksept er ikke
+  faglig kvalitetsbevis. Øvrige tidligere tillatelser og plattformgap består.

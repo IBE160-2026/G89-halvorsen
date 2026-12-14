@@ -270,7 +270,7 @@ def check_retry_review(packet, private):
         raise PilotBlocked('implementation-review')
 
 
-def check_retry_audit(packet, private):
+def check_call03_audit(packet, private):
     complete = referenced_json(private, packet.get('reconciliation_reference'))
     intent_ref = packet.get('reconciliation_intent_reference')
     before_ref = packet.get('reconciliation_before_reference')
@@ -301,10 +301,68 @@ def check_retry_audit(packet, private):
         raise PilotBlocked('account-reconciliation')
 
 
+def check_retry_audit(packet, private):
+    """Extend the retained zero-cost audit with actual settled call04, read-only."""
+    previous = referenced_json(private, packet.get('previous_retry_reference'))
+    if (type(previous) is not dict or type(previous.get('prior_claims')) is not dict
+            or type(previous.get('configuration')) is not dict or type(previous.get('request_reference')) is not dict):
+        raise PilotBlocked('predecessor')
+    check_call03_audit(previous, private)
+    for key in ('reconciliation_reference', 'reconciliation_intent_reference', 'reconciliation_before_reference'):
+        if packet.get(key) != previous.get(key):
+            raise PilotBlocked('account-reconciliation')
+    if previous.get('prior_claims') != {k: v for k, v in packet['prior_claims'].items() if k != 'api-call-04.claim'}:
+        raise PilotBlocked('predecessor')
+    claim = strict_json(read_private(private / 'api-call-04.claim'))
+    if type(claim) is not dict or type(claim.get('run_id')) is not str:
+        raise PilotBlocked('predecessor')
+    try:
+        previous_config = replace(p.Configuration(**previous['configuration']), enabled=True)
+    except (TypeError, ValueError):
+        raise PilotBlocked('predecessor') from None
+    if (type(claim.get('call_number')) is not int or claim['call_number'] != 4 or claim.get('function') != 'summary'
+            or claim.get('approval_sha256') != packet['previous_retry_reference']['sha256']
+            or claim.get('body_sha256') != previous['request_reference'].get('sha256')
+            or claim.get('schema_sha256') != previous.get('schema_sha256')
+            or claim.get('configuration_sha256') != previous_config.fingerprint):
+        raise PilotBlocked('predecessor')
+    settlement = referenced_json(private, packet.get('settlement_reference'))
+    if type(settlement) is not dict:
+        raise PilotBlocked('account-reconciliation')
+    receipt = referenced_json(private, settlement.get('transport_reference'))
+    result = referenced_json(private, settlement.get('result_reference'))
+    after = {'version': 1, 'known': 4_546_700, 'held': []}
+    if type(receipt) is not dict or type(result) is not dict:
+        raise PilotBlocked('account-reconciliation')
+    for accounting in (settlement.get('accounting'), result.get('accounting')):
+        if (type(accounting) is not dict or accounting != after
+                or any(type(accounting.get(k)) is not int for k in ('version', 'known'))):
+            raise PilotBlocked('account-reconciliation')
+    if (settlement.get('status') != 'provider-settled' or type(settlement.get('call_number')) is not int or settlement['call_number'] != 4
+            or settlement.get('claim_sha256') != packet['prior_claims']['api-call-04.claim']
+            or settlement.get('transport_reference', {}).get('path') != claim['run_id'] + '-summary-transport.json'
+            or settlement.get('result_reference', {}).get('path') != claim['run_id'] + '-summary-result.json'
+            or settlement.get('ledger_inventory') != packet['ledger_inventory']
+            or settlement.get('accounting') != after or receipt.get('sent') is not True
+            or type(receipt.get('actual_nanodollars')) is not int or receipt['actual_nanodollars'] != 4_546_700
+            or result.get('run_id') != claim['run_id'] or result.get('function') != 'summary'
+            or result.get('accounting') != after):
+        raise PilotBlocked('account-reconciliation')
+    limit = referenced_json(private, packet.get('call_limit_reference'))
+    required = {'total_api_calls': 6, 'next_call_number': 5, 'max_new_calls': 1,
+                'execution_authorized': False, 'material_sha256': MATERIAL_SHA256,
+                'pilot_ceiling_nanodollars': 1_500_000_000}
+    if type(limit) is not dict:
+        raise PilotBlocked('call-limit')
+    if (type(limit.get('owner')) is not str or not limit['owner'].strip()
+            or any(type(limit.get(k)) is not type(v) or limit.get(k) != v for k, v in required.items())):
+        raise PilotBlocked('call-limit')
+
+
 def check_retry_state(packet, *, root=ROOT, private=PRIVATE):
     """Read-only predecessor/accounting check, repeated immediately before loader."""
     expected = packet.get('prior_claims')
-    if (type(expected) is not dict or set(expected) != {'api-call-01.claim', 'api-call-02.claim', 'api-call-03.claim'}
+    if (type(expected) is not dict or set(expected) != {'api-call-01.claim', 'api-call-02.claim', 'api-call-03.claim', 'api-call-04.claim'}
             or {path.name for path in private.glob('api-call-*.claim')} != set(expected)):
         raise PilotBlocked('existing-claim')
     for name, digest in expected.items():
@@ -314,7 +372,9 @@ def check_retry_state(packet, *, root=ROOT, private=PRIVATE):
     if type(ledgers) is not dict or len(ledgers) != 1 or ledgers != inventory(root):
         raise PilotBlocked('account-reconciliation')
     for name in ledgers:
-        if strict_json(read_private(root / name)) != {'version': 1, 'known': 0, 'held': []}:
+        state = strict_json(read_private(root / name))
+        if (type(state) is not dict or state != {'version': 1, 'known': 4_546_700, 'held': []}
+                or any(type(state.get(k)) is not int for k in ('version', 'known'))):
             raise PilotBlocked('account-reconciliation')
     if packet.get('implementation_hashes') != implementation_hashes(root):
         raise PilotBlocked('implementation-review')
@@ -330,8 +390,8 @@ def load_retry_authority(path, *, root=ROOT, private=PRIVATE, material=None):
     raw = read_private(path)
     packet = strict_json(raw)
     required = {'status': 'prepared-not-execution-authorised', 'execution_authorized': False,
-        'next_call_number': 4, 'max_new_calls': 1, 'calls_used_before': 3,
-        'calls_remaining_before': 1, 'function': 'summary', 'language': 'nb', 'detail': 'brief',
+        'next_call_number': 5, 'max_new_calls': 1, 'calls_used_before': 4,
+        'calls_remaining_before': 2, 'total_api_calls': 6, 'function': 'summary', 'language': 'nb', 'detail': 'brief',
         'material_sha256': MATERIAL_SHA256, 'pilot_ceiling_nanodollars': 1_500_000_000,
         'reservation_nanodollars': CONDITIONAL_SEED, 'no_automatic_retries': True}
     if type(packet) is not dict or any(type(packet.get(k)) is not type(v) or packet.get(k) != v for k, v in required.items()):
@@ -370,7 +430,7 @@ def load_retry_authority(path, *, root=ROOT, private=PRIVATE, material=None):
     if (config.enabled or config.fingerprint != packet.get('configuration_sha256')
             or config.model != 'google/gemini-3.5-flash-lite' or config.upstream != 'google-vertex/global'
             or config.service != p.Configuration().service or config.synthetic
-            or config.account_revision != packet['reconciliation_reference']['sha256']
+            or config.account_revision != packet['settlement_reference']['sha256']
             or config.revision != APPROVAL_SHA256 or config.parameter_revision != packet.get('schema_sha256')
             or config.policy_revision != p.digest(read_private(private / 'owner-policy-confirmation.json'))):
         raise PilotBlocked('configuration')
@@ -407,7 +467,8 @@ async def check_prepared_source(material, private, packet, config, facts):
         plan = p.build(workspace.preparation.scope, 'summary', 'nb', 'brief', config,
                        admitted_at=now, deadline=now + 120)
         check_retry_plan(plan, config, packet)
-        proof = estimated_evidence(plan, config, facts, {'known': 0, 'held': []})
+        snapshot = referenced_json(private, packet['settlement_reference'])['accounting']
+        proof = estimated_evidence(plan, config, facts, snapshot)
         outcome = p.check(plan, config, proof, now=time.monotonic())
         if outcome.code != 'eligible' or outcome.bound != packet.get('conservative_bound_nanodollars'):
             raise PilotBlocked('preflight')
@@ -423,7 +484,7 @@ def require_retry_approval(path, packet_hash, config):
     if (type(approval) is not dict or approval.get('execution_authorized') is not True
             or approval.get('prepared_binding_sha256') != packet_hash
             or approval.get('configuration_sha256') != config.fingerprint
-            or type(approval.get('call_number')) is not int or approval.get('call_number') != 4
+            or type(approval.get('call_number')) is not int or approval.get('call_number') != 5
             or type(approval.get('max_new_calls')) is not int or approval.get('max_new_calls') != 1
             or approval.get('function') != 'summary' or type(approval.get('owner')) is not str or not approval.get('owner').strip()
             or approval.get('current_acknowledgement') is not True):
@@ -511,7 +572,7 @@ class ClaimedAdapter:
                 check_retry_plan(plan, configuration, self.retry_packet)
             except PilotBlocked:
                 raise GenerationFailure('setup-required') from None
-        number = 4 if self.retry_packet is not None else self.next + 2
+        number = 5 if self.retry_packet is not None else self.next + 2
         binding = {'call_number': number, 'function': plan.function, 'run_id': self.run_id,
             'approval_sha256': self.approval_hash, 'body_sha256': p.digest(plan.body),
             'schema_sha256': plan.schema_sha256, 'configuration_sha256': configuration.fingerprint,
@@ -627,7 +688,7 @@ async def run_session(store, ticket, workspace, directory, run_id, *, reviewer=w
             {'artifact_sha256': artifact_hash, 'assessment_snapshot_sha256': assessment_hash})
     return {'status': 'summary-only-reviewed-pilot-incomplete' if summary_only else 'pilot-attempts-complete',
             'generation_calls': 1 if summary_only else 3,
-            'remaining_call_slots': 0,
+            'remaining_call_slots': 1 if summary_only else 0,
             'known_nanodollars': store._generation_service.budget.snapshot['known'],
             'assessment_snapshot_sha256': assessments,
             'manual_acceptance': 'not-asserted', 'full_matrix': 'not-performed'}
@@ -767,7 +828,7 @@ def main(argv=None):
             asyncio.run(check_prepared_source(args.material, PRIVATE, packet, config, facts))
             if not args.live_approved:
                 print(json.dumps({'status': 'prepared-not-execution-authorised', 'generation_calls': 0,
-                                  'live_enabled': False, 'remaining_call_slots': 1}))
+                                  'live_enabled': False, 'remaining_call_slots': 2}))
                 return 0
             require_retry_approval(args.execution_approval, digest, config)
             manifest = {'reconciliation': {'inventory': packet['ledger_inventory']},
