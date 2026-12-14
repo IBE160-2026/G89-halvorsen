@@ -910,3 +910,58 @@ ingen GitHub-push. Ingen testomkjøring eller kodeendring etter real06-avvisning
 - NYUSD0.35 hold for06 beholdes uavklart; kjentUSD0.009409/heldUSD0.35. Camilla er bedt om Activity spend/requests/token volume/saldo og eventuell06-belastning. Ingen automatisk avstemming/frigivelse.
 - 6/7 brukt/1 igjen, ingen07 eller gjentakelse. Flashcards07 er ikke kjørt: godkjent plan krever avklart kostnad og menneskelig review av akseptert Quiz før07.
 - Summary er owner-accepted Brief med merknader, ikke formelt full-dekning/frysbevis.4.8/4.9/live-UX/kvalitet/praksis/frys/fullmatrix og øvrige tidligere gap består.
+
+
+#### Lokal Quiz06-skjemaoppfølging — 14. desember, kl. 21:34
+
+**Oppgave:** Undersøke om Quiz06 har samme type JSON-skjema-kompleksitet som den
+rettede Summary-forespørselen, og implementere/teste sannsynlig løsning uten nye
+API-kall. Brukeren krever nytt klarsignal før betalte kall.
+
+**Plan:** Sammenligne eksisterende faktiske request-kropper og tidligere reparasjon,
+endre bare Quiz sin provider-projeksjon, beholde backendvalidering, kjøre målrettede
+nettverksblokkerte tester og obligatorisk BMAD oneshot blind review.
+
+**Resultat:** Faktisk Quiz06-body69518dc3…/schemaeaf5939a… matcher gammel kode.
+Summary05 og Quiz06 har identisk kildemelding, modell, provider/ruting/priser,
+max_tokens8192 og streamfalse. Summary mangler de sju tidligere fjernede maxItems;
+Quiz beholder10 spørsmål ×4 alternativer ×8 referanser. HTTP400 navngir ingen
+felt. Samme feiltype er plausibel, men lavere Quiz-kompleksitet og SDK-aksept både
+før/etter betyr at rotårsaken ikke er bevist.
+
+Kun _provider_schema sin funksjonsavgrensning er utvidet til Quiz. Nøyaktig tre
+maxItems fjernes fra wire; minItems, strenge felt, øvrige grenser og kanoniske
+backendkrav beholdes. Summary/Flashcards-wire og alle andre requestfelt er uendret.
+Ny Quiz-schema9f487181b1c28a8dee9020e8642334b30f44734dc45a3c5624b9bda8e0314bf4;
+in-memory faktisk06 med bare ny schema gir bodyc30373abaf081c04f3babb78df406296ce317450fdbf408fa49f4ce00d7dbae7.
+Ingen privat fil eller utførbar pakke ble skrevet. Originaler er bevart; ingen
+.env/nøkkelverdier eller faktisk hovedbok er lest, og ingen claims/kost/hold endret.
+
+Baseline80 provider/generation-tester bestod.314 målrettede tester bestod etter
+implementering. SDKgoogle-genai3.7.0 native/strict for alle tre funksjoner består
+med socket/DNS sperret, null providerkall.13 leveranseregresjoner/57 subtester
+bestod. Blind review ga fem konkrete funn: fire presiseringer i regenerert
+Epic4-kontekst (bekreftet New session, wire kontra kanonisk schema, Windows og
+måledefinisjoner), samt inklusiv max-grenseaksept. Alle er rettet.91 berørte
+provider/generation-tester bestod etter review, inklusive10 spørsmål/4alternativer/
+8referanser akseptert,3/5alternativer avvist, alle tre overgrenser, tomme arrays,
+kildefeil, oppgjør og frigivelse. Ingen endring i produktkode etter314-kjøringen.
+
+Kun berørte preflight-/contextmanifest-hasher i Docker/leveranseinventaret er
+oppdatert; ikke noe imagebygg eller oppgradert historisk bevis. Komplett
+leveranseintegritet stopper på en separat eksisterende README HTML-anker-parserfeil;
+samme HTML-id finnes i HEAD-baseline, og README er uendret. Denne føres i
+deferred-work og issues, ikke rettet ved å utvide denne Quiz-endringen.
+
+Spec spec-4-8-simplify-quiz-array-schema.md er done for lokal rettelse.4.8/4.9 blir
+review/ufullført. Ingen liveaksept, kvalitets-PASS, kostavstemming, gjentakelse,
+Flashcards-kall eller push. Kodens eksisterende hashbindinger gjør gamle06-pakker
+stale; ny lokal reparasjon gir ingen ny utførelsesmyndighet.
+
+**Åpne punkter:** Rotårsak og remote-aksept er fortsatt uverifisert. Quiz06-kost/hold
+må avklares med ny eier-/Activity-evidens før senere testing; sist rapportert6/7
+plasser brukt er historisk, ikke en ny autorisasjon. Eventuelt nytt betalt forsøk
+krever et ferskt konkret reviewet request-/kode-/kilde-/konfig-/kostopplegg og
+uttrykkelig klarsignal; tidligere06-godkjenning kan ikke gjenbrukes. Akseptert og
+menneskelig vurdert Quiz før Flashcards, øvrig pilot/kvalitet/praksis/frys/fullmatrix
+og tidligere plattformpunkter består. Separat HTML-anker-validering må rettes.
