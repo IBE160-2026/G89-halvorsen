@@ -682,7 +682,7 @@ Lokal rettelse er ferdig;4.8/4.9/live-kvalitet/praksis/frys/fullmatrix ikke best
 - 4/4 kallplasser er brukt,0 igjen. Ingen ytterligere API-kall er tillatt; eventuell ny live-verifisering krever uttrykkelig ny kallramme og konkret eiergodkjenning. Rapportert kostUSD0.0045467 er bokført kjent4546700/held[].
 - Story4.8/4.9 forblir ufullført: akseptert live-Summary/Quiz/Flashcards, kvalitet/praksis/frys/fullmatrix og øvrige eksisterende tillatelser/bevis gjenstår. Ingen unverified krav er markert bestått.
 
-## 2026-12-14 kl. 10:16 — Camilla Halvorsen
+## 2026-12-14 kl. 10:27 — Camilla Halvorsen
 
 ### Oppgave
 Klargjøre ett nytt Summary-forsøk med siste ordrett-sitat-rettelse. Camilla øker
@@ -735,12 +735,56 @@ Alle nye private filer0600/ignorerte/usporede; .env og alle4 PDF-er fortsatt usp
 Ingen Dockerbygg, app-/schemaendring eller GitHub-push. Én lokal commit med kode/
 operatørinstruks/tester/spesifikasjon/sesjonslogg. Story4.8/4.9 ikke markert ferdig.
 
+#### Separat godkjent ekte Summary05 — backend- og kildeaksept består
+
+Camilla godkjente uttrykkelig den konkrete forespørselen om ett ekte Summary05 med
+T1-live-pilot.pdf, samme modell/siste sitatprompt, maksUSD0.35 innenUSD1.50 uten
+retry. Eksakt endelig pakke4684df91…/bodya97b87c3… og enabled-config70dc95c5… ble
+kontrollert mot current-code/ledger/source/runtime/prior claims. Ny eksklusiv0600/
+fsynced execution-approval binder owner/current_acknowledgementtrue/call_number5/
+max_new_calls1/functionsummary og pakke/config-hash. Approvalhash:
+cbc39016d60f553801f3a7c290ed215e017e8ff46f93adb1fc2c56770e50c88a.
+Ingen gammel godkjenning eller ny06-tillatelse er utledet.
+
+Godkjent CLI ble kjørt nøyaktig én gang med nødvendige nettverksrettigheter. Kun
+backend-loader håndterte nøkkelen under kjøring; ingen .env-/nøkkel-/headerverdier
+ble lest i agentverktøy, chat eller logger. Ingen auth-/konto-/token-/statusprober,
+providerfallback eller ekstra generering. Fsynced claim05 kom før den ene dispatch.
+
+Resultat: HTTP200, finish_reason stop,5 blokker og stateaccepted/acceptedSummary
+lagret privat. Alle9 referanser (9 unike kilder) passer med exact-match i godkjent
+retained-source, ikke fuzzy eller normalisert fallback. Shape/settings/source-
+kontroller bestod uten retting av modellsvaret. Dette liveforsøket bekrefter at
+siste prompt kan gi akseptert Summary/kildehenvisninger; ikke at framtidige svar
+alltid følger instruksjonen eller at påstandene er faglig riktige.
+
+Provider rapporterte usage.costUSD0.0048623 (4862300 nanodollar), prompt4941 og
+completion1352, totalt6293 tokens. Receipt.senttrue/actual4862300. Automatisk
+ordinær settlement bevarte tidligere4546700 og ga kjent9409000/held[], samlet
+USD0.009409. Ingen reset/manuell avstemming eller uavklart reservasjon. Dette er
+backendens bevarte provider-usage, ikke ny kontroll i OpenRouter Activity.
+
+Løperen nådde awaiting-private-rubric med accepted-artifact-hash:
+a3d073fdb190c548e9d74cc9e4a9a85ba224a289ed7c37edd3c6b34cac324c02.
+Påkrevd manuell fag-/dekning-/kvalitetsgjennomgang er IKKE utført eller bestått.
+Ingen assessment/statuspass ble fabrikkert. Resultat og kostnadsbevis ble bevart;
+eksklusiv privat manual-review-handoff dokumenterer dette. Etter ferdig API-kall
+ble bare den eksakte05-Python-prosessens lokale rubric-venting avbrutt med SIGINT,
+ikke brukerens8000/8017-demo. Løperen ryddet og frigjorde pilot.owner. CLI returnerte
+«operator-failure» fordi eksisterende handler klassifiserer KeyboardInterrupt slik;
+dette er den bevisste manuell-review-handoff, IKKE en mislykket modellforespørsel,
+avvist Summary eller ny kostnadsfeil. Accepted-artifact og settled accounting er
+urørt. Ingen fullført-pilot/completion/rubric-aksept påstås.
+
+Etterkontroll:5 permanente claims01–05, ingen06, kjent9409000/held[], ingen
+pilot.owner eller accepted-assessment. Alle nye approval/request/redigerte response/
+receipt/result/stopp/handoff-filer0600/Git-ignorert/usporet. Ingen kilde-/svartekst
+eller nøkkelverdier lagt i offentlig logg. Ingen kodeendring/testomkjøring/Dockerbygg
+eller push. Resultatet loggføres i én lokal commit. Den tidligere04-kildeavvisningen
+står historisk uendret;05 er et nytt vellykket backend-forsøk.4.8/4.9, fagkvalitet,
+praksis/frys/fullmatrix og Quiz/cards forblir ufullført.
+
 ### Åpne punkter
-- Ett ekte Summary05 med T1-live-pilot.pdf, google/gemini-3.5-flash-lite og ny prompt
-  krever separat eiergodkjenning av denne konkrete pakken: maksUSD0.35 innenUSD1.50,
-  ingen gjentakelse. Klargjøringens execution_authorizedfalse beholdes.
-- Ny totalramme6 er godkjent:4 brukt/2 igjen.05 bruker én plass;06 krever eget nytt
-  opplegg/godkjenning. Ingen reservasjon eller ny API-kostnad påløpt nå.
-- Ordrett-sitat-prompt og akseptert Summary/Quiz/Flashcards, kvalitet/praksis/frys/
-  fullmatrix i4.8/4.9 er fortsatt live-uverifisert; lokal SDK-/testaksept er ikke
-  faglig kvalitetsbevis. Øvrige tidligere tillatelser og plattformgap består.
+- Akseptert ekte Summary05 med9/9 exact-kildehenvisninger er bevart privat. Manuell faglig påstands-/dekning-/kvalitetsvurdering etter pilotprotokollen gjenstår; ingen rubric/frys-aksept er registrert.
+- 5/6 kallplasser er brukt,1 igjen.05-godkjenningen er brukt og kan ikke gjentas.06/Quiz/cards krever separat konkret klargjøring/godkjenning; samlet bokførtUSD0.009409/held0, ingen ukjent reservasjon.
+- Story4.8/4.9 er fortsatt ufullført: resten av live-piloten, kvalitet/praksis/frys/fullmatrix, øvrige materialtillatelser og tidligere plattform-/manuelle gap består. Ikke marker hele Story eller alle krav bestått på grunnlag av kun Summary-kildeaksept.
