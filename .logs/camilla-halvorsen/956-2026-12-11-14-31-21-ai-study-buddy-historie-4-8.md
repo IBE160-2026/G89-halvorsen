@@ -1256,3 +1256,16 @@ README har separat kort live-veiledning; frontend og API-kontrakt er uendret. Sa
 Tidligere Flashcards08-kvalitetsdokumentasjon ble registrert separat i lokal commit a3eaa0b9b086ef391aa558f4cd2098e953248041 før ny implementering. Ingen push eller betalte kall er utført. Ingen reell live-server er startet av agenten. Story4.8/4.9 og faglig sluttaksept er ikke lukket.
 
 **Åpne punkter:** Faktisk brukerutprøving av den nye live-modusen med egen PDF og kvalitets-/kostkontroll gjenstår; lokale simulerte svar er ikke livebevis. Eksisterende4.8-/4.9-/plattform-/akseptansegap og HTML-ankerfeil består. Den eksisterende testhjelperen for PDF-status må vente gjennom assessing; ført i deferred-work og issues.
+
+
+#### Eierens manuelle live-tester i nettleseren — 14. desember 2026
+
+**Oppgave:** Dokumenter Camillas rapporterte live-tester for T1-live-pilot.pdf, T1.pdf og T3.pdf. Skill fungerende generering fra full kvalitetssikring og oppdater README uten å fastslå ubekreftet feilårsak.
+
+**Plan:** Før en egen rapport med eierens konkrete observasjoner og avgrensninger; oppdater README, live-spesifikasjon og sprintkommentar. Kontroller lokale lenker, diff og bevarte story-statuser. Bruk sesjonslogg-regelen fra AGENTS.md; ingen appendringer, nye tester mot KI-tjenesten eller nøkkeltilgang.
+
+**Resultat:** [Manuell nettleserrapport](../../evaluation/epic-4/manual-browser-live-2026-12-14.md) er lagt til. T1-live-pilot.pdf: Summary, Quiz og Flashcards fungerte; språk/detaljnivå/antall er ikke oppgitt. T1.pdf: English og Brief; Summary, Quiz med10 spørsmål og Flashcards med10 kort fungerte. T3.pdf: English og Brief; generering avvist med «Own-PDF generation is unavailable with the current setup or limits». Årsaken er ubekreftet. Ingen ny transport-/kostmåling eller sammenbinding til filhash/eksakt forsøk er gjort. Rapporten er eierens manuelle funksjonsobservasjoner, ikke agentkjørte live-tester eller en påstand om alle kilders kvalitet.
+
+README har oppdatert nåstatus og en kort testtabell med rapportlenke. Live-spesifikasjonen har en senere brukerutprøvingseksjon; sprintkommentaren peker til nye observasjoner og merker gamle kostnader/kallplasser som historisk kontrollpunkt. Story4.8/4.9 står fortsatt review. De tidligere Quiz07-/Flashcards08-agentkontrollene gjelder bare sine egne resultater. Ingen full faglig/source-/pilot-/evalueringsaksept er utledet. Lokale dokumentlenker og diffkontroll består; ingen ny runtime-test er nødvendig for dokumentasjonsendringen. Ingen appkode, .env, privat nøkkel, hovedbok eller lagrede KI-svar er lest/endret i denne oppfølgingen, ingen API-kall eller push.
+
+**Åpne punkter:** T3-avvisningen må undersøkes med eksisterende logger/forespørsels- og grensemetadata før ny generering; årsaken er ikke bekreftet. Full kvalitetskontroll mot originalene, inkludert alle kildehenvisninger, er ikke rapportert. Kostnader for de nye brukertestene er ikke kontrollert her. Øvrige dokumenterte pilot-/frys-/evalueringsgap består; tidligere utestående første nettleserutprøving er nå delvis erstattet av de konkrete brukerobservasjonene over.
