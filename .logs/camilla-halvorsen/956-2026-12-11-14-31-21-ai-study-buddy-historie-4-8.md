@@ -682,7 +682,7 @@ Lokal rettelse er ferdig;4.8/4.9/live-kvalitet/praksis/frys/fullmatrix ikke best
 - 4/4 kallplasser er brukt,0 igjen. Ingen ytterligere API-kall er tillatt; eventuell ny live-verifisering krever uttrykkelig ny kallramme og konkret eiergodkjenning. Rapportert kostUSD0.0045467 er bokført kjent4546700/held[].
 - Story4.8/4.9 forblir ufullført: akseptert live-Summary/Quiz/Flashcards, kvalitet/praksis/frys/fullmatrix og øvrige eksisterende tillatelser/bevis gjenstår. Ingen unverified krav er markert bestått.
 
-## 2026-12-14 kl. 10:27 — Camilla Halvorsen
+## 2026-12-14 kl. 10:52 — Camilla Halvorsen
 
 ### Oppgave
 Klargjøre ett nytt Summary-forsøk med siste ordrett-sitat-rettelse. Camilla øker
@@ -784,7 +784,56 @@ eller push. Resultatet loggføres i én lokal commit. Den tidligere04-kildeavvis
 står historisk uendret;05 er et nytt vellykket backend-forsøk.4.8/4.9, fagkvalitet,
 praksis/frys/fullmatrix og Quiz/cards forblir ufullført.
 
+#### Eier godkjenner Brief med merknader — fortsettelse Quiz06/Flashcards07
+
+Camilla bekrefter faglig riktig innhold og godt språk; dekningen kunne vært bredere
+og kildehenvisningene grovere grupperte flere punkter, men resultatet er akseptabelt
+for Brief. Hun ber om registrering og videre Quiz/Flashcards og øker totalrammen
+uttrykkelig til7 kall. Begge merknadene er bevart, ikke omgjort til ubetinget
+perfekt dekning/referansegranularitet. Dette er nå registrert privat0600 med
+verbatim eieruttalelse, reviewer, eksakt accepted05-artifact-hash og materialbinding:
+owner-accepted-brief-with-observations. Ingen konstruerte individuelle claim-
+judgments, alle5-kjernepunkter-dekning eller alle7-formelle-rubrikkdimensjoner PASS;
+protokoll/frys/fullmatrix er ikke ferdige. Eierens faktiske Brief-vurdering er likevel
+registrert godkjent med merknader, ikke stående som helt ugjennomgått.
+
+Godkjent ramme er nå7 totalt,5 brukt/2 igjen. Samme originalmodell/materiale og
+USD1.50 beholdes;06 Quiz/07 Flashcards krever teknisk fortsettelsesvei. Nåværende
+løper er låst til consumed05/onlySummary og kan ikke brukes ved bare å endre
+kommandolinjeparametere. Session05 er avsluttet; documentId er avledet fra session.
+Et gjenbrukt ekte Summary må derfor revalideres/bindes til samme dokumentinnhold i
+evalueringens nye source-session, ikke erstattes med syntetisk/saved materiale
+eller nytt Summary-kall. Dette endrer ikke vanlig oppstart eller appens kontrakter.
+
+Lokal undersøkelse og to disabled foreløpige request-utkast fra bevart godkjent
+6-siders source er fullført uten nettverk/nøkkel. Quizbody544f5d4360678ae5e95b6c4fe98b833f87be95ece15587f0e51bd077e1ce75fa/
+estimate177424; cardsbody8bb10b1384a8c6cde191a4b2e6dda326e6cf20966a15e62fae01cab31565203c/
+estimate174928;8192output hver. Disse er foreløpige, ikke execution-ready. Ny
+fortsettelse skal gjenbruke ordrett-sitatinstruksen også på praksisfunksjonene,
+uten å endre Summary-prompt/schema/validatorer; endelige body-/kodebevis må derfor
+oppdateres etter implementering/review. Ingen ny reservasjon: kjentUSD0.009409 +
+2×USD0.35 =maksUSD0.709409 innenUSD1.50. Ledger kjent9409000/held[] og alle5 claims
+uendret. Eiernotat/proposal/request-filer0600/ignorerte/usporede; ingen06/07/ny cost.
+
+Bmad-build renderet én gang og eksisterende kontekst/runner/kildepolicy undersøkt.
+Ny full dispatch-spesifikasjon spec-4-8-continue-quiz-flashcards.md er laget (689
+ord), med konkrete stier, matrise og GWT-aksept. Dispatch er nødvendig for ny
+reviewet gjenopptakelse over avsluttet session, flere funksjoner og kostproveniens,
+ikke en liten fast callnumber-justering. Ingen runtime-kode endret eller agenter
+startet før påkrevd Checkpoint1. Brukerens gjennomføringsønske og7-kallsramme er
+bevart; stoppen gjelder BMADs nye tekniske spesifikasjon, ikke fornyede spørsmål
+om allerede godkjent PDF/modell/tillatelse/kostnadstak.
+
+Planen tar Quiz06 først, viser faktisk resultat og stopper ved påkrevd menneskelig
+Quiz-vurdering før07. Ingen automatiske batch-/retry-/modelljudge-/falske rubric-
+PASS-handlinger. Endelige pakker skal binde source/seed/eierreview/claims/regnskap/
+request/schema/config/runtime/kode inklusive ny modul/protokoll/lock/review.
+Godkjenningspunkt før implementering og obligatoriske reviewlag gjenstår. Ingen
+API-/konto-/tokenkall, nøkkelverdier lest, testomkjøringer, Dockerbygg eller push.
+4.8/4.9/kvalitet/praksis/frys/fullmatrix er ikke markert ferdige.
+
 ### Åpne punkter
-- Akseptert ekte Summary05 med9/9 exact-kildehenvisninger er bevart privat. Manuell faglig påstands-/dekning-/kvalitetsvurdering etter pilotprotokollen gjenstår; ingen rubric/frys-aksept er registrert.
-- 5/6 kallplasser er brukt,1 igjen.05-godkjenningen er brukt og kan ikke gjentas.06/Quiz/cards krever separat konkret klargjøring/godkjenning; samlet bokførtUSD0.009409/held0, ingen ukjent reservasjon.
-- Story4.8/4.9 er fortsatt ufullført: resten av live-piloten, kvalitet/praksis/frys/fullmatrix, øvrige materialtillatelser og tidligere plattform-/manuelle gap består. Ikke marker hele Story eller alle krav bestått på grunnlag av kun Summary-kildeaksept.
+- Godkjenning av ny dispatch-spesifikasjon for revalidert Summary-gjenbruk og Quiz06/Flashcards07 kreves ved BMAD Checkpoint1 før implementering. Materiell-/modell-/7-kallsramme er allerede gitt, ikke spurt om på nytt.
+- Summary05 er manuelt akseptabel for Brief med merknader om bredde og grupperte kilder. Formalisert kjernepunkt-/fullrubrikk-/frysbevis er ikke automatisk etablert av uttalelsen.
+- 5/7 kallplasser brukt,2 igjen; ingen06/07/ny reservasjon. KjentUSD0.009409/held0. Planlagt06 stopper for menneskelig Quiz-vurdering før07; ingen automatisk gjentakelse.
+- Resten av4.8/4.9/live-praksis-UX/frys/fullmatrix og øvrige tidligere tillatelser/plattformgap består; ingen uverifiserte krav er bestått.

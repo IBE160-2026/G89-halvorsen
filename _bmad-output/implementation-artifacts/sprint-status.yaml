@@ -79,7 +79,7 @@ development_status:
   4-6-create-source-checked-study-material-with-one-bounded-ai-req: review
   # 4.7: built own/saved journey, mandatory review and100 backend+50 browser final checks pass; real/platform/manual acceptance remains open.
   4-7-start-from-my-pdf-and-continue-through-the-same-temporary-st: review
-  # 4.8: incomplete; approved05 HTTP200/backendaccepted,5 blocks/9 exact sources. CostUSD0.0048623 settled,totalUSD0.009409/held0;5/6 used,1 left. Manual rubric review pending (intentional wait interruption,not API failure). No Quiz/cards,quality acceptance or freeze.
+  # 4.8: incomplete; Summary05 backendaccepted/exact9 refs and owner-accepted Brief with coverage/grouped-citation observations. Owner cap7:5 used/2 left; knownUSD0.009409/held0. Quiz06/cards07 continuation spec at mandatory Checkpoint1, no new calls. No formal full-rubric/freeze/UX or4.9 completion.
   4-8-pilot-live-study-evaluation-and-freeze-the-original-source-r: review
   # 4.9: local preparation/review complete (122 synthetic checks); canonical execution incomplete; all seven execution blocks pending behind incomplete4.8/authority/freeze.
   4-9-evaluate-every-live-study-case-against-the-frozen-quality-an: review
