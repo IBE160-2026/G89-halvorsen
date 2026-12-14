@@ -1059,3 +1059,54 @@ protokollfrys, full evaluering og tidligere bevisgap består. Hele7-kallsrammen 
 brukt; ethvert senere betalt forsøk krever ny uttrykkelig myndighet og konkret
 binding uten å nullstille historikk eller øke pengetak automatisk. Tidligere
 HTML-anker-valideringsfeil er fortsatt separat og uendret.
+
+
+#### Kildebasert agentkontroll av eksisterende Quiz07 — 14. desember
+
+**Oppgave:** På Camillas bestilling kontrollere spørsmål, fasit og kildehenvisninger
+mot original PDF, kun eksisterende testdata og ingen API-/nøkkeltilgang. Oppdatere
+hva som faktisk er kontrollert og hva som gjenstår.
+
+**Plan:** Identitetskontrollere original PDF og uendret live-resultat; lese alle ti
+spørsmål i original rekkefølge; se alle seks originalsidene rendret lokalt med
+PDFKit og sammenligne hvert kandidatsitat, akseptert markering og vist kontekst
+med original tekst fra pypdf. Vurdere hele spørsmål/forklaring, ikke bare fasit.
+
+**Resultat:** Samme PDF60e8e03e… og resultata112eeb3… som live-testen.10/10 fasiter
+stemmer med PDF-en;10/10 sitater er eksakte på rett fysisk side. Alle markeringer
+svarer til opprinnelige referanser, og vist kontekst finnes i originalen. Alle ti
+spørsmål har fire ulike alternativer, og0 er utelatt/erstattet/reparert. Mekanisk
+kontroll alene er ikke brukt som bevis for semantisk støtte. Visuell PDF-gjennomgang
+er utført av agenten, ikke rapportert som Camillas menneskelige faglige aksept.
+
+Tre presisjonsfunn er beholdt: question-2 gjør en for vid påstand om andre
+databetegnelser, question-4 klassifiserer alle andre alternativer for bredt, og
+question-7 avviser en godkjenningspåstand som PDF-en ikke avklarer. Alle tre har
+riktig fasit. Sju hele spørsmål/forklaringer er kildebelagt uten disse forbeholdene;
+formelle hel-element korrekthet-/støtte-/joint-score er bevisst uavklart for å
+unngå å telle uklare forklaringer som bestått. Ingen ubetinget kvalitets-PASS.
+question-8 sin fasit støttes av faktisk vist kontekst før markeringen; markeringen
+alene er ikke tilstrekkelig. Språket er lesbart bokmål. Fasitposisjoner A2/B5/C3/D0
+er en observasjon, ikke et oppfunnet kravbrudd. Samsvar med originalnotater er
+ikke uavhengig fagvalidering av notatenes egne forenklinger eller læringsgevinst.
+
+Detaljer med originale spørsmål, fasit og sitater, seks side-PNG-er og maskinlesbar
+kontroll/assessment er lagret0600 under den eksisterende Git-ignorerte private
+quiz07-quality-review-mappen. Ingen slikt kildeinnhold er lagt i offentlige docs
+eller lagret demo. Offentlig evaluation/epic-4/quiz07-quality-review.md har bare
+sikre ID-er, sidetall, hashbindinger, tellegrunnlag, funntyper og avgrensninger.
+README, sprintkommentar og append-only oppfølging av kontrollforsøkets spec er
+oppdatert. Ingen appkode, prompt, originale resultater, PDF-er eller svar er endret.
+Ingen applikasjonstestomkjøring nødvendig for dokumentarbeid; konkret mekanisk
+originalsammenligning, visuell kontroll, filidentitet, lenker og diff er kontrollert.
+
+Null API-kall, ingen .env-/nøkkellesing, ingen endret hovedbok/reservasjon/claim.
+Regnskap er fortsatt kjentUSD0.0169738/held[],7/7 brukt. Ingen push. Loggen og
+issues committes etter prosjektregelen; øvrige dokumentendringer beholdes lokalt.
+
+**Åpne punkter:** Avklar/presiser de tre forklaringene og eventuelt kildeuklar
+distraktor i en egen versjon uten å overskrive første output, og kontroller den
+versjonen mot PDF-en. Camillas faglige aksept og full hel-element-vurdering,
+faktisk Quiz-praksis i appen, Flashcards, resterende pilot/protokollfrys/fullmatrise/
+tidsmåling og tidligere plattform-/tilgjengelighetspunkter gjenstår.4.8/4.9 er ikke
+lukket. Ingen ny betalt test er autorisert; sju kallplasser er fortsatt oppbrukt.
