@@ -1,8 +1,8 @@
 ---
 title: Product Brief — AI Study Buddy
-status: draft
+status: final
 created: 2026-09-26
-updated: 2026-11-26
+updated: 2026-12-14
 ---
 
 # Product Brief: AI Study Buddy
