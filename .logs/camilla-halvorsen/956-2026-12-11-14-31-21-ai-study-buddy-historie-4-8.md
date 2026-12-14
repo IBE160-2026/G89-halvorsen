@@ -1237,3 +1237,22 @@ revisjon med ny kontroll; ingen endring kreves for agentens kildebaserte8/8.
 Eierens faglige aksept, tre tidligere Quiz-funn, faktisk praksis-UX, resterende
 pilot/protokollfrys/full evaluerings-/tidsmatrise og plattform-/tilgjengelighetsgap
 består. Ingen generell læringsgevinst, hele-pensum-dekning eller full pilot-PASS.
+
+
+#### Egen live-modus i nettleseren — 2026-12-14 kl. 22:47
+
+**Oppgave:** Klargjør en eksplisitt live-modus som kobler eksisterende brukergrensesnitt til KI-tjenesten og det samme kostnadsregisteret. Behold nøkkelfri, lagret demo som standard.
+
+**Plan:** Gjenbruk SessionStore, preflight, backendens nøkkellaster, bounded HTTPXAdapter og Budget uten nye API-/UI-kontrakter. Bruk BMAD-byggflyten med en avgrenset oneshot-spesifikasjon: [nettleserens live-modus](../../_bmad-output/implementation-artifacts/spec-4-8-browser-live-mode.md). Test lokalt med egne data/simulerte svar og gjennomfør uavhengig review. Ingen betalte kall eller agentlesing av ekte nøkkel.
+
+**Resultat:** `--live` kobler de eksisterende Own PDF-/Generate Summary-/Generate Quiz-/Generate Flashcards-flytene til ekte backendtransport ved eksplisitt lokal oppstart. Vanlig start forblir lagret demo og leser ingen live-autoritet, nøkkel eller hovedbok. `--check-live` kontrollerer bare private JSON-bevis, nøkkelens filmetadata og eksisterende kostnader; autentisering/remote tilgjengelighet er ikke kontrollert. Privattillatelsen er klargjort lokalt i Git-ignorert private/live-browser, med hashbundne tidligere leverandørbevis og ny eierstyrt nettleser-/opplastingsbekreftelse, gyldig i høyst sju dager. Ingen nøkkelverdi er åpnet, vist eller logget i verktøyene.
+
+Samme hovedbok gjenbrukes uten initialisering, avstemming, gjenoppretting eller nullstilling. Tidligere kjent USD0.0241824 teller fortsatt. USD0.35 reserveres per forespørsel; testtak USD1.50 og prosjekttak USD5 består. De åtte tidligere evalueringsclaimene er ikke gjenbrukt eller endret; nye nettlesergenereringer krever brukerens Generate-handling. Ukjente hold, ufullstendig/duplisert registerinventar, annen eier, endret nøkkelmetadata, utløpt/endret autoritet eller bevis sperrer. Ny kontroll etter reservasjon skjer før sending. Avbrutt shutdown venter på oppgjør/opprydding før budsjetteierskap frigjøres. Mislykket serveroppstart gir feilkode. Native live-modus er avgrenset til macOS; Docker forblir lagret demo.
+
+README har separat kort live-veiledning; frontend og API-kontrakt er uendret. Samme64 Docker-kontekstfiler beholdes; main.py-/manifestidentiteter er oppdatert, og live.py er eksplisitt utelatt fra lagret image. Uavhengig reviewer fant seks forhold; alle ble rettet med regresjonstester, og rettelsene ble gjennomgått uten gjenstående konkrete funn.
+
+36 nye lokale live-tester består, inkludert HTTP-opplasting/alle tre funksjoner, kildekontroll, replay, oppgjør/omstart, ukjent kostnad, tilbakekalling under reservasjon, avbrutt avslutning og produksjonsadapter/nøkkellaster med kun egen falsk testnøkkel. Fokusert sluttkjøring:343 bestått +57 subtester. Full backend-kjøring med loopback-tillatelse:1580 bestått,1 feil,+57 subtester. Feilen skyldes uendret HTTP-testhjelper som feilaktig behandler assessing som terminal fase; samme test bestod alene. Full grønn suite er derfor ikke påstått. Første sandkassekjøring med socketavslag og samtidige hashoppdateringer er erstattet av denne dokumenterte sluttkjøringen. Lagrede kilde-/konfig-/buildidentiteter og diffkontroll består; full leveransesjekk stopper fortsatt på kjent HTML-ankerfeil.
+
+Tidligere Flashcards08-kvalitetsdokumentasjon ble registrert separat i lokal commit a3eaa0b9b086ef391aa558f4cd2098e953248041 før ny implementering. Ingen push eller betalte kall er utført. Ingen reell live-server er startet av agenten. Story4.8/4.9 og faglig sluttaksept er ikke lukket.
+
+**Åpne punkter:** Faktisk brukerutprøving av den nye live-modusen med egen PDF og kvalitets-/kostkontroll gjenstår; lokale simulerte svar er ikke livebevis. Eksisterende4.8-/4.9-/plattform-/akseptansegap og HTML-ankerfeil består. Den eksisterende testhjelperen for PDF-status må vente gjennom assessing; ført i deferred-work og issues.
