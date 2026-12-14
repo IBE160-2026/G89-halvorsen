@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-01-2026 19:51
-last_updated: 14-12-2026 22:16
+last_updated: 14-12-2026 22:24
 project: G89-halvorsen
 project_key: NOKEY
 tracking_system: file-system
@@ -79,7 +79,7 @@ development_status:
   4-6-create-source-checked-study-material-with-one-bounded-ai-req: review
   # 4.7: built own/saved journey, mandatory review and100 backend+50 browser final checks pass; real/platform/manual acceptance remains open.
   4-7-start-from-my-pdf-and-continue-through-the-same-temporary-st: review
-  # 4.8: incomplete; Summary05 owner-accepted Brief. Quiz07 accepted10/10; agent PDF review keys/locations10/10 but3 explanations unresolved. Corrected Flashcards08 HTTP200/accepted8of10,card3/5 omitted by source checks; card quality pending. KnownUSD0.0241824/held[],8/8 used. Practice/freeze/full evaluation pending.
+  # 4.8: incomplete; Summary05 owner-accepted Brief. Quiz07 accepted10/10; agent PDF review keys/locations10/10 but3 explanations unresolved. Corrected Flashcards08 HTTP200/accepted8of10,card3/5 omitted by source checks; agent PDF review of accepted subset correctness/support/joint8/8,locations8/8;1 optional wording note,owner acceptance pending. KnownUSD0.0241824/held[],8/8 used. Practice/freeze/full evaluation pending.
   4-8-pilot-live-study-evaluation-and-freeze-the-original-source-r: review
   # 4.9: local preparation/review complete (122 synthetic checks); canonical execution incomplete; all seven execution blocks pending behind incomplete4.8/authority/freeze.
   4-9-evaluate-every-live-study-case-against-the-frozen-quality-an: review

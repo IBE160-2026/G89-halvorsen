@@ -164,3 +164,16 @@ small-set review, rejected-item analysis and owner review remain pending, as do
 Quiz findings, actual practice UX, calibration/freeze/full evaluation/platform
 follow-ups.4.8/4.9 remain review/incomplete. Any ninth call needs new explicit
 scope/authority and current bindings; monetary ceilings and history do not reset.
+
+
+## Later offline quality review - 14 December 2026
+
+At the owner's request Codex reviewed all eight displayed cards in original order
+against the original PDF and hash-checked original-page renders. Source-relative
+whole-card correctness8/8, semantic support8/8, same-item joint8/8 and displayed
+locations/exact quotations8/8. No observed blocking answer/source defect; one
+optional editorial observation in card9 repeats the source's abbreviated wording.
+Initial10 cards/11 references and card3/5 rejection history are preserved. This
+is not10/10 for initial output or owner factual acceptance/full pilot completion.
+See [quality review](../../evaluation/epic-4/flashcards08-quality-review.md).
+Zero new API calls/key access, original evidence/accounting/claims unchanged.
