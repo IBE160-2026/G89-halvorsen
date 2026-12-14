@@ -965,3 +965,36 @@ krever et ferskt konkret reviewet request-/kode-/kilde-/konfig-/kostopplegg og
 uttrykkelig klarsignal; tidligere06-godkjenning kan ikke gjenbrukes. Akseptert og
 menneskelig vurdert Quiz før Flashcards, øvrig pilot/kvalitet/praksis/frys/fullmatrix
 og tidligere plattformpunkter består. Separat HTML-anker-validering må rettes.
+
+
+#### Quiz06 – null kostnad bekreftet og avstemt 14. desember
+
+**Oppgave:** Registrere eierens nye bekreftelse: «Det var ingen kostnad i OpenRouter
+for Quiz06». Bekreftelsen avklarer kostnaden for dette ene feilede forsøket; den
+autoriserer ingen ny forespørsel.
+
+**Plan:** Kontrollere eksisterende numerisk register og de seks permanente
+kallmarkørene, bevare tidligere Summary-kostnader, opprette private immutable
+før-/intent-/etterbevis og bruke eksisterende Budget.reconcile lokalt.
+
+**Resultat:** Førtilstand var kjent9409000/held[350000000]. Én prosjekt-hovedbok,
+seks claims01–06 og ingen pilot-/budget-owner eller pending budget.next ble
+kontrollert. Basert på eierbekreftet Quiz06-kostUSD0 ble Budget.reconcile kjørt
+med kjent9409000/held[]. Ettertilstand er kjentUSD0.009409, ingen reservasjoner.
+Tidligere faktisk Summary04/05-kostnader er bevart og alle seks claims har
+uendrede hasher; ingen nullstilling av historikk eller kallplasser. Private
+0600/fync/O_EXCL før-/intent-/complete-audit er opprettet med prefix
+quiz06-zero-cost-1797280785445163000. Eieruttalelsen er bevart ordrett; ingen
+kontosaldo, tokenvolum, request-teller eller provider usage.cost er oppdiktet.
+Ordinary response/transport evidence is unchanged; this is owner-based manual
+reconciliation, not a new provider-issued receipt. Ingen .env/nøkkellesing,
+API-/konto-/tokenkall, ny utførbar retry-pakke, kodeendring, tester eller push.
+Privat audit og register er fortsatt Git-ignorert/usporet. Kostnadsgapet over
+er dermed avklart for Quiz06 og detsUSD0.35-hold frigitt.
+
+**Åpne punkter:** Skjemarettelsens remote-aksept og rotårsak er uverifisert. Før
+nytt betalt forsøk må et ferskt konkret request-/kode-/kilde-/konfig-/kostopplegg
+klargjøres og godkjennes uttrykkelig; det gamle06-samtykket gjelder ikke nye bytes.
+6/7 kallplasser er brukt historisk; én gjenværende plass er ingen automatisk
+retry-/Flashcards-autorisasjon. Akseptert/manuelt vurdert Quiz før Flashcards og
+øvrig4.8/4.9/kvalitet/praksis/frys/fullmatrix består. HTML-ankerfeilen er separat.
