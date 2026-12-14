@@ -1183,3 +1183,57 @@ plattform-/tilgjengelighetsgap består. Rettet Flashcards-request er remote-akse
 men ingen betalt gammel-schema-sammenligning eller sikker universell400-årsak er
 påstått. Ytterligere kall krever ny eksplisitt godkjenning; ingen automatisk retry,
 økte pengetak, ekstra funksjons-/konto-/tokenkall eller push er gjort.
+
+
+#### Kildebasert kvalitetskontroll av åtte aksepterte Flashcards08 — 14. desember
+
+**Oppgave:** Kontrollere alle åtte godkjente korts spørsmål, svar og kildehenvisninger
+mot original-PDF-en og dokumentere eventuelle feil/upresisheter. Ingen nye API-kall
+eller nøkkellesing; originalt live-resultat skal bevares.
+
+**Plan:** Identitetskontrollere PDF60e8e03e… og resultat61386bda…, følge de åtte viste
+kortene i original rekkefølge, lese originale sider visuelt og tekstlig, kontrollere
+hver referanse/markering/kontekst og vurdere hele kortet semantisk. Beholde de to
+utelatte kortene utenfor akseptert nevner og bevare hele avvisningshistorikken.
+
+**Resultat:** Alle8 viste kort gjennomgått: card1,2,4,6,7,8,9,10, tilsvarende
+viste posisjoner1–8. Fysiske sider1,2,4,5,6 er lest visuelt i eksisterende PDFKit-
+rendringer med verifiserte hasher fra samme original, og alle6 PDF-sider er
+tekstuttrukket med pypdf. Alle spørsmål og svar er identiske med de opprinnelige
+kandidatposisjonene, og alle8 referanser/markeringer er eksakte på rett side.
+Vist omkringliggende tekst finnes i originalen. card6 bruker også faktisk vist
+kontekst før markeringen; markeringen alene dekker ikke alle forkortelser.
+
+Agentens kildebaserte vurdering av de samme åtte kortene: korrekthet8/8,
+semantisk støtte8/8, joint8/8 og viste kildeplasseringer8/8. Ingen påviste fakta-
+eller referansefeil. FC08-L1 er ett valgfritt språklig forbedringspunkt i card9:
+spørsmålet er tungt formulert, og svaret gjengir kildens komprimerte formulering.
+Et kortere spørsmål om de tre prosessrollene og direkte forklaring av produksjon
+som verdiskaping er lettere å lese. Dette er ikke en påvist ny faktafeil, og ingen
+ny økonomisk formel eller ekstern gyldighet for originalnotatenes prosentanslag er
+utledet. Forslag er dokumentert privat; live-output er ikke redigert.
+
+Nevneren er de åtte viste kortene etter vedtatt småsettregel, altså8/8 nødvendig.
+Det er ikke10/10 for råsvaret eller en80%-kvalitets-PASS. Opprinnelig10 kort/11
+referanser bevares:9 eksakte,2 ikke-matchende;card3/5 avvist som før. Den ekstra
+gyldige referansen i avvistcard5 telles ikke som vist kilde. Ingen refill eller
+utskifting av vanskelige elementer.
+
+Detaljert privat review, assessment med originale spørsmål/svar/sitater og
+hashbundet review-binding er immutable0600/Git-ignorert i flashcards08-quality-
+review-mappen. Offentlig evaluation/epic-4/flashcards08-quality-review.md har bare
+sikre ID-er, sidetall, tall/metode og generisk forbedringsbeskrivelse. README,
+sprintkommentar og senere oppfølging i kontrollspec er oppdatert med agentens
+avgrensede8/8, uten å forfalske eieraksept eller lukke4.8/4.9. Ingen appkode,
+prompt, original PDF, kandidat/resultat, kilder, budsjett eller claim er endret.
+
+Mekanisk original-sammenligning og visuell/semantisk lesing er faktisk utført;
+ingen irrelevant app-/syntetisk testomkjøring. Fil-/bildeidentiteter, dokumentlenker,
+diff og uendrede åtte claim-hasher/hovedbok er kontrollert. Fortsatt kjent
+USD0.0241824/held[],8/8 kall brukt. Ingen .env-/nøkkeltilgang, API-kall eller push.
+
+**Åpne punkter:** Valgfri språklig presisering av card9 må eventuelt være en egen
+revisjon med ny kontroll; ingen endring kreves for agentens kildebaserte8/8.
+Eierens faglige aksept, tre tidligere Quiz-funn, faktisk praksis-UX, resterende
+pilot/protokollfrys/full evaluerings-/tidsmatrise og plattform-/tilgjengelighetsgap
+består. Ingen generell læringsgevinst, hele-pensum-dekning eller full pilot-PASS.
