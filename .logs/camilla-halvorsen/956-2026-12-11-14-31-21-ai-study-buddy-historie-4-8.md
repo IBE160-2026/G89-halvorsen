@@ -998,3 +998,64 @@ klargjøres og godkjennes uttrykkelig; det gamle06-samtykket gjelder ikke nye by
 6/7 kallplasser er brukt historisk; én gjenværende plass er ingen automatisk
 retry-/Flashcards-autorisasjon. Akseptert/manuelt vurdert Quiz før Flashcards og
 øvrig4.8/4.9/kvalitet/praksis/frys/fullmatrix består. HTML-ankerfeilen er separat.
+
+
+#### Ett godkjent live-kontrollforsøk med rettet Quiz — 14. desember kl. 21:49
+
+**Oppgave:** Camilla ba uttrykkelig om ett nytt kontrollert live-forsøk med Quiz
+med uendrede kostnadsgrenser og dokumentert resultat. Ikke les/vis/logg API-nøkkelen.
+Dette autoriserte akkurat ett07, ikke flere kall eller Flashcards.
+
+**Plan:** Utvide den evalueringsspesifikke løperen med eksplisitt07/quiz-purpose og
+ny intent-/request-/regnskapsbinding. Bevare opprinnelige06/quiz- og07/cards-porter,
+alle claims og owner-nullkost-audit. Utføre owned tester, BMAD oneshot blind review,
+actual PDF/seed/preflight nullkalls-dry og SDK-kontroll før ett eksplisitt send.
+
+**Resultat:** Ny lokal kjørevei beholder gammel avviste06-resultat/transport med
+usage ukjent og binder den separate manuelle nullkost-avstemmingen uten å omskrive
+historikken til provider-settled eller akseptert Quiz. Godkjenningshash for dette
+ene07 er adskilt fra gammel fortsettelsesgodkjenning. Grensene USD0.35 per forsøk,
+USD1.50 pilot, USD5 prosjekt og8192 output er uendret. Kall07 er Quiz, ikke cards.
+
+266 fokuserte tester bestod før review. Fem blindreviewfunn er kontrollert og rettet:
+eksakte før-/etterregnskapsbytes bundet til opprinnelige audit-hasher, afterhash også
+til faktisk current ledger-inventory, eksplisitte loader-tellere i negative tester,
+fem konsistent rebundne ugyldige evidensvarianter og full unknown-cost-feil/replay-
+kontroll. Etter review82 praksistester bestod. Ingen nye utsatte funn; egne
+implementation/edge/verification-gap-agenter er ikke foreskrevet på oneshot-ruten.
+
+Privat pakke69c968ac… binder requestc30373ab…/schema9f487181… og nøyaktig nåværende
+kode, source/seed, owner-review, fakta, audit, seks claims og regnskap. Estimat183776
+input/8192 output er godkjent engineering-estimat, ikke eksakt tokeniseringsbevis.
+Konservativ fullgrenseUSD0.3350528 passerUSD0.35; kjentUSD0.009409 +USD0.35 passer
+USD1.50/5. Siste genuine nullkalls-dry brukte eksisterende godkjente seks-siders
+PDF i test-data/pdfs og bestod med service_from_env_file/socket/DNS sperret.
+Første valgte PDF-bane pekte feilaktig til private-mappen og feilet før key/send;
+banen ble korrigert uten noen kilde-/pakke-/claim-/kostendring. SDKgoogle-genai3.7.0
+native/strict schema og GenerateContentConfig på eksakt request bestod offline.
+
+Faktisk07 ble utført akkurat én gang via normal backend som alene håndterte
+nøkkelen. Ingen verdi/headers ble lest/printet/logget av agentverktøy. Kallclaim07
+ble fsyncet før send. Resultat: HTTP200, finish_reason stop, backend accepted.
+run_id t1-practice-1797281332576647000.10 opprinnelige spørsmål,10 beholdt,0 utelatt,
+0 refill, fire svaralternativer per spørsmål og10 løste kilder. Dette er struktur/
+kildelokaliseringsaksept, ikke menneskelig faglig/kildestøtte-PASS.
+
+Rapportert faktisk kostUSD0.0075648; samlet kjentUSD0.0169738, held[]. Alle seks
+gamle claims har uendrede hasher; nå7/7 brukt,0 igjen. Ingen Summary, cards, probe,
+retry eller ytterligere kall. Pilot-/budget-owner er fjernet ved normal cleanup.
+Private immutable0600/Git-ignorerte request/redacted response/typed candidate/
+result/subset/completion er bevart. Resultathash
+a112eeb3a8d55491152d1908cdecea6edce75087316df3e6f848656c11bc5a79.
+
+README sin siste-statussetning og sprintkommentar er oppdatert; kanonisk4.8/4.9
+beholder review/ufullført. Skjemarettelsen er remote-akseptert for dette forsøket;
+kontrollforsøket beviser ikke alene eksakt tidligere rotårsak eller alle skjemaer.
+Ingen imagebygg, ny bred plattformtest, .env-/nøkkellesing i agentverktøy eller push.
+
+**Åpne punkter:** Manuell vurdering av faktisk Quiz07 (spørsmål, fasit, forklaring,
+språk og original-PDF-støtte) gjenstår. Flashcards, praksis-UX, pilotkalibrering,
+protokollfrys, full evaluering og tidligere bevisgap består. Hele7-kallsrammen er
+brukt; ethvert senere betalt forsøk krever ny uttrykkelig myndighet og konkret
+binding uten å nullstille historikk eller øke pengetak automatisk. Tidligere
+HTML-anker-valideringsfeil er fortsatt separat og uendret.
