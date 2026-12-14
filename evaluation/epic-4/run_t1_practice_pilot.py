@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluation-only continuation: one Quiz06, separately reviewed Flashcards07, or explicitly authorized Quiz07 control.
+"""Evaluation-only continuation: one Quiz06, separately reviewed Flashcards07, or explicitly authorized Quiz07/Flashcards08 controls.
 
 Default is entirely offline. Prepared packets are disabled, never permission.
 No saved-content loader, public restoration, Summary generation, retry or polling.
@@ -41,15 +41,29 @@ CEILING = 1_500_000_000
 FUNCTIONS = {6: 'quiz', 7: 'flashcards'}
 RETRY_APPROVAL_RELATIVE = '_bmad-output/implementation-artifacts/spec-4-8-run-quiz07-schema-check.md'
 RETRY_APPROVAL_SHA256 = h.approval_digest((ROOT / RETRY_APPROVAL_RELATIVE).read_bytes())
+CARDS_APPROVAL_RELATIVE = '_bmad-output/implementation-artifacts/spec-4-8-flashcards-schema-control.md'
+CARDS_APPROVAL_SHA256 = h.approval_digest((ROOT / CARDS_APPROVAL_RELATIVE).read_bytes())
+
+def flashcard_control(packet):
+    return packet.get('purpose') == 'flashcards08-schema-control' and packet.get('next_call_number') == 8 and packet.get('function') == 'flashcards'
+
+def call_limit(packet):
+    return 8 if flashcard_control(packet) else 7
+
+def account_reference_name(packet):
+    if flashcard_control(packet):
+        return 'quiz07_settlement_reference'
+    return 'quiz06_reconciliation_reference' if quiz_retry(packet) else 'summary05_settlement_reference' if packet['next_call_number'] == 6 else 'quiz06_settlement_reference'
+
 
 def quiz_retry(packet):
     return packet.get('purpose') == 'quiz06-schema-control' and packet.get('next_call_number') == 7 and packet.get('function') == 'quiz'
 
 def approval_revision(packet):
-    return RETRY_APPROVAL_SHA256 if quiz_retry(packet) else APPROVAL_SHA256
+    return CARDS_APPROVAL_SHA256 if flashcard_control(packet) else RETRY_APPROVAL_SHA256 if quiz_retry(packet) else APPROVAL_SHA256
 
 def expected_function(packet):
-    return 'quiz' if quiz_retry(packet) else FUNCTIONS[packet['next_call_number']]
+    return 'flashcards' if flashcard_control(packet) else 'quiz' if quiz_retry(packet) else FUNCTIONS[packet['next_call_number']]
 
 
 
@@ -60,6 +74,9 @@ def implementation_hashes(root=ROOT):
     retry = root / RETRY_APPROVAL_RELATIVE
     if retry.exists():
         hashes[RETRY_APPROVAL_RELATIVE] = h.approval_digest(retry.read_bytes())
+    cards = root / CARDS_APPROVAL_RELATIVE
+    if cards.exists():
+        hashes[CARDS_APPROVAL_RELATIVE] = h.approval_digest(cards.read_bytes())
     return hashes
 
 
@@ -250,6 +267,53 @@ def retry_accounting(packet, private):
     return after
 
 
+
+def flashcard_accounting(packet, private):
+    """New explicit08 authority continues after settled07 without waiving its quality findings."""
+    claims = packet['prior_claims']
+    previous_ref = packet.get('quiz07_packet_reference')
+    previous = h.referenced_json(private, previous_ref)
+    same_fields(previous, {'purpose': 'quiz06-schema-control', 'next_call_number': 7,
+        'function': 'quiz', 'total_api_calls': 7, 'material_sha256': h.MATERIAL_SHA256,
+        'approval_sha256': RETRY_APPROVAL_SHA256}, 'cards-predecessor')
+    if previous.get('prior_claims') != {k: v for k, v in claims.items() if k != 'api-call-07.claim'}:
+        raise PilotBlocked('cards-predecessor')
+    for key in ('summary05_packet_reference', 'summary05_settlement_reference', 'summary05_owner_review_reference', 'retained_source_reference'):
+        if packet.get(key) != previous.get(key):
+            raise PilotBlocked('cards-predecessor')
+    retry_accounting(previous, private)
+    claim, result, transport, accounting = settlement(private, packet.get('quiz07_settlement_reference'), 7,
+        prior_known=INITIAL_KNOWN, prior_claims=claims, packet_ref=previous_ref, function='quiz')
+    if (claim.get('body_sha256') != previous['request_reference']['sha256']
+            or claim.get('schema_sha256') != previous['schema_sha256']
+            or claim.get('configuration_sha256') != replace(p.Configuration(**previous['configuration']), enabled=True).fingerprint):
+        raise PilotBlocked('cards-predecessor')
+    settled = h.referenced_json(private, packet['quiz07_settlement_reference'])
+    quality = h.referenced_json(private, packet.get('quiz07_agent_review_reference'))
+    same_fields(quality, {'run_id': claim['run_id'], 'result_sha256': settled['result_reference']['sha256'],
+        'source_sha256': h.MATERIAL_SHA256, 'review_kind': 'agent-source-review',
+        'owner_acceptance': False, 'formal_case_pass': False,
+        'whole_items_needing_clarification': 3}, 'cards-quality-history')
+    detail_ref = packet.get('quiz07_agent_review_detail_reference')
+    detail_hash = private_reference(private, detail_ref)
+    if quality.get('detailed_review_sha256') != detail_hash:
+        raise PilotBlocked('cards-quality-history')
+    # Explicit continuation is not an invented factual/quality approval of Quiz.
+    authority = h.referenced_json(private, packet.get('flashcards_owner_authority_reference'))
+    same_fields(authority, {'owner': 'Camilla', 'call_number': 8, 'function': 'flashcards',
+        'max_new_calls': 1, 'total_api_calls': 8, 'matching_array_limits_found': [8, 10],
+        'quiz_quality_findings_waived': False, 'material_sha256': h.MATERIAL_SHA256,
+        'reservation_nanodollars': CONDITIONAL_SEED, 'pilot_ceiling_nanodollars': CEILING,
+        'project_ceiling_nanodollars': 5_000_000_000}, 'cards-authority')
+    if type(authority.get('statement')) is not str or not authority['statement'].strip():
+        raise PilotBlocked('cards-authority')
+    original = h.referenced_json(private, authority.get('original_instruction_reference'))
+    same_fields(original, {'owner': authority['owner'], 'statement': authority['statement'],
+        'source': 'current conversation', 'function': 'flashcards',
+        'material_sha256': h.MATERIAL_SHA256, 'conditional_single_call': True}, 'cards-authority')
+    return accounting
+
+
 def check_state(packet, *, root=ROOT, private=PRIVATE):
     number = packet['next_call_number']
     claims = packet.get('prior_claims')
@@ -262,7 +326,9 @@ def check_state(packet, *, root=ROOT, private=PRIVATE):
     checked_facts(packet, private)
     seed_evidence(packet, private)
     expected = {'version': 1, 'known': INITIAL_KNOWN, 'held': []}
-    if quiz_retry(packet):
+    if flashcard_control(packet):
+        expected = flashcard_accounting(packet, private)
+    elif quiz_retry(packet):
         expected = retry_accounting(packet, private)
     elif number == 7:
         quiz_ref = packet.get('quiz06_packet_reference')
@@ -289,7 +355,7 @@ def check_state(packet, *, root=ROOT, private=PRIVATE):
     for path in ledgers:
         if strict_json(h.read_private(root / path)) != expected:
             raise PilotBlocked('account-reconciliation')
-    if expected['known'] + (8 - number) * CONDITIONAL_SEED > CEILING:
+    if expected['known'] + (call_limit(packet) - number + 1) * CONDITIONAL_SEED > CEILING:
         raise PilotBlocked('cost-limit')
     if packet.get('implementation_hashes') != implementation_hashes(root):
         raise PilotBlocked('implementation-review')
@@ -308,15 +374,15 @@ def load_authority(path, *, material, root=ROOT, private=PRIVATE):
     raw = h.read_private(path)
     packet = strict_json(raw)
     number = packet.get('next_call_number') if type(packet) is dict else None
-    if type(number) is not int or number not in FUNCTIONS:
+    if type(number) is not int or (number not in FUNCTIONS and not flashcard_control(packet)):
         raise PilotBlocked('practice-authority')
     same_fields(packet, {'status': 'prepared-not-execution-authorised', 'execution_authorized': False,
-        'function': expected_function(packet), 'max_new_calls': 1, 'total_api_calls': 7,
-        'calls_used_before': number - 1, 'calls_remaining_before': 8 - number,
+        'function': expected_function(packet), 'max_new_calls': 1, 'total_api_calls': call_limit(packet),
+        'calls_used_before': number - 1, 'calls_remaining_before': call_limit(packet) - number + 1,
         'language': 'nb', 'detail': 'brief', 'material_sha256': h.MATERIAL_SHA256,
         'approval_sha256': approval_revision(packet), 'pilot_ceiling_nanodollars': CEILING,
         'reservation_nanodollars': CONDITIONAL_SEED, 'no_automatic_retries': True}, 'practice-authority')
-    approval_path = root / RETRY_APPROVAL_RELATIVE if quiz_retry(packet) else APPROVAL
+    approval_path = root / CARDS_APPROVAL_RELATIVE if flashcard_control(packet) else root / RETRY_APPROVAL_RELATIVE if quiz_retry(packet) else APPROVAL
     if h.approval_digest(approval_path.read_bytes()) != approval_revision(packet):
         raise PilotBlocked('approval')
     if material is None or Path(material).name != 'T1-live-pilot.pdf' or p.digest(h.read_private(material)) != h.MATERIAL_SHA256:
@@ -326,7 +392,7 @@ def load_authority(path, *, material, root=ROOT, private=PRIVATE):
             or config.upstream != 'google-vertex/global' or config.service != p.Configuration().service
             or config.fingerprint != packet.get('configuration_sha256')
             or config.revision != approval_revision(packet) or config.parameter_revision != packet.get('schema_sha256')
-            or config.account_revision != packet[('quiz06_reconciliation_reference' if quiz_retry(packet) else 'summary05_settlement_reference' if number == 6 else 'quiz06_settlement_reference')]['sha256']
+            or config.account_revision != packet[account_reference_name(packet)]['sha256']
             or config.policy_revision != p.digest(h.read_private(private / 'owner-policy-confirmation.json'))):
         raise PilotBlocked('configuration')
     facts = checked_facts(packet, private)

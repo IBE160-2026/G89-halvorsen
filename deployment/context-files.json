@@ -63,7 +63,7 @@
     "uv.lock": "db3cc4a1b76adeba760cb84ce72f528775db5bcd753b6f929734d55d7e4973fd",
     "backend/app/source_policy.py": "fdec6e677331b6198a0ef9f5bb19aeaa827c650ba091d293427a6c204231856c",
     "backend/app/budget.py": "9e850de4fc6c1c1a83979df5c66e81cedf2610229779b0a8e8cb65e170d59b12",
-    "backend/app/preflight.py": "3cc89dde7eff486784ba601a8d361843abcb30212beda05ef0fe65399ff0644e",
+    "backend/app/preflight.py": "66186e2660c590dfd93d0233c6cbfb590d70f0476de82e3a31db394d67a02db9",
     "backend/app/generation.py": "a6f99f66bbf6e6a8034e0de6e701090492e06f0d20ddb5ed45b09373bcff852d",
     "backend/app/provider_config.py": "52fc6062580a2e4cea24b65039b52f1d76dedc268b209cbf7526ec7bd1913b73"
   }

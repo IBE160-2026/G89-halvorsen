@@ -63,12 +63,12 @@
     "uv.lock": "db3cc4a1b76adeba760cb84ce72f528775db5bcd753b6f929734d55d7e4973fd",
     "backend/app/source_policy.py": "fdec6e677331b6198a0ef9f5bb19aeaa827c650ba091d293427a6c204231856c",
     "backend/app/budget.py": "9e850de4fc6c1c1a83979df5c66e81cedf2610229779b0a8e8cb65e170d59b12",
-    "backend/app/preflight.py": "3cc89dde7eff486784ba601a8d361843abcb30212beda05ef0fe65399ff0644e",
+    "backend/app/preflight.py": "66186e2660c590dfd93d0233c6cbfb590d70f0476de82e3a31db394d67a02db9",
     "backend/app/generation.py": "a6f99f66bbf6e6a8034e0de6e701090492e06f0d20ddb5ed45b09373bcff852d",
     "backend/app/provider_config.py": "52fc6062580a2e4cea24b65039b52f1d76dedc268b209cbf7526ec7bd1913b73"
   },
   "configuration": {
-    "deployment/context-files.json": "26cf80e62526dd6216c840290795083bca7f7a9b2db726b225700d942d2a03cf",
+    "deployment/context-files.json": "922af7abfe3fdc046cc46ef953b8f34887e94b2da128db9d5366925b25380bf5",
     "deployment/container-baseline.json": "83022d335561492ede36cb58706de0b0578a37ce6c864c978a575f324f957077",
     "compose.yaml": "81e4b2b384fa8cbbc28994d2b832dd5aa31cec184a83aed05e3f014e0bbbb5a0",
     "scripts/docker_demo.py": "afa35bef69478bba4777ca0f0baa1d1ec143ccbf4319ef5bb9d9258f81d25742",
@@ -212,7 +212,7 @@
       "execution_identity_note": "Exact execution commit not asserted by this index; original dated baseline/image/file identities remain in the digest-bound public record."
     },
     "backend/app/preflight.py": {
-      "sha256": "3cc89dde7eff486784ba601a8d361843abcb30212beda05ef0fe65399ff0644e",
+      "sha256": "66186e2660c590dfd93d0233c6cbfb590d70f0476de82e3a31db394d67a02db9",
       "execution_revision": null,
       "execution_identity_note": "Exact execution commit not asserted by this index; original dated baseline/image/file identities remain in the digest-bound public record."
     },

@@ -1048,3 +1048,250 @@ def test_quiz07_failure_retains_hold_claim_and_all_predecessor_evidence(tmp_path
     assert (private / 'api-call-07.claim').exists() and not (private / 'pilot.owner').exists()
     assert pilot.main(args) == 1
     assert loaded == [True] and calls == ['quiz']
+
+
+def flashcard08_chain(tmp_path, monkeypatch):
+    import shutil, io
+    from contextlib import redirect_stdout
+    from types import SimpleNamespace
+    root, private, material, path07, packet07, permission07 = quiz_retry_chain(tmp_path, monkeypatch)
+    # Produce owned accepted/settled07 through the existing complete runner, not fabricated output.
+    with monkeypatch.context() as scoped, redirect_stdout(io.StringIO()):
+        scoped.setattr(pilot, 'service_from_env_file', lambda: SimpleNamespace(adapter=owned_backend(lambda r: response(envelope(candidate('quiz'))))))
+        assert pilot.main(['--packet', str(path07), '--material', str(material), '--live-approved', '--execution-approval', str(permission07)]) == 0
+    approval = root / pilot.CARDS_APPROVAL_RELATIVE
+    shutil.copyfile(PATH.parents[2] / pilot.CARDS_APPROVAL_RELATIVE, approval)
+    claims = {p.name: pilot.p.digest(p.read_bytes()) for p in private.glob('api-call-*.claim')}
+    claim = pilot.h.referenced_json(private, {'path': 'api-call-07.claim', 'sha256': claims['api-call-07.claim']})
+    run = claim['run_id']
+    result_name, transport_name = f'{run}-quiz-result.json', f'{run}-quiz-transport.json'
+    result_ref = {'path': result_name, 'sha256': p.digest((private / result_name).read_bytes())}
+    transport_ref = {'path': transport_name, 'sha256': p.digest((private / transport_name).read_bytes())}
+    current = json.loads((private / 'numeric/budget.json').read_bytes())
+    settled = write(private, 'settled07.json', {'status': 'provider-settled', 'call_number': 7,
+        'claim_sha256': claims['api-call-07.claim'], 'accounting': current,
+        'result_reference': result_ref, 'transport_reference': transport_ref})
+    detail = write(private, 'quality07-detail.json', {'findings': ['F1', 'F2', 'F3'], 'kind': 'owned detailed review'})
+    quality = write(private, 'quality07.json', {'run_id': run, 'result_sha256': result_ref['sha256'],
+        'source_sha256': pilot.h.MATERIAL_SHA256, 'review_kind': 'agent-source-review',
+        'owner_acceptance': False, 'formal_case_pass': False, 'whole_items_needing_clarification': 3,
+        'detailed_review_sha256': detail['sha256']})
+    original_instruction = write(private, 'cards-owner-original.json', {'owner': 'Camilla',
+        'statement': 'Owned conditional one-call instruction', 'source': 'current conversation',
+        'function': 'flashcards', 'material_sha256': pilot.h.MATERIAL_SHA256, 'conditional_single_call': True})
+    authority = write(private, 'cards-owner.json', {'owner': 'Camilla', 'statement': 'Owned conditional one-call instruction',
+        'original_instruction_reference': original_instruction, 'call_number': 8, 'function': 'flashcards', 'max_new_calls': 1, 'total_api_calls': 8,
+        'matching_array_limits_found': [8, 10], 'quiz_quality_findings_waived': False,
+        'material_sha256': pilot.h.MATERIAL_SHA256, 'reservation_nanodollars': 350_000_000,
+        'pilot_ceiling_nanodollars': pilot.CEILING, 'project_ceiling_nanodollars': 5_000_000_000})
+    config = replace(p.Configuration(**packet07['configuration']), revision=pilot.CARDS_APPROVAL_SHA256,
+        account_revision=settled['sha256'], parameter_revision=p.digest(p.canonical(p._provider_schema('flashcards'))))
+    scope = source()
+    # Existing fixture preparation spans six identical owned pages; use its bound snapshot.
+    retained = pilot.h.referenced_json(private, packet07['retained_source_reference'])
+    from backend.app.pdf_ipc import PdfResult, PhysicalPage
+    from backend.app.source_policy import assess_source
+    scope = asyncio.run(assess_source(PdfResult('a' * 43, 'b' * 43,
+        tuple(PhysicalPage(x['physical_page'], x['text'], ()) for x in retained['pages'])))).scope
+    request = p.build(scope, 'flashcards', 'nb', 'brief', config, admitted_at=1, deadline=121)
+    packet = {k: v for k, v in packet07.items() if k != 'implementation_review'}
+    packet.update({'purpose': 'flashcards08-schema-control', 'next_call_number': 8, 'function': 'flashcards',
+        'total_api_calls': 8, 'calls_used_before': 7, 'calls_remaining_before': 1,
+        'approval_sha256': pilot.CARDS_APPROVAL_SHA256, 'prior_claims': claims,
+        'quiz07_packet_reference': {'path': path07.name, 'sha256': p.digest(path07.read_bytes())},
+        'quiz07_settlement_reference': settled, 'quiz07_agent_review_reference': quality,
+        'quiz07_agent_review_detail_reference': detail,
+        'flashcards_owner_authority_reference': authority,
+        'configuration': asdict(config), 'configuration_sha256': config.fingerprint,
+        'schema_sha256': request.schema_sha256,
+        'request_reference': write(private, 'cards08-request.json', json.loads(request.body)),
+        'estimated_count': asdict(p.estimated_count(request, config, pilot.CARDS_APPROVAL_SHA256)),
+        'ledger_inventory': pilot.h.inventory(root), 'implementation_hashes': pilot.implementation_hashes(root)})
+    packet['implementation_review'] = write(private, 'cards08-review.json', {'status': 'pass',
+        'scope': 'single-practice-continuation', 'reviewer': 'owned', 'prepared_fields_sha256': pilot.review_binding(packet)})
+    ref = write(private, 'cards08.json', packet)
+    permission = write(private, 'cards08-permission.json', {'execution_authorized': True,
+        'prepared_binding_sha256': ref['sha256'], 'configuration_sha256': replace(config, enabled=True).fingerprint,
+        'call_number': 8, 'function': 'flashcards', 'max_new_calls': 1, 'current_acknowledgement': True, 'owner': 'Camilla'})
+    return root, private, material, private / ref['path'], packet, private / permission['path']
+
+
+@pytest.mark.parametrize('mode', ['success', 'unknown-cost', 'invalid-settled'])
+def test_cards08_full_dry_single_send_outcomes_and_no_replay(tmp_path, monkeypatch, capsys, mode):
+    from types import SimpleNamespace
+    root, private, material, path, packet, permission = flashcard08_chain(tmp_path, monkeypatch)
+    prior_evidence = {str(p.relative_to(private)): p.read_bytes() for p in private.rglob('*')
+                      if p.is_file() and p.parent != private / 'numeric'}
+    ledger = private / 'numeric/budget.json'
+    before = ledger.read_bytes()
+    loaded, calls = [], []
+    def transport(request):
+        assert (private / 'api-call-08.claim').exists()
+        assert json.loads(request.content)['response_format']['json_schema']['name'] == 'flashcards'
+        calls.append('flashcards')
+        if mode == 'unknown-cost':
+            return httpx.Response(400, stream=httpx.ByteStream(b'{"error":{"message":"Owned failure"}}'))
+        value = candidate('flashcards')
+        if mode == 'invalid-settled':
+            value['cards'] = 'malformed'
+        return response(envelope(value))
+    def loader():
+        loaded.append(True)
+        return SimpleNamespace(adapter=owned_backend(transport))
+    monkeypatch.setattr(pilot, 'service_from_env_file', loader)
+    assert pilot.main(['--packet', str(path), '--material', str(material)]) == 0
+    assert ledger.read_bytes() == before and not loaded and not calls
+    capsys.readouterr()
+    args = ['--packet', str(path), '--material', str(material), '--live-approved', '--execution-approval', str(permission)]
+    assert pilot.main(args) == (0 if mode == 'success' else 1)
+    outcome = json.loads(capsys.readouterr().out)
+    if mode == 'success':
+        assert outcome['status'] == 'awaiting-human-card-review'
+    else:
+        assert outcome['reason'] == ('accounting-unresolved' if mode == 'unknown-cost' else 'generation-rejected')
+    state = json.loads(ledger.read_bytes())
+    assert state['held'] == ([350_000_000] if mode == 'unknown-cost' else [])
+    assert state['known'] == json.loads(before)['known'] + (0 if mode == 'unknown-cost' else 1_000_000)
+    assert all((private / name).read_bytes() == raw for name, raw in prior_evidence.items())
+    claim = json.loads((private / 'api-call-08.claim').read_bytes())
+    run = claim['run_id']
+    response_evidence = json.loads((private / f'{run}-flashcards-response.json').read_bytes())
+    transport_evidence = json.loads((private / f'{run}-flashcards-transport.json').read_bytes())
+    result = json.loads((private / f'{run}-flashcards-result.json').read_bytes())
+    subset = json.loads((private / f'{run}-flashcards-subset.json').read_bytes())
+    assert response_evidence['status'] == (400 if mode == 'unknown-cost' else 200)
+    assert response_evidence['body_redacted_base64']
+    assert transport_evidence['sent'] is True
+    assert transport_evidence['actual_nanodollars'] == (None if mode == 'unknown-cost' else 1_000_000)
+    raw_candidate = pilot.decoded(transport_evidence['candidate_typed'])
+    if mode == 'unknown-cost':
+        assert raw_candidate is None
+    else:
+        assert raw_candidate['cards'] == ('malformed' if mode == 'invalid-settled' else candidate('flashcards')['cards'])
+    assert result['accounting'] == state and (result['accepted'] is not None) == (mode == 'success')
+    assert subset['refilled'] is False and subset['quality_review'] == 'pending-human'
+    if mode == 'success':
+        assert subset['initial_ids'] == subset['retained_ids'] == ['card-1'] and subset['omitted_ids'] == []
+        assert json.loads((private / f'{run}-completion.json').read_bytes())['status'] == 'awaiting-human-card-review'
+    else:
+        assert subset['retained_ids'] == []
+        assert json.loads((private / f'{run}-stopped.json').read_bytes())['reason'] == outcome['reason']
+
+    assert pilot.main(args) == 1
+    assert calls == ['flashcards'] and loaded == [True]
+    assert not (private / 'api-call-09.claim').exists() and not (private / 'pilot.owner').exists()
+
+
+def refresh_cards_fixture(private, path, packet, permission):
+    config = replace(p.Configuration(**packet['configuration']), account_revision=packet['quiz07_settlement_reference']['sha256'])
+    packet['configuration'] = asdict(config)
+    packet['configuration_sha256'] = config.fingerprint
+    packet['estimated_count']['configuration_sha256'] = config.fingerprint
+    review = pilot.h.referenced_json(private, packet['implementation_review'])
+    review['prepared_fields_sha256'] = pilot.review_binding(packet)
+    rewrite_ref(private, packet['implementation_review'], review)
+    path.write_bytes(p.canonical(packet))
+    approval = json.loads(permission.read_bytes())
+    approval.update({'prepared_binding_sha256': p.digest(path.read_bytes()), 'configuration_sha256': replace(config, enabled=True).fingerprint})
+    permission.write_bytes(p.canonical(approval))
+
+
+@pytest.mark.parametrize('change', ['purpose', 'cap', 'function', 'quality-acceptance', 'quality-count', 'authority-waiver', 'authority-call', 'unsettled07', 'missing-permission'])
+def test_cards08_rebound_gates_never_load_credentials_or_send(tmp_path, monkeypatch, change):
+    root, private, material, path, packet, permission = flashcard08_chain(tmp_path, monkeypatch)
+    loaded = []
+    monkeypatch.setattr(pilot, 'service_from_env_file', lambda: loaded.append(True))
+    if change.startswith('quality-'):
+        ref = packet['quiz07_agent_review_reference']; value = pilot.h.referenced_json(private, ref)
+        value['owner_acceptance' if change == 'quality-acceptance' else 'whole_items_needing_clarification'] = True if change == 'quality-acceptance' else 0
+        rewrite_ref(private, ref, value)
+    elif change.startswith('authority-'):
+        ref = packet['flashcards_owner_authority_reference']; value = pilot.h.referenced_json(private, ref)
+        value['quiz_quality_findings_waived' if change == 'authority-waiver' else 'max_new_calls'] = True if change == 'authority-waiver' else 2
+        rewrite_ref(private, ref, value)
+    elif change == 'unsettled07':
+        settled_ref = packet['quiz07_settlement_reference']; value = pilot.h.referenced_json(private, settled_ref)
+        transport = pilot.h.referenced_json(private, value['transport_reference'])
+        transport['actual_nanodollars'] = None
+        rewrite_ref(private, value['transport_reference'], transport)
+        rewrite_ref(private, settled_ref, value)
+    elif change == 'missing-permission':
+        permission.unlink()
+        assert pilot.main(['--packet', str(path), '--material', str(material), '--live-approved', '--execution-approval', str(permission)]) == 1
+        assert not loaded and not (private / 'api-call-08.claim').exists()
+        return
+    else:
+        packet[{'purpose': 'purpose', 'cap': 'total_api_calls', 'function': 'function'}[change]] = 'changed'
+    refresh_cards_fixture(private, path, packet, permission)
+    assert pilot.main(['--packet', str(path), '--material', str(material), '--live-approved', '--execution-approval', str(permission)]) == 1
+    assert not loaded and not (private / 'api-call-08.claim').exists()
+
+
+@pytest.mark.parametrize('change', ['claim-body', 'claim-schema', 'claim-config', 'claim-packet', 'packet-body', 'packet-schema', 'packet-config'])
+def test_cards08_rebound_quiz07_lineage_failures_are_rejected(tmp_path, monkeypatch, change):
+    root, private, material, path, packet, permission = flashcard08_chain(tmp_path, monkeypatch)
+    loaded = []
+    monkeypatch.setattr(pilot, 'service_from_env_file', lambda: loaded.append(True))
+    claim = pilot.h.referenced_json(private, {'path': 'api-call-07.claim', 'sha256': packet['prior_claims']['api-call-07.claim']})
+    if change.startswith('packet-'):
+        previous_ref = packet['quiz07_packet_reference']
+        previous = pilot.h.referenced_json(private, previous_ref)
+        if change == 'packet-body': previous['request_reference']['sha256'] = 'changed'
+        elif change == 'packet-schema': previous['schema_sha256'] = 'changed'
+        else: previous['configuration']['account_revision'] = 'changed'
+        rewrite_ref(private, previous_ref, previous)
+        claim['approval_sha256'] = previous_ref['sha256']
+    else:
+        field = {'claim-body': 'body_sha256', 'claim-schema': 'schema_sha256', 'claim-config': 'configuration_sha256', 'claim-packet': 'approval_sha256'}[change]
+        claim[field] = 'changed'
+    (private / 'api-call-07.claim').write_bytes(p.canonical(claim))
+    packet['prior_claims']['api-call-07.claim'] = p.digest((private / 'api-call-07.claim').read_bytes())
+    settled_ref = packet['quiz07_settlement_reference']
+    settled = pilot.h.referenced_json(private, settled_ref)
+    settled['claim_sha256'] = packet['prior_claims']['api-call-07.claim']
+    rewrite_ref(private, settled_ref, settled)
+    refresh_cards_fixture(private, path, packet, permission)
+    with pytest.raises(pilot.PilotBlocked, match='cards-predecessor|predecessor'):
+        pilot.flashcard_accounting(packet, private)
+    assert pilot.main(['--packet', str(path), '--material', str(material), '--live-approved', '--execution-approval', str(permission)]) == 1
+    assert not loaded and not (private / 'api-call-08.claim').exists()
+
+
+@pytest.mark.parametrize('change', ['known', 'held', 'extra-ledger'])
+def test_cards08_rebound_actual_ledger_changes_block_before_loader(tmp_path, monkeypatch, change):
+    root, private, material, path, packet, permission = flashcard08_chain(tmp_path, monkeypatch)
+    loaded = []
+    monkeypatch.setattr(pilot, 'service_from_env_file', lambda: loaded.append(True))
+    ledger = private / 'numeric/budget.json'
+    state = json.loads(ledger.read_bytes())
+    if change == 'extra-ledger':
+        other = private / 'another-ledger'; other.mkdir(mode=0o700)
+        write(other, 'budget.json', state)
+    else:
+        if change == 'known': state['known'] += 1
+        else: state['held'] = [350_000_000]
+        ledger.write_bytes(p.canonical(state))
+    packet['ledger_inventory'] = pilot.h.inventory(root)
+    refresh_cards_fixture(private, path, packet, permission)
+    assert pilot.main(['--packet', str(path), '--material', str(material), '--live-approved', '--execution-approval', str(permission)]) == 1
+    assert not loaded and not (private / 'api-call-08.claim').exists()
+
+
+@pytest.mark.parametrize('change', ['detail', 'original-instruction'])
+def test_cards08_quality_detail_and_original_instruction_are_bound(tmp_path, monkeypatch, change):
+    root, private, material, path, packet, permission = flashcard08_chain(tmp_path, monkeypatch)
+    loaded = []
+    monkeypatch.setattr(pilot, 'service_from_env_file', lambda: loaded.append(True))
+    if change == 'detail':
+        ref = packet['quiz07_agent_review_detail_reference']
+        rewrite_ref(private, ref, {'findings': [], 'scope': 'changed original assessment'})
+    else:
+        ref = packet['flashcards_owner_authority_reference']
+        value = pilot.h.referenced_json(private, ref)
+        original = pilot.h.referenced_json(private, value['original_instruction_reference'])
+        original['statement'] = 'A different request'
+        rewrite_ref(private, value['original_instruction_reference'], original)
+        rewrite_ref(private, ref, value)
+    refresh_cards_fixture(private, path, packet, permission)
+    assert pilot.main(['--packet', str(path), '--material', str(material), '--live-approved', '--execution-approval', str(permission)]) == 1
+    assert not loaded and not (private / 'api-call-08.claim').exists()

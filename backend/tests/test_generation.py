@@ -256,6 +256,53 @@ def test_quiz_relaxed_wire_accepts_inclusive_question_option_and_reference_limit
     asyncio.run(scenario())
 
 
+@pytest.mark.parametrize('kind', ['cards', 'references', 'zero-cards', 'zero-references', 'invalid-source', 'inclusive-maxima'])
+def test_flashcards_relaxed_wire_retains_bounds_sources_and_inclusive_limits(tmp_path, kind, caplog, capsys):
+    value = candidate('flashcards')
+    card = value['cards'][0]
+    if kind == 'cards':
+        value['cards'] *= 11
+    elif kind == 'references':
+        card['references'] *= 9
+    elif kind == 'zero-cards':
+        value['cards'] = []
+    elif kind == 'zero-references':
+        card['references'] = []
+    elif kind == 'invalid-source':
+        card['references'][0]['excerpt'] = 'Absent from the source'
+    else:
+        card['references'] *= 8
+        value['cards'] = [dict(json.loads(json.dumps(card)), front=f'Question {i + 1}?') for i in range(10)]
+    sent = []
+    def handler(request):
+        sent.append(request.content)
+        wire = json.loads(request.content)['response_format']['json_schema']['schema']
+        assert p.digest(p.canonical(wire)) == 'cbc4c0785ff4fefce29182f7fcd301fb4ebe696c6f420bbfdf0a58858f7f3ed3'
+        return response(envelope(value))
+    async def scenario():
+        store, reg, workspace, budget = await setup(tmp_path, handler)
+        try:
+            await run(store, reg, workspace, 'flashcards')
+            assert len(sent) == 1
+            if kind == 'inclusive-maxima':
+                assert workspace.flashcard_attempt.status == 'accepted'
+                assert workspace.flashcards.actual_count == 10
+                assert all(c.answer.source_ids for c in workspace.flashcards.cards)
+                assert len(workspace.flashcards.sources) == 1
+            else:
+                assert workspace.flashcard_attempt.status == 'rejected'
+                assert workspace.flashcard_attempt.code == 'invalid-result'
+                assert workspace.flashcards is None
+            assert workspace.preparation.state == 'source-ready'
+            assert store._heavy is None and workspace.study_plan is None
+            assert budget.snapshot == {'version': 1, 'known': 1_000_000, 'held': []}
+        finally:
+            await store.shutdown()
+            budget.close()
+    asyncio.run(scenario())
+    assert not caplog.records and capsys.readouterr() == ('', '')
+
+
 @pytest.mark.parametrize('function', ['summary', 'quiz', 'flashcards'])
 @pytest.mark.parametrize('kind', ['shape', 'bad-beside-good', 'zero', 'hostile-field'])
 def test_shape_first_and_whole_item_source_rules(tmp_path, function, kind):

@@ -12,13 +12,13 @@ from backend.tests.test_preflight import plan
 
 
 # Reviewed complete projections, also checked by the independent official SDK
-# diagnostic. Summary and Quiz intentionally omit only array maxima. Other changes
+# diagnostic. All three functions intentionally omit only array maxima. Other changes
 # to nested constraints change these hashes; never recompute
 # the expectation dynamically from the converter being tested.
 WIRE_HASHES = {
     'summary': 'e58084b697a5ba296c53965aa533568789b4cc1b5207697e9b4d523fb83a2d15',
     'quiz': '9f487181b1c28a8dee9020e8642334b30f44734dc45a3c5624b9bda8e0314bf4',
-    'flashcards': '590a61d42ec3ad0c1adfd25138e5caa710eb0254a511832e246deef746f46030',
+    'flashcards': 'cbc4c0785ff4fefce29182f7fcd301fb4ebe696c6f420bbfdf0a58858f7f3ed3',
 }
 
 
@@ -42,6 +42,7 @@ def nodes(schema):
 @pytest.mark.parametrize('function,model,maxima', [
     ('summary', SummaryCandidate, [8, 8, 20, 24, 24, 24, 60]),
     ('quiz', QuizCandidate, [4, 8, 10]),
+    ('flashcards', FlashcardCandidate, [8, 10]),
 ])
 def test_only_reviewed_wire_array_maxima_are_omitted(function, model, maxima):
     original = model.model_json_schema()
@@ -54,13 +55,12 @@ def test_only_reviewed_wire_array_maxima_are_omitted(function, model, maxima):
     assert actual == expected == _provider_schema(function)
     assert all('maxItems' not in node for node in nodes(actual))
     assert model.model_json_schema() == original
-    assert _provider_schema('flashcards') == _vertex_schema(FlashcardCandidate.model_json_schema())
 
 
 @pytest.mark.parametrize('function,expected', [
     ('summary', 'a7a91caf8107f79a8eaf39dd6ba90703ec36f93de9251eb5816fdea52bbdd8cf'),
     ('quiz', '0d38a7b83c1caa6ec9e27d270413474d2934241f505090077e59c351d5de5177'),
-    ('flashcards', '1dd8100ab4c59757903c0705a056bbb9106037821479085b8b156d216a4b12e3'),
+    ('flashcards', '830372ca4ae8890e91f0f3e3ac9c600d62b284a32c0b780d26a198d95dc8aac9'),
 ])
 def test_complete_requests_keep_reviewed_prompts_and_envelope(function, expected):
     # Summary bytes stay unchanged; Quiz/cards now share its literal-quote policy.
@@ -74,6 +74,13 @@ def test_quiz_request_changes_only_three_array_maxima():
     # Restore the old schema into the new real request: prompts, source framing,
     # model/provider/strict/token/cost knobs must produce the pre-repair body hash.
     assert digest(canonical(request)) == 'a6f270bc1b876d21110c44ab64d4d020193b6bcb11b73edca8c8469a759d99d2'
+
+
+
+def test_flashcards_request_changes_only_two_array_maxima():
+    request = json.loads(plan(function='flashcards').body)
+    request['response_format']['json_schema']['schema'] = _vertex_schema(FlashcardCandidate.model_json_schema())
+    assert digest(canonical(request)) == '1dd8100ab4c59757903c0705a056bbb9106037821479085b8b156d216a4b12e3'
 
 
 def test_summary_prompt_defines_literal_contiguous_quotes_and_omission_rules():
