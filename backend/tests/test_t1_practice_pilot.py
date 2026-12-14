@@ -859,3 +859,192 @@ raise SystemExit(m.main(['--packet', str(m.PRIVATE / 'packet06.json'), '--materi
     assert json.loads(capsys.readouterr().out)['status'] == 'blocked-or-stopped'
     assert (private / 'pilot.owner').exists()
     assert json.loads((private / 'numeric/budget.json').read_bytes()) == ledger
+
+
+
+def quiz_retry_chain(tmp_path, monkeypatch):
+    import shutil
+    root, private, material, old_path, old, _, old_config, scope = full_owned_chain(tmp_path, monkeypatch)
+    approval = root / pilot.RETRY_APPROVAL_RELATIVE
+    shutil.copyfile(PATH.parents[2] / pilot.RETRY_APPROVAL_RELATIVE, approval)
+    claims = dict(old['prior_claims'])
+    claims['api-call-06.claim'] = write(private, 'api-call-06.claim', {'call_number': 6, 'function': 'quiz',
+        'run_id': 'failed06', 'approval_sha256': p.digest(old_path.read_bytes()),
+        'body_sha256': old['request_reference']['sha256'], 'schema_sha256': old['schema_sha256'],
+        'configuration_sha256': old_config.fingerprint})['sha256']
+    before = {'version': 1, 'known': pilot.INITIAL_KNOWN, 'held': [350_000_000]}
+    after = {'version': 1, 'known': pilot.INITIAL_KNOWN, 'held': []}
+    ledger_bytes = lambda state: (json.dumps(state, separators=(',', ':')) + '\n').encode('ascii')
+    result = write(private, 'failed06-quiz-result.json', {'run_id': 'failed06', 'function': 'quiz',
+        'accepted': None, 'accounting': before, 'state': {'status': 'rejected', 'code': 'service-failed'}})
+    transport = write(private, 'failed06-quiz-transport.json', {'sent': True, 'actual_nanodollars': None})
+    before_ref = write(private, 'before06.json', before)
+    intent = write(private, 'intent06.json', {'status': 'operator-reconciliation-intent',
+        'reconciled_call_number': 6, 'reported_call_cost_usd': '0.00', 'source': 'Owned report',
+        'owner_statement': 'Det var ingen kostnad i OpenRouter for Quiz06',
+        'not_assumed_from_http_status': True, 'provider_usage_cost_in_failed_response': None,
+        'before_state': before, 'before_sha256': p.digest(ledger_bytes(before)),
+        'before_reference': before_ref, 'requested_after': after, 'claims': claims,
+        'future_calls_authorized': False, 'new_calls': 0})
+    audit = write(private, 'audit06.json', {'status': 'manually-reconciled', 'after_state': after,
+        'claims_unchanged': True, 'future_calls_authorized': False, 'new_calls': 0,
+        'intent_reference': intent, 'before_sha256': p.digest(ledger_bytes(before)),
+        'after_sha256': p.digest(ledger_bytes(after))})
+    (private / 'numeric/budget.json').write_bytes(ledger_bytes(after))
+    before_raw = {'path': 'before06-raw.json', 'sha256': pilot.h.record_raw(private, 'before06-raw.json', ledger_bytes(before))}
+    after_raw = {'path': 'after06-raw.json', 'sha256': pilot.h.record_raw(private, 'after06-raw.json', ledger_bytes(after))}
+    byte_proof = write(private, 'audit06-bytes.json', {'original_reconciliation_reference': audit,
+        'before_raw_reference': before_raw, 'after_raw_reference': after_raw})
+    packet = {k: v for k, v in old.items() if k != 'implementation_review'}
+    packet.update({'purpose': 'quiz06-schema-control', 'next_call_number': 7, 'function': 'quiz',
+        'calls_used_before': 6, 'calls_remaining_before': 1, 'prior_claims': claims,
+        'approval_sha256': pilot.RETRY_APPROVAL_SHA256,
+        'quiz06_packet_reference': {'path': old_path.name, 'sha256': p.digest(old_path.read_bytes())},
+        'quiz06_result_reference': result, 'quiz06_transport_reference': transport,
+        'quiz06_reconciliation_reference': audit, 'quiz06_reconciliation_bytes_reference': byte_proof})
+    config = replace(p.Configuration(**old['configuration']), revision=pilot.RETRY_APPROVAL_SHA256,
+                     account_revision=audit['sha256'])
+    request = p.build(scope, 'quiz', 'nb', 'brief', config, admitted_at=1, deadline=121)
+    packet.update({'configuration': asdict(config), 'configuration_sha256': config.fingerprint,
+        'estimated_count': asdict(p.estimated_count(request, config, pilot.RETRY_APPROVAL_SHA256)),
+        'request_reference': write(private, 'retry-request.json', json.loads(request.body)),
+        'schema_sha256': request.schema_sha256, 'ledger_inventory': pilot.h.inventory(root),
+        'implementation_hashes': pilot.implementation_hashes(root)})
+    packet['implementation_review'] = write(private, 'retry-review.json', {'status': 'pass',
+        'scope': 'single-practice-continuation', 'reviewer': 'owned',
+        'prepared_fields_sha256': pilot.review_binding(packet)})
+    ref = write(private, 'retry07.json', packet)
+    permission = write(private, 'retry07-permission.json', {'execution_authorized': True,
+        'prepared_binding_sha256': ref['sha256'], 'configuration_sha256': replace(config, enabled=True).fingerprint,
+        'call_number': 7, 'function': 'quiz', 'max_new_calls': 1, 'current_acknowledgement': True, 'owner': 'owned'})
+    return root, private, material, private / ref['path'], packet, private / permission['path']
+
+
+def test_quiz07_retry_full_dry_and_one_execute_with_no_replay(tmp_path, monkeypatch, capsys):
+    from types import SimpleNamespace
+    root, private, material, path, packet, permission = quiz_retry_chain(tmp_path, monkeypatch)
+    calls, loaded = [], []
+    def transport(request):
+        assert (private / 'api-call-07.claim').exists()
+        assert json.loads(request.content)['response_format']['json_schema']['name'] == 'quiz'
+        calls.append('quiz')
+        return response(envelope(candidate('quiz')))
+    def loader():
+        loaded.append(True)
+        return SimpleNamespace(adapter=owned_backend(transport))
+    monkeypatch.setattr(pilot, 'service_from_env_file', loader)
+    original_claims = {p.name: p.read_bytes() for p in private.glob('api-call-*.claim')}
+    assert pilot.main(['--packet', str(path), '--material', str(material)]) == 0
+    assert not loaded and not calls and len(list(private.glob('api-call-*.claim'))) == 6
+    capsys.readouterr()
+    args = ['--packet', str(path), '--material', str(material), '--live-approved', '--execution-approval', str(permission)]
+    assert pilot.main(args) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result['status'] == 'awaiting-human-quiz-review'
+    assert result['accounting'] == {'version': 1, 'known': pilot.INITIAL_KNOWN + 1_000_000, 'held': []}
+    assert calls == ['quiz'] and loaded == [True] and not (private / 'pilot.owner').exists()
+    assert all((private / name).read_bytes() == raw for name, raw in original_claims.items())
+    assert pilot.main(args) == 1
+    assert calls == ['quiz'] and loaded == [True]
+
+
+@pytest.mark.parametrize('change', ['purpose', 'function', 'approval', 'audit', 'claim', 'ledger', 'missing-permission'])
+def test_quiz07_retry_gate_failures_never_load_key_or_send(tmp_path, monkeypatch, capsys, change):
+    root, private, material, path, packet, permission = quiz_retry_chain(tmp_path, monkeypatch)
+    loaded = []
+    def denied(*args, **kwargs):
+        loaded.append(True)
+        raise AssertionError('backend must not be loaded')
+    monkeypatch.setattr(pilot, 'service_from_env_file', denied)
+    if change == 'audit':
+        (private / packet['quiz06_reconciliation_reference']['path']).write_bytes(b'{}')
+    elif change == 'claim':
+        (private / 'api-call-06.claim').write_bytes(b'{}')
+    elif change == 'ledger':
+        (private / 'numeric/budget.json').write_bytes(p.canonical({'version': 1, 'known': pilot.INITIAL_KNOWN, 'held': [350_000_000]}))
+    elif change == 'missing-permission':
+        permission.unlink()
+    else:
+        packet[{'purpose': 'purpose', 'function': 'function', 'approval': 'approval_sha256'}[change]] = 'changed'
+        path.write_bytes(p.canonical(packet))
+    assert pilot.main(['--packet', str(path), '--material', str(material), '--live-approved', '--execution-approval', str(permission)]) == 1
+    assert not (private / 'api-call-07.claim').exists()
+    assert not loaded
+
+
+def refresh_retry_fixture(private, path, packet, permission):
+    config = replace(p.Configuration(**packet['configuration']), account_revision=packet['quiz06_reconciliation_reference']['sha256'])
+    packet['configuration'] = asdict(config)
+    packet['configuration_sha256'] = config.fingerprint
+    packet['estimated_count']['configuration_sha256'] = config.fingerprint
+    review = pilot.h.referenced_json(private, packet['implementation_review'])
+    review['prepared_fields_sha256'] = pilot.review_binding(packet)
+    rewrite_ref(private, packet['implementation_review'], review)
+    path.write_bytes(p.canonical(packet))
+    approval = json.loads(permission.read_bytes())
+    approval['prepared_binding_sha256'] = p.digest(path.read_bytes())
+    approval['configuration_sha256'] = replace(config, enabled=True).fingerprint
+    permission.write_bytes(p.canonical(approval))
+
+
+@pytest.mark.parametrize('change', ['audit-total', 'intent-claims', 'before-digest', 'accepted06', 'after-bytes'])
+def test_retry_rebound_malformed_evidence_is_rejected_before_loader(tmp_path, monkeypatch, change):
+    root, private, material, path, packet, permission = quiz_retry_chain(tmp_path, monkeypatch)
+    loaded = []
+    monkeypatch.setattr(pilot, 'service_from_env_file', lambda: loaded.append(True))
+    audit = pilot.h.referenced_json(private, packet['quiz06_reconciliation_reference'])
+    proof = pilot.h.referenced_json(private, packet['quiz06_reconciliation_bytes_reference'])
+    if change == 'accepted06':
+        result = pilot.h.referenced_json(private, packet['quiz06_result_reference'])
+        result['accepted'] = {'questions': []}
+        rewrite_ref(private, packet['quiz06_result_reference'], result)
+    elif change == 'after-bytes':
+        after = {'version': 1, 'known': pilot.INITIAL_KNOWN, 'held': []}
+        raw = p.canonical(after)
+        ref = proof['after_raw_reference']
+        (private / ref['path']).write_bytes(raw)
+        ref['sha256'] = p.digest(raw)
+    elif change == 'audit-total':
+        audit['after_state']['known'] += 1
+    else:
+        intent = pilot.h.referenced_json(private, audit['intent_reference'])
+        if change == 'intent-claims':
+            intent['claims']['api-call-06.claim'] = '0' * 64
+        else:
+            intent['before_sha256'] = '0' * 64
+            audit['before_sha256'] = '0' * 64
+        rewrite_ref(private, audit['intent_reference'], intent)
+    rewrite_ref(private, packet['quiz06_reconciliation_reference'], audit)
+    proof['original_reconciliation_reference'] = packet['quiz06_reconciliation_reference']
+    rewrite_ref(private, packet['quiz06_reconciliation_bytes_reference'], proof)
+    refresh_retry_fixture(private, path, packet, permission)
+    # Assert a specific inner checker rejects, beyond otherwise refreshed outer hashes.
+    with pytest.raises(pilot.PilotBlocked, match='retry-accounting|retry-predecessor'):
+        pilot.retry_accounting(packet, private)
+    assert pilot.main(['--packet', str(path), '--material', str(material), '--live-approved', '--execution-approval', str(permission)]) == 1
+    assert not loaded and not (private / 'api-call-07.claim').exists()
+
+
+def test_quiz07_failure_retains_hold_claim_and_all_predecessor_evidence(tmp_path, monkeypatch, capsys):
+    from types import SimpleNamespace
+    root, private, material, path, packet, permission = quiz_retry_chain(tmp_path, monkeypatch)
+    evidence = {p.name: p.read_bytes() for p in private.glob('*.json')}
+    claims = {p.name: p.read_bytes() for p in private.glob('api-call-*.claim')}
+    loaded, calls = [], []
+    def transport(request):
+        assert (private / 'api-call-07.claim').exists()
+        calls.append('quiz')
+        return httpx.Response(400, stream=httpx.ByteStream(b'{"error":{"message":"Owned invalid argument"}}'))
+    def loader():
+        loaded.append(True)
+        return SimpleNamespace(adapter=owned_backend(transport))
+    monkeypatch.setattr(pilot, 'service_from_env_file', loader)
+    args = ['--packet', str(path), '--material', str(material), '--live-approved', '--execution-approval', str(permission)]
+    assert pilot.main(args) == 1
+    outcome = json.loads(capsys.readouterr().out)
+    assert outcome['reason'] == 'accounting-unresolved'
+    assert json.loads((private / 'numeric/budget.json').read_bytes()) == {'version': 1, 'known': pilot.INITIAL_KNOWN, 'held': [350_000_000]}
+    assert all((private / name).read_bytes() == raw for name, raw in {**evidence, **claims}.items())
+    assert (private / 'api-call-07.claim').exists() and not (private / 'pilot.owner').exists()
+    assert pilot.main(args) == 1
+    assert loaded == [True] and calls == ['quiz']

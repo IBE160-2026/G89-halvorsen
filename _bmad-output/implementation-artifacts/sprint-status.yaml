@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-01-2026 19:51
-last_updated: 13-12-2026 21:34
+last_updated: 14-12-2026 21:49
 project: G89-halvorsen
 project_key: NOKEY
 tracking_system: file-system
@@ -79,7 +79,7 @@ development_status:
   4-6-create-source-checked-study-material-with-one-bounded-ai-req: review
   # 4.7: built own/saved journey, mandatory review and100 backend+50 browser final checks pass; real/platform/manual acceptance remains open.
   4-7-start-from-my-pdf-and-continue-through-the-same-temporary-st: review
-  # 4.8: incomplete; Summary05 owner-accepted Brief with observations. Continuation code/reviews/256 final tests pass, but real Quiz06 HTTP400 INVALID_ARGUMENT/no usage.cost: knownUSD0.009409/new holdUSD0.35.6/7 used,1 left;no07/retry/accepted Quiz/cards,quality freeze or full UX proof.
+  # 4.8: incomplete; Summary05 owner-accepted Brief with observations. Corrected Quiz07 HTTP200/backend accepted10/10, no omissions; USD0.0075648, knownUSD0.0169738/held[].7/7 used,0 left. Human Quiz review/cards/practice/quality freeze/full evaluation remain pending.
   4-8-pilot-live-study-evaluation-and-freeze-the-original-source-r: review
   # 4.9: local preparation/review complete (122 synthetic checks); canonical execution incomplete; all seven execution blocks pending behind incomplete4.8/authority/freeze.
   4-9-evaluate-every-live-study-case-against-the-frozen-quality-an: review
