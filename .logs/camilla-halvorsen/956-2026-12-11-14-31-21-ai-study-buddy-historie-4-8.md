@@ -682,7 +682,7 @@ Lokal rettelse er ferdig;4.8/4.9/live-kvalitet/praksis/frys/fullmatrix ikke best
 - 4/4 kallplasser er brukt,0 igjen. Ingen ytterligere API-kall er tillatt; eventuell ny live-verifisering krever uttrykkelig ny kallramme og konkret eiergodkjenning. Rapportert kostUSD0.0045467 er bokført kjent4546700/held[].
 - Story4.8/4.9 forblir ufullført: akseptert live-Summary/Quiz/Flashcards, kvalitet/praksis/frys/fullmatrix og øvrige eksisterende tillatelser/bevis gjenstår. Ingen unverified krav er markert bestått.
 
-## 2026-12-14 kl. 10:52 — Camilla Halvorsen
+## 2026-12-14 kl. 11:23 — Camilla Halvorsen
 
 ### Oppgave
 Klargjøre ett nytt Summary-forsøk med siste ordrett-sitat-rettelse. Camilla øker
@@ -832,8 +832,81 @@ Godkjenningspunkt før implementering og obligatoriske reviewlag gjenstår. Inge
 API-/konto-/tokenkall, nøkkelverdier lest, testomkjøringer, Dockerbygg eller push.
 4.8/4.9/kvalitet/praksis/frys/fullmatrix er ikke markert ferdige.
 
+#### Godkjent fortsettelse implementert/reviewet — Quiz06 stoppet ved400
+
+Camilla godkjente dispatch-spesifikasjonen «Godkjenn og fortsett». Frosset intent
+ble lest fra disk og bevart; ready/in-progress/review/done gjelder den nye lokale
+fortsettelsesimplementeringen, ikke kanonisk4.8/4.9 eller vellykket live-kvalitet.
+Bmad-build renderet én gang. Kun foreskrevne agentlag brukt:1 offline implementer,
+deretter blind/edge/verification-gap samtidig, alle ferdige før triage.
+
+Ny run_t1_practice_pilot er evaluering-only, adskilt fra brukt Summary-løper og
+vanlig appoppstart. Faktisk Summary05-candidate gjenvalideres mot samme retained
+source i ny session; kun session-avledet documentId kan endres, alt annet må være
+identisk med godkjent resultat. Eierens qualified Brief-review kobles til akkurat
+original uttalelse, med bredde-/kildegrupperingsmerknader og ingen konstruert
+formell dekning/PASS. Ordrett-sitatinstruksen gjenbrukes for Quiz/cards med
+referansegrense8 per item; Summarybytes/schema/validatorer er uendret.
+
+256 endelige målrettede tester bestod på3.21s (practice/preflight/provider_schema/
+provider_config). Implementerens første bredere fokus kjørte436; etter review68
+practicetester bestod. Ingen unødige fulle omkjøringer. SDK3.7.0 native/strict og
+GenerateContentConfig på akkurat utgående Quiz-schema bestod uten nettverk/Client/
+nøkkel. Docker-/delivery-kildehash for preflight ble oppdatert;116-krav/64-input-
+integritet består med readiness blokkert. Ingen imagebygg/platformparitet påstås.
+
+Alle15 individuelle reviewfunn er klassifisert i specens triagelog før gruppering.
+14 beholdt/fikset (B7/V1/V2 felles komposisjonsgap, B9/E2 felles manglende transport),
+B10 low avvist fordi ingen stale SDK-receipt konsumeres; root gjør fersk eksakt
+SDK-kontroll og lagrer bodybundet diagnose i privat review. Ingen nye utsatte funn.
+Fikser dekker gjenvalidering av Quiz06 før07, originalt menneskereview, gjentatt
+facts/policy før key-load, Git-ekskludert hovedbok, originale referansebaner uten
+symlinks, faktisk komplett loader/execute-kjede med owned fixtures, abrupt crash/
+owner/claim/hold-bevaring, feil JSON-array og avvisning før dispatch uten oppdiktede
+item-ID-er. Matrisens6 rader er testet. Ingen reelle private fixtures/nøkler/API-er
+ble brukt av implementerings-/reviewagenter eller testene.
+
+Etter review opprettet root eksklusive/fsynced0600 facts/settlement05/eierbinding/
+request/review/packet. Original eieruttalelse/observasjoner og alle5 claims/known9409000/
+held[] var uendret. Pakkee4f34a5b7d776a0729e1350a59f28c3878ba98af11928e0c428d7a1e0b37eafd;
+body69518dc33cc8996637aa3beba603de54e918c5693f7d2b3f15340ffef76242d1;
+schemaeaf5939a4f23e1e539487f082030e3c6e6caa38fd1b99a4a70b39799ac236824;
+disabled-config3fbed2da1fee125666014197903ab19f5f9be545fa4599b57a20e563e6d09d29;
+enabled-config6aefda3c0094d7f53e997e5ea4741406eb1b3490bbe393280335f4e1dccbcc4f.
+Estimate184096input/8192output innen250000/kontekst; konservativUSD0.3350528 innen
+USD0.35, kjentUSD0.009409 +2×USD0.35 ≤USD1.50. Ikke eksakt tokenizerbevis.
+Faktisk CLI-dry med normal6-side PDF/source/seed/runtime/kostpolicy bestod med
+service_from_env_file/socket/DNS sperret:0calls/livefalse. Ingen key-value-read.
+
+Brukerens godkjente plan for06 ble gjort konkret med separat0600 executionapproval
+for exactpacket/config, owner/current_acktrue/call6/functionquiz/maxnew1 og
+maksUSD0.35 innenUSD1.50. Approvalhash11c39dc9fae42c8ec8b88ac62f1a33448cf7bef67e2b085edbaf484329bf17ad.
+Backend alene håndterte nøkkelen ved den ene godkjente kjøringen. Ingen nøkkel- eller
+headerverdier ble lest/skrevet i agentverktøy/chat/logg. Ingen auth/konto/tokenprobe,
+nytt Summary, fallback eller automatisk gjentakelse. Claim06 fsynced før én send.
+
+Real06 ga HTTP400, OpenRouter Provider returned error, Google INVALID_ARGUMENT /
+Request contains an invalid argument., ingen details/navngitt felt/usage.cost.
+Receipt.senttrue, actualnull; result rejected/service-failed/acceptednull. Ingen
+Quiz å vurdere eller praksisresultat godkjent. Lokal SDK-aksept er dermed ikke
+remote-aksept av Quiz-schema; konkret avvist felt/rotårsak er fortsatt ikke påvist.
+
+Løperen stoppet accounting-unresolved; kjent9409000 og NYheld350000000 beholdes.
+Ingen nullkost-antakelse/reconcile/holdfrigivelse. Alle6 claims består, ingen07,
+pilot.owner er fjernet ved ryddig avslutning. Hver ny privat fil er0600/ignorert/
+usporet; .env og alle4 private PDF-er er fortsatt usporet. Ingen Flashcards-kall,
+Quiz-retry, påstått manuell Quiz-review eller utføring av07-godkjenning.
+6/7 kallplasser brukt/1 igjen. Root ba om oppdatert OpenRouter Activity-kontroll
+for06; svar/kostnad er ikke antatt. Eksakt request/redigert response/transport/
+result/subset/stopp er bevart for målrettet senere lokal feilsøking.
+
+Summary05 er fortsatt manuelt akseptabelt for Brief med merknader. Ny lokal
+fortsettelsesimplementering er ferdig/reviewet, men faktisk4.8/4.9/Quiz/cards-kvalitet/
+praksis/frys/fullmatrix er ufullført. Én lokal implementeringscommit med sesjonslogg,
+ingen GitHub-push. Ingen testomkjøring eller kodeendring etter real06-avvisningen.
+
 ### Åpne punkter
-- Godkjenning av ny dispatch-spesifikasjon for revalidert Summary-gjenbruk og Quiz06/Flashcards07 kreves ved BMAD Checkpoint1 før implementering. Materiell-/modell-/7-kallsramme er allerede gitt, ikke spurt om på nytt.
-- Summary05 er manuelt akseptabel for Brief med merknader om bredde og grupperte kilder. Formalisert kjernepunkt-/fullrubrikk-/frysbevis er ikke automatisk etablert av uttalelsen.
-- 5/7 kallplasser brukt,2 igjen; ingen06/07/ny reservasjon. KjentUSD0.009409/held0. Planlagt06 stopper for menneskelig Quiz-vurdering før07; ingen automatisk gjentakelse.
-- Resten av4.8/4.9/live-praksis-UX/frys/fullmatrix og øvrige tidligere tillatelser/plattformgap består; ingen uverifiserte krav er bestått.
+- Quiz06 HTTP400 INVALID_ARGUMENT uten feltdetalj/usage.cost må undersøkes målrettet lokalt før eventuelt nytt separat godkjent opplegg. Ingen akseptert Quiz eller manuell Quiz-kvalitetsreview finnes.
+- NYUSD0.35 hold for06 beholdes uavklart; kjentUSD0.009409/heldUSD0.35. Camilla er bedt om Activity spend/requests/token volume/saldo og eventuell06-belastning. Ingen automatisk avstemming/frigivelse.
+- 6/7 brukt/1 igjen, ingen07 eller gjentakelse. Flashcards07 er ikke kjørt: godkjent plan krever avklart kostnad og menneskelig review av akseptert Quiz før07.
+- Summary er owner-accepted Brief med merknader, ikke formelt full-dekning/frysbevis.4.8/4.9/live-UX/kvalitet/praksis/frys/fullmatrix og øvrige tidligere gap består.

@@ -283,16 +283,17 @@ def build(scope, function, language, detail, configuration, *, admitted_at, dead
         "Require original supporting quotations and 1-based physical pages for every explanation/answer, with separate references for each contributing passage. "
         "Source location establishes traceability, never factual verification. Strict shape and source acceptance occur later. "
     )
+    reference_unit = {"summary": "prose block or list item", "quiz": "question", "flashcards": "card"}[function]
+    instructions += (
+        "For every references[].excerpt, copy one contiguous substring verbatim from a single eligibleSpans[].text on its stated physicalPage. "
+        "Preserve the original characters, including unusual list markers; never replace a source 'o' with a bullet symbol. "
+        "Never paraphrase, translate, tidy up, insert ellipses or join separate passages inside an excerpt. "
+        "To leave out text between supporting passages, use separate references with independently copied excerpts. "
+        "Use at most eight references per " + reference_unit + "; choose sufficient supporting excerpts within that limit. "
+        "Prefer short excerpts that sufficiently support the explanation; a quote may start after a list marker. "
+        "Before returning, check each excerpt against that page's eligible text. If no supporting verbatim passage exists, omit the unsupported claim instead of inventing a quotation. "
+    )
     if function == "summary":
-        instructions += (
-            "For every references[].excerpt, copy one contiguous substring verbatim from a single eligibleSpans[].text on its stated physicalPage. "
-            "Preserve the original characters, including unusual list markers; never replace a source 'o' with a bullet symbol. "
-            "Never paraphrase, translate, tidy up, insert ellipses or join separate passages inside an excerpt. "
-            "To leave out text between supporting passages, use separate references with independently copied excerpts. "
-            "Use at most eight references per prose block or list item; choose sufficient supporting excerpts within that limit. "
-            "Prefer short excerpts that sufficiently support the explanation; a quote may start after a list marker. "
-            "Before returning, check each excerpt against that page's eligible text. If no supporting verbatim passage exists, omit the unsupported claim instead of inventing a quotation. "
-        )
         instructions += ("Create a " + detail + " Summary with an opening heading, structured headings, prose/lists and source-backed explanations. "
                          + ("Use concise key points." if detail == "brief" else "Explain the important concepts and their relationships in detail."))
     elif function == "flashcards":

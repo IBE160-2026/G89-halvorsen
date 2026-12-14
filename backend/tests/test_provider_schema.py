@@ -56,12 +56,12 @@ def test_only_summary_wire_omits_exactly_seven_array_maxima():
 
 @pytest.mark.parametrize('function,expected', [
     ('summary', 'a7a91caf8107f79a8eaf39dd6ba90703ec36f93de9251eb5816fdea52bbdd8cf'),
-    ('quiz', 'b3c762c0dd2f35aa5131740b907b988915f97b782e870539eea64269238fd1e0'),
-    ('flashcards', '3d969b4ea97f82ab01fb2611a674d68b9ae4e68dacaae6541e822df6607b7461'),
+    ('quiz', 'a6f270bc1b876d21110c44ab64d4d020193b6bcb11b73edca8c8469a759d99d2'),
+    ('flashcards', '1dd8100ab4c59757903c0705a056bbb9106037821479085b8b156d216a4b12e3'),
 ])
 def test_complete_requests_keep_reviewed_prompts_and_envelope(function, expected):
-    # Summary explicitly requires verbatim quotes. Quiz/cards retain their prior
-    # complete bytes; all three guard schema, roles, source framing and cost knobs.
+    # Summary bytes stay unchanged; Quiz/cards now share its literal-quote policy.
+    # All three guard schema, roles, source framing and cost knobs.
     assert digest(plan(function=function).body) == expected
 
 
@@ -73,7 +73,7 @@ def test_summary_prompt_defines_literal_contiguous_quotes_and_omission_rules():
              'at most eight references', 'omit the unsupported claim')
     assert all(rule in system for rule in rules)
     for function in ('quiz', 'flashcards'):
-        assert 'copy one contiguous substring verbatim' not in json.loads(plan(function=function).body)['messages'][0]['content']
+        assert all(rule in json.loads(plan(function=function).body)['messages'][0]['content'] for rule in rules)
 
 
 @pytest.mark.parametrize('model', [SummaryCandidate, QuizCandidate, FlashcardCandidate])
