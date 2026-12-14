@@ -19,5 +19,8 @@ Forenkle README til en norsk, trinnvis bruksanvisning for en sensor uten forkunn
 - Den midlertidige serveren for skjermbilder stoppes etter kontrollen. Eksisterende server på port 8000 bevares. Ingen .env eller API-nøkkel er åpnet/lest, ingen ekte KI-/konto-/token-API-kall, ingen kostnadsendring og ingen push. Offentlige installasjonssider og npm-pakker er hentet.
 - Sesjonsloggen committes separat etter prosjektregelen; README og fire bilder holdes tilgjengelige som arbeidsendringer for gjennomgang.
 
+- Oppfølging 14. desember: README er videre forenklet med prosjektoverskrift, medlem, utvidet appbeskrivelse, kort brukerreise, fase-/statustabell, prosesslenker, mappestruktur og kjente begrensninger. Bare Home vises i README; nytt ubeskåret bilde er 2400 × 1767. De tre andre allerede opprettede demobildene er fortsatt i docs/images/, men brukes ikke i README. 27 lokale lenker/bilder og bevarte ankerlenker er kontrollert. Historiske leveranse-/evalueringsdokumenter er presisert, siste pilotstatus lenkes til Story 4.8-loggen, og Check session-hjelp er lagt til.
+- Product Brief er satt til final etter uttrykkelig eierinstruks, med oppdateringsdato 2026-12-14; README-statusen er samordnet. Brukeren har nå bedt om commit av alle nye endringer med meldingen «Oppdater README». Kontrollert omfang er README, Product Brief og fire faktiske demobilder. Ingen appkode, .env, nøkler, API-kall eller push inngår. git diff --check består. Loggen committes separat etter prosjektregelen før den forespurte innholdscommiten.
+
 ### Åpne punkter
 Ingen nye produktpunkter. Tidligere uverifiserte live-, plattform- og kvalitetspunkter i issues.md består.
