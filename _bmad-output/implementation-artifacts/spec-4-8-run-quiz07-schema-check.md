@@ -117,3 +117,16 @@ proof or human factual/source/support-quality verdict. Stop awaiting human Quiz
 review; no practice UX, protocol freeze, full evaluation or4.8/4.9 completion.
 Any further paid call requires new explicit authority; the existing seven slots
 are exhausted and the original07 Flashcards route cannot reuse this claim.
+
+
+## Later offline review - 14 December 2026
+
+At the owner's subsequent request Codex reviewed all ten original items against
+all six visually rendered source pages and original extracted PDF text. All ten
+keys and all ten physical locations/exact excerpts are confirmed. Three whole-item
+explanations need precision/source-scope clarification, so no full quality PASS or
+owner factual acceptance is inferred. Original candidate/result/source remain
+unchanged. See [quality review](../../evaluation/epic-4/quiz07-quality-review.md).
+Zero new API calls, no key read and no accounting/claim mutation. The earlier
+awaiting-human-review completion record is immutable; this is a separate later
+agent assessment, not an overwritten live result or fabricated owner review.
