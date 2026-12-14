@@ -20,7 +20,7 @@ Applikasjonen er utviklet for å tilby tre hovedfunksjoner:
 
 En sentral del av løsningen er **kildesporbarhet**, der studenten kan undersøke originale tekstutdrag fra PDF-en gjennom funksjonen *View source*.
 
-**Nåværende status:** Applikasjonen kan testes med en forhåndslagret demo uten API-nøkkel. Ekte KI-generering fra egne PDF-er er implementert, men ikke ferdig verifisert.
+**Nåværende status:** Applikasjonen kan testes med en forhåndslagret demo uten API-nøkkel. Ekte KI-generering fra egne PDF-er er implementert og delvis manuelt funksjonstestet i nettleseren; full kvalitetssikring gjenstår.
 
 **Sensor anbefales å bruke den lagrede demoen.** PDF og studiemateriale følger med. Ingen konto, betaling eller `.env` er nødvendig, og demoen sender ikke dokumenttekst til en ekstern KI-tjeneste.
 
@@ -107,20 +107,15 @@ Du kan bytte mellom funksjonene uten å miste fremdriften. **Home → Continue s
 
 ## Valgfri live-modus for egne PDF-er
 
-Den lagrede demoen er fortsatt standard og anbefales for sensor. **På eierens klargjorte macOS-maskin** kan du starte en egen live-modus fra prosjektmappen etter installasjonen over:
+Live-modus lar deg generere Summary, Quiz og Flashcards fra egne PDF-er via OpenRouter. Den krever egen, klargjort OpenRouter-konfigurasjon; dette private oppsettet følger ikke med prosjektet. Start fra prosjektmappen:
 
 ```text
-uv run --locked python -m backend.app.main --check-live
 uv run --locked python -m backend.app.main --live
 ```
 
-Åpne **http://127.0.0.1:8000**. Stopp en tidligere server med **Ctrl+C** først. **Home** skal nå vise **Own PDF · Temporary study session**. Velg PDF, **Study language** og **Summary detail**, bekreft tillatelsen til å bruke dokumentet, og klikk **Generate Summary**. Velg deretter **Quiz → Generate Quiz** og **Flashcards → Generate Flashcards**. **View source** og øving fungerer som i demoen.
+Åpne **http://127.0.0.1:8000**. Live-modusen er testet på macOS, men ikke verifisert på Windows/Linux. Se [testrapporten](evaluation/epic-4/manual-browser-live-2026-12-14.md) for resultater, oppsett og begrensninger.
 
-**Generate** sender dokumenttekst til OpenRouter og kan koste penger. Oppstart, opplasting, kildevisning og øving gjør ingen KI-kall. Modusen bruker det eksisterende kostnadsregisteret: inntil USD 0,35 reserveres per forespørsel, tidligere kostnader teller med i testgrensen på USD 1,50 og prosjektgrensen på USD 5. Ingen automatiske nye forsøk gjøres. Ukjent kostnad eller opptatt register sperrer videre generering; ikke slett eller nullstill registeret.
-
-Live-oppsettet er privat og følger ikke med ved nedlasting fra GitHub. Det krever backendens private `.env`, godkjent leverandørdokumentasjon og `private/live-browser/authority.json`, som peker på det eksisterende registeret. Den lokale tillatelsen er gyldig i sju dager fra klargjøringen 14. desember 2026; endrede forutsetninger krever ny kontroll. `--check-live` sjekker filmetadata, dokumentasjon og bokførte beløp uten å lese nøkkelen eller kontakte leverandøren. Den bekrefter ikke autentisering eller at ingen annen prosess eier registeret. Live-modusen er kun for lokal, ordinær oppstart på macOS; Docker-demoen er uendret.
-
-Koblingen er kontrollert med lokale tester og simulerte svar. Ingen nye betalte kall er gjort for å verifisere nettleserens live-modus; full kvalitets- og funksjonsaksept gjenstår. Start igjen uten `--live` for å bruke den nøkkelfrie demoen.
+**Den lagrede demoen er fortsatt standard og anbefales for sensor.** Start uten `--live` for å bruke den uten API-nøkkel.
 
 ## Prosjektstatus
 
@@ -183,7 +178,7 @@ G89-halvorsen/
 ## Kjente begrensninger og videre utvikling
 
 - **Plattform:** Appen er kun testet på macOS som vertsoperativsystem. Det finnes også avgrensede Linux-containerkontroller kjørt på Mac; dette dokumenterer ikke vanlig kjøring på Windows eller Linux. Videre arbeid omfatter plattform- og tilgjengelighetskontroller, blant annet skjermleser og faktiske enheter.
-- **Ekte KI fra egne PDF-er:** Kode for PDF-behandling og KI-forespørsler er implementert, men full flyt og kvalitet er ikke ferdig verifisert. Et Brief-Summary er manuelt akseptert med merknader. Etter skjemarettelsen ga det kontrollerte Quiz07-forsøket HTTP 200, og backend godtok alle ti spørsmål. En [agentkontroll mot PDF-en](evaluation/epic-4/quiz07-quality-review.md) bekrefter alle ti fasiter og kildeplasseringer, men tre forklaringer trenger presisering før full kvalitetsaksept. Eierens faglige godkjenning gjenstår. Ett kontrollert Flashcards-forsøk ga HTTP 200; åtte av ti kort ble godtatt, mens to ble utelatt av kildekontrollen. En [agentkontroll mot PDF-en](evaluation/epic-4/flashcards08-quality-review.md) bekrefter spørsmål, svar og kildestøtte for alle åtte viste kort, med ett valgfritt språklig forbedringspunkt. Dette er ikke fullført pilot eller eierens faglige godkjenning. De åtte tidligere godkjente evalueringskallene er brukt opp. Den separate live-modusen over gjelder nye, brukerutløste forespørsler innenfor de samme samlede kostnadsgrensene; se [Story 4.8-loggen](.logs/camilla-halvorsen/956-2026-12-11-14-31-21-ai-study-buddy-historie-4-8.md).
+- **Ekte KI fra egne PDF-er:** Vellykket generering er ikke full kvalitetssikring. Faglig kontroll og manuell verifikasjon av alle kildehenvisninger gjenstår; se [testrapporten](evaluation/epic-4/manual-browser-live-2026-12-14.md).
 - **Evaluering:** Full evaluering av kvalitet, kildestøtte og tidsbruk er ufullført. Verken tidsbesparelse, læringsgevinst eller full PDF-dekning er dokumentert. [Evalueringsplanen](evaluation/epic-4/full-evaluation.md) beskriver gjenstående arbeid.
 - **Midlertidige økter:** Materiale og fremdrift gjenopprettes ikke etter oppdatering, lukking eller utløpt økt. Språk og Summary detail er låst per økt; Quiz og Flashcards har ett lagret sett per språk.
 

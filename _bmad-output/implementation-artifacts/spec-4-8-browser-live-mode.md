@@ -52,3 +52,20 @@ Fail closed on missing/stale authority, changed evidence/key identity, missing/d
 - Final full backend run with loopback permission: 1580 passed, 1 failed, 57 subtests passed (102.16 s). The sole failure is an unchanged helper in `test_preparation_transport.py`: `terminal_http_status` omits `assessing` from its nonterminal phases and can return before `source-ready`. The exact failed test passed alone (0.69 s); no full-suite green result is claimed. This pre-existing helper defect is recorded separately for follow-up.
 - Final focused suite (`test_live`, `test_bootstrap`, `test_generation`, `test_preflight`, `test_budget`, `test_delivery_records`): 343 passed, 57 subtests passed (2.04 s). Includes all 36 new live-mode cases. Review corrections were independently rechecked with no remaining findings.
 - `git diff --check` passed. The real private ledger and historical call claims were not modified; no new paid API calls, real credential-content reads by agent tools or push. Story 4.8/4.9 remain unfinished.
+
+
+## Senere manuell brukerutprøving — 14. desember 2026
+
+Eier rapporterer nå ekte live-generering i nettleseren: T1-live-pilot.pdf fungerte
+med Norwegian Bokmål (norsk bokmål) og Detailed: Summary, Quiz med 10 spørsmål
+og Flashcards med 8 kort. T1.pdf med
+English og Brief fungerte med Summary, Quiz med 10 spørsmål og Flashcards med
+10 kort. T3.pdf med English og Brief ble avvist med «Own-PDF generation is
+unavailable with the current setup or limits»; årsaken er ikke bekreftet.
+
+Dette supplerer implementeringens tidligere lokale tester, men dokumenterer ikke
+full faglig kvalitet eller manuell verifikasjon av alle kildehenvisninger. Nye
+kostnader, samlet kallantall og transport-/forsøksbinding er ikke kontrollert her.
+Se [rapport med avgrensninger](../../evaluation/epic-4/manual-browser-live-2026-12-14.md).
+Story 4.8/4.9 og full evaluering er fortsatt ufullført. Ingen nye agentkjørte
+API-kall eller kodeendringer er gjort for denne dokumentasjonsoppfølgingen.
