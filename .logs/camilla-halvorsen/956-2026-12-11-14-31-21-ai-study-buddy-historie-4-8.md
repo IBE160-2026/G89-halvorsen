@@ -1269,3 +1269,16 @@ Tidligere Flashcards08-kvalitetsdokumentasjon ble registrert separat i lokal com
 README har oppdatert nåstatus og en kort testtabell med rapportlenke. Live-spesifikasjonen har en senere brukerutprøvingseksjon; sprintkommentaren peker til nye observasjoner og merker gamle kostnader/kallplasser som historisk kontrollpunkt. Story4.8/4.9 står fortsatt review. De tidligere Quiz07-/Flashcards08-agentkontrollene gjelder bare sine egne resultater. Ingen full faglig/source-/pilot-/evalueringsaksept er utledet. Lokale dokumentlenker og diffkontroll består; ingen ny runtime-test er nødvendig for dokumentasjonsendringen. Ingen appkode, .env, privat nøkkel, hovedbok eller lagrede KI-svar er lest/endret i denne oppfølgingen, ingen API-kall eller push.
 
 **Åpne punkter:** T3-avvisningen må undersøkes med eksisterende logger/forespørsels- og grensemetadata før ny generering; årsaken er ikke bekreftet. Full kvalitetskontroll mot originalene, inkludert alle kildehenvisninger, er ikke rapportert. Kostnader for de nye brukertestene er ikke kontrollert her. Øvrige dokumenterte pilot-/frys-/evalueringsgap består; tidligere utestående første nettleserutprøving er nå delvis erstattet av de konkrete brukerobservasjonene over.
+
+
+#### Presisering av T1-live-pilot og kortere README — 14. desember 2026
+
+**Oppgave:** Registrer eierens presisering: T1-live-pilot.pdf ble generert med norsk bokmål og Detailed, med10 Quiz-spørsmål og8 Flashcards. Forkort README sin live-seksjon betydelig, med detaljer i rapporten.
+
+**Plan:** Oppdater den manuelle rapporten, live-spesifikasjon og sprintkommentar. Behold kort forklaring, OpenRouter-forutsetning, startkommando, macOS-/Windows-/Linux-status og rapportlenke i README. Samle testresultater, kostnadsgrenser og tekniske live-begrensninger i rapporten. Kontroller lenker og fakta; ingen runtime-/API-test for ren dokumentasjon.
+
+**Resultat:** Rapporten manual-browser-live-2026-12-14.md viser nå Norwegian Bokmål (norsk bokmål)/Detailed, Summary fungerte, Quiz10 og Flashcards8 for T1-live-pilot.pdf. Tidligere oppføring «innstillinger/antall ikke oppgitt» er dermed supplert av eieren; antall viste kort er ikke utledet til et råsvar eller en avvisningsårsak. Samme presisering er ført i live-spesifikasjon, sprintkommentar og aktivt oppfølgingspunkt. T1.pdf og T3.pdf sine tidligere observasjoner er bevart. T3-årsaken er fortsatt ubekreftet; ingen ny faglig/kildeaksept eller fullføring av4.8/4.9.
+
+README har nå en kort live-forklaring med én startkommando, URL, egen privat OpenRouter-konfigurasjon, testet på macOS/ikke verifisert Windows/Linux, rapportlenke og tydelig standard/anbefalt nøkkelfri demo for sensor. Den detaljerte testtabellen, pengetakene og tekniske oppsettsbegrensningene er samlet i rapporten. Den lange gjentakelsen av live-pilotens tall under kjente begrensninger er erstattet av kort kvalitetsforbehold og rapportlenke. Lokale lenker, presiserte tall/innstillinger, bevart review-status og git diff --check er kontrollert. Ingen appkode, API-kall, nøkkellesing eller push.
+
+**Åpne punkter:** Ubekreftet T3-avvisning og full faglig/manuell kildekontroll av nye live-resultater består i eksisterende issues. Kost-/forsøksbinding for brukertestene og øvrige pilot-/evalueringsgap er ikke kontrollert eller lukket av denne presiseringen.
