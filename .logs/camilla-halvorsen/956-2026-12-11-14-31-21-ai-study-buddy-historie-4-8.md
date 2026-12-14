@@ -1282,3 +1282,16 @@ README har oppdatert nåstatus og en kort testtabell med rapportlenke. Live-spes
 README har nå en kort live-forklaring med én startkommando, URL, egen privat OpenRouter-konfigurasjon, testet på macOS/ikke verifisert Windows/Linux, rapportlenke og tydelig standard/anbefalt nøkkelfri demo for sensor. Den detaljerte testtabellen, pengetakene og tekniske oppsettsbegrensningene er samlet i rapporten. Den lange gjentakelsen av live-pilotens tall under kjente begrensninger er erstattet av kort kvalitetsforbehold og rapportlenke. Lokale lenker, presiserte tall/innstillinger, bevart review-status og git diff --check er kontrollert. Ingen appkode, API-kall, nøkkellesing eller push.
 
 **Åpne punkter:** Ubekreftet T3-avvisning og full faglig/manuell kildekontroll av nye live-resultater består i eksisterende issues. Kost-/forsøksbinding for brukertestene og øvrige pilot-/evalueringsgap er ikke kontrollert eller lukket av denne presiseringen.
+
+
+#### Lokal commit av README og manuelle testresultater — 14. desember 2026
+
+**Oppgave:** Commit endringene lokalt og gi oversikt over lokale commits og innhold.
+
+**Plan:** Kontroller arbeidskopi, diff og historikken foran sist kjente origin/main. Commit bare de fire dokumentasjonsfilene fra brukeroppfølgingen, før sesjonslogg etter prosjektregelen og kontroller sluttstatus. Ingen fetch, push, appkjøring eller API-kall.
+
+**Resultat:** Lokal dokumentasjonscommit 5eff7e3844bf91f7358b3b461df08a2f078f65ae (`docs: oppdater README og manuelle live-tester`) inneholder kortere README, ny manuell nettleserrapport, oppdatert live-spesifikasjon og sprintkommentar. Testdata inkluderer T1-live-pilot Norwegian Bokmål/Detailed, Quiz10/Flashcards8; T1 English/Brief, Quiz10/Flashcards10; T3-avvisning med ubekreftet årsak. Fungerende generering er fortsatt skilt fra full kvalitetssikring. git diff --check bestod; ingen nye runtime-tester er kjørt for dokumentasjonscommiten.
+
+Historikken før denne sesjonsloggcommiten har16 commits foran sist kjente origin/main:7 kode-/dokumentasjonscommits og9 separate loggcommits. De omfatter Quiz-skjema/kontrollforsøk/kvalitetskontroll, tilsvarende Flashcards-arbeid, eksplisitt nettleser-live-modus og siste README-/testdokumentasjon. Denne loggcommiten kommer i tillegg. Ingen filer utenfor de fire dokumentasjonsfilene og denne loggføringen er endret; ingen nøkkeltilgang eller push.
+
+**Åpne punkter:** Ingen nye. Eksisterende T3-årsak, faglig/kildebasert kvalitetskontroll og øvrige evalueringsgap er allerede ført i issues.md og beholdes uendret.
