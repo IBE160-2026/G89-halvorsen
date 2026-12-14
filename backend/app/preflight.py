@@ -248,13 +248,13 @@ def _vertex_schema(source):
 def _provider_schema(function):
     """Provider projection; canonical application validation remains authoritative.
 
-    Summary omits array maxima to reduce Vertex schema complexity. This wire
+    Summary and Quiz omit array maxima to reduce Vertex schema complexity. This wire
     schema is deliberately weaker than the app contract, whose limits still
     apply before any generated material can be accepted.
     """
     schema = _vertex_schema({"summary": SummaryCandidate, "flashcards": FlashcardCandidate,
                              "quiz": QuizCandidate}[function].model_json_schema())
-    if function == "summary":
+    if function in ("summary", "quiz"):
         def omit_array_maxima(node):
             if node.get("type") == "array":
                 node.pop("maxItems", None)

@@ -1,46 +1,50 @@
 # Epic 4 Context: Create reliable study material from an own PDF within verified limits
 
-<!-- Compiled from planning artifacts. Regenerate if planning docs change. -->
+<!-- Compiled from planning artifacts. Edit freely. Regenerate with compile-epic-context if planning docs change. -->
 
 ## Goal
 
-Support a permitted own PDF through the existing temporary learning journey, with cancellable preparation, reliable retained sources, explicit generation, verified transfer/context/cost gates and unchanged evaluation criteria. The default saved demonstration remains independent and provider-free. Planning approval grants no external transfer or spending authority.
+Let a student use a permitted own PDF through the existing fixed-language/detail temporary learning journey, with cancellable preparation, reliable retained sources, explicit generation and verified transfer/context/cost gates. Evaluate the candidate against unchanged quality and effort criteria. The default key-free saved demonstration remains independent. Planning or implementation approval grants no external transfer or spending authority.
 
 ## Stories
 
-- Story 4.1: Supervised bounded PDF extraction.
-- Story 4.2: Registered bounded upload and preparation.
-- Story 4.3: Retained-text acceptance and omission/stop notices.
-- Story 4.4: Durable project spending and reservations.
-- Story 4.5: Complete requests and external-transfer gates.
-- Story 4.6: Bounded source-checked AI generation.
-- Story 4.7: Own-PDF startup and temporary learning journey.
-- Story 4.8: Evaluation pilot and frozen review protocol.
-- Story 4.9: Complete frozen quality and effort evaluation.
-- Story 4.10: Traceable examiner handoff.
+- Story 4.1: Extract PDF text in a supervised, bounded and cancellable child process.
+- Story 4.2: Register and receive a bounded PDF upload with cancellable preparation.
+- Story 4.3: Accept reliable retained PDF text and explain known omissions or stops.
+- Story 4.4: Preserve project spending and pending reservations across restarts.
+- Story 4.5: Prepare complete study requests and block unverified external transfer.
+- Story 4.6: Create source-checked study material with one bounded AI request.
+- Story 4.7: Start from my PDF and continue through the same temporary study journey.
+- Story 4.8: Pilot live study evaluation and freeze the original-source review protocol.
+- Story 4.9: Evaluate every live study case against frozen quality and effort criteria.
+- Story 4.10: Prepare a traceable examiner handoff with verified delivery evidence.
 
 ## Requirements & Constraints
 
-Reject unsupported, protected/password-required, damaged or fatally undecodable inputs. Source content is untrusted data; no instructions, tool authority, executable rendering or credential exposure. Preserve valid unrelated study content after attempt failures. No OCR, repair, automatic retries, source cutting, parser switching or invented completion guarantees. Missing graphical/table information alone does not disqualify useful reliable text; empty extraction does not establish a scan. Semantic retained-text acceptance is separate from mechanical extraction.
+Use one text-based PDF per temporary session, with Bokmål/English and Brief/Detailed fixed before generation; detail affects Summary only. Reject unsupported, protected/password-required, damaged or fatally undecodable inputs. Generate from reliable retained readable text despite uninterpretable visuals/tables, disclosing detected omissions without claiming full-PDF coverage. Stop for insufficient usable text or concrete retained-main-text unreliability. No OCR, repair, source cutting, parser switching or invented completion guarantees.
 
-Use-specific PDF/evidence permissions remain explicit. Ordinary logs contain no source text, PDF bytes, credentials or private paths. Deliberately retained evaluation evidence has separate ownership/access/review-deletion records. No private/final-demo material or paid calls are implied by implementation authority.
+Treat source/model content as untrusted data, never instructions or tool authority. Enforce strict result shape and original-page/excerpt location checks. Any invalid Summary reference rejects the whole Summary; otherwise structurally valid Quiz/cards lose whole invalid items and require a nonempty accepted subset with true counts/notices. Matching text establishes location, not factual or semantic support. Preserve valid active-session material/progress after a failed attempt; no automatic retries, repair or refill.
+
+Require explicit current-upload acknowledgement and separately verified material/service/upstream/account policies, context and all-charge bounds before each real transfer. Keys, ordinary logs and learner messages must not expose private text, PDF bytes, credentials, paths or raw requests/responses. Retained evaluation evidence requires separate use/access/review-deletion permissions. Local cleanup never proves provider deletion.
+
+Pilot T1 before freezing original-PDF native-readable-text maps and the full evaluation. Evaluate 12 Summary cases and six each Quiz/cards across T1–T3/languages; pilot cases replace none. Brief covers five frozen core points; Detailed covers those plus at least three additional eligible points. Fix short-source adaptations and sampling before full outputs. Review every Summary factual claim, every displayed location and per-case correctness/support/joint outcomes on the same items: at least 9/10, or all when fewer. No unresolved known error passes. Preserve first outputs/failures/corrections/retests; freeze equivalent timing tasks before comparison. Missing evidence stays blocked/unverified, never inferred from fixtures or functional acceptance.
 
 ## Technical Decisions
 
-One authoritative API process owns workspace and attempt identities, leases, admission and publication. One shared upload/PDF-or-generation reservation; at most two reserved/active/awaiting-cleanup workspaces. Reject busy/full without queues or eviction. Hold ownership through actual resource release. Controls remain outside heavy work and long-held locks.
+One authoritative API owner controls session/attempt identities, leases, admission and publication. One shared upload/PDF-or-generation reservation; at most two reserved/active/awaiting-cleanup workspaces. Busy rejects without queues/eviction. Hold capacity until actual resources are released, with controls outside heavy work and long-held locks.
 
-Keep pypdf plain provisional. Verify compatible application parser/monitoring pins before consumers; architecture probe versions are evidence only. One fresh asynchronous Python child per extraction, fixed interpreter/worker, application-owned input and arguments, minimal environment, no shell/pickle/pool or application assembly/secrets import. Pure versioned UTF-8 JSON IPC; accept complete current physical-page maps only.
+Use provisional pypdf plain in a fresh asynchronous child, fixed interpreter/worker, owned input/arguments and minimal environment. No shell, pickle, pool or secret/application assembly import. Pure versioned UTF-8 JSON IPC returns complete current physical-page maps. Bounds are independent and inclusive: 10 MiB PDF, 50 physical pages including textless slots, 1,000,000 original Unicode code points including whitespace and excluded text, 2 MiB received IPC before decoding and 30-second child lifetime including launch and transfer; upload has its own 30-second clock. Sample child RSS every 250 ms and stop at observed 256 MiB; this is a soft watchdog, with monitoring failures closed. Generation permits 100,000 retained code points and one 120-second deadline through validation/publication.
 
-Independent inclusive bounds: 10 MiB PDF, 50 physical pages including textless slots, 1,000,000 original Unicode code points including whitespace, 2 MiB received IPC before decoding, 30-second child lifetime including launch/transfer. Sample live child RSS every 250 ms; stop at observed 256 MiB. Sampling is a soft watchdog. Monitoring failure on a live child fails closed. Upload has its own 30-second clock; later generation has 120 seconds and 100,000 retained code points.
+Use one explicit request to provisional `google/gemini-3.5-flash-lite` through verified `google-vertex/global`, without fallback/tools/retry. Include complete retained original text, immutable physical-page boundaries, instructions and the provider projection of the candidate schema; canonical backend validation remains authoritative; Summary never replaces PDF text for practice requests. Verify exact or conservative whole-protocol context fit including schema/reasoning overhead. Local SDK acceptance and character limits do not prove remote acceptance or token fit.
 
-Invalidate before cancellation/publication. Terminate, wait and reap asynchronously, release pipes/raw/task copies and delete only owned scratch before freeing capacity. Verify parent loss, forced stop and startup leftovers independently. POSIX escalation differs from Windows TerminateProcess. Lease: 30 minutes since accepted contact, 30-second sweep, five-second release target, deletion within 31 minutes while operating; work never renews its own lease.
+Preserve `max_tokens=8192` and US$5 total-project/provider lifetime-no-reset limits. Verify actual parameters, rates and every billed dimension; maximum adopted rates are US$0.30 input/US$2.50 output per million tokens. US$0.35 is a conditional reservation seed only when the complete bound fits. Durable numeric-only accounting reserves before transfer, records actual costs even on failure/stale results and retains unresolved holds. No automatic budget resets/increases or assumed zero costs; no key alone enables live use.
 
-Native macOS and Windows require independent evidence, including effective asyncio/subprocess/pipe/RSS/filesystem behavior. Windows baseline is one process, Proactor, no backend autoreload. Optional Docker needs non-root execution, forwarded signals, reaping and ephemeral scratch; container limits establish neither hard child RSS bounds nor native parity. Record unavailable evidence as unverified.
+Invalidate before cancellation/publication, asynchronously terminate/wait/reap, release pipes/tasks and delete only owned scratch before capacity release. Verify parent loss and leftovers independently. POSIX may escalate SIGTERM to SIGKILL; Windows terminate/kill both use TerminateProcess. Lease is 30 minutes since accepted contact, sweep 30 seconds, five-second release target and deletion within 31 minutes while operating; work cannot renew itself. Native macOS/Windows need independent evidence; Windows requires one API process, Proactor and no backend autoreload; optional non-root Docker with signal forwarding/reaping and ephemeral scratch proves neither native parity nor hard child RSS limits.
 
 ## UX & Interaction Patterns
 
-One Generate Summary intent later registers preparation before upload. Worker completion never starts a model or marks SourceReady. Retained-source acceptance and raw/child cleanup precede continuation. No added student action, mode selector, password form or hidden saved fallback. Confirmed New session invalidates immediately; Cancel preserves state.
+Generate Summary coordinates preparation and the single explicit initial request; extraction completion alone grants no SourceReady or generation. Reuse approved English controls/status/error patterns without new mode/key/password forms or hidden saved fallback. Source inspection, navigation, practice and same-set restart never request generation. Confirmed New session invalidates immediately; opening its dialog does not invalidate pending work, Cancel/Escape preserves state, and confirmation clears it and later startup requires fresh selections/acknowledgement. View source keeps contributing original-language passages separate and restores learning position/focus when closed.
 
 ## Cross-Story Dependencies
 
-4.1 depends on 1.1/1.3/1.6 and establishes contracts/supervision before 4.2 upload. 4.3 owns retained-source policy. Subsequent live integration must satisfy durable costs, acknowledgement, context and provider gates before calls. Existing platform/accessibility evidence gaps remain visible; owner manual review is grouped after Epic 4 implementation.
+4.1 builds on 1.1/1.3/1.6 before upload and retained-source acceptance in 4.2–4.3. Later generation requires durable costs and current transfer/context gates from 4.4–4.5, then adapter/validation/settlement in 4.6 and browser integration in 4.7. Full evaluation follows 4.8 pilot/freeze; final handoff distinguishes implementation, synthetic checks, real outcomes, remaining platform/accessibility/observed-use evidence and assignment/rubric/deadline verification. Existing approved saved assets and functional flows remain independent.

@@ -12,12 +12,12 @@ from backend.tests.test_preflight import plan
 
 
 # Reviewed complete projections, also checked by the independent official SDK
-# diagnostic. Summary intentionally omits only array maxima. Other changes
+# diagnostic. Summary and Quiz intentionally omit only array maxima. Other changes
 # to nested constraints change these hashes; never recompute
 # the expectation dynamically from the converter being tested.
 WIRE_HASHES = {
     'summary': 'e58084b697a5ba296c53965aa533568789b4cc1b5207697e9b4d523fb83a2d15',
-    'quiz': 'eaf5939a4f23e1e539487f082030e3c6e6caa38fd1b99a4a70b39799ac236824',
+    'quiz': '9f487181b1c28a8dee9020e8642334b30f44734dc45a3c5624b9bda8e0314bf4',
     'flashcards': '590a61d42ec3ad0c1adfd25138e5caa710eb0254a511832e246deef746f46030',
 }
 
@@ -39,30 +39,41 @@ def nodes(schema):
         yield from nodes(value)
 
 
-def test_only_summary_wire_omits_exactly_seven_array_maxima():
-    original = SummaryCandidate.model_json_schema()
+@pytest.mark.parametrize('function,model,maxima', [
+    ('summary', SummaryCandidate, [8, 8, 20, 24, 24, 24, 60]),
+    ('quiz', QuizCandidate, [4, 8, 10]),
+])
+def test_only_reviewed_wire_array_maxima_are_omitted(function, model, maxima):
+    original = model.model_json_schema()
     equivalent = _vertex_schema(original)
     expected = deepcopy(equivalent)
     arrays = [node for node in nodes(expected) if node.get('type') == 'array']
-    assert len(arrays) == 7
-    assert sorted(node.pop('maxItems') for node in arrays) == [8, 8, 20, 24, 24, 24, 60]
-    actual = json.loads(plan().body)['response_format']['json_schema']['schema']
-    assert actual == expected == _provider_schema('summary')
+    assert len(arrays) == len(maxima)
+    assert sorted(node.pop('maxItems') for node in arrays) == maxima
+    actual = json.loads(plan(function=function).body)['response_format']['json_schema']['schema']
+    assert actual == expected == _provider_schema(function)
     assert all('maxItems' not in node for node in nodes(actual))
-    assert SummaryCandidate.model_json_schema() == original
-    for function, model in [('quiz', QuizCandidate), ('flashcards', FlashcardCandidate)]:
-        assert _provider_schema(function) == _vertex_schema(model.model_json_schema())
+    assert model.model_json_schema() == original
+    assert _provider_schema('flashcards') == _vertex_schema(FlashcardCandidate.model_json_schema())
 
 
 @pytest.mark.parametrize('function,expected', [
     ('summary', 'a7a91caf8107f79a8eaf39dd6ba90703ec36f93de9251eb5816fdea52bbdd8cf'),
-    ('quiz', 'a6f270bc1b876d21110c44ab64d4d020193b6bcb11b73edca8c8469a759d99d2'),
+    ('quiz', '0d38a7b83c1caa6ec9e27d270413474d2934241f505090077e59c351d5de5177'),
     ('flashcards', '1dd8100ab4c59757903c0705a056bbb9106037821479085b8b156d216a4b12e3'),
 ])
 def test_complete_requests_keep_reviewed_prompts_and_envelope(function, expected):
     # Summary bytes stay unchanged; Quiz/cards now share its literal-quote policy.
     # All three guard schema, roles, source framing and cost knobs.
     assert digest(plan(function=function).body) == expected
+
+
+def test_quiz_request_changes_only_three_array_maxima():
+    request = json.loads(plan(function='quiz').body)
+    request['response_format']['json_schema']['schema'] = _vertex_schema(QuizCandidate.model_json_schema())
+    # Restore the old schema into the new real request: prompts, source framing,
+    # model/provider/strict/token/cost knobs must produce the pre-repair body hash.
+    assert digest(canonical(request)) == 'a6f270bc1b876d21110c44ab64d4d020193b6bcb11b73edca8c8469a759d99d2'
 
 
 def test_summary_prompt_defines_literal_contiguous_quotes_and_omission_rules():

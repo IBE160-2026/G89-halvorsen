@@ -176,6 +176,86 @@ def test_summary_relaxed_wire_still_rejects_overlimits_and_invalid_sources(tmp_p
     assert capsys.readouterr() == ('', '')
 
 
+@pytest.mark.parametrize('kind', ['questions', 'options', 'three-options', 'references', 'zero-questions',
+                                 'zero-options', 'zero-references', 'invalid-source'])
+def test_quiz_relaxed_wire_retains_backend_limits_and_source_rejection(tmp_path, kind, caplog, capsys):
+    value = candidate('quiz')
+    question = value['questions'][0]
+    if kind == 'questions':
+        value['questions'] *= 11
+    elif kind == 'options':
+        question['options'].append('Fifth')
+    elif kind == 'three-options':
+        question['options'].pop()
+    elif kind == 'references':
+        question['references'] *= 9
+    elif kind == 'zero-questions':
+        value['questions'] = []
+    elif kind == 'zero-options':
+        question['options'] = []
+    elif kind == 'zero-references':
+        question['references'] = []
+    else:
+        question['references'][0]['excerpt'] = 'Absent from the original source'
+    sent = []
+    def handler(request):
+        sent.append(request.content)
+        assert request.url == p.Configuration().service
+        assert request.method == 'POST' and 'authorization' not in request.headers
+        wire = json.loads(request.content)['response_format']['json_schema']['schema']
+        assert p.digest(p.canonical(wire)) == '9f487181b1c28a8dee9020e8642334b30f44734dc45a3c5624b9bda8e0314bf4'
+        return response(envelope(value))
+    async def scenario():
+        store, reg, workspace, budget = await setup(tmp_path, handler)
+        try:
+            await run(store, reg, workspace, 'quiz')
+            assert len(sent) == 1
+            assert workspace.quiz_attempt.status == 'rejected'
+            assert workspace.quiz_attempt.code == 'invalid-result'
+            assert workspace.quiz is None
+            assert workspace.preparation.state == 'source-ready'
+            assert store._heavy is None and workspace.study_plan is None
+            assert budget.snapshot == {'version': 1, 'known': 1_000_000, 'held': []}
+        finally:
+            await store.shutdown()
+            budget.close()
+    asyncio.run(scenario())
+    assert not caplog.records
+    assert capsys.readouterr() == ('', '')
+
+
+def test_quiz_relaxed_wire_accepts_inclusive_question_option_and_reference_limits(tmp_path):
+    value = candidate('quiz')
+    template = value['questions'][0]
+    template['references'] *= 8
+    value['questions'] = [dict(json.loads(json.dumps(template)), question=f'Question {i + 1}?')
+                          for i in range(10)]
+    sent = []
+    def handler(request):
+        sent.append(request.content)
+        wire = json.loads(request.content)['response_format']['json_schema']['schema']
+        assert p.digest(p.canonical(wire)) == '9f487181b1c28a8dee9020e8642334b30f44734dc45a3c5624b9bda8e0314bf4'
+        return response(envelope(value))
+    async def scenario():
+        store, reg, workspace, budget = await setup(tmp_path, handler)
+        try:
+            await run(store, reg, workspace, 'quiz')
+            assert len(sent) == 1
+            assert workspace.quiz_attempt.status == 'accepted'
+            assert workspace.quiz.actual_count == 10
+            assert len(workspace.quiz.questions) == 10
+            assert all(len(q.options) == 4 and q.source_ids for q in workspace.quiz.questions)
+            # Repeated references are valid locations, not evidence of factual quality.
+            assert len(workspace.quiz.sources) == 1
+            assert not any(n.code == 'reduced-set' for n in workspace.quiz.notices)
+            assert store._heavy is None and workspace.study_plan is None
+            assert budget.snapshot == {'version': 1, 'known': 1_000_000, 'held': []}
+        finally:
+            await store.shutdown()
+            budget.close()
+    asyncio.run(scenario())
+
+
 @pytest.mark.parametrize('function', ['summary', 'quiz', 'flashcards'])
 @pytest.mark.parametrize('kind', ['shape', 'bad-beside-good', 'zero', 'hostile-field'])
 def test_shape_first_and_whole_item_source_rules(tmp_path, function, kind):

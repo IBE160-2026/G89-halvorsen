@@ -63,12 +63,12 @@
     "uv.lock": "db3cc4a1b76adeba760cb84ce72f528775db5bcd753b6f929734d55d7e4973fd",
     "backend/app/source_policy.py": "fdec6e677331b6198a0ef9f5bb19aeaa827c650ba091d293427a6c204231856c",
     "backend/app/budget.py": "9e850de4fc6c1c1a83979df5c66e81cedf2610229779b0a8e8cb65e170d59b12",
-    "backend/app/preflight.py": "6e1838206dca56ca07b2ec9ff8e390da70d71ff9b25d7f9e14470fb8d98ccdbc",
+    "backend/app/preflight.py": "3cc89dde7eff486784ba601a8d361843abcb30212beda05ef0fe65399ff0644e",
     "backend/app/generation.py": "a6f99f66bbf6e6a8034e0de6e701090492e06f0d20ddb5ed45b09373bcff852d",
     "backend/app/provider_config.py": "52fc6062580a2e4cea24b65039b52f1d76dedc268b209cbf7526ec7bd1913b73"
   },
   "configuration": {
-    "deployment/context-files.json": "2b30c9d55daded88c3ec7601f315bb833ec352451dcb893776c062d6c4607f4c",
+    "deployment/context-files.json": "26cf80e62526dd6216c840290795083bca7f7a9b2db726b225700d942d2a03cf",
     "deployment/container-baseline.json": "83022d335561492ede36cb58706de0b0578a37ce6c864c978a575f324f957077",
     "compose.yaml": "81e4b2b384fa8cbbc28994d2b832dd5aa31cec184a83aed05e3f014e0bbbb5a0",
     "scripts/docker_demo.py": "afa35bef69478bba4777ca0f0baa1d1ec143ccbf4319ef5bb9d9258f81d25742",
@@ -87,7 +87,7 @@
   "built_observation": "2026-12-13 current local built bytes; portable source identity is per-file SHA-256; local_source_tree is diagnostic only",
   "evidence_records": {
     "_bmad-output/implementation-artifacts/deferred-work.md": {
-      "sha256": "65266c7c5ff54ad5cea24c9f28c2d8675fb7ba2445d34c6f149efaa5aa3e0b6f",
+      "sha256": "a3b9237462ba7f893d5efecfd9f082baa64a8dcb18835ca57182c4460521bafd",
       "execution_revision": null,
       "execution_identity_note": "Exact execution commit not asserted by this index; original dated baseline/image/file identities remain in the digest-bound public record."
     },
@@ -212,7 +212,7 @@
       "execution_identity_note": "Exact execution commit not asserted by this index; original dated baseline/image/file identities remain in the digest-bound public record."
     },
     "backend/app/preflight.py": {
-      "sha256": "6e1838206dca56ca07b2ec9ff8e390da70d71ff9b25d7f9e14470fb8d98ccdbc",
+      "sha256": "3cc89dde7eff486784ba601a8d361843abcb30212beda05ef0fe65399ff0644e",
       "execution_revision": null,
       "execution_identity_note": "Exact execution commit not asserted by this index; original dated baseline/image/file identities remain in the digest-bound public record."
     },

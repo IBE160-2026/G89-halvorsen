@@ -9,3 +9,8 @@
 - source_spec: `spec-4-6-create-source-checked-study-material-with-one-bounded-ai-request.md`
   summary: Medium/unverified — establish the five-second local release target and 31-minute orphan bound under actual native HTTPX-close or filesystem-stall faults.
   evidence: Synthetic held-close tests establish retained ownership and immediate invalidation, not a real production hang; native fault injection and unscaled elapsed/resource evidence would settle whether joined OS cleanup can violate those bounds. Do not free permits before real resources terminate.
+
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-8-simplify-quiz-array-schema.md`
+  summary: Correct the pre-existing delivery link validator's handling of explicit HTML anchors in README.
+  evidence: delivery/check_integrity.py markdown_anchors scans Markdown headings only, so validate_link rejects delivery/README.md's ../README.md#locked-setup-and-native-demonstration although the explicit HTML id exists. The same anchor is present in baseline 998bc3fcd0ada28cf3cc4403e368b9956ce7c715 and README was not edited in the Quiz repair. Source/config/built/evidence checks complete before this link failure; do not report a full integrity PASS or silently loosen path checks.
