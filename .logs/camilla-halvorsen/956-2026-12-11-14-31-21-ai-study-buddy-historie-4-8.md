@@ -1110,3 +1110,76 @@ versjonen mot PDF-en. Camillas faglige aksept og full hel-element-vurdering,
 faktisk Quiz-praksis i appen, Flashcards, resterende pilot/protokollfrys/fullmatrise/
 tidsmåling og tidligere plattform-/tilgjengelighetspunkter gjenstår.4.8/4.9 er ikke
 lukket. Ingen ny betalt test er autorisert; sju kallplasser er fortsatt oppbrukt.
+
+
+#### Flashcards-skjema og ett betinget godkjent kontrollkall08 — 14. desember
+
+**Oppgave:** Camilla ber om å gå videre til Flashcards, undersøke samme schema-
+begrensninger som Summary/Quiz, rette/teste lokalt og tillater ett nytt API-kall
+hvis samme strukturelle problem finnes. Ingen nøkkellesing/visning/logging.
+
+**Plan:** Bekrefte de to gamle maxItems-grensene, gjøre tilsvarende provider-only
+rettelse, beholde backendgrenser og uendrede Summary/Quiz-bytes, utvide bare den
+evalueringsspesifikke løperen med eksplisitt08/cards, teste/reviewe før privat
+request-/source-/regnskaps-/godkjenningsbinding og ett ekte send. Bevare Quiz-funn.
+
+**Resultat:** Flashcards hadde cards.maxItems10 og references.maxItems8. Nøyaktig
+disse to feltene er fjernet fra utgående provider-schema; kanonisk max10/max8,
+minItems, tekstgrenser, form, kildeporter, prompt, modell/route og8192 er uendret.
+Summary/Quiz-goldenbytes er uendret. Ny schema
+cbc4c0785ff4fefce29182f7fcd301fb4ebe696c6f420bbfdf0a58858f7f3ed3.
+
+Tidligere kvalitetsdokumentasjon fra forrige økt er først bevart i lokal commit
+b0674910bf000fa5b273ad9e541a4109b680f000. Ny08-rute bruker eierens betingede
+én-kallsinstruks som ny8-totalramme uten å nullstille01–07 eller endre pengetak.
+Den binder faktisk settled/accepted07 og det opprinnelige detaljerte agentreviewet
+med tre åpne Quiz-funn. Ingen eier-/faglig Quiz-PASS eller waiver er oppdiktet;
+Flashcards er en egen generering fra original PDF med akseptert Summary05-seed.
+
+192 innledende provider-/generation-/practice-tester bestod.230 øvrige preflight/
+session/provider-config/delivery-tester med57 subtester bestod. Blind review hadde
+åtte funn, alle vurdert og rettet: detaljreviewbinding, opprinnelig eierinstruks,
+sju rebundne07-lineagefeil, tre regnskapsmutasjoner, bytebevaring av all eksisterende
+fixtures-evidens, invalid-result med kjent kost, innhold i alle evidenceartefakter
+og nøyaktige kjørekommandoer/versjoner.106 practice-tester bestod etter review.
+Et første testfelt var feilaktig c.source_ids; rettet til c.answer.source_ids,
+ingen produktfeil. Ingen nye utsatte funn. Kun foreskrevet oneshot blindreviewlag.
+
+Privat packet0566d921…/requestddb70551…/schemacbc4c078… er laget etter review.
+Pre-repair schema alene rekonstruerer bodyad8a1578…; alle andre bodyfelt er bevart.
+Actual source/seed/authority/preflight-dry bestod med backend-loader/socket/DNS
+sperret, og Google SDK3.7.0 native/strict/config på akkurat bodyen bestod offline.
+Estimat181352 input +8192 output er engineering-estimat, ikke eksakt tokenizer;
+konservativUSD0.3350528 passerUSD0.35. KjentUSD0.0169738+USD0.35 passerUSD1.50/5.
+Kun berørte preflight-/contextmanifest-hasher er oppdatert i leveranseinventaret.
+Kilde-/konfig-/built-/historiske evidenshash og116 kravbindinger er verifisert;
+separat tidligere HTML-anker-valideringsgap består, ingen fullintegritets-PASS.
+Ingen frontendombygging, imagebygg eller ny plattform-PASS.
+
+Et faktisk08-kall ble utført akkurat én gang, claim/fsync før send, kun backend
+håndterte nøkkelen. Run t1-practice-1797282836089321000: HTTP200,stop,backendaccepted.
+Modellen returnerte10 kort. Beholdt8: card1,2,4,6,7,8,9,10. Utelatt card3 og5;
+ingen refill/retry. Det er8 aksepterte kilder. card3 har ikke-matchende sitat på
+fysisk2; card5 har ett ikke-matchende sitat på fysisk5 sammen med en gyldig andre
+referanse. Hele kortet ble korrekt utelatt. De to ugyldige sitatene finnes ikke
+som eksakt eller NFC/whitespace-normalisert tekst på oppgitt eller andre beholdte
+sider. En ny lokal read-only accept_flashcards på den faktiske typed candidate
+reproduserer alle publiserte felt/kilder/merknader unntatt session-documentId.
+Dette er kildelokalisering/delsett, ikke åtte faglig godkjente kort.
+
+Faktisk kostUSD0.0072086, samlet kjentUSD0.0241824/held[]. Alle sju gamle claims har
+uendrede hasher,08 er permanent,8/8 brukt/0 igjen. Pilot-/budget-owner er frigitt.
+Resultathash61386bdaa7e9a55e2adcd60c802a984df2ffd6b8fc7ddd6235e0de01b99d0ee6.
+Originalrequest, redacted response, typedcandidate, result, subset og completion er
+bevart immutable0600/Git-ignorert. Ingen originaler, tidligere replys eller
+kvalitetsfunn er omskrevet. README og sprintstatus er oppdatert med faktisk8/10,
+uten å merke4.8/4.9 ferdig. Specens done gjelder dette kontrollerte forsøket.
+
+**Åpne punkter:** Kvalitetskontroller alle8 aksepterte kort mot PDF-en; mindre sett
+krever8/8 på de vedtatte kriteriene, ikke bare80% «bestått». Behold analyse av de to
+avviste kortene/alle opprinnelige referanser. Quiz-presiseringene/eieraksept, ekte
+praksis-UX, pilotkalibrering, protokollfrys, fullmatrise/tidsmåling og tidligere
+plattform-/tilgjengelighetsgap består. Rettet Flashcards-request er remote-akseptert,
+men ingen betalt gammel-schema-sammenligning eller sikker universell400-årsak er
+påstått. Ytterligere kall krever ny eksplisitt godkjenning; ingen automatisk retry,
+økte pengetak, ekstra funksjons-/konto-/tokenkall eller push er gjort.
