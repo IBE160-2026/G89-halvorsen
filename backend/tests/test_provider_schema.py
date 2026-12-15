@@ -58,29 +58,31 @@ def test_only_reviewed_wire_array_maxima_are_omitted(function, model, maxima):
 
 
 @pytest.mark.parametrize('function,expected', [
-    ('summary', 'a7a91caf8107f79a8eaf39dd6ba90703ec36f93de9251eb5816fdea52bbdd8cf'),
-    ('quiz', '0d38a7b83c1caa6ec9e27d270413474d2934241f505090077e59c351d5de5177'),
-    ('flashcards', '830372ca4ae8890e91f0f3e3ac9c600d62b284a32c0b780d26a198d95dc8aac9'),
+    ('summary', 'aa2bf9193c0a855ca4f95b04fd525d4f0a78f121ff5cdc8001df90d7f4377bf8'),
+    ('quiz', 'd747e3d9927b8e5c8ba148c32fcd94797763bf68db77e5d7ad34cb6e1d847bec'),
+    ('flashcards', 'f610650ce2d89f4b9e8ea1b2559e98a9192cdaaded7d16e95dffae5e71359360'),
 ])
 def test_complete_requests_keep_reviewed_prompts_and_envelope(function, expected):
-    # Summary bytes stay unchanged; Quiz/cards now share its literal-quote policy.
-    # All three guard schema, roles, source framing and cost knobs.
+    # 2026-12-15 selected-language instructions intentionally change all three bodies.
+    # These fixed snapshots bind that revision; WIRE_HASHES above remain unchanged.
+    # All three also guard roles, source framing and cost knobs.
     assert digest(plan(function=function).body) == expected
 
 
-def test_quiz_request_changes_only_three_array_maxima():
+def test_quiz_current_language_prompt_with_original_array_schema_is_bound():
     request = json.loads(plan(function='quiz').body)
     request['response_format']['json_schema']['schema'] = _vertex_schema(QuizCandidate.model_json_schema())
-    # Restore the old schema into the new real request: prompts, source framing,
-    # model/provider/strict/token/cost knobs must produce the pre-repair body hash.
-    assert digest(canonical(request)) == 'a6f270bc1b876d21110c44ab64d4d020193b6bcb11b73edca8c8469a759d99d2'
+    # Counterfactual original array schema with the current language-aware prompt.
+    # The fixed hash also binds source framing/model/provider/strict/token/cost knobs;
+    # it does not claim that the current prompt has historical pre-repair bytes.
+    assert digest(canonical(request)) == 'f01939e64cf852b73492b2f30b74f7881f8aa3f10c1c70afa128f457e01babf5'
 
 
 
-def test_flashcards_request_changes_only_two_array_maxima():
+def test_flashcards_current_language_prompt_with_original_array_schema_is_bound():
     request = json.loads(plan(function='flashcards').body)
     request['response_format']['json_schema']['schema'] = _vertex_schema(FlashcardCandidate.model_json_schema())
-    assert digest(canonical(request)) == '1dd8100ab4c59757903c0705a056bbb9106037821479085b8b156d216a4b12e3'
+    assert digest(canonical(request)) == '8049fc9bafbd99bd07a66c5b6289abfd4266bac19368933098d8b1d04f7238d9'
 
 
 def test_summary_prompt_defines_literal_contiguous_quotes_and_omission_rules():

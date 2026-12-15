@@ -18,3 +18,19 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-8-browser-live-mode.md`
   summary: Fix the pre-existing HTTP test polling helper so source assessment is treated as nonterminal.
   evidence: In the final 1581-case backend run, test_native_http_truncated_length_and_extra_framed_request observed phase assessing where source-ready was expected. backend/tests/test_preparation_transport.py terminal_http_status checks registered/checking/extracting only, although assessing is a real intermediate phase; it can return early. The identical test passed alone. This helper and production PDF pipeline were not changed by the live wiring. Preserve actual terminal-state assertions; do not hide the race with retries or timing-only sleeps.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-8-enforce-study-language-instructions.md`
+  summary: Save a reproducible old/new request-builder comparison for the language-instruction revision.
+  evidence: The one-off owned-source comparison passed, but its full command/fixture was not persisted; the user requested stopping before this review follow-up. Source spec/report retain the prior revision and local result.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-8-enforce-study-language-instructions.md`
+  summary: Strengthen the focused language-metadata prompt assertion.
+  evidence: The new test checks presence of a quoted language code rather than the exact top-level assignment; add the precise assertion before final review. Full request snapshots and all local regressions pass; no model-language guarantee follows.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-8-enforce-study-language-instructions.md`
+  summary: Exercise Summary list items in the new cross-language acceptance fixture.
+  evidence: Current new acceptance fixture covers headings/prose and verbatim opposite-language quotes; add the separately nested list-item path. Prompt-field coverage and existing Summary validation tests pass.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-8-enforce-study-language-instructions.md`
+  summary: Add a translated-quotation mutation to the new cross-language acceptance test.
+  evidence: Original-language quotes are accepted and wrong metadata rejected in the new fixture, but its explicit translated-excerpt rejection branch is not added. Existing source validators/regressions remain unchanged and pass; work stopped at user request.

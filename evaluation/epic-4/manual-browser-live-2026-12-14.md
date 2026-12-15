@@ -4,6 +4,8 @@ Registrert 14. desember 2026. Tester og rapportør: Camilla Therese Halvorsen.
 Grunnlaget er eierens rapport om egne tester med ekte KI-generering i nettleseren,
 ikke nye agentkjørte tester eller en ny kontroll av lagrede svar.
 
+Nyere manuelle tester har avdekket språkblanding ved English/Detailed. Se [språkoppfølgingen 15. desember](study-language-followup-2026-12-15.md); tidligere vellykket generering er ikke full språk-/kvalitetsaksept.
+
 ## Rapporterte observasjoner
 
 | PDF | Innstillinger | Rapportert resultat |

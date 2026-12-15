@@ -182,7 +182,7 @@ G89-halvorsen/
 ## Kjente begrensninger og videre utvikling
 
 - **Plattform:** Appen er kun testet på macOS som vertsoperativsystem. Det finnes også avgrensede Linux-containerkontroller kjørt på Mac; dette dokumenterer ikke vanlig kjøring på Windows eller Linux. Videre arbeid omfatter plattform- og tilgjengelighetskontroller, blant annet skjermleser og faktiske enheter.
-- **Ekte KI fra egne PDF-er:** Vellykket generering er ikke full kvalitetssikring. Faglig kontroll og manuell verifikasjon av alle kildehenvisninger gjenstår; se [testrapporten](evaluation/epic-4/manual-browser-live-2026-12-14.md).
+- **Ekte KI fra egne PDF-er:** Siste live-tester avdekket språkblanding ved English. Språkinstruksjonene er forbedret og lokalt testet, men ikke live-verifisert. Full faglig/kildebasert kvalitetsevaluering gjenstår; se [språkoppfølgingen](evaluation/epic-4/study-language-followup-2026-12-15.md).
 - **Evaluering:** Full evaluering av kvalitet, kildestøtte og tidsbruk er ufullført. Verken tidsbesparelse, læringsgevinst eller full PDF-dekning er dokumentert. [Evalueringsplanen](evaluation/epic-4/full-evaluation.md) beskriver gjenstående arbeid.
 - **Midlertidige økter:** Materiale og fremdrift gjenopprettes ikke etter oppdatering, lukking eller utløpt økt. Språk og Summary detail er låst per økt; Quiz og Flashcards har ett lagret sett per språk.
 

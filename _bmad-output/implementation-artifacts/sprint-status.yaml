@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-01-2026 19:51
-last_updated: 15-12-2026 11:45
+last_updated: 15-12-2026 12:45
 project: G89-halvorsen
 project_key: NOKEY
 tracking_system: file-system
@@ -83,6 +83,7 @@ development_status:
   # 2026-12-14 owner browser live report: T1-live-pilot Norwegian Bokmål/Detailed Summary worked, Quiz10 and Flashcards8; T1 English/Brief worked, Quiz10 and Flashcards10. T3 English/Brief rejected with generic setup/limits message; cause unconfirmed. Successful generation is not full manual quality/source verification; new costs/call totals not established. See evaluation/epic-4/manual-browser-live-2026-12-14.md.
   # 2026-12-15 offline T3 investigation: source-ready, 88590-byte en/Brief Summary -> estimated input774256 > local250000; context-limit reproduced through generation owner with zero reservations/dispatches. Both T1 cases pass local preflight. Historical browser attempt remains unbound; no new provider call, limit increase, or full quality acceptance. See evaluation/epic-4/t3-offline-investigation-2026-12-15.md.
   # 2026-12-15 failure guidance: input/context, pricing/cost, accounting and setup messages distinguished within existing API; setup also covers persistent cost tracking block.21owned Chromium cases/308backend+57subtests pass; no cap/authority/provider changes or new live calls. Larger-PDF input policy remains separate proposal, T3 still gated.
+  # 2026-12-15 latest owner tests: demo/live startup and all functions generate; T3 input-limit guidance works. T1-live-pilot en/Detailed authored text mixes nb/en (Quiz question/options Norwegian); nb/Detailed Flashcards9shown,only1checked asNorwegian,distinct from historical8. Language field instructions strengthened/768offline checks pass; no live verification of new prompt, full language/content/source acceptance still open.
   4-8-pilot-live-study-evaluation-and-freeze-the-original-source-r: review
   # 4.9: local preparation/review complete (122 synthetic checks); canonical execution incomplete; all seven execution blocks pending behind incomplete4.8/authority/freeze.
   4-9-evaluate-every-live-study-case-against-the-frozen-quality-an: review
