@@ -1295,3 +1295,28 @@ README har nå en kort live-forklaring med én startkommando, URL, egen privat O
 Historikken før denne sesjonsloggcommiten har16 commits foran sist kjente origin/main:7 kode-/dokumentasjonscommits og9 separate loggcommits. De omfatter Quiz-skjema/kontrollforsøk/kvalitetskontroll, tilsvarende Flashcards-arbeid, eksplisitt nettleser-live-modus og siste README-/testdokumentasjon. Denne loggcommiten kommer i tillegg. Ingen filer utenfor de fire dokumentasjonsfilene og denne loggføringen er endret; ingen nøkkeltilgang eller push.
 
 **Åpne punkter:** Ingen nye. Eksisterende T3-årsak, faglig/kildebasert kvalitetskontroll og øvrige evalueringsgap er allerede ført i issues.md og beholdes uendret.
+
+
+## 2026-12-15 kl. 11:25 — Camilla Halvorsen
+
+### Oppgave
+Undersøk T3-avvisningen etter eierens manuelle nettlesertest med English/Brief, med eksisterende kode/logger/testdata først. Ingen nye KI-kall eller .env-/nøkkellesing.
+
+### Plan
+Bruk BMAD Build for avgrenset lokal diagnostikk: [undersøkelsesspesifikasjon](../../_bmad-output/implementation-artifacts/spec-4-8-investigate-t3-rejection.md). Spor felles feilmelding og sammenlign faktisk PDF-registrering/opplasting, supervised extraction, kildepolicy og komplett forespørselsbygging for begge T1-filer og T3. Sperr nettverk og kostnadsreservasjon; kontroller ordinær genereringsoppgave, eksisterende tester og dokumenter hva observasjonene faktisk støtter. Uavhengig kodegjennomgang og blind rapportreview.
+
+### Resultat
+Avvisningen er gjenskapt for lokal prosjekt-T3.pdf. Begge T1-filer og T3 når source-ready gjennom ordinær PDF-worker/sourcepolicy. T3 har40 sider,7483125 PDF-byte og74990 beholdte tegn, innenfor henholdsvis50sider/10MiB/100000tegn. English/Brief Summary blir88590 request-byte og konservativt estimat774256. Dagens lokale inputestimatgrense er250000 etter formelen8*hele requestbytes+65536; den gir maksimalt23058 byte per komplett forespørsel. Preflight returnerer context-limit. Quiz/Flashcards-planene gir761888/759464 og samme avvisning. Brief reduserer ikke beholdt kildemengde.
+
+T1-live-pilot nb/Detailed Summary16371byte/estimat196504 og T1en/Brief12371byte/164504 passerer lokal forhåndskontroll; dette er ikke nye modell-/kvalitetsresultater. Modellen er konfigurert med1048576 kontekst/8192output; dagens separate250000grense er bindende i reproduksjonen. Estimatene er ikke målte/proven-tokenizer-tall, og resultatet beviser ikke at modellens faktiske kontekst er overskredet eller at en forhøyet lokalgrense ville vært forsvarlig.
+
+T3Summary ble også kjørt gjennom SessionStore.start_generation og den ordinære oppgaven med sperret adapter og reservasjonsstub: rejected/context-limit,0 reservasjonsforsøk,0 transportforsøk, source-ready bevart. Alle tre private autoritets-/kildeplaner bruker eksisterende metadata og kun numerisk registerlesing. Nåværende autoritetsmetadata passerer, registeret har kjent57838200nanodollar/ingen hold og headroom; disse tallene er nåsnapshot, ikke avstemming/tilskriving til historiske brukerkall. Registerets bytehash var uendret før/etter hver undersøkelse. Ingen Budget-eier ble åpnet, nøkkellaster kalt, .env åpnet eller ekte HTTPX-dispatch kjørt.
+
+Det er en bekreftet årsak i den lokale reproduksjonen og en sannsynlig forklaring på brukerobservasjonen. Den opprinnelige nettleserens forsøkskode/filhash/tidspunkt mangler i manuell rapport, så eksakt historisk årsak og eventuell leverandørkontakt er fortsatt ikke bevist. UI samler context-limit/cost-limit/setup-required/accounting i samme setning. Appkode, input-/kostgrenser og autoritet er uendret; ingen større-dokumentstøtte er implementert.
+
+Offentlig [T3-rapport](../../evaluation/epic-4/t3-offline-investigation-2026-12-15.md), oppfølging i manuell rapport, sprintkommentar/dato og done-undersøkelsesspec er oppdatert. Numerisk privat evidence/reproduserer i private/live-browser/t3-offline-investigation-2026-12-15.json/.py er0600/Git-ignorert; binder PDF-/kode-/skripthasher, baselinec71ff2bebc1bd2ee7314ef8d90f7a29a9fbf5c73, konfigurasjonsfingeravtrykk/revisjon og faktisk Python3.14.7/pypdf7.3.1. Skriptet genererer bindingene selv ved rerun. Tekst/komplette requestbodies er ikke lagret der eller gjengitt offentlig; egne midlertidige PDF-kopier er ryddet.
+
+378 eksisterende offline-regresjonstester for preflight, pilotestimat, genereringsstopp og live-oppsett består. Blindreview ga4 funn (sidetallsordlyd, reproduserbar metadataoppretting, konfigbinding og runtimebinding); alle rettet og uavhengig kontrollert uten gjenstående konkrete funn. Rapportlenker, git diff --check, private ignore-regler og uendrede implementasjonshasher er kontrollert. Ingen KI-/konto-/tokeniserings-API-kall, publisering av kildetekst, økte grenser eller push. Story4.8/4.9 og faglig aksept beholdes ufullført.
+
+### Åpne punkter
+T3/mer omfattende dokumenter støttes ikke av dagens inputestimatgrense; tydeligere feilårsak og separat inputkontroll-/større-dokumentstrategi gjenstår. Historisk nettleserforsøk er ikke bundet; full faglig/kildebasert evaluering og tidligere plattform-/prosjektgap består. Oppdatert eksisterende T3-punkt i issues.md fremfor å lukke det som løst.
