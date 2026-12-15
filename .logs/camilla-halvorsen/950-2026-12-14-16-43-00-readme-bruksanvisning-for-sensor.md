@@ -45,3 +45,14 @@ Versjonskrav, byggeskript, standard saved-oppstart og alle lokale README-lenker/
 
 ### Åpne punkter
 Ingen nye fra README-gjennomgangen. Eksisterende T3-avvisning, faglig/kildebasert kvalitetsevaluering og plattform-/evalueringsgap i issues.md består.
+
+
+### Oppfølging 15. desember 2026 — commit og push av README
+
+**Oppgave:** Commit og push oppdatert README til GitHub etter uttrykkelig brukerbestilling.
+
+**Plan:** Kontroller diff og avgrens README-commiten til README.md. Push vanlig main uten historikkomskriving, dokumenter faktisk resultat og push loggoppfølgingen separat.
+
+**Resultat:** git diff --check bestod. README ble committet som365a8c196109d0400e7787d68cad0caeb56217ff (`docs: presiser README for sensor`), med kildevisning i Quiz/Flashcards, kort live-/kvalitetsstatus under Prosjektstatus og bevart brukerendring av live-overskriften. `git push origin main` lyktes og oppdaterte GitHub fra60030eb til365a8c1, inkludert forrige gjennomgangslogg fb6277b. Ingen andre produktfiler er endret, ingen .env-/nøkkellesing eller API-kall. Denne loggoppdateringen committes og pushes som separat oppfølging.
+
+**Åpne punkter:** Ingen nye; tidligere dokumenterte produkt-/evalueringsgap består.
