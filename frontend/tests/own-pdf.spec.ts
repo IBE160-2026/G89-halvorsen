@@ -108,7 +108,7 @@ test('setup guidance has no automatic retry or substituted saved success', async
   await configure(request, 'setup')
   await choose(page, request)
   await page.getByRole('button', { name: 'Generate Summary', exact: true }).click()
-  await expect(page.getByRole('status').filter({ hasText: 'current setup or limits' })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'current setup' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Try again', exact: true })).toHaveCount(0)
   expect((await counts(request)).dispatches).toBe(0)
 })
@@ -499,7 +499,7 @@ test('Flashcards keeps pending preparation and terminal Summary setup guidance v
   await expect(page.getByRole('button', { name: 'Generate Flashcards', exact: true })).toBeDisabled()
   await expect(page.getByRole('status').filter({ hasText: 'still being prepared' })).toBeVisible()
   release()
-  await expect(page.getByRole('status').filter({ hasText: 'current setup or limits' })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'current setup' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Try again', exact: true })).toHaveCount(0)
   expect((await counts(request)).flashcards).toBe(0)
 })
@@ -584,3 +584,138 @@ for (const kind of ['protected', 'damaged', 'too-large']) {
     }
   })
 }
+
+const failureGuidance = [
+  ['context-limit', 'current input limits'],
+  ['cost-limit', 'current cost checks'],
+  ['accounting', 'cost tracking could not be verified'],
+  ['setup', 'current setup'],
+  ['setup-admitted', 'current setup'],
+] as const
+for (const [scenario, message] of failureGuidance) for (const kind of ['summary', 'quiz', 'flashcards'] as const) {
+  test(`${kind} ${scenario}: distinct guidance, no repeat, existing Summary preserved`, async ({ page, request }) => {
+    await page.clock.install()
+    if (kind === 'summary') {
+      await configure(request, scenario)
+      await choose(page, request)
+    } else {
+      await start(page, request)
+      await request.post('/__fixture/outcome', { data: { scenario, target: kind } })
+      await page.getByRole('button', { name: kind === 'quiz' ? 'Quiz' : 'Flashcards', exact: true }).click()
+    }
+    const before = await counts(request)
+    await page.getByRole('button', { name: `Generate ${kind === 'summary' ? 'Summary' : kind === 'quiz' ? 'Quiz' : 'Flashcards'}`, exact: true }).click()
+    const status = page.getByRole('status').filter({ hasText: message })
+    await expect(status).toBeVisible()
+    await expect(status).toContainText('study material is preserved')
+    if (scenario.startsWith('setup')) await expect(status).toContainText('unverified cost tracking')
+    await expect(page.getByRole('button', { name: 'Try again', exact: true })).toHaveCount(0)
+    if (scenario.startsWith('context-')) {
+      await expect(status).toContainText('Use New session to try a shorter PDF')
+      await expect(status).not.toContainText('service setup')
+    }
+    const after = await counts(request)
+    expect(after[kind]).toBe(before[kind] + 1)
+    expect(after.dispatches).toBe(before.dispatches)
+    expect(after.numeric).toEqual(before.numeric)
+    // Neither waiting nor moving to another study view retries a blocked action.
+    await page.clock.fastForward(10000)
+    if (kind !== 'summary') {
+      await page.getByRole('button', { name: 'Summary', exact: true }).click()
+      await expect(page.locator('#summary-title')).toBeVisible()
+      await inspect(page)
+      await page.getByRole('button', { name: kind === 'quiz' ? 'Quiz' : 'Flashcards', exact: true }).click()
+      await expect(page.getByRole('status').filter({ hasText: message })).toBeVisible()
+    }
+    const final = await counts(request)
+    expect(final[kind]).toBe(after[kind])
+    expect(final.dispatches).toBe(before.dispatches)
+  })
+}
+
+test('context rejection permits a confirmed new session and a fresh explicit generation', async ({ page, request }) => {
+  await configure(request, 'context-limit')
+  await choose(page, request)
+  await page.getByRole('button', { name: 'Generate Summary', exact: true }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'current input limits' })).toBeVisible()
+  expect((await counts(request)).dispatches).toBe(0)
+  await page.getByRole('button', { name: 'New session', exact: true }).first().click()
+  await page.getByRole('button', { name: 'Start new session', exact: true }).click()
+  await request.post('/__fixture/outcome', { data: { scenario: 'normal', target: 'summary' } })
+  await choose(page, request, 'en', 'brief', 'Owned useful fixture.pdf', false)
+  await page.getByRole('button', { name: 'Generate Summary', exact: true }).click()
+  await expect(page.locator('#summary-title')).toBeVisible()
+  const c = await counts(request)
+  expect([c.registrations, c.uploads, c.preparations, c.summary, c.dispatches]).toEqual([2, 2, 2, 2, 1])
+})
+
+test('blocked accounting stays explained across functions and a new session', async ({ page, request }) => {
+  await start(page, request)
+  await request.post('/__fixture/outcome', { data: { scenario: 'accounting', target: 'quiz' } })
+  await page.getByRole('button', { name: 'Quiz', exact: true }).click()
+  await page.getByRole('button', { name: 'Generate Quiz', exact: true }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'cost tracking could not be verified' })).toBeVisible()
+  const before = await counts(request)
+  await page.getByRole('button', { name: 'Flashcards', exact: true }).click()
+  const response = page.waitForResponse(reply => reply.url().endsWith('/api/study/flashcards') && reply.request().method() === 'POST')
+  await page.getByRole('button', { name: 'Generate Flashcards', exact: true }).click()
+  expect((await (await response).json()).code).toBe('setup-required')
+  await expect(page.getByRole('status').filter({ hasText: 'cost tracking could not be verified' })).toBeVisible()
+  const after = await counts(request)
+  expect(after.flashcards).toBe(before.flashcards + 1)
+  expect(after.dispatches).toBe(before.dispatches)
+  expect(after.numeric).toEqual(before.numeric)
+  await page.getByRole('button', { name: 'New session', exact: true }).first().click()
+  await page.getByRole('button', { name: 'Start new session', exact: true }).click()
+  await choose(page, request, 'en', 'brief', 'Owned useful fixture.pdf', false)
+  await page.getByRole('button', { name: 'Generate Summary', exact: true }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'current setup or unverified cost tracking' })).toBeVisible()
+  const final = await counts(request)
+  expect(final.dispatches).toBe(before.dispatches)
+  expect(final.numeric).toEqual(before.numeric)
+})
+
+test('confirmed Quiz answer survives a context-limited Flashcards request', async ({ page, request }) => {
+  await start(page, request)
+  await page.getByRole('button', { name: 'Quiz', exact: true }).click()
+  await page.getByRole('button', { name: 'Generate Quiz', exact: true }).click()
+  await expect(page.locator('#quiz-question')).toBeVisible()
+  await page.getByRole('radio').first().check()
+  await page.getByRole('button', { name: 'Confirm answer', exact: true }).click()
+  await expect(page.locator('.quiz-feedback')).toContainText('Correct')
+  await request.post('/__fixture/outcome', { data: { scenario: 'context-limit', target: 'flashcards' } })
+  await page.getByRole('button', { name: 'Flashcards', exact: true }).click()
+  await page.getByRole('button', { name: 'Generate Flashcards', exact: true }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'current input limits' })).toBeVisible()
+  await page.getByRole('button', { name: 'Quiz', exact: true }).click()
+  await expect(page.getByRole('radio').first()).toBeChecked()
+  await expect(page.locator('.quiz-feedback')).toContainText('Correct')
+  await expect(page.getByRole('button', { name: 'Confirm answer', exact: true })).toHaveCount(0)
+  await inspect(page)
+  const c = await counts(request)
+  expect([c.quiz, c.flashcards, c.dispatches]).toEqual([1, 1, 2])
+})
+
+test('Flashcard position and content survive a context-limited Quiz request', async ({ page, request }) => {
+  await start(page, request)
+  await request.post('/__fixture/outcome', { data: { scenario: 'two-cards', target: 'flashcards' } })
+  await page.getByRole('button', { name: 'Flashcards', exact: true }).click()
+  await page.getByRole('button', { name: 'Generate Flashcards', exact: true }).click()
+  await page.getByRole('button', { name: 'Next card', exact: true }).click()
+  await page.getByRole('button', { name: 'Reveal answer', exact: true }).click()
+  await expect(page.locator('#card-answer')).toHaveText('Owned second answer.')
+  await request.post('/__fixture/outcome', { data: { scenario: 'context-limit', target: 'quiz' } })
+  await page.getByRole('button', { name: 'Quiz', exact: true }).click()
+  await page.getByRole('button', { name: 'Generate Quiz', exact: true }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'current input limits' })).toBeVisible()
+  await page.getByRole('button', { name: 'Flashcards', exact: true }).click()
+  // Approved navigation conceals the answer but keeps the current card position.
+  await expect(page.locator('#card-prompt')).toHaveText('Owned second card?')
+  await expect(page.getByText('Card 2 of 2 · Front', { exact: true })).toBeVisible()
+  await expect(page.locator('#card-answer')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Reveal answer', exact: true }).click()
+  await expect(page.locator('#card-answer')).toHaveText('Owned second answer.')
+  await inspect(page)
+  const c = await counts(request)
+  expect([c.quiz, c.flashcards, c.dispatches]).toEqual([1, 1, 2])
+})

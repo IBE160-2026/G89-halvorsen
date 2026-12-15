@@ -28,11 +28,12 @@ def owned_pdf(password=None):
 
 
 def create_fixture_app(root: Path, port=8017):
+    from dataclasses import replace
     import httpx2 as httpx
     from fastapi import Request
     from fastapi.responses import Response
     from backend.app import preflight as p
-    from backend.app.budget import Budget
+    from backend.app.budget import Budget, BudgetError
     from backend.app.contracts import SessionFailure
     from backend.app.generation import HTTPXAdapter, Service
     from backend.app.main import create_app
@@ -51,9 +52,19 @@ def create_fixture_app(root: Path, port=8017):
         count = p.CountProof(p.digest(plan.body), config.fingerprint, plan.schema_sha256,
             'owned-synthetic-protocol-v1', 1000, 0, 'included', 2000, 8192, 10192)
         facts = tuple((name, 'confirmed', count.method_revision if name == 'count-method' else 'owned-fixture-v1') for name in sorted(p.FACTS))
-        return p.Evidence(config.fingerprint, 'owned-evidence-v1', True, facts, count, plan.deadline,
+        evidence = p.Evidence(config.fingerprint, 'owned-evidence-v1', True, facts, count, plan.deadline,
             input_rate=300_000_000, output_rate=2_500_000_000, reasoning_rate=2_500_000_000,
             other_charge_bound=0, provider_lifetime_limit=p.PROJECT_ALLOWANCE, provider_known_and_held=0, local_known_and_held=0)
+        scenario = settings['scenario'] if settings['target'] in (None, plan.function) else 'normal'
+        if scenario == 'context-limit':
+            return replace(evidence, count=replace(count, input_tokens=count.input_limit + 1))
+        if scenario == 'cost-limit':
+            return replace(evidence, output_rate=2_500_000_001)
+        if scenario == 'accounting':
+            raise BudgetError('Owned fixture cost tracking failure')
+        if scenario == 'setup-admitted':
+            return replace(evidence, facts=())
+        return evidence
 
     async def transport(request):
         counts['dispatches'] += 1
@@ -73,7 +84,9 @@ def create_fixture_app(root: Path, port=8017):
         else:
             candidate = {'version': 1, 'language': language, 'cards': [{'front': 'Owned card?', 'answer': 'Owned answer.', 'references': refs}]}
         scenario = settings['scenario'] if settings['target'] in (None, kind) else 'normal'
-        if scenario == 'invalid-once':
+        if scenario == 'two-cards' and kind == 'flashcards':
+            candidate['cards'].append({'front': 'Owned second card?', 'answer': 'Owned second answer.', 'references': refs})
+        elif scenario == 'invalid-once':
             settings['scenario'] = 'normal'
             candidate = {'invalid': True}
         elif scenario in ('zero', 'malformed-sources'):
@@ -103,7 +116,8 @@ def create_fixture_app(root: Path, port=8017):
             if settings['scenario'] == 'busy-once':
                 settings['scenario'] = 'normal'
                 return SessionFailure(code='busy')
-            if settings['scenario'] == 'setup': return SessionFailure(code='setup-required')
+            if settings['scenario'] == 'setup' and settings['target'] in (None, function):
+                return SessionFailure(code='setup-required')
             return await super().start_generation(handle, function, intent)
         async def heartbeat(self, *args, **kwargs):
             counts['heartbeats'] += 1
@@ -129,6 +143,10 @@ def create_fixture_app(root: Path, port=8017):
         body = await request.json()
         for handle in list(store._workspaces): await store.end(handle)
         await asyncio.gather(*(task for w in store._workspaces.values() for task in w.tasks.values()), return_exceptions=True)
+        # Reset only this synthetic fixture's injected, pre-reservation failure
+        # between tests. Production accounting recovery is never involved.
+        if not budget.snapshot['held']:
+            service.accounting_blocked = False
         for name in counts: counts[name] = 0
         settings.update(scenario=body.get('scenario', 'normal'), delay=body.get('delay', 0), target=None)
         return {'status': 'configured'}

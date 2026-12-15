@@ -47,11 +47,19 @@ Dette gir høyst 23 058 byte for hele forespørselen etter denne kontrollen; 23 
 
 T3 ble også kjørt gjennom `SessionStore.start_generation` og den ordinære genereringsoppgaven, med en eksplisitt sperret transport og en budsjettstub som ville stoppet ved ethvert reservasjonsforsøk. Resultatet var `rejected/context-limit`, **0 reservasjonsforsøk og 0 transportforsøk**. Forberedt kilde ble bevart som `source-ready`. Dette bekrefter den lokale stopp-rekkefølgen uten en ekte transport eller kostnadsreservasjon.
 
-[Frontendens feilvisning](../../frontend/src/study/useStudySession.ts) samler `context-limit`, `cost-limit`, `setup-required` og `accounting` i samme melding. Meldingen alene skiller derfor ikke inputgrensen fra oppsett eller kostnadsforhold. Eksisterende private autoritetsmetadata passerte kontrollen under denne undersøkelsen, og registeret hadde ingen uavklarte hold og rom for en reservasjon innen testtaket. Dette er dagens kontrollpunkt, ikke bevis for tilstanden under det historiske nettleserforsøket.
+På undersøkelsens kodegrunnlag samlet [frontendens feilvisning](../../frontend/src/study/useStudySession.ts) `context-limit`, `cost-limit`, `setup-required` og `accounting` i samme melding. Den opprinnelige meldingen alene skilte derfor ikke inputgrensen fra oppsett eller kostnadsforhold. Eksisterende private autoritetsmetadata passerte kontrollen under denne undersøkelsen, og registeret hadde ingen uavklarte hold og rom for en reservasjon innen testtaket. Dette er dagens kontrollpunkt, ikke bevis for tilstanden under det historiske nettleserforsøket.
 
 Registerets innhold var uendret før og etter undersøkelsen. Ingen `.env` eller ekte nøkkel ble åpnet, ingen nøkkellaster eller live-adapter ble startet, og nettverk var eksplisitt sperret i diagnostikken. Det ble ikke gjort KI-/konto-/tokeniseringskall. Lokale kostnadsgrenser, autoritet og appkode er uendret.
 
 Privat, Git-ignorert tallgrunnlag og reproduksjonsskript er lagret under `private/live-browser/t3-offline-investigation-2026-12-15.{json,py}` med filmodus 0600. Skriptet registrerer selv lokale PDF-hasher, kodeidentiteter, baseline-commit, egen skripthash, konfigurasjonens fingeravtrykk/revisjon og Python-/pypdf-versjoner i tallgrunnlaget ved hver kjøring. Dokumenttekst og komplette forespørsler er ikke lagret der; midlertidige PDF-kopier ble ryddet av den ordinære lokale flyten.
+
+## Oppfølging: tydeligere veiledning og større PDF-er
+
+Feilvisningen er nå endret slik at eksisterende `context-limit`, `cost-limit`, `accounting` og `setup-required` gir ulike meldinger. Ved input-/kontekstavvisning vises «The study request could not be accepted within the current input limits. Use New session to try a shorter PDF. Available study material is preserved.» Dette beskriver den lokale kontrollen uten å fastslå et målt tokenantall eller en avvisning hos leverandøren. Automatisk nytt forsøk er fortsatt sperret, og tidligere studiemateriale beholdes. Dagens API bruker også `setup-required` for en vedvarende regnskapssperre; oppsettmeldingen nevner derfor uverifisert kostnadssporing i tillegg til tjenestekonfigurasjon. Ingen API-koder er lagt til.
+
+For større dokumenter er en mulig separat løsning å beholde hele kilden og ett kall per funksjon, men vurdere en egen inputpolicy for nettlesermodusen. Dagens modellkontekst minus 8 192 output gir et mulig tak på 1 040 384 for samme konservative inputestimat. T3 Summary gir totalt 782 448 når output er med, så den lokale beregningen ville passe under dette taket. Den eksisterende kostnadsberegningen bruker allerede hele modellkonteksten som grunnlag; under de samme pris- og regnskapsforutsetningene er beregnet maksimum USD 0,3350528 fortsatt innen USD 0,35 per forespørsel.
+
+Dette er et forslag, ikke en innført eller leverandørverifisert utvidelse. Det krever en egen versjonert inputpolicy med ny bevisbinding, grense-/stopp-/tidskontroll og lokal verifikasjon, samtidig som den historiske pilotpolicyen og kostnadsregistrene bevares. Ny live-verifikasjon må avtales separat. Å kutte kilden skjult eller automatisk dele opp i flere betalte kall er ikke del av forslaget. T3 avvises fortsatt av dagens 250 000-grense.
 
 ## Verifikasjon og videre arbeid
 
@@ -63,4 +71,31 @@ Eksisterende offline-tester for forhåndskontroll, pilotestimat, genereringsstop
 
 Resultat: **378 bestått**. Disse er regresjonstester med egne testdata og simulerte forhold; de erstatter ikke målingene av de lokale PDF-ene over eller en faglig kvalitetskontroll.
 
-Videre arbeid er en tydeligere feilmelding og en separat vurdering av hvordan større dokumenter kan støttes med forsvarlig inputkontroll. Ingen grense er hevet, kilde er kuttet eller automatisk nytt forsøk lagt til. Full faglig/kildebasert evaluering og øvrige Story 4.8/4.9-krav gjenstår.
+Den tydeligere veiledningen er implementert. Videre arbeid er den separate vurderingen av støtte for større dokumenter med forsvarlig inputkontroll. Ingen grense er hevet, kilde er kuttet eller automatisk nytt forsøk lagt til. Full faglig/kildebasert evaluering og øvrige Story 4.8/4.9-krav gjenstår.
+
+
+## Verifikasjon av ny feilveiledning — 15. desember 2026
+
+Bygging og lint med `npm --prefix frontend run build` og `npm --prefix frontend run lint` bestod. Nettleserkontrollen brukte Chromium mot `backend.tests.own_pdf_server` på 127.0.0.1:8029, med en egen midlertidig root og sperret utgående trafikk. Dette er egne PDF-fixtures og simulerte forhåndskontroller/svar, ikke en ny live-test med T3 eller en kvalitetsaksept.
+
+Fra `frontend/` ble følgende kjørt mot denne testserveren:
+
+```sh
+PLAYWRIGHT_EXTERNAL_SERVER=1 PLAYWRIGHT_OWN_PDF_FIXTURE=1 PLAYWRIGHT_BASE_URL=http://127.0.0.1:8029 npx --no-install playwright test --max-failures=1 --grep 'distinct guidance|context rejection permits|setup guidance|terminal Summary setup|blocked accounting stays|confirmed Quiz answer survives|Flashcard position and content survive'
+```
+
+**21 nettlesertilfeller bestod** (25,4 sekunder): 19 nye tilfeller og to berørte tidligere tester. Dekningen omfatter lovlig umiddelbar `setup-required`, alle fire avvisningskategorier etter innvilget forsøk, ti sekunder uten automatisk gjentakelse for hver funksjon, kilder/Summary som beholdes, et bekreftet Quiz-svar, kortposisjon på kort 2 av 2 og manuelt bekreftet ny økt. Ved normal navigasjon skjules Flashcards-svaret igjen; testen kontrollerer at riktig kort og innhold fortsatt finnes, uten ny generering. Ved regnskapssperre bevares kostnadsveiledningen også etter et annet funksjonsforsøk og en ny økt.
+
+Den endelige backend-kjøringen fra prosjektmappen var:
+
+```text
+.venv/bin/python -m pytest -q backend/tests/test_preflight.py backend/tests/test_generation.py backend/tests/test_generation_sessions.py backend/tests/test_live.py backend/tests/test_delivery_records.py backend/tests/test_container_context.py -k 'not test_container_outbound_guard_isolated_before_app_import' --tb=short
+```
+
+**308 bestått, 57 subtester bestått, ett tilfelle utelatt** (2,08 sekunder). Det utelatte tilfellet krever loopback-sockets som sandkassen blokkerer; ingen full backend-/Docker-verifikasjon påstås. Kilde-/manifest-/buildidentiteter og `git diff --check` passerer. Den tidligere dokumenterte HTML-ankerfeilen i full leveransesjekk er ikke rettet av denne endringen.
+
+Kontrollerte filidentiteter for den nye veiledningen:
+
+- `frontend/src/study/useStudySession.ts`: SHA-256 `55671230cb06effd61cb09d2d952a64b66e79a068df123dac910ff0b9903b207`.
+- `frontend/dist/assets/index-DORmeTAV.js`: SHA-256 `cefd472fde882d4b60778634162ae18055582ded8be7068eac84dc10de2674ce`.
+- `frontend/dist/index.html`: SHA-256 `ae52447c8b31c7404d49c3e9ed248ea26a4854564068254c02fa59483f17e8f9`.

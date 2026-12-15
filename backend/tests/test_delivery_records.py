@@ -101,7 +101,8 @@ class DeliveryRecordsTests(unittest.TestCase):
             shutil.copyfile(checker.public_path(ROOT, name), destination)
 
     def test_changed_build_source_and_symlink_index_rejected_before_staging(self):
-        for name in ['Dockerfile', 'frontend/dist/index.html', 'frontend/dist/assets/index-Cw0dBJeI.js']:
+        built_script = next(name for name in checker.BUILT_FILES if name.endswith('.js'))
+        for name in ['Dockerfile', 'frontend/dist/index.html', built_script]:
             with tempfile.TemporaryDirectory() as directory:
                 root = Path(directory).resolve()
                 self.fixture_inputs(root)

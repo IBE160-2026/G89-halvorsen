@@ -54,7 +54,7 @@
     "frontend/src/index.css": "1815cf03afcc1bf6b3e9fe08ce519e6addd233c0732d22e83ecc4a19acb06529",
     "frontend/src/main.tsx": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2",
     "frontend/src/study/demoDocument.ts": "afe3bb5872d702c340fdef39e5cb21eca7c74df0186f8e00bd93731223bb3633",
-    "frontend/src/study/useStudySession.ts": "9ce8c141dd5c0c6bb33181680e0ca3274cffc38d50e4b0b6db9f8d0baee0c29e",
+    "frontend/src/study/useStudySession.ts": "55671230cb06effd61cb09d2d952a64b66e79a068df123dac910ff0b9903b207",
     "frontend/tsconfig.app.json": "8e5d12ba330e7d86409edec74b95451e0db22ee09b9426c94b5bf817571eddb0",
     "frontend/tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
     "frontend/tsconfig.node.json": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8",
