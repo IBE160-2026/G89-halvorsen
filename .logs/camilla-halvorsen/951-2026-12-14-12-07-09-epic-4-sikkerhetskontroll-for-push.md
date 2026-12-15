@@ -73,3 +73,22 @@ Disse 38 tidligere upushede committene beholdes uendret. I tillegg kommer én lo
 ### Godkjent push — 2026-12-14 kl. 16:22
 
 Brukeren ba uttrykkelig om push til GitHub etter gjennomgangen. Ren arbeidskopi, main, korrekt origin og fravær av sporet .env/private test-PDF-er ble kontrollert. `git push origin main` lyktes: GitHub main ble oppdatert fra `8e579c9db972411ea68cfad1e79384db493d1817` til `f918456e40ce926767d2635752016482d85d30f7` med de 39 gjennomgåtte lokale committene. De to avbrutte oppryddingscommittene inngår ikke i main-historikken. Denne loggoppdateringen committes og pushes som oppfølging. Ingen .env-/nøkkellesing, API-kall, nye sikkerhetskopier eller endret kravstatus. Ingen nye åpne punkter.
+
+
+## 2026-12-15 kl. 10:05 — Camilla Halvorsen
+
+### Oppgave
+Kontroller at API-nøkler ikke følger med, og push lokale commits til GitHub etter uttrykkelig brukerbestilling.
+
+### Plan
+Hent siste origin-referanse. Kontroller filbaner, alle sporede filer i HEAD, mellomversjoner i de upushede commitene og commitmetadata uten å åpne .env eller vise potensielle nøkkelverdier. Push main normalt etter kontroll, og før resultatet i eksisterende sikkerhetslogg etter sesjonslogg-regelen.
+
+### Resultat
+Git fetch bekreftet at main var17 commits foran origin/main, uten divergens. Kontrollen omfattet1001 sporede filbaner,1026 unike blobversjoner og17 utgående commits. Mønstre for OpenRouter/OpenAI-/Google-/GitHub-/AWS-nøkler, private nøkler og nøkkel-/credential-tilordninger ga ingen uavklarte treff;4 eksplisitte test-/plassholdertreff ble unntatt. Ingen nøkkelverdi eller .env-innhold ble lest fra arbeidskopien eller vist/logget. Kontrollen er mønsterbasert og gir ingen absolutt garanti mot enhver type hemmelighet.
+
+.env, privat live-autoritet og eksisterende kostnadsregister er Git-ignorert. Ingen .env med hemmeligheter, private live-/evalueringsmapper eller originale T1-/T2-/T3-/T1-live-pilot-PDF-er finnes blant de kontrollerte Git-objektenes filbaner. Tidligere godkjente faktiske kostnadstall i dokumentasjon er bevart.
+
+`git push origin main` lyktes: GitHub main ble oppdatert fra998bc3f tilcc6f35fb023a1c7749acf241c82d533ceb734082 med de17 gjennomgåtte commitene. Lokal HEAD og origin/main stemte etter push, og arbeidskopien var ren. Denne sikkerhetsloggen committes og pushes som separat oppfølging. Ingen KI-/OpenRouter-kall, appkodeendringer, historikkomskriving eller force-push er utført.
+
+### Åpne punkter
+Ingen nye fra sikkerhetskontroll/push. Eksisterende T3-årsak og øvrige produkt-/kvalitets-/evalueringspunkter i issues.md består; publisering er ikke faglig sluttaksept.
