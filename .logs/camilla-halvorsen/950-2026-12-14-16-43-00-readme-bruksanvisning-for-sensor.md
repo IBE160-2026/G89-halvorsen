@@ -26,3 +26,22 @@ Forenkle README til en norsk, trinnvis bruksanvisning for en sensor uten forkunn
 
 ### Åpne punkter
 Ingen nye produktpunkter. Tidligere uverifiserte live-, plattform- og kvalitetspunkter i issues.md består.
+
+
+## 2026-12-15 kl. 10:12 — Camilla Halvorsen
+
+### Oppgave
+Se over README for om sensor kan starte appen og teste hovedfunksjonene. Presiser kort under prosjektstatus at Summary, Quiz og Flashcards har fungert med ekte KI i nettleseren, mens full kvalitetsevaluering gjenstår.
+
+### Plan
+Sammenlign installasjonskommandoer og versjoner med pyproject.toml, frontend/package.json og main.py. Kontroller knappnavn/kildevisning mot komponentene og live-påstanden mot eierens manuelle testrapport. Bevar brukerens eksisterende README-endring og gjør små presiseringer.
+
+### Resultat
+README dekker nødvendige verktøy, prosjektmappe, installasjon/bygging, standardserver/URL, stopp/portfeil og lagret Home→Summary→Quiz→Flashcards, samt språk/detaljnivå, kildevisning, økt og restart. Ingen vesentlig mangel for sensorens anbefalte nøkkelfrie demotest ble funnet ved sammenligning med koden. Live-modus krever fortsatt eget privat oppsett, som README opplyser om; en fersk nedlasting er ikke ferdig live-konfigurert.
+
+La inn en kort presisering direkte under Prosjektstatus om eierens vellykkede ekte KI-generering av alle tre funksjoner og gjenstående full kvalitetsevaluering/manuell kildekontroll, med rapportlenke. La også til at View source kan prøves i Quiz etter Confirm answer og i Flashcards etter Reveal answer; dette er kontrollert i komponentene. Brukerens eksisterende overskrift «Live-modus for egne PDF-er» er bevart.
+
+Versjonskrav, byggeskript, standard saved-oppstart og alle lokale README-lenker/bilde er kontrollert mot faktiske prosjektfiler; git diff --check består. Første hjelpekommando brukte maskinens eldre python3 uten tomllib; samme dokumentkontroll bestod med prosjektets .venv/bin/python. Ingen ny installasjon, app-/nettleser-/KI-test, nøkkellesing, API-kall eller push. Ingen appkode er endret, og ingen nye kvalitets- eller plattformresultater er påstått.
+
+### Åpne punkter
+Ingen nye fra README-gjennomgangen. Eksisterende T3-avvisning, faglig/kildebasert kvalitetsevaluering og plattform-/evalueringsgap i issues.md består.
