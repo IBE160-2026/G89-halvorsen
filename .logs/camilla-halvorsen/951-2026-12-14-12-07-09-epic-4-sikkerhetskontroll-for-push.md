@@ -92,3 +92,18 @@ Git fetch bekreftet at main var17 commits foran origin/main, uten divergens. Kon
 
 ### Åpne punkter
 Ingen nye fra sikkerhetskontroll/push. Eksisterende T3-årsak og øvrige produkt-/kvalitets-/evalueringspunkter i issues.md består; publisering er ikke faglig sluttaksept.
+
+
+### Ny kontroll av lokale commits før eventuell push — 15. desember 2026 kl. 12:09
+
+**Oppgave:** Kontroller lokale commits for API-nøkler før push. Denne bestillingen er en kontroll, ikke en ny push-instruksjon.
+
+**Plan:** Hent origin, kontroller alle sporede HEAD-filer og hver mellomversjon/filbane i de lokale commitene, samt commitmetadata. Les kun Git-objekter og ignore-regler; ikke åpne .env eller private filer. Vis bare antall og eventuelle maskerte treffmetadata. Før kontrollen her og kontroller den nye loggcommiten som tillegg.
+
+**Resultat:** Git fetch bekreftet main4commits foran origin/main uten divergens, fra baselinec71ff2bebc1bd2ee7314ef8d90f7a29a9fbf5c73 til0302f7777ce0e480ccce7d77a4774cdb281f143c. De kontrollerte lokale commitene er0520ffa (T3-logg),0449d81 (T3-undersøkelse),e59bffb (feilveiledningslogg) og0302f77 (feilveiledning/tester/byggidentiteter).
+
+Kontrollen omfattet1004sporede filbaner og1001unike blobversjoner, inkludert historiske mellomversjoner og alle4commitmetadata. Filbaner ble kontrollert for hver commit, også om samme blob kunne forekomme under flere navn. Ingen sporet .env med hemmeligheter, private mapper, originale test-PDF-er eller vanlige private nøkkelfiler ble funnet. Mønstre for OpenRouter/OpenAI/Google/GitHub/AWS-nøkler, private nøkkelblokker, credential-tilordninger og Bearer-litteraler ga0uavklarte treff;4eksplisitte syntetiske test-/plassholdertreff ble unntatt. Ingen mulige nøkkelverdier er skrevet ut eller logget. Gitleaks er ikke installert; kontrollen brukte et lokalt mønsterbasert Git-objektskript og er ingen absolutt garanti mot enhver type hemmelighet.
+
+Ignore-kontroll bekrefter .env, private/live-browser/authority.json, privat T3-diagnostikk, test-data/pdfs/T3.pdf og frontend/dist/index.html som ignorert. Private arbeidsfiler ble ikke åpnet, faktisk nøkkel ble ikke lest og ingen KI-/kontokall utført. Arbeidskopien var ren. Ingen nøkler ble funnet som krevde fjerning; ingen appkode, konfigurasjon eller historikk er omskrevet. Denne loggoppdateringen committes lokalt og inngår i en siste tilleggskontroll. Ingen push er utført.
+
+**Åpne punkter:** Ingen nye sikkerhetsfunn. Eksisterende produkt-/evalueringspunkter består uendret.
