@@ -1320,3 +1320,24 @@ Offentlig [T3-rapport](../../evaluation/epic-4/t3-offline-investigation-2026-12-
 
 ### Åpne punkter
 T3/mer omfattende dokumenter støttes ikke av dagens inputestimatgrense; tydeligere feilårsak og separat inputkontroll-/større-dokumentstrategi gjenstår. Historisk nettleserforsøk er ikke bundet; full faglig/kildebasert evaluering og tidligere plattform-/prosjektgap består. Oppdatert eksisterende T3-punkt i issues.md fremfor å lukke det som løst.
+
+
+#### Tydeligere feilveiledning etter T3-undersøkelsen — 15. desember 2026
+
+**Oppgave:** Fortsett med neste steg etter lokalt reprodusert T3-avvisning. Gjennomfør den tydeligere feilveiledningen og dokumenter et konkret separat spor for større PDF-er, uten nye KI-kall eller økte grenser.
+
+**Plan:** BMAD oneshot [spesifikasjon](../../_bmad-output/implementation-artifacts/spec-4-8-clarify-own-pdf-limit-errors.md). Skill eksisterende context-limit/cost-limit/accounting/setup-required i grensesnittet. Bevar ingen automatisk retry, kilde/materiale og per-funksjonsfremdrift. Test lovlige umiddelbare og innvilgede avvisninger med sperret egen fixtureserver; oppdater byggidentiteter, rapport og status. Hold inputpolicy-/pengetak/ekte autoritet urørt.
+
+**Resultat:** Controlleren viser nå separat input-/kontekstveiledning med New session/kortere PDF, pris-/kostnadsveiledning, regnskapsveiledning og oppsettveiledning. Oppsett inkluderer uverifisert kostnadssporing, fordi dagens SessionFailure også brukes ved serverens vedvarende regnskapssperre. Ingen produksjonsbackend-/kontraktsendring er beholdt; de eksisterende seks umiddelbare SessionFailure-kodene er uendret. Ingen påstand om skadet PDF, målt tokenantall, leverandøravvisning eller garanti for at en annen PDF passer. Tilgjengelig materiale beholdes, og fire blokkerende kategorier har fortsatt ingen automatisk ny generering.
+
+Testserveren fikk egne før-transport-scenarioer for kontekst/pris/regnskap/oppsett, samt to-korts-fixture. Ingen ekte nøkkel, prosjektledger eller privat PDF brukes. Mellom testene ryddes bare syntetisk sperreflagget når testledgeren ikke har hold; dette er ikke en produksjonsgjenoppretting. Bygget controller/JS og64-input-manifestet er oppdatert; identitets-/mutasjonstest velger nå dagens godkjente JS-fil fremfor et foreldet hardkodet navn.
+
+Endelig21Chromium-tilfeller (19nye+2berørte) består på127.0.0.1:8029 på25.4s. Omfatter alle lovlige avvisningsløp,10sekunder uten automatiske gjentakelser for alle funksjoner, kilde/Summary, bekreftet Quiz-svar, kort2av2 og kostnadssperre over andre funksjoner/ny økt. Normal navigasjon viser samme kortposisjon på forsiden igjen, som vedtatt i Story3.2; den skjuler med vilje et tidligere avslørt svar. Testen viser samme svar manuelt igjen uten ny generering. Bekreftet New session gir ny opplasting/bekreftelse og eksplisitt generering når tjenesten tillater det.
+
+308målrettede backendtester+57subtester består,1socket-avhengig tilfelle er utelatt i sandkassen. Frontend build/lint, kilde-/manifest-/buildhash, lokale rapportlenker og diffkontroll består. Første testutkast ble korrigert for deaktivert Summary-fane uten akseptert Summary og avtalt front-on-return; et midlertidig forsøk på ulovlige umiddelbare koder ble forkastet da eksisterende enum ble kontrollert. Ingen slik API-/backendendring er beholdt. Full backend/Docker/plattform-/kvalitetsaksept påstås ikke. Kjent HTML-ankerfeil i full leveransesjekk består.
+
+Blindreview ga7funn: prisveiledning, vedvarende regnskapssperre, lovlige immediate/admitted-løp, ventetid/no-retry, praksisbevaring, varig testbevis og utdatert fremtidsordlyd. Alle er håndtert/revurdert med konkret kontrakt-/UX-begrunnelse og sluttkontroll; reviewer bekreftet ingen gjenstående konkrete funn. Appens backend, preflightgrenser, ekte kostnadsregistre, provider-autoritet og nøkler er ikke endret. Egen fixtureserver er stoppet; brukerens server er bevart. Ingen ekte API-kall, faktisk nøkkellesing eller push.
+
+T3-rapporten har nå forslag for en separat inputpolicy: bevar hele kilden/ett kall per funksjon, vurder modellkontekst minus8192=1040384 som estimattak. T3estimat+output782448 ville passe, og dagens fullmodell-kostberegning335052800nanodollar forblir under350000000-reservasjonen under samme forutsetninger. Dette er ikke innført eller leverandørverifisert; det trenger egen policy-/bevisbinding og videre lokal kontroll. Dagens250000tak står, så T3 er fortsatt ikke genererbar med dagens grense. Nye live-forsøk krever separat avtale.
+
+**Åpne punkter:** Tydeligere feilveiledning er fullført. Den separate større-PDF-inputpolicyen, endelig historisk forsøksbinding for T3 og full kvalitets-/kilde-/evalueringsaksept består; eksisterende T3-punkt i issues.md er oppdatert, ikke lukket som produktstøtte ferdig.
