@@ -15,13 +15,17 @@ ikke nye agentkjørte tester eller en ny kontroll av lagrede svar.
 T1-live-pilot.pdf og T1.pdf føres som separate filtilfeller. Rapporten inneholder
 ikke filhasher, eksakte forsøkstidspunkter, råsvar, transportlogger eller kostnader.
 Ingen slik binding eller måling er utledet fra filnavnene eller fra at innhold ble vist.
-For T3 er verken underliggende avvisningsårsak eller eventuell leverandørkontakt
+For det rapporterte T3-nettleserforsøket er verken underliggende avvisningsårsak eller eventuell leverandørkontakt
 fastslått. Den generelle meldingen dokumenterer ikke alene hvilken grense eller
 oppsettskontroll som slo inn.
 
 Innstillingene og antallene for T1-live-pilot.pdf er presisert av eieren etter den
 første registreringen. De åtte Flashcards-kortene er et rapportert antall viste kort;
 rapporten fastslår ikke om flere kort ble foreslått eller utelatt i dette forsøket.
+
+## Oppfølging 15. desember: lokal undersøkelse av T3
+
+En [frakoblet undersøkelse](t3-offline-investigation-2026-12-15.md) gjenskaper `context-limit` for prosjektets T3.pdf med English og Brief: PDF-behandlingen passerer, men det konservative inputestimatet overskrider den lokale grensen. Den lokale genereringsflyten stopper før reservasjon og transport. Dette er en sannsynlig forklaring på meldingen over; det historiske nettleserforsøket er fortsatt ikke bundet til en lagret forsøkskode eller filhash. Ingen nye KI-kall er gjort, og større dokumenter er ikke gjort kjørbare av denne undersøkelsen.
 
 ## Lokalt live-oppsett og testgrenser
 
@@ -51,7 +55,7 @@ ikke automatisk disse nye nettlesergenereringene.
 
 Videre oppfølging:
 
-- Undersøk T3-avvisningen med eksisterende logger og forespørsels-/grensemetadata før en eventuell ny generering. Årsaken står som ubekreftet.
+- T3 er nå lokalt avvist av inputestimatgrensen, som beskrevet i oppfølgingen over. Bevar skillet mellom denne reproduksjonen og den ubekreftede historiske forsøkskoden; vurder støtte for større dokumenter separat før ny generering.
 - Kontroller kvalitet og kildehenvisninger mot originalene for de nye resultatene, og dokumenter faktisk omfang.
 - Knytt eventuelle senere kostnads-/transportmålinger til riktige forsøk; denne rapporten fastsetter ingen nye beløp eller samlet kallantall.
 
