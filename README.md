@@ -99,13 +99,15 @@ La terminalen stå åpen, og åpne **[http://127.0.0.1:8000](http://127.0.0.1:80
 3. **Quiz:** Velg **Go to Quiz** eller **Quiz**, og klikk **Load saved Quiz**. Velg et svar og klikk **Confirm answer** for tilbakemelding. Fortsett med **Next question**, og avslutt med **See results**. **Review all answers** viser svarene; **Restart same Quiz** starter samme sett på nytt.
 4. **Flashcards:** Velg **Flashcards**, og klikk **Load saved Flashcards**. Tenk gjennom svaret før **Reveal answer**, og bla med **Next card** / **Previous card**. Avslutt med **Finish cards**, eller øv igjen med **Restart the same cards**.
 
+Prøv også **View source** i **Quiz** etter **Confirm answer**, og i **Flashcards** etter **Reveal answer**.
+
 Du kan bytte mellom funksjonene uten å miste fremdriften. **Home → Continue studying** tar deg tilbake til sist besøkte studievisning. For et annet språk eller detaljnivå, bruk **New session → Start new session**; **Cancel** beholder økten. Oppdatering eller lukking av fanen mister økten og fremdriften.
 
 ![Home i den lagrede demoen](docs/images/demo-home.png)
 
 *Home med demo-PDF, Norwegian Bokmål og Brief valgt. Bildet er tatt fra den faktiske lagrede demoen i et bredere nettleservindu, uten beskjæring eller forvrengning.*
 
-## Valgfri live-modus for egne PDF-er
+## Live-modus for egne PDF-er
 
 Live-modus lar deg generere Summary, Quiz og Flashcards fra egne PDF-er via OpenRouter. Den krever egen, klargjort OpenRouter-konfigurasjon; dette private oppsettet følger ikke med prosjektet. Start fra prosjektmappen:
 
@@ -118,6 +120,8 @@ uv run --locked python -m backend.app.main --live
 **Den lagrede demoen er fortsatt standard og anbefales for sensor.** Start uten `--live` for å bruke den uten API-nøkkel.
 
 ## Prosjektstatus
+
+Summary, Quiz og Flashcards har fungert med ekte KI i eierens manuelle nettlesertester. Full kvalitetsevaluering, inkludert manuell kontroll av alle kildehenvisninger, gjenstår; se [testrapporten](evaluation/epic-4/manual-browser-live-2026-12-14.md).
 
 Statusen nedenfor bygger på dokumentene og [sprintoversikten](_bmad-output/implementation-artifacts/sprint-status.yaml). Ferdig planlegging betyr ikke at alle funksjoner eller akseptansekrav er ferdig verifisert.
 
